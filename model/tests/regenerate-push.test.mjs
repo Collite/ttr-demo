@@ -216,3 +216,60 @@ test('P7 — a rebuilt Golem layout (model/layouts/agent/) is committed beside g
     await f.done();
   }
 });
+
+test('P8 — derived recipes are added and removed in the same bot commit as generated/', async () => {
+  const f = await fixture();
+  try {
+    const ci = await builtCheckout(f);
+    const automation = path.join(ci, 'automation');
+    await mkdir(path.join(automation, 'old.bundle'), { recursive: true });
+    await writeFile(path.join(automation, 'old.bundle/manifest.json'), '{}');
+    f.git(ci, 'add', 'automation');
+    f.git(ci, ...ID, 'commit', '-qm', 'obsolete bundle');
+    f.git(ci, 'push', '-q', 'origin', `HEAD:refs/heads/${BRANCH}`);
+    const before = f.head();
+    await rm(path.join(automation, 'old.bundle'), { recursive: true });
+    await mkdir(path.join(automation, 'recipe.bundle'));
+    await writeFile(path.join(automation, 'recipe.bundle/manifest.json'), '{}');
+    await writeFile(path.join(automation, 'recipe.ttrp'), 'derived recipe');
+    await writeFile(path.join(automation, 'recipe.ttrd'), '{}');
+
+    const result = f.run(ci, 'regenerate-push.sh', [BRANCH]);
+    assert.equal(result.status, 0, result.stderr + result.stdout);
+    assert.equal(f.git(f.origin, 'rev-parse', `${f.head()}^`), before);
+    assert.deepEqual(f.git(f.origin, 'diff', '--no-renames', '--name-only', before, f.head()).split('\n'), [
+      'automation/old.bundle/manifest.json', 'automation/recipe.bundle/manifest.json',
+      'automation/recipe.ttrd', 'automation/recipe.ttrp', 'generated/lexicon.tar.zst',
+      'generated/model.tar.zst', 'generated/resolved-packages.json',
+    ]);
+    assert.equal(f.git(f.origin, 'ls-tree', f.head(), 'automation/old.bundle'), '');
+  } finally {
+    await f.done();
+  }
+});
+
+test('P9 — a pre-staged authored program stays out of the bot commit even with a new sidecar', async () => {
+  const f = await fixture();
+  try {
+    const ci = f.clone('ci');
+    const automation = path.join(ci, 'automation');
+    await mkdir(automation);
+    await writeFile(path.join(automation, 'standalone.ttrp'), 'authored recipe');
+    f.git(ci, 'add', 'automation');
+    f.git(ci, ...ID, 'commit', '-qm', 'authored recipe');
+    f.git(ci, 'push', '-q', 'origin', `HEAD:refs/heads/${BRANCH}`);
+    const before = f.head();
+    await appendFile(path.join(automation, 'standalone.ttrp'), '\noverwritten\n');
+    f.git(ci, 'add', 'automation/standalone.ttrp');
+    await writeFile(path.join(automation, 'standalone.ttrd'), '{}');
+
+    const result = f.run(ci, 'regenerate-push.sh', [BRANCH]);
+    assert.equal(result.status, 1, result.stderr + result.stdout);
+    assert.match(result.stderr, /refusing.*\n.*automation\/standalone\.ttrp/);
+    assert.equal(f.git(ci, 'rev-parse', 'HEAD'), before);
+    assert.equal(f.head(), before);
+    assert.match(await readFile(path.join(automation, 'standalone.ttrp'), 'utf-8'), /overwritten/);
+  } finally {
+    await f.done();
+  }
+});

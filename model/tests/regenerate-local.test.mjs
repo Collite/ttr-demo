@@ -8,7 +8,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { chmod, cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { appendFile, chmod, cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,6 +36,39 @@ set -euo pipefail
 printf '%s' "\${STUB_CONTENT:?}" > model/layouts/agent/agent_x.ttrg
 `;
 
+const RECIPE_STUB = `#!/usr/bin/env python3
+import json, os, shutil, sys
+from pathlib import Path
+
+source = Path(sys.argv[2])
+out = Path(sys.argv[sys.argv.index('--out') + 1])
+if os.environ.get('STUB_RECIPE_FAIL'):
+    print(json.dumps({'diagnostics': [
+        {'file': str(source), 'line': 7, 'message': 'Bad syntax, missing % value'},
+        {'file': None, 'line': None, 'message': 'Missing route'},
+    ]}))
+    sys.exit(1)
+if target := os.environ.get('STUB_RECIPE_WRITE'):
+    with open(target, 'a') as file:
+        file.write('unexpected build edit')
+if source.suffix == '.md':
+    text = Path('automation/recipe.md').read_text()
+    out.mkdir(parents=True)
+    (out / (source.stem + '.ttrp')).write_text(text)
+    (out / (source.stem + '.ttrd')).write_text(json.dumps({'document': source.name, 'text': text}))
+    (out / 'recipe').mkdir()
+    (out / 'recipe/README.md').write_text(text.splitlines()[-1] + '\\n')
+bundle = out / (source.stem + '.bundle')
+bundle.mkdir(parents=True)
+manifest = {'recipe': {'name': 'recipe', 'fingerprints': {'text': 'same in EN and CS'}}}
+(bundle / 'manifest.json').write_text(json.dumps(manifest))
+if source.suffix == '.md':
+    (bundle / 'recipe.ttrp').write_text(text)
+    shutil.copytree('automation/recipe/tests', bundle / 'tests')
+result = {'manifest': manifest, 'bundle': str(bundle), 'diagnostics': []}
+print(json.dumps({**result, 'recipes': [result]}))
+`;
+
 function run(env = {}) {
   return spawnSync('bash', [script, checkout], {
     encoding: 'utf-8',
@@ -44,6 +77,7 @@ function run(env = {}) {
       RESOLVE_CLI: path.join(work, 'stub'),
       LEXICON_CLI: path.join(work, 'stub'),
       LAYOUTS_CLI: path.join(work, 'layouts-stub'),
+      TTRP_CLI: path.join(work, 'recipe-stub'),
       STUB_CONTENT: 'v1',
       ...env,
     },
@@ -57,7 +91,7 @@ before(async () => {
   await mkdir(path.join(checkout, 'model/layouts/agent'), { recursive: true });
   await mkdir(path.join(checkout, 'generated'), { recursive: true });
   await mkdir(path.join(checkout, 'scripts'), { recursive: true });
-  for (const f of ['justfile', 'toolchain.lock', 'scripts/toolchain-lock.py', 'scripts/cn-model-snapshot.mjs']) {
+  for (const f of ['justfile', 'toolchain.lock', 'scripts/toolchain-lock.py', 'scripts/cn-model-snapshot.mjs', 'scripts/build-recipes.py']) {
     await cp(path.join(root, f), path.join(checkout, f));
   }
   await writeFile(path.join(checkout, 'model/er/one.ttrm'), 'model er\npackage hartland\n');
@@ -70,6 +104,7 @@ before(async () => {
   await chmod(path.join(work, 'stub'), 0o755);
   await writeFile(path.join(work, 'layouts-stub'), LAYOUTS_STUB);
   await chmod(path.join(work, 'layouts-stub'), 0o755);
+  await writeFile(path.join(work, 'recipe-stub'), RECIPE_STUB, { mode: 0o755 });
   execFileSync('git', ['init', '-q', checkout]);
   git('-c', 'user.name=t', '-c', 'user.email=t@t', 'add', '.');
   git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'base');
@@ -118,4 +153,69 @@ test('R4 — a ../tatrman not at the lock\'s ref is refused (exit 2) before anyt
   assert.equal(r.status, 2, r.stderr + r.stdout);
   assert.match(r.stderr, /toolchain\.lock/);
   assert.equal(git('status', '--porcelain'), '');
+});
+
+const commit = (message) => {
+  git('add', '-A');
+  git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', message);
+};
+
+test('R5 — a branch without automation changes skips the recipe compiler', async () => {
+  await mkdir(path.join(checkout, 'automation/recipe/tests'), { recursive: true });
+  await writeFile(path.join(checkout, 'automation/recipe.md'), 'Recipe\n```ttrp\nfirst\n```\n');
+  await writeFile(path.join(checkout, 'automation/recipe.cs.md'), 'Recept\n');
+  await writeFile(path.join(checkout, 'automation/recipe/tests/old.yaml'), 'name: old\n');
+  await writeFile(path.join(checkout, 'automation/automation.ttrm'), 'model automation\n');
+  await writeFile(path.join(checkout, 'automation/standalone.ttrp'), 'recipe standalone\n');
+  commit('base recipes');
+  git('update-ref', 'refs/remotes/origin/master', 'HEAD');
+  const result = run({ TTRP_CLI: path.join(work, 'missing-cli') });
+  assert.equal(result.status, 0, result.stderr + result.stdout);
+});
+
+test('R6 — a changed literate document rebuilds the program, provenance, READMEs and bundle', async () => {
+  await appendFile(path.join(checkout, 'automation/recipe.md'), 'Edited sentence.\n');
+  commit('Studio save');
+
+  const result = run();
+  assert.equal(result.status, 10, result.stderr + result.stdout);
+  for (const file of ['recipe.ttrp', 'recipe.ttrd', 'recipe.cs.ttrd', 'recipe/README.md', 'recipe/README.cs.md', 'recipe.bundle/recipe.ttrp']) {
+    assert.match(await readFile(path.join(checkout, 'automation', file), 'utf-8'), /Edited sentence/);
+  }
+  commit('regenerate recipes');
+  const rerun = run();
+  assert.equal(rerun.status, 0, rerun.stderr + rerun.stdout);
+});
+
+test('R7 — a new authored golden is copied into the bundle', async () => {
+  const golden = 'recipe/tests/new.yaml';
+  await writeFile(path.join(checkout, 'automation', golden), 'name: new\n');
+  commit('pin golden');
+  const result = run();
+  assert.equal(result.status, 10, result.stderr + result.stdout);
+  assert.equal(await readFile(path.join(checkout, 'automation/recipe.bundle/tests/new.yaml'), 'utf-8'), 'name: new\n');
+  commit('regenerate golden');
+});
+
+test('R8 — changes made by the build to authored files are refused', () => {
+  for (const file of ['recipe.md', 'recipe/tests/new.yaml', 'automation.ttrm', 'standalone.ttrp']) {
+    const result = run({ STUB_RECIPE_WRITE: `automation/${file}` });
+    assert.equal(result.status, 1, result.stderr + result.stdout);
+    assert.match(result.stderr, /changed authored/);
+    assert.equal(git('diff', '--cached', '--name-only'), '', 'nothing staged');
+    git('restore', 'automation');
+  }
+  const result = run({ STUB_RECIPE_WRITE: 'model/er/one.ttrm' });
+  assert.equal(result.status, 1, result.stderr + result.stdout);
+  assert.match(result.stderr, /changed files under model/);
+  git('restore', 'model/er/one.ttrm');
+});
+
+test('R9 — a recipe compiler failure emits one annotation for each diagnostic', () => {
+  const result = run({ STUB_RECIPE_FAIL: '1' });
+  assert.equal(result.status, 1, result.stderr + result.stdout);
+  assert.deepEqual(result.stdout.split('\n').filter((line) => line.startsWith('::error ')), [
+    '::error file=automation/recipe.md,line=7::Bad syntax, missing %25 value',
+    '::error file=automation/recipe.md::Missing route',
+  ]);
 });
