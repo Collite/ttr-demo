@@ -11,6 +11,8 @@
 # is current); rebuilt → commit and push again; anything else → that exit code. At most REGENERATE_PUSH_ATTEMPTS pushes
 # (default 3), then exit 1, "the branch kept moving". Any other push failure (auth, a hook, the network) exits 1 at
 # once, not retried.
+# A retry uses the prepared toolchain. If the new head needs another compiler, a fresh run prepares it before minting
+# its App token.
 #
 # Env: BOT_NAME, BOT_EMAIL — the commit's identity. GH_TOKEN (optional) — sent as the HTTP auth header of the push and
 # the fetch for that one command, never written to .git/config (the checkout persists no credentials, review-121 R11).
@@ -67,7 +69,7 @@ commit() {
   if [ -n "${present[0]:-}" ]; then
     git add -A -- "${present[@]}"
   fi
-  git -c user.name="$BOT_NAME" -c user.email="$BOT_EMAIL" commit -q -m "regenerate: generated/ for $(git rev-parse --short HEAD)"
+  git -c user.name="$BOT_NAME" -c user.email="$BOT_EMAIL" commit -q -m "regenerate: derived artifacts for $(git rev-parse --short HEAD)"
 }
 
 commit
@@ -96,7 +98,7 @@ while :; do
   authed fetch -q --depth=1 origin "refs/heads/$branch"
   git reset -q --hard FETCH_HEAD
   set +e
-  env -u GH_TOKEN -u STUDIO_APP_ID -u APP_SLUG bash scripts/regenerate-local.sh
+  REGENERATE_NO_TOOLCHAIN_BUILD=1 env -u GH_TOKEN -u STUDIO_APP_ID -u APP_SLUG bash scripts/regenerate-local.sh
   code=$?
   set -e
   case "$code" in

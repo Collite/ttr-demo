@@ -5,7 +5,7 @@
 #   scripts/regenerate-local.sh [<checkout>]          # default: the checkout this script is in
 #
 # Rebuilds generated/ and the Golem's layouts (model/layouts/agent/) at the [ttr-core] lock pin.
-# When automation/ differs from master, also rebuilds the derived recipes at the [ttrp] pin.
+# When recipe inputs differ from master, also rebuilds the derived recipes at the [ttrp] pin.
 #   exit 0   the derived artifacts are current. The loop guard: the workflow pushes nothing,
 #            so its own push → pull_request → run chain stops after one bot commit.
 #   exit 10  stale: rebuilt and left in the tree for the caller to commit
@@ -30,12 +30,14 @@ cd "$checkout"
 
 recipes_needed() {
   local base="${REGENERATE_BASE_REF:-}" changed untracked
+  # [ttrp].extra-model-roots, the model manifest, and the compiler pin all feed the bundles.
+  local inputs=(model automation authoring-stubs modeler.toml toolchain.lock)
   if [ -z "$base" ]; then
     base="$(git rev-parse --verify --quiet refs/remotes/origin/master ||
       git rev-parse --verify --quiet refs/heads/master || git rev-parse HEAD)" || return 1
   fi
-  changed="$(git diff --name-only "$base" -- automation)" || return 1
-  untracked="$(git ls-files --others --exclude-standard -- automation)" || return 1
+  changed="$(git diff --name-only "$base" -- "${inputs[@]}")" || return 1
+  untracked="$(git ls-files --others --exclude-standard -- "${inputs[@]}")" || return 1
   if [ -n "$changed$untracked" ]; then echo true; else echo false; fi
 }
 
@@ -144,13 +146,15 @@ elif match := re.search(r'^(automation/.+): Czech derivation refused: ', log, re
         diagnostics = payload['diagnostics'] + [
             diagnostic for recipe in payload.get('recipes', []) for diagnostic in recipe.get('diagnostics', [])
         ]
-    except (ValueError, KeyError):
+    except (ValueError, KeyError, TypeError):
         pass
 elif match := re.search(r'^(automation/[^:\n]+):', log, re.M):
     source = match[1]
 
+diagnostics = [item for item in diagnostics if isinstance(item, dict)]
 for diagnostic in diagnostics or [{'message': 'Recipe build failed. See the build log for details.'}]:
-    file = diagnostic.get('file') or source
+    file = diagnostic.get('file')
+    file = file if isinstance(file, str) and file else source
     properties = ''
     if file:
         path = Path(file)
@@ -158,9 +162,10 @@ for diagnostic in diagnostics or [{'message': 'Recipe build failed. See the buil
             path = path.relative_to(Path.cwd()) if path.is_relative_to(Path.cwd()) else Path(source or path.name)
         properties = ' file=' + escape(path.as_posix(), property_value=True)
         line = diagnostic.get('line')
-        if isinstance(line, int) and line > 0:
+        if type(line) is int and line > 0:
             properties += f',line={line}'
-    print(f"::error{properties}::{escape(diagnostic['message'])}")
+    message = str(diagnostic.get('message') or diagnostic)
+    print(f"::error{properties}::{escape(message)}")
 PY
 }
 
@@ -207,14 +212,18 @@ if [ "$build_recipes" = true ]; then
   if [ -n "${TTRP_SHA:-}" ] && [ "$prepared_recipe_pin" != "$TTRP_REF $TTRP_VERSION" ]; then
     unset TTRP_CLI
   fi
-  # Local runs and a retry that received the first recipe edit bootstrap on demand.
+  # Only runs outside the token-bearing push step may bootstrap a compiler.
   if [ -z "${TTRP_CLI:-}" ]; then
+    if [ "${REGENERATE_NO_TOOLCHAIN_BUILD:-0}" = 1 ]; then
+      echo "regenerate: the recipe toolchain was not prepared for this head — a fresh regenerate run is required" >&2
+      exit 1
+    fi
     just toolchain-ttrp || { echo "regenerate: recipe toolchain setup failed" >&2; exit 1; }
   fi
-  just build-recipes > "$recipe_work/build.log" 2>&1 || recipe_status=$?
-  sed 's/^/recipe build: /' "$recipe_work/build.log"
+  just build-recipes > "$recipe_work/stdout" 2> "$recipe_work/stderr" || recipe_status=$?
+  sed 's/^/recipe build: /' "$recipe_work/stdout" "$recipe_work/stderr"
   if [ "$recipe_status" -ne 0 ]; then
-    recipe_annotations "$recipe_work/build.log"
+    recipe_annotations "$recipe_work/stderr" || true
   fi
 fi
 if [ "$(model_hash)" != "$model_before" ]; then

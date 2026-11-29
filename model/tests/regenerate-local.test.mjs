@@ -46,6 +46,8 @@ if os.environ.get('STUB_RECIPE_FAIL'):
     print(json.dumps({'diagnostics': [
         {'file': str(source), 'line': 7, 'message': 'Bad syntax, missing % value'},
         {'file': None, 'line': None, 'message': 'Missing route'},
+        'unstructured output',
+        {'file': None, 'line': None},
     ]}))
     sys.exit(1)
 if target := os.environ.get('STUB_RECIPE_WRITE'):
@@ -160,7 +162,7 @@ const commit = (message) => {
   git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', message);
 };
 
-test('R5 — a branch without automation changes skips the recipe compiler', async () => {
+test('R5 — a branch without recipe input changes skips the recipe compiler', async () => {
   await mkdir(path.join(checkout, 'automation/recipe/tests'), { recursive: true });
   await writeFile(path.join(checkout, 'automation/recipe.md'), 'Recipe\n```ttrp\nfirst\n```\n');
   await writeFile(path.join(checkout, 'automation/recipe.cs.md'), 'Recept\n');
@@ -217,5 +219,28 @@ test('R9 — a recipe compiler failure emits one annotation for each diagnostic'
   assert.deepEqual(result.stdout.split('\n').filter((line) => line.startsWith('::error ')), [
     '::error file=automation/recipe.md,line=7::Bad syntax, missing %25 value',
     '::error file=automation/recipe.md::Missing route',
+    "::error file=automation/recipe.md::{'file': None, 'line': None}",
   ]);
+});
+
+test('R10 — each recipe input triggers a build independently', async () => {
+  git('update-ref', 'refs/remotes/origin/master', 'HEAD');
+  const probe = () => spawnSync('bash', [script, '--recipes-needed', checkout], { encoding: 'utf-8' });
+  const clean = probe();
+  assert.equal(clean.status, 0, clean.stderr);
+  assert.equal(clean.stdout.trim(), 'false');
+  for (const input of ['model/er/one.ttrm', 'automation/recipe.md', 'authoring-stubs/one.ttrm',
+    'modeler.toml', 'toolchain.lock']) {
+    const file = path.join(checkout, input);
+    await mkdir(path.dirname(file), { recursive: true });
+    await appendFile(file, '\nrecipe input changed\n');
+    const changed = probe();
+    assert.equal(changed.status, 0, changed.stderr);
+    assert.equal(changed.stdout.trim(), 'true', input);
+    if (git('ls-files', '--', input).trim()) {
+      git('restore', '--', input);
+    } else {
+      await rm(file);
+    }
+  }
 });

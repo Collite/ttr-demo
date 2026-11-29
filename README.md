@@ -41,7 +41,7 @@ ships the CLI, the Kotlin loader's strict load at the version metadata serves wi
 readers, with `generated/` rebuilt by the new toolchain in the same commit.
 
 The **`regenerate`** workflow runs when Studio proposes a change and when a pull request touches
-model or recipe inputs. It rebuilds `generated/` and agent layouts. If `automation/` differs from
+model or recipe inputs. It rebuilds `generated/` and agent layouts. If a recipe input differs from
 master, it also rebuilds derived recipe files at the `[ttrp]` pin. The Studio's GitHub App commits
 the artifacts together. The run fails if a build changes an authored file and annotates recipe
 compiler errors with their source locations. Run `scripts/regenerate-local.sh` for the same rebuild

@@ -177,7 +177,8 @@ test('G4 — the job runs the local dry-run script itself, its exit code read wi
   const toolchain = regenSteps.find((s) => s.uses === './hartland/.github/actions/toolchain');
   assert.ok(regenSteps.indexOf(detect) < regenSteps.indexOf(toolchain));
   assert.match(detect.run, /git fetch --no-tags --depth=1 origin refs\/heads\/master:refs\/remotes\/origin\/master/);
-  assert.match(detect.run, /bash scripts\/regenerate-local\.sh --recipes-needed/);
+  assert.match(detect.run, /needed="\$\(bash scripts\/regenerate-local\.sh --recipes-needed\)" \|\| needed=true/,
+    'a branch cut before the recipe probe can still run regeneration');
   assert.equal(toolchain.with['with-recipes'], '${{ steps.recipes.outputs.needed }}');
 });
 
@@ -194,7 +195,7 @@ test('G5 — the push: scripts/regenerate-push.sh, only when stale with a token;
   assert.match(script, /local built=\(generated model\/layouts\/agent\)/);
   assert.match(script, /bash scripts\/regenerate-local\.sh --derived-recipe-paths/);
   assert.deepEqual([...script.matchAll(/git add ([^\n]+)/g)].map((m) => m[1].trim()), ['-A -- "${present[@]}"']);
-  assert.match(script, /commit -q -m "regenerate: generated\/ for \$\(git rev-parse --short HEAD\)"/);
+  assert.match(script, /commit -q -m "regenerate: derived artifacts for \$\(git rev-parse --short HEAD\)"/);
   // Stale and no token: a dispatch exits non-zero, a pull request warns.
   const skips = regenSteps.filter((s) => /steps\.app-token\.outputs\.token == ''/.test(s.if ?? ''));
   const onDispatch = skips.find((s) => /github\.event_name == 'workflow_dispatch'/.test(s.if));

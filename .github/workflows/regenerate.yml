@@ -2,7 +2,7 @@
 #
 # The Studio BFF's Propose dispatches this on the change's branch (`model/<user>/<n>`; `demo/*` is the pre-authored
 # demo change), and a save to an already proposed change re-runs it through `pull_request`. It rebuilds
-# generated/ and the Golem's layouts at the [ttr-core] pin. When automation/ differs from master, it also rebuilds
+# generated/ and the Golem's layouts at the [ttr-core] pin. When recipe inputs differ from master, it also rebuilds
 # derived recipes at the [ttrp] pin and annotates recipe diagnostics. scripts/regenerate-local.sh is the
 # script a person runs locally, so the local run is this job's dry run — and when they moved, commits them as the
 # GitHub App and pushes (scripts/regenerate-push.sh). The App token makes the push re-trigger `pull_request:
@@ -73,7 +73,8 @@ jobs:
         working-directory: hartland
         run: |
           git fetch --no-tags --depth=1 origin refs/heads/master:refs/remotes/origin/master
-          needed="$(bash scripts/regenerate-local.sh --recipes-needed)"
+          # PRs can use this workflow with a branch whose local script predates the probe.
+          needed="$(bash scripts/regenerate-local.sh --recipes-needed)" || needed=true
           echo "needed=$needed" >> "$GITHUB_OUTPUT"
 
       - uses: ./hartland/.github/actions/toolchain

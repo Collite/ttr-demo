@@ -26,25 +26,50 @@ find model -type f | sort | xargs cat | sha256sum | cut -c1-16 > "$out"
 `;
 const built = (model) => `${createHash('sha256').update(model).digest('hex').slice(0, 16)}\n`;
 
+const RECIPE_STUB = `#!/usr/bin/env python3
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+bundle = Path(sys.argv[sys.argv.index('--out') + 1]) / 'recipe.bundle'
+bundle.mkdir(parents=True)
+manifest = {'world': {'fingerprint': hashlib.sha256(Path('model/er/one.ttrm').read_bytes()).hexdigest()[:16]}}
+(bundle / 'manifest.json').write_text(json.dumps(manifest))
+print(json.dumps({'bundle': str(bundle), 'manifest': manifest, 'diagnostics': []}))
+`;
+
 // A fresh origin with the branch at a head whose generated/ is current, and helpers over it.
-async function fixture() {
+async function fixture({ withRecipe = false } = {}) {
   const work = await mkdtemp(path.join(tmpdir(), 'regenerate-push-'));
   const origin = path.join(work, 'origin.git');
   const stub = path.join(work, 'stub');
   await writeFile(stub, STUB);
   await chmod(stub, 0o755);
+  const recipeStub = path.join(work, 'recipe-stub');
+  await writeFile(recipeStub, RECIPE_STUB, { mode: 0o755 });
   // LAYOUTS_CLI `true`: the Golem's layouts are left as they are here (regenerate-local.test.mjs covers them).
   const env = { ...process.env, RESOLVE_CLI: stub, LEXICON_CLI: stub, LAYOUTS_CLI: 'true', BOT_NAME: 'bot[bot]', BOT_EMAIL: '1+bot[bot]@users.noreply.github.com' };
   delete env.GH_TOKEN;
+  delete env.TTRP_SHA;
+  env.TTRP_CLI = recipeStub;
   const git = (dir, ...args) => execFileSync('git', ['-C', dir, ...args], { encoding: 'utf-8' }).trim();
 
   execFileSync('git', ['init', '-q', '--bare', origin]);
   const seed = path.join(work, 'seed');
   for (const d of ['model/er', 'generated', 'scripts']) await mkdir(path.join(seed, d), { recursive: true });
-  const scripts = ['toolchain-lock.py', 'regenerate-local.sh', 'regenerate-push.sh', 'cn-model-snapshot.mjs'].map((s) => `scripts/${s}`);
+  const scripts = ['toolchain-lock.py', 'regenerate-local.sh', 'regenerate-push.sh', 'cn-model-snapshot.mjs', 'build-recipes.py'].map((s) => `scripts/${s}`);
   for (const f of ['justfile', 'toolchain.lock', ...scripts]) await cp(path.join(root, f), path.join(seed, f));
   const model0 = 'model er\npackage hartland\n';
   await writeFile(path.join(seed, 'model/er/one.ttrm'), model0);
+  if (withRecipe) {
+    await mkdir(path.join(seed, 'automation/recipe.bundle'), { recursive: true });
+    await writeFile(path.join(seed, 'automation/recipe.ttrp'), 'recipe fixture');
+    await writeFile(path.join(seed, 'automation/recipe.bundle/manifest.json'),
+      JSON.stringify({ world: { fingerprint: built(model0).trim() } }));
+  }
+  await writeFile(path.join(seed, 'scripts/toolchain-ttrp.sh'),
+    '#!/usr/bin/env bash\nprintf "started" > "${BOOTSTRAP_SENTINEL:?}"\nexit 77\n');
   await writeFile(path.join(seed, 'generated/resolved-packages.json'), built(model0));
   await writeFile(path.join(seed, 'generated/lexicon.tar.zst'), built(model0));
   // build-lexicon also packs model/ (the real script, no toolchain): seed it current, as the lexicon is.
@@ -52,18 +77,24 @@ async function fixture() {
   execFileSync('git', ['init', '-q', seed]);
   git(seed, ...ID, 'add', '.');
   git(seed, ...ID, 'commit', '-q', '-m', 'base');
-  git(seed, 'push', '-q', origin, `HEAD:refs/heads/${BRANCH}`);
+  git(seed, 'push', '-q', origin, 'HEAD:refs/heads/master', `HEAD:refs/heads/${BRANCH}`);
 
   let n = 0;
   const clone = (name = `c${++n}`) => {
     const dir = path.join(work, name);
     execFileSync('git', ['clone', '-q', '--depth', '1', '--branch', BRANCH, `file://${origin}`, dir]);
+    git(dir, 'fetch', '-q', '--depth=1', 'origin', 'refs/heads/master:refs/remotes/origin/master');
     return dir;
   };
   // A Studio save: a model edit committed and pushed from its own clone (generated/ left stale, as a save leaves it).
-  const save = async (line) => {
+  const save = async (line, moveRecipePin = false) => {
     const dir = clone();
     await appendFile(path.join(dir, 'model/er/one.ttrm'), `// ${line}\n`);
+    if (moveRecipePin) {
+      const lock = path.join(dir, 'toolchain.lock');
+      await writeFile(lock, (await readFile(lock, 'utf-8')).replace(
+        /^\[ttrp\]\n[\s\S]*?(?=^\[)/m, '[ttrp]\nref = "grammar/v999.0.0"\n\n'));
+    }
     git(dir, ...ID, 'commit', '-q', '-am', `save: ${line}`);
     git(dir, 'push', '-q', 'origin', `HEAD:refs/heads/${BRANCH}`);
     return git(dir, 'rev-parse', 'HEAD');
@@ -95,7 +126,7 @@ test('P1 — the branch moved during the build: regenerated on the new head and 
     assert.match(r.stdout, /moved during the build — regenerating on its new head/);
     const head = f.head();
     assert.notEqual(head, moved);
-    assert.match(f.git(f.origin, 'log', '-1', '--format=%s', head), /^regenerate: generated\/ for /);
+    assert.match(f.git(f.origin, 'log', '-1', '--format=%s', head), /^regenerate: derived artifacts for /);
     assert.equal(f.git(f.origin, 'rev-parse', `${head}^`), moved, 'the bot commit sits on the moved head');
     const model = `${f.show(moved, 'model/er/one.ttrm')}\n`;
     assert.equal(`${f.show(head, 'generated/lexicon.tar.zst')}\n`, built(model), 'built from the NEW head\'s model');
@@ -269,6 +300,58 @@ test('P9 — a pre-staged authored program stays out of the bot commit even with
     assert.equal(f.git(ci, 'rev-parse', 'HEAD'), before);
     assert.equal(f.head(), before);
     assert.match(await readFile(path.join(automation, 'standalone.ttrp'), 'utf-8'), /overwritten/);
+  } finally {
+    await f.done();
+  }
+});
+
+test('P10 — a retry cannot bootstrap an absent or out-of-date recipe compiler', async () => {
+  for (const prepared of [false, true]) {
+    const f = await fixture();
+    try {
+      const ci = prepared ? await builtCheckout(f) : f.clone('ci');
+      if (!prepared) {
+        const needed = f.run(ci, 'regenerate-local.sh', ['--recipes-needed']);
+        assert.equal(needed.stdout.trim(), 'false', needed.stderr);
+        await writeFile(path.join(ci, 'generated/resolved-packages.json'), 'rebuilt model artifact');
+      }
+      const moved = await f.save('a Studio save during regeneration', prepared);
+      const sentinel = path.join(f.work, 'bootstrap-started');
+      const pins = execFileSync('python3', ['scripts/toolchain-lock.py'], { cwd: ci, encoding: 'utf-8' })
+        .trim().split('\n').filter((line) => line.startsWith('TTRP_')).map((line) => line.split('='));
+      const compilerEnv = prepared
+        ? { TTRP_SHA: 'prepared', ...Object.fromEntries(pins) }
+        : { TTRP_CLI: '' };
+      const result = f.run(ci, 'regenerate-push.sh', [BRANCH], {
+        ...compilerEnv, BOOTSTRAP_SENTINEL: sentinel, GH_TOKEN: 'ghs_regenerate_retry_test_token',
+      });
+      assert.equal(result.status, 1, result.stderr + result.stdout);
+      assert.match(result.stderr, /recipe toolchain was not prepared for this head/);
+      assert.equal((result.stdout.match(/push attempt/g) ?? []).length, 1);
+      assert.equal(f.head(), moved);
+      await assert.rejects(readFile(sentinel), { code: 'ENOENT' });
+    } finally {
+      await f.done();
+    }
+  }
+});
+
+test('P11 — a model-only Studio save rebuilds and commits its dependent recipe bundle', async () => {
+  const f = await fixture({ withRecipe: true });
+  try {
+    const before = await f.save('a model-only Studio save');
+    const ci = f.clone('ci');
+    assert.equal(f.git(ci, 'diff', '--name-only', 'origin/master', 'HEAD'), 'model/er/one.ttrm');
+    const regen = f.run(ci, 'regenerate-local.sh');
+    assert.equal(regen.status, 10, regen.stderr + regen.stdout);
+    const bundle = 'automation/recipe.bundle/manifest.json';
+    assert.match(f.git(ci, 'status', '--short', '--', bundle), /M automation\/recipe\.bundle\/manifest\.json/);
+    const push = f.run(ci, 'regenerate-push.sh', [BRANCH]);
+    assert.equal(push.status, 0, push.stderr + push.stdout);
+    assert.equal(f.git(f.origin, 'rev-parse', `${f.head()}^`), before);
+    const model = await readFile(path.join(ci, 'model/er/one.ttrm'), 'utf-8');
+    assert.equal(JSON.parse(f.show(f.head(), bundle)).world.fingerprint, built(model).trim());
+    assert.equal(f.git(f.origin, 'diff', '--name-only', before, f.head(), '--', 'automation'), bundle);
   } finally {
     await f.done();
   }
