@@ -1,4 +1,4 @@
-// generated-from: ../../snapshot@eeabce3b83a70a53254d96a4f1924e555add469f277fc8a8acd80dde91aa7ee6 profile om-tables/1 generator 0.22.13 — do not edit
+// generated-from: ../../snapshot@eeabce3b83a70a53254d96a4f1924e555add469f277fc8a8acd80dde91aa7ee6 profile om-tables/1 generator 0.22.15 — do not edit
 package om
 model db
 

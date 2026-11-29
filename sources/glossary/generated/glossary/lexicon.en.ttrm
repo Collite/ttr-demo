@@ -1,4 +1,4 @@
-// generated-from: ../../trade.ttl@86413e05a8dea49a8cc5ae966e4ccf8609ade208f48f2c857c8b2a86553bfbc0 overlay ../../overlay.yaml@bdef3f79d3a9a0326a971abf4ec612ff4726223bcaff0814752eb124937efdd7 profile skos/1 generator 0.22.13 — do not edit
+// generated-from: ../../trade.ttl@86413e05a8dea49a8cc5ae966e4ccf8609ade208f48f2c857c8b2a86553bfbc0 overlay ../../overlay.yaml@bdef3f79d3a9a0326a971abf4ec612ff4726223bcaff0814752eb124937efdd7 profile skos/1 generator 0.22.15 — do not edit
 package glossary
 model lexicon locale en
 
