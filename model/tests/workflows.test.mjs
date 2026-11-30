@@ -164,7 +164,7 @@ test('G3 — the App token: minted after the build, only when stale and the secr
 
 test('G4 — the job runs the local dry-run script itself, its exit code read with -e off; a depth-1 checkout', () => {
   assert.ok(regenSteps.some((s) => s.uses === './hartland/.github/actions/toolchain'));
-  const step = regenSteps.find((s) => /regenerate-local\.sh/.test(s.run ?? ''));
+  const step = regenSteps.find((s) => s.id === 'regen');
   assert.ok(step);
   const lines = step.run.split('\n').map((l) => l.trim());
   const call = lines.findIndex((l) => /regenerate-local\.sh/.test(l));
@@ -172,7 +172,14 @@ test('G4 — the job runs the local dry-run script itself, its exit code read wi
   assert.match(step.run, /10\)\s*echo "stale=true"/);
   assert.match(step.run, /0\)\s*echo "stale=false"/);
   const checkout = regenSteps.find((s) => s.uses?.startsWith('actions/checkout@'));
-  assert.ok(!('fetch-depth' in checkout.with), 'the job needs the head only');
+  assert.ok(!('fetch-depth' in checkout.with), 'the branch checkout needs the head only');
+  const detect = regenSteps.find((s) => s.id === 'recipes');
+  const toolchain = regenSteps.find((s) => s.uses === './hartland/.github/actions/toolchain');
+  assert.ok(regenSteps.indexOf(detect) < regenSteps.indexOf(toolchain));
+  assert.match(detect.run, /git fetch --no-tags --depth=1 origin refs\/heads\/master:refs\/remotes\/origin\/master/);
+  assert.match(detect.run, /needed="\$\(bash scripts\/regenerate-local\.sh --recipes-needed\)" \|\| needed=true/,
+    'a branch cut before the recipe probe can still run regeneration');
+  assert.equal(toolchain.with['with-recipes'], '${{ steps.recipes.outputs.needed }}');
 });
 
 test('G5 — the push: scripts/regenerate-push.sh, only when stale with a token; stale without one fails a dispatch', async () => {
@@ -183,11 +190,12 @@ test('G5 — the push: scripts/regenerate-push.sh, only when stale with a token;
   assert.match(push.run, /BOT_EMAIL="\$\{bot_id\}\+\$\{APP_SLUG\}\[bot\]@users\.noreply\.github\.com"/);
   assert.ok(!/\$\{\{/.test(push.run), 'no ${{ }} inside run: — a branch name reaches the shell only through env');
   assert.ok(!regenSteps.some((s) => /git (push|commit|add)/.test(s.run ?? '')), 'the workflow commits through the script only');
-  // The script commits generated/ and the Golem's layouts alone (regenerate-local.sh's two outputs), with the agreed message.
+  // The script stages just the derived paths, with the agreed commit message.
   const script = await readText('scripts/regenerate-push.sh');
-  assert.match(script, /^built=\(generated model\/layouts\/agent\)/m);
+  assert.match(script, /local built=\(generated model\/layouts\/agent\)/);
+  assert.match(script, /bash scripts\/regenerate-local\.sh --derived-recipe-paths/);
   assert.deepEqual([...script.matchAll(/git add ([^\n]+)/g)].map((m) => m[1].trim()), ['-A -- "${present[@]}"']);
-  assert.match(script, /commit -q -m "regenerate: generated\/ for \$\(git rev-parse --short HEAD\)"/);
+  assert.match(script, /commit -q -m "regenerate: derived artifacts for \$\(git rev-parse --short HEAD\)"/);
   // Stale and no token: a dispatch exits non-zero, a pull request warns.
   const skips = regenSteps.filter((s) => /steps\.app-token\.outputs\.token == ''/.test(s.if ?? ''));
   const onDispatch = skips.find((s) => /github\.event_name == 'workflow_dispatch'/.test(s.if));

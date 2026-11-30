@@ -40,10 +40,12 @@ ships the CLI, the Kotlin loader's strict load at the version metadata serves wi
 (`[veles].ttr-metadata`). The `[veles]` lock table and `just check-veles-pin` recipe retain their established names. Moving a pin is a change like any other: made in the PR that rolls the
 readers, with `generated/` rebuilt by the new toolchain in the same commit.
 
-The second workflow, **`regenerate`**, rebuilds `generated/` on a change's branch and pushes it as
-the Studio's GitHub App — dispatched by the Studio's *Propose*, and run on any pull request that
-touches the model (`generated/README.md` has the mechanics). Locally, `scripts/regenerate-local.sh`
-is the same job. Planned and tracked in `project/platform/features/studio/` (SO-demo).
+The **`regenerate`** workflow runs when Studio proposes a change and when a pull request touches
+model or recipe inputs. It rebuilds `generated/` and agent layouts. If a recipe input differs from
+master, it also rebuilds derived recipe files at the `[ttrp]` pin. The Studio's GitHub App commits
+the artifacts together. The run fails if a build changes an authored file and annotates recipe
+compiler errors with their source locations. Run `scripts/regenerate-local.sh` for the same rebuild
+locally.
 
 ## OpenMetadata
 

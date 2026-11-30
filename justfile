@@ -140,8 +140,8 @@ load-model cli="../ttr-loader/packages/kotlin/ttr-metadata-cli/build/install/ttr
 reader-cli +args:
     #!/usr/bin/env bash
     set -euo pipefail
-    version=0.22.15
-    sha=c2f3afe58fc4ee1479b06bd89a5f208af31412523a01db632c2da5bce468408c
+    version=0.22.16
+    sha=33c8ad00f1a83359a52c10228112a042fe4b63d474031f22723867bd519805f0
     jar="build/reader-cli/ttr-metadata-cli-$version.jar"
     artifact="$jar"
     if [ ! -f "$jar" ]; then

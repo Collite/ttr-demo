@@ -1,8 +1,9 @@
-# Regenerate generated/ on a change's branch (SO-demo P0·S0.2, contracts §1, D-21).
+# Regenerate model and recipe artifacts on a change's branch (SO D-21, SC D-63).
 #
 # The Studio BFF's Propose dispatches this on the change's branch (`model/<user>/<n>`; `demo/*` is the pre-authored
 # demo change), and a save to an already proposed change re-runs it through `pull_request`. It rebuilds
-# resolved-packages.json and lexicon.tar.zst with the toolchain toolchain.lock pins — scripts/regenerate-local.sh, the
+# generated/ and the Golem's layouts at the [ttr-core] pin. When recipe inputs differ from master, it also rebuilds
+# derived recipes at the [ttrp] pin and annotates recipe diagnostics. scripts/regenerate-local.sh is the
 # script a person runs locally, so the local run is this job's dry run — and when they moved, commits them as the
 # GitHub App and pushes (scripts/regenerate-push.sh). The App token makes the push re-trigger `pull_request:
 # synchronize` (model-gate and this workflow on the new head) when the branch has an open PR, which a GITHUB_TOKEN push
@@ -10,12 +11,11 @@
 # opening (review-121 R13).
 #
 # The loop guard is idempotence: the bot's push re-runs this workflow (pull_request: synchronize), which finds
-# generated/ current and pushes nothing. The job never commits authored model/** — the script refuses a build that
-# changed it; its one folder there is the Golem's layouts, model/layouts/agent/, which nobody authors (just gen-layouts).
+# all artifacts current and pushes nothing. The script refuses a build that changes an authored model or recipe file.
 #
 # What the BFF reads: the dispatched run's conclusion (it finds the run as the first `workflow_dispatch` run on the
-# branch created after its dispatch — Actions returns no run id) and the branch head after it. `success` = generated/
-# is current at that head (it was, or the run pushed it); `failure` = it is not, whatever the reason.
+# branch created after its dispatch — Actions returns no run id) and the branch head after it. `success` means the
+# artifacts are current at that head. On a recipe failure, the run's annotations carry the compiler diagnostics.
 #
 # The App's token is minted only after the build, when there is something to push (review-121 R11): the checkout
 # persists no credentials, so nothing the toolchain build runs (pnpm scripts, Gradle plugins) can read a write token.
@@ -61,16 +61,27 @@ jobs:
     steps:
       # The branch head, not a pull request's merge commit: the commit goes onto the branch. The default token, and no
       # credentials left in .git/config (R11); the push authenticates per command with the App's token. Depth 1: the
-      # job needs the head only (R14).
+      # job needs the branch and master trees, with no history (R14).
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.BRANCH }}
           persist-credentials: false
           path: hartland
 
-      - uses: ./hartland/.github/actions/toolchain
+      - name: Detect recipe changes against master
+        id: recipes
+        working-directory: hartland
+        run: |
+          git fetch --no-tags --depth=1 origin refs/heads/master:refs/remotes/origin/master
+          # PRs can use this workflow with a branch whose local script predates the probe.
+          needed="$(bash scripts/regenerate-local.sh --recipes-needed)" || needed=true
+          echo "needed=$needed" >> "$GITHUB_OUTPUT"
 
-      - name: Regenerate generated/ (scripts/regenerate-local.sh)
+      - uses: ./hartland/.github/actions/toolchain
+        with:
+          with-recipes: ${{ steps.recipes.outputs.needed }}
+
+      - name: Regenerate model and recipe artifacts
         id: regen
         working-directory: hartland
         run: |
@@ -81,9 +92,9 @@ jobs:
           set -e
           case "$code" in
             0)  echo "stale=false" >> "$GITHUB_OUTPUT"
-                echo "nothing stale — generated/ matches the model at ${BRANCH}" >> "$GITHUB_STEP_SUMMARY" ;;
+                echo "nothing stale — derived artifacts are current at ${BRANCH}" >> "$GITHUB_STEP_SUMMARY" ;;
             10) echo "stale=true" >> "$GITHUB_OUTPUT"
-                echo "stale — generated/ rebuilt at ${BRANCH}" >> "$GITHUB_STEP_SUMMARY" ;;
+                echo "stale — derived artifacts rebuilt at ${BRANCH}" >> "$GITHUB_STEP_SUMMARY" ;;
             *)  exit "$code" ;;
           esac
 
@@ -95,7 +106,7 @@ jobs:
           app-id: ${{ secrets.STUDIO_APP_ID }}
           private-key: ${{ secrets.STUDIO_APP_PRIVATE_KEY }}
 
-      - name: Commit and push generated/ as the App (scripts/regenerate-push.sh)
+      - name: Commit and push derived artifacts as the App
         if: steps.regen.outputs.stale == 'true' && steps.app-token.outputs.token != ''
         working-directory: hartland
         env:
@@ -107,14 +118,14 @@ jobs:
           export BOT_NAME="${APP_SLUG}[bot]" BOT_EMAIL="${bot_id}+${APP_SLUG}[bot]@users.noreply.github.com"
           bash scripts/regenerate-push.sh "$BRANCH"
 
-      # A dispatched run that cannot push a stale generated/ must not conclude success (R12): the BFF would open a PR
+      # A dispatched run that cannot push stale artifacts must not conclude success (R12): the BFF would open a PR
       # on a head the gate then fails.
       - name: Stale, and no App token to push with (a dispatch fails)
         if: steps.regen.outputs.stale == 'true' && steps.app-token.outputs.token == '' && github.event_name == 'workflow_dispatch'
         run: |
-          echo "::error title=regenerate::generated/ is stale and STUDIO_APP_ID is not set (⚑SO-G1) — nothing can be pushed"
+          echo "::error title=regenerate::Derived artifacts are stale and STUDIO_APP_ID is not set (⚑SO-G1) — nothing can be pushed"
           exit 1
 
       - name: Stale, and no App token to push with (a pull request warns)
         if: steps.regen.outputs.stale == 'true' && steps.app-token.outputs.token == '' && github.event_name != 'workflow_dispatch'
-        run: echo "::warning title=regenerate::generated/ is stale and was rebuilt, but STUDIO_APP_ID is not set (⚑SO-G1) — nothing is pushed; model-gate's check-model reports it"
+        run: echo "::warning title=regenerate::Derived artifacts were rebuilt, but STUDIO_APP_ID is not set (⚑SO-G1) — nothing is pushed; model-gate checks for drift"
