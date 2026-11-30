@@ -1,4 +1,4 @@
-// generated-from: ../../../ea/orders-renamed.xmi@679282fc2df332c368e0555db9885e43ee2859a76d2864e8149fce7df9876334 profile ea-erd/1 generator 0.22.15 — do not edit
+// generated-from: ../../../ea/orders-renamed.xmi@679282fc2df332c368e0555db9885e43ee2859a76d2864e8149fce7df9876334 profile ea-erd/1 generator 0.22.16 — do not edit
 package orders
 model er
 

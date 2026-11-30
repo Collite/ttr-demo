@@ -1,4 +1,4 @@
-// generated-from: ../../trade.csv@dea6d93e9bd0b88015ea598aa5f1ee5fcda0d5e75261ae97e656445c2254c215 profile om-glossary/1 generator 0.22.15 — do not edit
+// generated-from: ../../trade.csv@dea6d93e9bd0b88015ea598aa5f1ee5fcda0d5e75261ae97e656445c2254c215 profile om-glossary/1 generator 0.22.16 — do not edit
 package glossary
 model lexicon locale en
 

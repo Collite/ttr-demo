@@ -1,5 +1,5 @@
 {
-  "generated-from": "generated-from: ../trade.ttl@86413e05a8dea49a8cc5ae966e4ccf8609ade208f48f2c857c8b2a86553bfbc0 overlay ../overlay.yaml@bdef3f79d3a9a0326a971abf4ec612ff4726223bcaff0814752eb124937efdd7 profile skos/1 generator 0.22.15 — do not edit",
+  "generated-from": "generated-from: ../trade.ttl@86413e05a8dea49a8cc5ae966e4ccf8609ade208f48f2c857c8b2a86553bfbc0 overlay ../overlay.yaml@bdef3f79d3a9a0326a971abf4ec612ff4726223bcaff0814752eb124937efdd7 profile skos/1 generator 0.22.16 — do not edit",
   "entries": [
     {"qname":"glossary.cn.kind.Customer","kind":"kind","sourceName":"https://example.org/trade/Customer","locator":"Customer"},
     {"qname":"glossary.cn.kind.Invoice","kind":"kind","sourceName":"https://example.org/trade/Invoice","locator":"Invoice"},

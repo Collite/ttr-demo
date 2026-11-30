@@ -1,5 +1,5 @@
 {
-  "generated-from": "generated-from: ../../ea/orders.xmi@5689ef4d2432cf6bd5d4ba89d9f34b8ba73ea14cf6949bb9bc115b302643e098 profile ea-erd/1 generator 0.22.15 — do not edit",
+  "generated-from": "generated-from: ../../ea/orders.xmi@5689ef4d2432cf6bd5d4ba89d9f34b8ba73ea14cf6949bb9bc115b302643e098 profile ea-erd/1 generator 0.22.16 — do not edit",
   "entries": [
     {"qname":"orders.er.entity.Customer","kind":"entity","foreignId":"1be6a70e-fc42-566f-a2db-ec05bbd3320b","sourceName":"EAID_1C0F3D2A_7E4B_4A1C_8D2E_3F4A5B6C7D01","locator":"Customer"},
     {"qname":"orders.er.entity.Customer.email","kind":"attribute","foreignId":"fc47a728-c9df-5dd2-83af-0ee222771107","sourceName":"EAID_1C0F3D2A_7E4B_4A1C_8D2E_3F4A5B6C7D12","locator":"Customer/email"},
