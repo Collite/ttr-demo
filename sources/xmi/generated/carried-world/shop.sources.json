@@ -1,5 +1,5 @@
 {
-  "generated-from": "generated-from: ../../carried-world.xmi@596bb18e4d92e603447e043f7c1d9f479ac14000451791922297609128d1484b profile ttr-mdg/1 generator 0.22.17 — do not edit",
+  "generated-from": "generated-from: ../../carried-world.xmi@596bb18e4d92e603447e043f7c1d9f479ac14000451791922297609128d1484b profile ttr-mdg/1 generator 0.22.18 — do not edit",
   "entries": [
     {"qname":"shop.cn.event.Purchase","kind":"event","foreignId":"c28414e1-9751-57d2-a386-2095c169460e","sourceName":"EAID_61E96A30_FA45_5E84_B73A_9156CDDD72FD","locator":"Purchase"},
     {"qname":"shop.cn.kind.Organisation","kind":"kind","foreignId":"806cd566-e13a-5cd9-9407-80312f4b42c9","sourceName":"EAID_67C028CF_83B6_51DB_9D1E_34ECC7E37C06","locator":"Organisation"},

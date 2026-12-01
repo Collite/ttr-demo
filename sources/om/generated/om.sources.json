@@ -1,5 +1,5 @@
 {
-  "generated-from": "generated-from: ../snapshot@eeabce3b83a70a53254d96a4f1924e555add469f277fc8a8acd80dde91aa7ee6 profile om-tables/1 generator 0.22.17 — do not edit",
+  "generated-from": "generated-from: ../snapshot@eeabce3b83a70a53254d96a4f1924e555add469f277fc8a8acd80dde91aa7ee6 profile om-tables/1 generator 0.22.18 — do not edit",
   "entries": [
     {"qname":"om.db.dbo.customers","kind":"table","sourceName":"demo_pg.shop.public.customers","locator":"customers"},
     {"qname":"om.db.dbo.customers.created_at","kind":"column","sourceName":"demo_pg.shop.public.customers.created_at","locator":"customers/created_at"},
