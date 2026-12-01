@@ -191,9 +191,13 @@ class ManagedWriterTest(unittest.TestCase):
             endpoint, body = api.call_args_list[0].args
             self.assertEqual(endpoint, "graphql")
             inputs = body["variables"]["input"]
-            self.assertEqual(inputs["branch"], {"repositoryNameWithOwner": writer.REPOSITORY, "refName": TARGET})
+            self.assertEqual(inputs["branch"], {
+                "repositoryNameWithOwner": "Collite/ttr-demo",
+                "branchName": "model/bpdsk-synthetic-editor/17",
+            })
             self.assertEqual(inputs["expectedHeadOid"], self.expected)
             self.assertEqual(inputs["fileChanges"], changes)
+            self.assertEqual(api.call_args_list[1].args, (f"repos/{writer.REPOSITORY}/git/ref/{TARGET[5:]}",))
         with patch.object(writer, "api", side_effect=[mutation, self.ref_response("3" * 40)]):
             with self.assertRaisesRegex(ValueError, "changed before receipt"):
                 writer.publish(self.binding, changes)

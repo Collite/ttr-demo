@@ -171,7 +171,10 @@ def publish(binding, changes):
     result_head, outcome = expected, "current"
     if any(changes.values()):
         result = api("graphql", dict(query=COMMIT, variables={"input": {
-            "branch": {"repositoryNameWithOwner": REPOSITORY, "refName": target_ref},
+            "branch": {
+                "repositoryNameWithOwner": REPOSITORY,
+                "branchName": target_ref.removeprefix("refs/heads/"),
+            },
             "expectedHeadOid": expected,
             "clientMutationId": binding["request_id"],
             "message": {"headline": f"regenerate: derived artifacts for {expected[:12]}"},
