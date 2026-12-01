@@ -25,6 +25,7 @@ const regenText = await readText('.github/workflows/regenerate.yml');
 const gate = yaml.load(gateText);
 const action = yaml.load(actionText);
 const regen = yaml.load(regenText);
+const managed = yaml.load(await readText('.github/workflows/regenerate-managed.yml'));
 const gateSteps = gate.jobs['model-gate'].steps;
 const actionSteps = action.runs.steps;
 const regenJob = regen.jobs.regenerate;
@@ -147,6 +148,29 @@ test('G2 — the job runs on Studio branches and same-repo pull requests only', 
   assert.match(regenJob.if, /startsWith\(github\.ref_name, 'model\/'\)/);
   assert.match(regenJob.if, /startsWith\(github\.ref_name, 'demo\/'\)/);
   assert.match(regenJob.if, /github\.event\.pull_request\.head\.repo\.full_name == github\.repository/);
+  assert.match(regenJob.if, /!startsWith\(github\.head_ref \|\| github\.ref_name, 'model\/bpdsk-'\)/);
+});
+
+test('managed dispatch builds without the updater and publishes only from the master workflow', () => {
+  assert.deepEqual(Object.keys(managed.on), ['workflow_dispatch']);
+  assert.deepEqual(Object.keys(managed.on.workflow_dispatch.inputs), ['target_ref', 'expected_head', 'request_id']);
+  assert.deepEqual(managed.permissions, { contents: 'read' });
+  const { build, publish } = managed.jobs;
+  for (const job of [build, publish]) {
+    assert.match(job.if, /github\.ref == 'refs\/heads\/master'/);
+    const checkout = job.steps.find(step => step.uses?.startsWith('actions/checkout@'));
+    assert.equal(checkout.with.ref, '${{ github.workflow_sha }}');
+    assert.equal(checkout.with['persist-credentials'], false);
+  }
+  assert.ok(!build.environment && !JSON.stringify(build).includes('secrets.'));
+  assert.equal(publish.needs, 'build');
+  assert.equal(publish.environment, 'studio-managed-regeneration');
+  const validate = publish.steps.findIndex(step => step.id === 'change');
+  const mint = publish.steps.findIndex(step => step.id === 'updater');
+  assert.ok(validate >= 0 && mint > validate);
+  assert.equal(publish.steps[mint].if, "steps.change.outputs.changed == 'true'");
+  assert.equal(publish.steps[mint].with['permission-contents'], 'write');
+  assert.equal(publish.steps.at(-1).with.name, 'studio-regeneration-receipt');
 });
 
 test('G3 — the App token: minted after the build, only when stale and the secret is set; no credentials persisted', () => {

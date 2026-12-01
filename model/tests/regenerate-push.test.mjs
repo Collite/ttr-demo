@@ -58,7 +58,8 @@ async function fixture({ withRecipe = false } = {}) {
   execFileSync('git', ['init', '-q', '--bare', origin]);
   const seed = path.join(work, 'seed');
   for (const d of ['model/er', 'generated', 'scripts']) await mkdir(path.join(seed, d), { recursive: true });
-  const scripts = ['toolchain-lock.py', 'regenerate-local.sh', 'regenerate-push.sh', 'cn-model-snapshot.mjs', 'build-recipes.py'].map((s) => `scripts/${s}`);
+  const scripts = ['toolchain-lock.py', 'regenerate-local.sh', 'regenerate-push.sh', 'cn-model-snapshot.mjs',
+    'build-recipes.py', 'recipe_paths.py'].map((s) => `scripts/${s}`);
   for (const f of ['justfile', 'toolchain.lock', ...scripts]) await cp(path.join(root, f), path.join(seed, f));
   const model0 = 'model er\npackage hartland\n';
   await writeFile(path.join(seed, 'model/er/one.ttrm'), model0);
