@@ -49,10 +49,11 @@ concurrency:
 
 jobs:
   regenerate:
-    # A dispatch only on a Studio branch; a pull request only from this repository (a fork's branch is not ours to push).
+    # Managed bp-dsk heads have their own master workflow. A fork's branch is not ours to push.
     if: >-
-      startsWith(github.ref_name, 'model/') || startsWith(github.ref_name, 'demo/') ||
-      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+      !startsWith(github.head_ref || github.ref_name, 'model/bpdsk-') &&
+      (startsWith(github.ref_name, 'model/') || startsWith(github.ref_name, 'demo/') ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-latest
     env:
       # A step's `if:` cannot read `secrets`; through the job's env it can.
