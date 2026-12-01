@@ -1,0 +1,112 @@
+# SC D-95: Studio dispatches at master for one expected head on an existing managed bp-dsk ref.
+name: regenerate-managed
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_ref:
+        description: Full managed bp-dsk branch ref
+        required: true
+        type: string
+      expected_head:
+        description: Exact SHA read by Studio before dispatch
+        required: true
+        type: string
+      request_id:
+        description: Studio request UUID
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  TARGET_REF: ${{ inputs.target_ref }}
+  EXPECTED_HEAD: ${{ inputs.expected_head }}
+  REQUEST_ID: ${{ inputs.request_id }}
+  LIFECYCLE_BOT_ID: ${{ vars.STUDIO_LIFECYCLE_BOT_ID }}
+  DISPATCH_SENDER_ID: ${{ github.event.sender.id }}
+  DISPATCH_SENDER_TYPE: ${{ github.event.sender.type }}
+
+jobs:
+  build:
+    if: github.repository == 'Collite/ttr-demo' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: hartland
+          persist-credentials: false
+
+      - name: Materialize expected inputs over trusted master
+        id: inputs
+        working-directory: hartland
+        run: |
+          python3 -m scripts.regenerate_managed prepare-build
+          needed="$(REGENERATE_BASE_REF="$GITHUB_WORKFLOW_SHA" bash scripts/regenerate-local.sh --recipes-needed)"
+          echo "recipes=$needed" >> "$GITHUB_OUTPUT"
+
+      - uses: ./hartland/.github/actions/toolchain
+        with:
+          with-recipes: ${{ steps.inputs.outputs.recipes }}
+
+      - name: Rebuild model and recipe artifacts
+        working-directory: hartland
+        run: |
+          code=0
+          REGENERATE_BASE_REF="$GITHUB_WORKFLOW_SHA" REGENERATE_NO_TOOLCHAIN_BUILD=1 bash scripts/regenerate-local.sh || code=$?
+          case "$code" in 0|10) ;; *) exit "$code";; esac
+          git add -A -- .
+          git diff --cached --binary --no-renames --no-ext-diff --no-textconv HEAD -- > "$RUNNER_TEMP/derived.patch"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: managed-regeneration-candidate
+          path: ${{ runner.temp }}/derived.patch
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    if: github.repository == 'Collite/ttr-demo' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    # O5 configures this environment for the master branch only. It holds the separate updater key.
+    environment: studio-managed-regeneration
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: managed-regeneration-candidate
+          path: ${{ runner.temp }}/candidate
+
+      - name: Verify the exact head and validate all changed paths
+        id: change
+        run: |
+          changed="$(python3 -m scripts.regenerate_managed validate "$RUNNER_TEMP/candidate/derived.patch" "$RUNNER_TEMP/changes.json")"
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
+      - name: Mint updater token for this repository
+        id: updater
+        if: steps.change.outputs.changed == 'true'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        with:
+          client-id: ${{ vars.MANAGED_REGEN_UPDATER_CLIENT_ID }}
+          private-key: ${{ secrets.MANAGED_REGEN_UPDATER_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Publish for the expected head and record the result
+        env:
+          GH_TOKEN: ${{ steps.updater.outputs.token || github.token }}
+        run: python3 -m scripts.regenerate_managed publish "$RUNNER_TEMP/changes.json" "$RUNNER_TEMP/receipt.json"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: studio-regeneration-receipt
+          path: ${{ runner.temp }}/receipt.json
+          if-no-files-found: error
+          retention-days: 7
