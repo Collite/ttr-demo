@@ -1,4 +1,4 @@
-// generated-from: ../../input@4a1b0705283d5812982d6ca46a43a642bb2dfbf5dfa0fb45e44c6dacdc724b91 profile pdm/16 generator 0.22.16 — do not edit
+// generated-from: ../../input@4a1b0705283d5812982d6ca46a43a642bb2dfbf5dfa0fb45e44c6dacdc724b91 profile pdm/16 generator 0.22.17 — do not edit
 package db_sales
 import er_sales.*
 model binding
