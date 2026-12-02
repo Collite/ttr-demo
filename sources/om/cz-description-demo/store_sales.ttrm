@@ -2,5 +2,5 @@
 package om.hartland_pg.hartland_cz.public
 model db
 
-def table store_sales {
+def table store_sales { description: "CZ store sales metadata harvest demonstration (S5.5c T3).",
 }
