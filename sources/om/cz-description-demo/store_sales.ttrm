@@ -1,0 +1,6 @@
+// Generated table declaration excerpt for the metadata harvest demonstration.
+package om.hartland_pg.hartland_cz.public
+model db
+
+def table store_sales {
+}
