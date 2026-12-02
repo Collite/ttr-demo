@@ -1,0 +1,19 @@
+Tatrman Demo
+Copyright 2026 Collite
+
+This product includes software developed by Collite,
+licensed under the Apache License, Version 2.0.
+
+========================================================================
+Third-Party & Benchmark Notices
+========================================================================
+This project utilizes schemas, data generation logic, and query structures
+derived from the TPC-DS Benchmark Specification, created by the Transaction
+Processing Performance Council (TPC).
+
+- TPC-DS materials are Copyright © Transaction Processing Performance Council.
+- The Apache 2.0 license applies ONLY to the original application code,
+  scripts, and wrappers in this repository.
+- Any generated datasets, schemas, and TPC-derived queries remain subject
+  to the TPC End User License Agreement (EULA) and TPC Fair Use Policies
+  (https://tpc.org).

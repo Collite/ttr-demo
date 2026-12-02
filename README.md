@@ -54,3 +54,18 @@ projection, CN concepts, the read-only `just verify-openmetadata` rig and Bora's
 manual reset. Jobs are deployed by Olymp. The Studio browser round trip remains
 pending the separate Studio deployment; the catalog URL is
 <https://openmetadata.hartland.collite.cz>.
+
+## Licence and tiers
+
+> The **Tatrman Platform** is the Tatrman Server, Kantheon and the Tatrman Studio. The language, the contracts and an
+> engine that answers through the LLM are open source under Apache-2.0 (`ttr-core`, `ttr-server`). The
+> commercial modules of the Server, the Kantheon personas and the Studio are closed source; the Golem, Iris, Kleio and
+> Studio Free are free to run.
+
+- The repository contains the Hartland demo model, lexicon, recipes and data build. Apache-2.0 covers Collite’s original application code, scripts and wrappers. The NOTICE sets out the terms for generated datasets, schemas and TPC-derived queries.
+- It also carries demo content for commercial modules and the Studio (D-35); running that content needs the module.
+
+See the [Apache License 2.0](LICENSE) and [NOTICE](NOTICE).
+
+The physical schema follows the TPC-DS benchmark specification. This repository does
+not report a TPC benchmark result.
