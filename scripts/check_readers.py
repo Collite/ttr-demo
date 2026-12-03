@@ -110,11 +110,14 @@ def check_ea_rename(work, sources):
 
     checkout = work / "ea-checkout"
     (checkout / "model").mkdir(parents=True)
-    shutil.copyfile(ea / "renames.yaml", checkout / "model/renames.yaml")
+    shutil.copyfile(ea / "renames.yaml", checkout / "renames.yaml")
     rejected = cli("import-xmi", "--from", second, *options, "--root", checkout,
                    "--overlay", ea / "overlay.yaml", expected=1)
-    require(f"error xm/overlay-orphan /{old}:" in rejected.stderr, "Expected the stale EA overlay to be refused")
-    print(f"EA rename passed ({len(renamed)} entries and one stale overlay refusal)")
+    orphan = f"error xm/overlay-orphan /{old}:"
+    require(any(orphan in line and line.endswith(f"; renamed to {new}")
+                for line in rejected.stderr.splitlines()),
+            f"Expected the stale EA overlay refusal to suggest {new}:\n{rejected.stderr}")
+    print(f"EA rename passed ({len(renamed)} entries and one stale overlay refusal suggesting {new})")
 
 
 def check_generated_guard(fixtures, sources):
