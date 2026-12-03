@@ -238,17 +238,15 @@ test('G7 — pull requests cover model regeneration inputs and reader fixtures',
   const roots = JSON.parse(manifest.match(/^extra-model-roots\s*=\s*(\[[^\]]*\])/m)[1]);
   for (const r of roots) assert.ok(paths.includes(`${r}/**`), `[ttrp].extra-model-roots names ${r}, the paths do not`);
   const prefixes = paths.filter((p) => p.endsWith('/**')).map((p) => p.slice(0, -2));
-  // sources/ holds reader fixtures and goldens. Its own workflow runs on every pull request.
+  // Reader CI covers the fixtures. Bare model files still need regeneration coverage.
   const readerEvents = yaml.load(await readText('.github/workflows/readers.yml')).on;
   assert.ok(Object.hasOwn(readerEvents, 'pull_request'), 'reader fixtures need pull_request CI');
   assert.equal(readerEvents.pull_request?.paths, undefined, 'reader CI must cover fixture paths');
   assert.equal(readerEvents.pull_request?.['paths-ignore'], undefined, 'reader CI must cover fixture paths');
   const sources = (await readdir(root, { recursive: true }))
-    .filter((f) => /\.ttr[a-z]*$/.test(f) && !f.split(path.sep).some((d) => d === '.git' || d === 'node_modules' || d === '.modeler'))
-    .map((f) => f.split(path.sep).join('/'))
-    .filter((f) => !f.startsWith('sources/'));
+    .filter((f) => /\.ttr[a-z]*$/.test(f) && !f.split(path.sep).some((d) => d === '.git' || d === 'node_modules' || d === '.modeler'));
   assert.ok(sources.length > 0);
-  const uncovered = sources.filter((f) => !prefixes.some((p) => f.startsWith(p)));
+  const uncovered = sources.filter((f) => !prefixes.some((p) => f.split(path.sep).join('/').startsWith(p)));
   assert.deepEqual(uncovered, [], 'TTR sources outside every pull_request path');
 });
 

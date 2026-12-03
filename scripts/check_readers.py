@@ -48,9 +48,17 @@ def read_json(path):
     return json.loads(path.read_bytes())
 
 
-def generate(work):
+def materialize_fixtures(destination):
+    shutil.copytree(ROOT / "sources", destination)
+    for stored in destination.rglob("*.ttrm.fixture"):
+        model = stored.with_suffix("")
+        require(not model.exists(), f"Duplicate fixture model: {model.relative_to(destination)}")
+        stored.rename(model)
+
+
+def generate(fixtures, work):
     sources = work / "sources"
-    shutil.copytree(ROOT / "sources", sources, ignore=shutil.ignore_patterns("generated", "generated-om"))
+    shutil.copytree(fixtures, sources, ignore=shutil.ignore_patterns("generated", "generated-om"))
     for output, command, prefix, source, profile, *options in CASES:
         options = [sources / arg if arg.endswith(".yaml") else arg for arg in options]
         cli(command, "--from", prefix + str(sources / source), "--profile", profile,
@@ -109,7 +117,7 @@ def check_ea_rename(work, sources):
     print(f"EA rename passed ({len(renamed)} entries and one stale overlay refusal)")
 
 
-def check_generated_guard(sources):
+def check_generated_guard(fixtures, sources):
     out = sources / "om/generated"
     model = out / "om/db.ttrm"
     options = ("--strict", "--root", out, "--format", "github")
@@ -120,7 +128,7 @@ def check_generated_guard(sources):
     model.write_bytes(changed)
     rejected = cli("lint", *options, expected=1)
     require("xm/generated-edited" in rejected.stdout + rejected.stderr, "Missing generated-edit diagnostic")
-    committed = files(ROOT / "sources/om/generated")
+    committed = files(fixtures / "om/generated")
     regenerated = files(out)
     try:
         check_equal(committed, regenerated, "Edited package")
@@ -132,15 +140,15 @@ def check_generated_guard(sources):
 
 
 def main():
-    build = ROOT / "build"
-    build.mkdir(exist_ok=True)
-    with TemporaryDirectory(prefix="readers-", dir=build) as directory:
+    with TemporaryDirectory(prefix="ttr-demo-readers-") as directory:
         work = Path(directory)
-        first = generate(work / "first")
-        second = generate(work / "second")
+        fixtures = work / "fixtures"
+        materialize_fixtures(fixtures)
+        first = generate(fixtures, work / "first")
+        second = generate(fixtures, work / "second")
         count = 0
         for output, *_ in CASES:
-            golden = files(ROOT / "sources" / output)
+            golden = files(fixtures / output)
             require(golden, f"Missing golden for {output}")
             check_equal(golden, files(first / output), output)
             check_equal(files(first / output), files(second / output), f"{output} repeat")
@@ -150,7 +158,7 @@ def main():
             print(f"{output}: {len(golden)} files, {len(ignored)} ignored entries")
         check_round_trip(work, first)
         check_ea_rename(work, first)
-        check_generated_guard(first)
+        check_generated_guard(fixtures, first)
         bad_pd = cli("import-pdm", "--from", first / "pdm/pd15.pdm", "--profile", "pdm/16",
                      "--out", work / "pd15", expected=1)
         require("xm/pdm-version" in bad_pd.stderr, "Missing PD 15 version diagnostic")

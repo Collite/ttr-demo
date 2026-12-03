@@ -10,60 +10,6 @@
       "directory": "authoring-stubs/automation/ops"
     },
     {
-      "canonicalName": "binding",
-      "declaredName": "binding",
-      "nested": false,
-      "directory": "sources/xmi/xm-world/model/binding"
-    },
-    {
-      "canonicalName": "cn",
-      "declaredName": "cn",
-      "nested": false,
-      "directory": "sources/xmi/xm-world/model/cn"
-    },
-    {
-      "canonicalName": "cn_sales",
-      "declaredName": "cn_sales",
-      "nested": false,
-      "directory": "sources/pdm/generated/cn_sales"
-    },
-    {
-      "canonicalName": "db_sales",
-      "declaredName": "db_sales",
-      "nested": false,
-      "directory": "sources/pdm/generated/db_sales"
-    },
-    {
-      "canonicalName": "db_sales.audit",
-      "declaredName": "db_sales.audit",
-      "nested": true,
-      "directory": "sources/pdm/generated/db_sales/audit"
-    },
-    {
-      "canonicalName": "db.retail",
-      "declaredName": "db.retail",
-      "nested": true,
-      "directory": "sources/xmi/xm-world/model/db/retail"
-    },
-    {
-      "canonicalName": "er",
-      "declaredName": "er",
-      "nested": false,
-      "directory": "sources/xmi/xm-world/model/er"
-    },
-    {
-      "canonicalName": "er_sales",
-      "declaredName": "er_sales",
-      "nested": false,
-      "directory": "sources/pdm/generated/er_sales"
-    },
-    {
-      "canonicalName": "glossary",
-      "declaredName": "glossary",
-      "nested": false,
-      "directory": "sources/glossary/generated-om/glossary"
-    },
-    {
       "canonicalName": "hartland",
       "declaredName": "hartland",
       "nested": false,
@@ -86,42 +32,6 @@
       "declaredName": "hartland.worlds",
       "nested": true,
       "directory": "automation/worlds"
-    },
-    {
-      "canonicalName": "lexicon",
-      "declaredName": "lexicon",
-      "nested": false,
-      "directory": "sources/xmi/xm-world/model/lexicon"
-    },
-    {
-      "canonicalName": "md",
-      "declaredName": "md",
-      "nested": false,
-      "directory": "sources/xmi/xm-world/model/md"
-    },
-    {
-      "canonicalName": "om",
-      "declaredName": "om",
-      "nested": false,
-      "directory": "sources/om/generated/om"
-    },
-    {
-      "canonicalName": "orders",
-      "declaredName": "orders",
-      "nested": false,
-      "directory": "sources/xmi/generated/ea-after/orders"
-    },
-    {
-      "canonicalName": "shop",
-      "declaredName": "shop",
-      "nested": false,
-      "directory": "sources/xmi/carried-world/model/shop"
-    },
-    {
-      "canonicalName": "world",
-      "declaredName": "world",
-      "nested": false,
-      "directory": "sources/xmi/carried-world/model/world"
     }
   ],
   "entities": [
@@ -133,31 +43,6 @@
     {
       "qname": "automation.ops.er.entity.run",
       "package": "automation.ops",
-      "schema": "er"
-    },
-    {
-      "qname": "er_sales.er.entity.Customer",
-      "package": "er_sales",
-      "schema": "er"
-    },
-    {
-      "qname": "er_sales.er.entity.Order",
-      "package": "er_sales",
-      "schema": "er"
-    },
-    {
-      "qname": "er.er.entity.buyer",
-      "package": "er",
-      "schema": "er"
-    },
-    {
-      "qname": "er.er.entity.product",
-      "package": "er",
-      "schema": "er"
-    },
-    {
-      "qname": "er.er.entity.sale",
-      "package": "er",
       "schema": "er"
     },
     {
@@ -454,46 +339,6 @@
       "qname": "hartland.er.entity.winback_mail",
       "package": "hartland",
       "schema": "er"
-    },
-    {
-      "qname": "orders.er.entity.Customer",
-      "package": "orders",
-      "schema": "er"
-    },
-    {
-      "qname": "orders.er.entity.KeyAccount",
-      "package": "orders",
-      "schema": "er"
-    },
-    {
-      "qname": "orders.er.entity.Order",
-      "package": "orders",
-      "schema": "er"
-    },
-    {
-      "qname": "orders.er.entity.Product",
-      "package": "orders",
-      "schema": "er"
-    },
-    {
-      "qname": "orders.er.entity.PurchaseOrder",
-      "package": "orders",
-      "schema": "er"
-    },
-    {
-      "qname": "shop.er.entity.customer",
-      "package": "shop",
-      "schema": "er"
-    },
-    {
-      "qname": "shop.er.entity.product",
-      "package": "shop",
-      "schema": "er"
-    },
-    {
-      "qname": "shop.er.entity.sale",
-      "package": "shop",
-      "schema": "er"
     }
   ],
   "areas": [
@@ -507,17 +352,6 @@
       ],
       "resolvedEntities": [
         "hartland.er.entity.sales"
-      ]
-    },
-    {
-      "name": "retail",
-      "resolvedPackages": [
-        "cn",
-        "er",
-        "md"
-      ],
-      "resolvedEntities": [
-        "er.er.entity.buyer"
       ]
     }
   ]
