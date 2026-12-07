@@ -1,0 +1,17 @@
+[project]
+name = "hartland-dx-d102"
+version = "0.1.0"
+
+[schemas]
+declared = ["db"]
+
+[schemas.px_read]
+database = "hartland_cz"
+db-schema = "px_read"
+dialect = "postgres"
+
+[defaults]
+schema = "px_read"
+
+[packages]
+layout = "off"
