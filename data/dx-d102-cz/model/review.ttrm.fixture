@@ -1,0 +1,27 @@
+package reviews
+
+model db schema px_read
+
+def table review {
+    description: "Isolated Czech review and provenance projection for Query Door."
+    primaryKey: [row_id]
+    columns: [
+        def column row_id            { type: text, isKey: true },
+        def column subject_id        { type: text },
+        def column item              { type: int },
+        def column customer          { type: int, optional: true },
+        def column rating            { type: int },
+        def column title             { type: { type: varchar, length: 120 }, optional: true },
+        def column body              { type: text },
+        def column sentiment         { type: text },
+        def column verification      { type: text },
+        def column temporal_context  { type: text },
+        def column price_paid        { type: { type: decimal, length: 10, precision: 2 }, optional: true },
+        def column helpful_votes     { type: int, optional: true },
+        def column recommended       { type: bool, optional: true },
+        def column reviewed_on       { type: date },
+        def column recorded_at       { type: timestamp },
+        def column annotation_refs  { type: text, description: "JSON array of integer annotation IDs transported as text by Query." },
+        def column consolidation_run { type: text }
+    ]
+}
