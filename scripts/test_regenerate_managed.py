@@ -13,6 +13,10 @@ from scripts import regenerate_managed as writer
 TARGET = "refs/heads/model/bpdsk-synthetic-editor/17"
 REQUEST = "ab38efac-857a-4b9e-852d-b76f5bc4bf7e"
 RESULT = "2" * 40
+RETIRED_LAYOUTS = (
+    "model/layouts/agent/agent_hartland.ttrg",
+    "model/layouts/agent/agent_hartland_db.ttrg",
+)
 
 
 class ManagedWriterTest(unittest.TestCase):
@@ -29,7 +33,7 @@ class ManagedWriterTest(unittest.TestCase):
         for name in writer.INPUT_PATHS:
             self.write(self.seed, name if name.endswith(".toml") else f"{name}/source", "master\n")
         for name in (
-            "toolchain.lock", "scripts/writer.py", writer.LAYOUT_HELPER,
+            "toolchain.lock", "scripts/writer.py",
             "automation/example/source.ttrp", "automation/example/old.bundle/old.yaml",
             "generated/README.md",
         ):
@@ -39,9 +43,10 @@ class ManagedWriterTest(unittest.TestCase):
         self.git(self.seed, "commit", "-qm", "trusted master")
         self.master = self.git(self.seed, "rev-parse", "HEAD").decode().strip()
         self.git(self.seed, "switch", "-q", "-c", TARGET.removeprefix("refs/heads/"))
-        for name in ("model/source", "scripts/writer.py", writer.LAYOUT_HELPER):
+        for name in ("model/source", "scripts/writer.py", *RETIRED_LAYOUTS):
             self.write(self.seed, name, "branch\n")
-        self.git(self.seed, "commit", "-qam", "branch changes")
+        self.git(self.seed, "add", ".")
+        self.git(self.seed, "commit", "-qm", "branch changes")
         self.expected = self.git(self.seed, "rev-parse", "HEAD").decode().strip()
         self.binding = dict(target_ref=TARGET, expected_head=self.expected, request_id=REQUEST)
         for checkout in (self.builder, self.publisher):
@@ -105,16 +110,14 @@ class ManagedWriterTest(unittest.TestCase):
     def test_build_uses_branch_data_and_keeps_master_code(self):
         self.prepare()
         self.assertEqual((self.builder / "model/source").read_text(), "branch\n")
-        for name in ("scripts/writer.py", writer.LAYOUT_HELPER):
-            self.assertEqual((self.builder / name).read_text(), "master\n")
+        self.assertEqual((self.builder / "scripts/writer.py").read_text(), "master\n")
         self.assertEqual(self.git(self.builder, "status", "--porcelain"), b"")
         self.assertEqual(self.git(self.builder, "rev-parse", "HEAD^").decode().strip(), self.master)
 
-    def test_binary_model_layout_and_recipe_delta_keeps_publisher_on_master(self):
+    def test_binary_model_and_recipe_delta_keeps_publisher_on_master(self):
         self.prepare()
         revised = {
             "generated/model.tar.zst": b"\0\xff",
-            "model/layouts/agent/synthetic.ttrg": b"layout\n",
             "automation/example/derived.ttrd": b"provenance\n",
             "automation/example/derived.ttrp": b"canonical\n",
             "automation/example/derived.bundle/file.yaml": b"bundle\n",
@@ -129,6 +132,29 @@ class ManagedWriterTest(unittest.TestCase):
         self.assertEqual(changes["deletions"], [{"path": old}])
         self.assertEqual(self.git(self.publisher, "rev-parse", "HEAD").decode().strip(), self.master)
         self.assertEqual(self.git(self.publisher, "status", "--porcelain"), b"")
+
+    def test_old_branch_layouts_are_preserved_but_cannot_be_published(self):
+        self.prepare()
+        for name in RETIRED_LAYOUTS:
+            self.assertEqual((self.builder / name).read_text(), "branch\n")
+        self.assertEqual(self.candidate(), {"additions": [], "deletions": []})
+
+        for name in RETIRED_LAYOUTS:
+            for content in (None, "rebuilt layout\n"):
+                with self.subTest(path=name, deleted=content is None):
+                    if content is None:
+                        (self.builder / name).unlink()
+                    else:
+                        self.write(self.builder, name, content)
+                    self.emit_patch()
+                    with self.assertRaisesRegex(ValueError, "outside the generated artifacts"):
+                        self.candidate()
+                    self.git(self.builder, "reset", "--hard", "HEAD")
+
+        self.write(self.builder, "model/layouts/agent/new.ttrg", "new layout\n")
+        self.emit_patch()
+        with self.assertRaisesRegex(ValueError, "outside the generated artifacts"):
+            self.candidate()
 
     def test_writer_refuses_authored_paths_even_with_new_sidecar(self):
         self.prepare()

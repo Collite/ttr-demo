@@ -1,5 +1,5 @@
-// The layouts (SO-demo P1·S1.1, ttr-demo contracts §6, D-26 beat V; VL contracts §1–§4): the pictures Veles serves on
-// /model/layouts — the *sales* layout and the Golem's own. Each is a `.ttrg` under model/layouts/, because Veles
+// The layouts (SO-demo P1·S1.1, ttr-demo contracts §6, D-26 beat V; VL contracts §1–§4): saved pictures Veles serves on
+// /model/layouts. Each is a `.ttrg` under model/layouts/, because Veles
 // collects `**/*.ttrg` under model/ as layout files and nothing else (ttr-metadata Source.kt, V-37) — a `.yaml` here
 // would never be served. Read and re-written with the toolchain's own reader and writer (`@tatrman/parser/layout`),
 // and resolved as a VL writer writes (V-15): every ref the full qname of a card the model has.
@@ -10,9 +10,6 @@ import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { loadHartlandProject, hartlandRoot } from '../../tests/project-harness.mjs';
-import {
-  agentLayouts, cardIndex, committedAgentLayouts, readAgents, staleLayouts,
-} from '../../../scripts/agent-layout.mjs';
 
 const tatrmanPackages = process.env.TATRMAN_PACKAGES ?? path.resolve(hartlandRoot, '../tatrman/packages');
 const { readTtrg, writeTtrg, IDENTIFIER } = await import(path.join(tatrmanPackages, 'parser/dist/layout/index.js'));
@@ -30,24 +27,32 @@ async function walkTtrg(dir) {
   return out.sort();
 }
 
-// A generated file opens with `//` lines (scripts/agent-layout.mjs); the layout itself is what follows them.
+// Compare the layout body with the writer's canonical form.
 const withoutHeader = (text) => text.replace(/^(?:\/\/[^\n]*\n)+/, '');
 
 const project = await loadHartlandProject();
-const cards = cardIndex(project);
+const cards = { er: new Map(), db: new Map() };
+for (const symbol of project.symbols.all()) {
+  const { kind, packageName, qname } = symbol;
+  const model = kind === 'entity' ? 'er' : ['table', 'view'].includes(kind) ? 'db' : null;
+  if (!model) continue;
+
+  // The catalog omits the symbol kind from DB refs: db.dbo.table.item becomes db.dbo.item.
+  const relative = packageName ? qname.slice(packageName.length + 1) : qname;
+  const [schema, namespace, , ...name] = relative.split('.');
+  const card = schema === 'db' ? [schema, namespace, ...name].join('.') : relative;
+  const ref = packageName ? `${packageName}.${card}` : card;
+  assert.ok(!cards[model].has(ref), `two ${model} cards share the ref ${ref}`);
+  cards[model].set(ref, symbol);
+}
 const layouts = await Promise.all((await walkTtrg(layoutsDir)).map(async (file) => {
   const text = await readFile(file, 'utf-8');
   return { rel: path.relative(hartlandRoot, file), text, read: readTtrg(text, { fileName: path.basename(file) }) };
 }));
 const byName = (name) => layouts.find((l) => l.read.ok && l.read.doc.name === name);
 
-test('L0 — the layouts are there: sales and the Golem\'s two', () => {
-  // At least these: the Studio's Model page saves layouts here too (Save as layout — SO beat E's returns_review.ttrg),
-  // and a Studio change cannot edit a test. Every layout, saved or not, is held to L1–L3.
-  const rels = layouts.map((l) => l.rel);
-  const missing = ['model/layouts/agent/agent_hartland.ttrg', 'model/layouts/agent/agent_hartland_db.ttrg', 'model/layouts/sales.ttrg']
-    .filter((rel) => !rels.includes(rel));
-  assert.deepEqual(missing, []);
+test('L0 — the custom sales layout is present', () => {
+  assert.ok(layouts.some(({ rel }) => rel === 'model/layouts/sales.ttrg'));
 });
 
 test('L1 — every layout parses with the grammar and reads clean, in VL\'s canonical form, named after its file (V-4, V-5)', () => {
@@ -101,11 +106,4 @@ test('L4 — sales: the four sales facts and the calendar (contracts §6), every
     }
   }
   assert.deepEqual(overlaps, []);
-});
-
-test('L5 — the Golem\'s layouts are what `just gen-layouts` writes from agents/ and the model now', async () => {
-  // Today the one agent def's area (`def area hartland`, `packages: [hartland]`) is the whole package, so both
-  // layouts hold every card; a narrower area narrows them, and this comparison is what notices.
-  const generated = agentLayouts(project, await readAgents());
-  assert.deepEqual(staleLayouts(generated, await committedAgentLayouts()), [], 'run `just gen-layouts` and commit');
 });

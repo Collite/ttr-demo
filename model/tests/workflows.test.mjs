@@ -137,10 +137,10 @@ test('W5 — the Kotlin loader: veles\'s version, stamped, run exactly when the 
 
 test('G1 — triggered by the BFF\'s dispatch and by a pull request touching what generated/ is built from', () => {
   assert.ok('workflow_dispatch' in regen.on);
-  // agents/: an agent's scope is what the Golem's layouts (model/layouts/agent/, built beside generated/) list.
-  for (const p of ['model/**', 'automation/**', 'agents/**', 'modeler.toml', 'lexicon/**', 'toolchain.lock']) {
+  for (const p of ['model/**', 'automation/**', 'modeler.toml', 'lexicon/**', 'toolchain.lock']) {
     assert.ok(regen.on.pull_request.paths.includes(p), p);
   }
+  assert.ok(!regen.on.pull_request.paths.includes('agents/**'), 'agent definitions no longer trigger regeneration');
   assert.deepEqual(regen.permissions, { contents: 'read' }, 'GITHUB_TOKEN stays read-only: the push is the App\'s');
 });
 
@@ -216,7 +216,7 @@ test('G5 — the push: scripts/regenerate-push.sh, only when stale with a token;
   assert.ok(!regenSteps.some((s) => /git (push|commit|add)/.test(s.run ?? '')), 'the workflow commits through the script only');
   // The script stages just the derived paths, with the agreed commit message.
   const script = await readText('scripts/regenerate-push.sh');
-  assert.match(script, /local built=\(generated model\/layouts\/agent\)/);
+  assert.match(script, /local built=\(generated\)/);
   assert.match(script, /bash scripts\/regenerate-local\.sh --derived-recipe-paths/);
   assert.deepEqual([...script.matchAll(/git add ([^\n]+)/g)].map((m) => m[1].trim()), ['-A -- "${present[@]}"']);
   assert.match(script, /commit -q -m "regenerate: derived artifacts for \$\(git rev-parse --short HEAD\)"/);
