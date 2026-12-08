@@ -14,5 +14,5 @@ FROM (SELECT "t7"."sk", "t7"."hdemo", "t7"."email", "t7"."orders_before", "winba
                         WHERE "t4"."_ttrp_exists" IS NULL) AS "t6"
                     INNER JOIN "customer" ON "t6"."customer" = "customer"."sk") AS "t7"
             INNER JOIN "winback_mail" ON "t7"."sk" = "winback_mail"."customer") AS "t8"
-WHERE "t8"."mailed_at" >= :as_of_minus_mail_window_days
+WHERE "t8"."mailed_at" >= :as_of_minus_mail_window_days AND "t8"."mailed_at" <= :as_of
 GROUP BY "sk"

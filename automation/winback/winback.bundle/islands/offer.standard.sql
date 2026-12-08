@@ -30,7 +30,7 @@ FROM (SELECT "t22"."sk", "t22"."hdemo", "t22"."email", "t22"."orders_before", "t
                                                 WHERE "t13"."_ttrp_exists" IS NULL) AS "t15"
                                             INNER JOIN "customer" AS "customer0" ON "t15"."customer" = "customer0"."sk") AS "t16"
                                     INNER JOIN "winback_mail" ON "t16"."sk" = "winback_mail"."customer") AS "t17"
-                        WHERE "t17"."mailed_at" >= :as_of_minus_mail_window_days
+                        WHERE "t17"."mailed_at" >= :as_of_minus_mail_window_days AND "t17"."mailed_at" <= :as_of
                         GROUP BY "sk") AS "t20" ON "t7"."sk" = "t20"."sk"
                 WHERE "t20"."_ttrp_exists" IS NULL) AS "t22"
             LEFT JOIN (SELECT "t33"."sk", "t33"."income_band", CASE WHEN "t35"."band_id" IS NOT NULL THEN 1 ELSE 0 END AS "top_band"
