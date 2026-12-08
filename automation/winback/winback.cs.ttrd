@@ -1,6 +1,6 @@
 {
     "document": "winback.cs.md",
-    "documentSha": "fc61bb39208e643d12860f7e9ce791d87eceab4fb7aab421a3f18fa8a20d65f5",
+    "documentSha": "28d73a18fa81eefdac84329898e91d81bf6f08e53568334dc053300d320bbd5f",
     "nodes": {
         "band": {
             "block": 3,
@@ -36,7 +36,7 @@
             "block": 4,
             "generatedSpan": [
                 1856,
-                2126
+                2163
             ],
             "paragraph": [
                 3049,
@@ -44,22 +44,22 @@
             ],
             "span": [
                 3158,
-                3440
+                3477
             ]
         },
         "offer": {
             "block": 5,
             "generatedSpan": [
-                2128,
-                2622
+                2165,
+                2659
             ],
             "paragraph": [
-                3442,
-                3620
+                3479,
+                3657
             ],
             "span": [
-                3622,
-                4128
+                3659,
+                4165
             ]
         }
     },
@@ -110,15 +110,15 @@
                 "offer"
             ],
             "span": [
-                3442,
-                3620
+                3479,
+                3657
             ]
         },
         {
             "nodes": [],
             "span": [
-                4130,
-                4325
+                4167,
+                4362
             ]
         }
     ]

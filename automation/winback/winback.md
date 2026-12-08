@@ -62,6 +62,7 @@ context mailed(in customers, out rows) target erp """sql
         SELECT q.sk, MAX(m.mailed_at) AS last_mailed
         FROM   customers q JOIN er.entity.winback_mail m ON m.customer = q.sk
         WHERE  m.mailed_at >= :as_of - :mail_window
+          AND  m.mailed_at <= :as_of
         GROUP  BY q.sk
     """
 ```

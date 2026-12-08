@@ -345,13 +345,13 @@ for (const name of bundledNames) {
   });
 }
 
-test('S2.3 — winback SQL selects the highest two bands and excludes recent orders and recent mail', { skip: cliMissing }, async () => {
+test('S2.3 — winback SQL selects the highest two bands and applies the inclusive as-of mail window', { skip: cliMissing }, async () => {
   const libDir = path.resolve(path.dirname(realpathSync(CLI)), '../lib');
   assert.ok(existsSync(libDir), `recipe CLI library directory missing: ${libDir}`);
   const lib = path.join(libDir, '*');
   const probe = path.join(automationDir, 'tests/WinbackSqlProbe.java');
   const bundle = path.join(automationDir, 'winback/winback.bundle');
   const result = await run('java', ['--class-path', lib, probe, bundle], { maxBuffer: 4 << 20 });
-  assert.match(result.stdout, /premium=\[2, 3\]/);
+  assert.match(result.stdout, /premium=\[2, 3, 7, 10\]/);
   assert.match(result.stdout, /standard=\[1\]/);
 });
