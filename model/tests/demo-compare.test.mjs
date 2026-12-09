@@ -15,6 +15,10 @@ const script = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..
 const REF = 'demo/returns-review';
 const LIVE = 'model/u/1';
 const ID = ['-c', 'user.name=t', '-c', 'user.email=t@t'];
+const RETIRED_LAYOUTS = [
+  'model/layouts/agent/agent_hartland.ttrg',
+  'model/layouts/agent/agent_hartland_db.ttrg',
+];
 
 const LAYOUT = (positions) => `graph returns_review {
   model: er,
@@ -40,6 +44,7 @@ const base = () => ({
   'model/er/tests/er.test.mjs': "const EXPECTED = [\n  'returns_review',\n];\n",
   'model/layouts/returns_review.ttrg': LAYOUT([520, 0]),
   'model/layouts/agent/agent_hartland.ttrg': 'graph agent_hartland {\n  model: er,\n  objects: [ hartland.er.entity.returns_review ]\n}\n',
+  'model/layouts/agent/agent_hartland_db.ttrg': 'graph agent_hartland_db {\n  model: db,\n  objects: [ hartland.db.dbo.returns_review ]\n}\n',
   'generated/resolved-packages.json': '{ "formatVersion": 1, "generatedFrom": "hartland" }\n',
   'generated/lexicon.tar.zst': { level: 19, members: {
     'snapshot.json': SNAPSHOT('sha256:aaaa'),
@@ -69,8 +74,8 @@ async function writeTree(dir, tree) {
   }
 }
 
-// origin with REF = base() and LIVE = base() + `change`; the script runs in a clone of origin, as in the show.
-async function compare(change, args = [LIVE]) {
+// origin with REF = reference and LIVE = reference + change; the script runs in a clone of origin, as in the show.
+async function compare(change, args = [LIVE], reference = base()) {
   const work = await mkdtemp(path.join(tmpdir(), 'demo-compare-'));
   try {
     const git = (dir, ...a) => execFileSync('git', ['-C', dir, ...ID, ...a], { encoding: 'utf-8' });
@@ -78,7 +83,7 @@ async function compare(change, args = [LIVE]) {
     const seed = path.join(work, 'seed');
     execFileSync('git', ['init', '-q', '--bare', origin]);
     execFileSync('git', ['init', '-q', seed]);
-    await writeTree(seed, base());
+    await writeTree(seed, reference);
     git(seed, 'add', '-A');
     git(seed, 'commit', '-q', '-m', 'the pre-authored branch');
     git(seed, 'push', '-q', origin, `HEAD:refs/heads/${REF}`);
@@ -162,4 +167,22 @@ test('C9 — a live branch origin does not have: exit 2', async () => {
   const r = await compare({}, ['model/u/none']);
   assert.equal(r.status, 2, r.stderr + r.stdout);
   assert.match(r.stderr, /cannot fetch/);
+});
+
+test('C10 — crossing the retirement boundary reports exactly the two removed layouts', async () => {
+  const r = await compare(Object.fromEntries(RETIRED_LAYOUTS.map((name) => [name, null])));
+  assert.equal(r.status, 1, r.stderr + r.stdout);
+  assert.deepEqual(differing(r), RETIRED_LAYOUTS);
+});
+
+test('C11 — matching post-retirement refs agree and an unrelated deletion still fails', async () => {
+  const reference = base();
+  for (const name of RETIRED_LAYOUTS) delete reference[name];
+  const same = await compare({}, [LIVE], reference);
+  assert.equal(same.status, 0, same.stderr + same.stdout);
+
+  const unrelated = 'model/layouts/returns_review.ttrg';
+  const changed = await compare({ [unrelated]: null }, [LIVE], reference);
+  assert.equal(changed.status, 1, changed.stderr + changed.stdout);
+  assert.deepEqual(differing(changed), [unrelated]);
 });

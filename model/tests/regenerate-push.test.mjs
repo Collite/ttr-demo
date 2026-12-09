@@ -48,8 +48,7 @@ async function fixture({ withRecipe = false } = {}) {
   await chmod(stub, 0o755);
   const recipeStub = path.join(work, 'recipe-stub');
   await writeFile(recipeStub, RECIPE_STUB, { mode: 0o755 });
-  // LAYOUTS_CLI `true`: the Golem's layouts are left as they are here (regenerate-local.test.mjs covers them).
-  const env = { ...process.env, RESOLVE_CLI: stub, LEXICON_CLI: stub, LAYOUTS_CLI: 'true', BOT_NAME: 'bot[bot]', BOT_EMAIL: '1+bot[bot]@users.noreply.github.com' };
+  const env = { ...process.env, RESOLVE_CLI: stub, LEXICON_CLI: stub, BOT_NAME: 'bot[bot]', BOT_EMAIL: '1+bot[bot]@users.noreply.github.com' };
   delete env.GH_TOKEN;
   delete env.TTRP_SHA;
   env.TTRP_CLI = recipeStub;
@@ -226,24 +225,23 @@ test('P5 — anything modified outside generated/ is refused before a commit, an
   }
 });
 
-test('P7 — a rebuilt Golem layout (model/layouts/agent/) is committed beside generated/ (Bora\'s ruling 2026-10-28)', async () => {
+test('P7 — changes to retired agent layouts cannot enter the regeneration commit', async () => {
   const f = await fixture();
   try {
-    await f.save('a new entity in the agent\'s area');
-    const ci = f.clone('ci');
-    // The gen-layouts stub: the Golem's layout lists what the model holds, as agent-layout.mjs's area closure does.
-    const stub = path.join(f.work, 'layouts-stub');
-    await writeFile(stub, '#!/usr/bin/env bash\nset -euo pipefail\nmkdir -p model/layouts/agent\n'
-      + 'find model/er -type f | sort | xargs cat | sha256sum | cut -c1-16 > model/layouts/agent/agent_x.ttrg\n');
-    await chmod(stub, 0o755);
-    const layouts = { LAYOUTS_CLI: stub };
-    const regen = f.run(ci, 'regenerate-local.sh', [], layouts);
-    assert.equal(regen.status, 10, regen.stderr + regen.stdout);
+    const ci = await builtCheckout(f);
     const before = f.head();
-    const r = f.run(ci, 'regenerate-push.sh', [BRANCH], layouts);
-    assert.equal(r.status, 0, r.stderr + r.stdout);
-    assert.deepEqual(f.git(f.origin, 'diff', '--name-only', before, f.head()).split('\n').sort(),
-      ['generated/lexicon.tar.zst', 'generated/model.tar.zst', 'generated/resolved-packages.json', 'model/layouts/agent/agent_x.ttrg']);
+    const dir = path.join(ci, 'model/layouts/agent');
+    await mkdir(dir, { recursive: true });
+    for (const name of ['agent_hartland.ttrg', 'agent_hartland_db.ttrg']) {
+      await writeFile(path.join(dir, name), 'retired output\n');
+      const r = f.run(ci, 'regenerate-push.sh', [BRANCH]);
+      assert.equal(r.status, 1, r.stderr + r.stdout);
+      assert.match(r.stderr, /outside generated\//);
+      assert.equal(f.head(), before);
+      assert.equal(f.git(ci, 'rev-parse', 'HEAD'), before);
+      assert.equal(await readFile(path.join(dir, name), 'utf-8'), 'retired output\n');
+      await rm(path.join(dir, name));
+    }
   } finally {
     await f.done();
   }

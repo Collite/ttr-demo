@@ -2,7 +2,7 @@
 #
 # The Studio BFF's Propose dispatches this on the change's branch (`model/<user>/<n>`; `demo/*` is the pre-authored
 # demo change), and a save to an already proposed change re-runs it through `pull_request`. It rebuilds
-# generated/ and the Golem's layouts at the [ttr-core] pin. When recipe inputs differ from master, it also rebuilds
+# generated/ at the [ttr-core] pin. When recipe inputs differ from master, it also rebuilds
 # derived recipes at the [ttrp] pin and annotates recipe diagnostics. scripts/regenerate-local.sh is the
 # script a person runs locally, so the local run is this job's dry run — and when they moved, commits them as the
 # GitHub App and pushes (scripts/regenerate-push.sh). The App token makes the push re-trigger `pull_request:
@@ -30,9 +30,8 @@ on:
     # Everything generated/ is built from: model/ and automation/ ([ttrp].extra-model-roots — resolved-packages.json
     # lists the automation packages; review-121 R10), the lexicon area, the manifest, and toolchain.lock (a pin moved
     # without generated/ rebuilt is exactly what this job repairs). model/tests/workflows.test.mjs G7 keeps it complete.
-    # Ops authoring stubs feed TTR-P and resolve-packages through extra-model-roots. agents/ scopes the Golem's
-    # layouts, model/layouts/agent/ — the one folder under model/ the job rebuilds (scripts/regenerate-local.sh).
-    paths: ['model/**', 'automation/**', 'authoring-stubs/**', 'agents/**', 'modeler.toml', 'lexicon/**', 'toolchain.lock']
+    # Ops authoring stubs feed TTR-P and resolve-packages through extra-model-roots.
+    paths: ['model/**', 'automation/**', 'authoring-stubs/**', 'modeler.toml', 'lexicon/**', 'toolchain.lock']
 
 permissions:
   contents: read

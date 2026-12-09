@@ -4,7 +4,7 @@
 #
 #   scripts/regenerate-local.sh [<checkout>]          # default: the checkout this script is in
 #
-# Rebuilds generated/ and the Golem's layouts (model/layouts/agent/) at the [ttr-core] lock pin.
+# Rebuilds generated/ at the [ttr-core] lock pin.
 # When recipe inputs differ from master, also rebuilds the derived recipes at the [ttrp] pin.
 #   exit 0   the derived artifacts are current. The loop guard: the workflow pushes nothing,
 #            so its own push → pull_request → run chain stops after one bot commit.
@@ -12,13 +12,8 @@
 #   exit 1   a build failed or changed an authored model or recipe file
 #   exit 2   the toolchain at <checkout>/../tatrman is not at toolchain.lock's [ttr-core].ref
 #
-# model/layouts/agent/ is the one folder under model/ the job writes: nobody authors it — scripts/agent-layout.mjs owns
-# it, from agents/ and the model's area closure — so a new entity in the agent's area makes it stale exactly as it
-# makes the lexicon stale, and the Studio cannot write it (SO-demo P1·S1.2, Bora's ruling 2026-10-28).
-#
-# The toolchain is the justfile's side-by-side `../tatrman`, built. RESOLVE_CLI / LEXICON_CLI / LAYOUTS_CLI override
-# the three builds (the recipes' `cli=`, and the gen-layouts command); with all three set the ref check is skipped —
-# that is the tests' stubs, not a way to build generated/ with another toolchain.
+# The toolchain is the justfile's side-by-side `../tatrman`, built. RESOLVE_CLI and LEXICON_CLI override the two
+# model build commands for tests. The ref check is skipped only when both overrides are set.
 set -euo pipefail
 
 mode="${1:-}"
@@ -173,7 +168,7 @@ pins="$(python3 scripts/toolchain-lock.py)"   # its own line, so a failed read s
 while IFS='=' read -r key value; do export "$key=$value"; done <<<"$pins"
 echo "toolchain.lock: ttr-core $TTR_CORE_REF · metadata ttr-metadata $VELES_TTR_METADATA"
 
-if [ -n "${RESOLVE_CLI:-}" ] && [ -n "${LEXICON_CLI:-}" ] && [ -n "${LAYOUTS_CLI:-}" ]; then
+if [ -n "${RESOLVE_CLI:-}" ] && [ -n "${LEXICON_CLI:-}" ]; then
   echo "regenerate: CLI overrides set — the toolchain's ref is not checked"
 else
   toolchain="$checkout/../tatrman"
@@ -186,15 +181,11 @@ else
 fi
 
 # Content, not `git status`: a file already modified before the build and modified again by it reads the same there.
-# The Golem's layouts are left out: they are the build's to write.
-agent_layouts=model/layouts/agent
-model_hash() { find model -type f -not -path "$agent_layouts/*" -print0 | sort -z | xargs -0 sha256sum | sha256sum; }
+model_hash() { find model -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum; }
 model_before="$(model_hash)"
 recipe_work="$(mktemp -d)"
 trap 'rm -rf "$recipe_work"' EXIT
 recipe_files snapshot > "$recipe_work/authored"
-
-${LAYOUTS_CLI:-node scripts/agent-layout.mjs} || { echo "regenerate: gen-layouts failed" >&2; exit 1; }
 
 just resolve-packages ${RESOLVE_CLI:+"$RESOLVE_CLI"} || { echo "regenerate: resolve-packages failed" >&2; exit 1; }
 just build-lexicon ${LEXICON_CLI:+"$LEXICON_CLI"} || { echo "regenerate: build-lexicon failed" >&2; exit 1; }
@@ -219,14 +210,14 @@ if [ "$build_recipes" = true ]; then
   fi
 fi
 if [ "$(model_hash)" != "$model_before" ]; then
-  echo "regenerate: the build changed files under model/ outside $agent_layouts/ — refusing (the job never commits authored model/**):" >&2
-  git status --porcelain -- model ":!$agent_layouts" >&2
+  echo "regenerate: the build changed files under model/ — refusing:" >&2
+  git status --porcelain -- model >&2
   exit 1
 fi
 recipe_files verify "$recipe_work/authored"
 if [ "$recipe_status" -ne 0 ]; then exit 1; fi
 
-stale="$(git status --porcelain -- generated "$agent_layouts")"
+stale="$(git status --porcelain -- generated)"
 recipe_files paths > "$recipe_work/derived"
 if [ -z "$stale" ] && [ ! -s "$recipe_work/derived" ]; then
   echo "regenerate: nothing stale"

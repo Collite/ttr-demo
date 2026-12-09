@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Commit rebuilt generated/, the Golem's layouts and derived recipe files together, and push to the branch
+# Commit rebuilt generated/ and derived recipe files together, and push to the branch
 # they were built for (SO-demo P0·S0.2, review-121 R9/R11, SC D-63)
 # — regenerate.yml's push step, run after scripts/regenerate-local.sh exited 10.
 #
@@ -38,8 +38,8 @@ authed() {
 }
 
 commit() {
-  local built=(generated model/layouts/agent)
-  local excluded=(':!generated' ':!model/layouts/agent')
+  local built=(generated)
+  local excluded=(':!generated')
   local recipes dirty p
   recipes="$(mktemp)"
   bash scripts/regenerate-local.sh --derived-recipe-paths > "$recipes" || { rm -f "$recipes"; return 1; }
@@ -50,7 +50,7 @@ commit() {
   rm -f "$recipes"
   dirty="$(git status --porcelain --no-renames -- . "${excluded[@]}")"
   if [ -n "$dirty" ]; then
-    echo "regenerate-push: refusing — files outside generated/, model/layouts/agent/ and derived recipes are modified, and a retry would reset them:" >&2
+    echo "regenerate-push: refusing — files outside generated/ and derived recipes are modified, and a retry would reset them:" >&2
     echo "$dirty" >&2
     return 1
   fi

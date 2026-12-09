@@ -17,9 +17,7 @@ MANAGED_REF = re.compile(r"refs/heads/model/bpdsk-[a-z0-9]+(?:-[a-z0-9]+)*/[1-9]
 OID = re.compile(r"[0-9a-f]{40}")
 REQUEST_ID = re.compile(r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}")
 INPUT_PATHS = ("model", "automation", "authoring-stubs", "agents", "lexicon", "generated", "modeler.toml")
-LAYOUT_HELPER = "model/tests/project-harness.mjs"  # imported by scripts/agent-layout.mjs
 ARCHIVES = {"generated/lexicon.tar.zst", "generated/model.tar.zst", "generated/resolved-packages.json"}
-LAYOUT = re.compile(r"model/layouts/agent/[^/]+\.ttrg")
 COMMIT = """
 mutation($input: CreateCommitOnBranchInput!) {
   createCommitOnBranch(input: $input) {
@@ -92,7 +90,6 @@ def prepare_build(binding):
         raise ValueError("managed regeneration inputs must be regular non-executable files")
     # Overlay only data on trusted code. Establish a baseline for the local script's authored-file checks.
     git("restore", f"--source={target}", "--staged", "--worktree", "--", *INPUT_PATHS)
-    git("restore", f"--source={master}", "--staged", "--worktree", "--", LAYOUT_HELPER)
     baseline = git(
         "-c", "user.name=Studio regeneration", "-c", "user.email=studio-regeneration@users.noreply.github.com",
         "commit-tree", git("write-tree").decode().strip(), "-p", master, "-m", "Managed build inputs",
@@ -114,7 +111,7 @@ def validate_path(name, before, after):
     for entries in (before, after):
         if name in entries and not regular(entries, path):
             raise ValueError(f"artifact must be a regular non-executable file: {name!r}")
-    if name in ARCHIVES or LAYOUT.fullmatch(name):
+    if name in ARCHIVES:
         return
     if path.parts[0] == "automation" and all(
         derived(path, lambda sidecar: regular(entries, sidecar))

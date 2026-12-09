@@ -2,7 +2,7 @@
 
 Three beats on one object, `returns_review` (SO design §4, D-26). In **V**, Maya looks at the model. In **E**, she
 changes it, Dan approves it, and the Golem picks it up. In **R**, Dan runs the report that change added. The change is
-re-enacted live. `demo/returns-review` holds the same change pre-authored, and `scripts/demo-compare.sh` checks the live
+re-enacted live. The verified reference branch holds the same change pre-authored, and `scripts/demo-compare.sh` checks the live
 branch against it (SD-D4).
 
 | who | logs in to | plays |
@@ -42,7 +42,9 @@ Set up the shell first:
 
 ```bash
 cd ttr-demo && git fetch -q origin
-STUDIO=https://studio.hartland.collite.cz
+   STUDIO=https://studio.hartland.collite.cz
+   DEMO_BASE=origin/master        # use the pre-retirement rehearsal base for a historical run
+   : "${DEMO_REF:?Set DEMO_REF to the reference branch verified for this rehearsal}"
 ```
 
 1. **Master is where the show starts: no `returns_review` on it** (this check moved here from the gate, ttr-demo#145).
@@ -50,7 +52,7 @@ STUDIO=https://studio.hartland.collite.cz
    git grep -n -E 'def (query|entity) returns_review\b|returns_review_q' origin/master -- 'model/*.ttrm' 'model/reports/*/report.yaml'   # → no output
    ```
    Only model sources and report files: under all of `model/`, the reports README and two test files name
-   `returns_review_q` on master too. On `origin/demo/returns-review` the same grep prints the three definitions and the
+   `returns_review_q` on master too. On `origin/$DEMO_REF` the same grep prints the three definitions and the
    report.
 2. **Metadata serves master.**
    ```bash
@@ -99,18 +101,19 @@ STUDIO=https://studio.hartland.collite.cz
      prints `{"source":"git","reports":false}`.
 6. **No leftover change.** `curl -s -H "Authorization: $AUTH" "$STUDIO/api/model/changes" | jq '.changes[] | {name, branch, state}'`
    should show no open *Returns review*. Discard a leftover in the Studio (before review), or close its PR.
-7. **The reference branch contains master and is green.**
+7. **The reference branch contains the rehearsal base and is green.** Use a reference and live branch based on the same
+   model revision. For runs after the layout retirement, prepare a reference on post-retirement master and set
+   `DEMO_REF` to that branch. Keep historical references for historical rehearsals.
    ```bash
-   git merge-base --is-ancestor origin/master origin/demo/returns-review && echo contains-master
-   gh workflow run model-gate.yml -R Collite/ttr-demo --ref demo/returns-review && sleep 5 && \
-     gh run watch -R Collite/ttr-demo "$(gh run list -R Collite/ttr-demo --workflow model-gate.yml --branch demo/returns-review --limit 1 --json databaseId -q '.[0].databaseId')"
+   git merge-base --is-ancestor "$DEMO_BASE" "origin/$DEMO_REF" && echo contains-rehearsal-base
+   gh workflow run model-gate.yml -R Collite/ttr-demo --ref "$DEMO_REF" && sleep 5 && \
+     gh run watch -R Collite/ttr-demo "$(gh run list -R Collite/ttr-demo --workflow model-gate.yml --branch "$DEMO_REF" --limit 1 --json databaseId -q '.[0].databaseId')"
    ```
-   If master has moved, Bora rebases the branch onto it (`git push --force-with-lease`). Then run
-   `scripts/regenerate-local.sh`, commit what it rebuilds (`generated/`, `model/layouts/agent/`) in the bot's form
-   ("regenerate: generated/ for <sha>"), and run the gate again.
+   When preparing a matching reference, run `scripts/regenerate-local.sh`, commit the rebuilt archives and any
+   derived recipes in the bot's form ("regenerate: generated/ for <sha>"), and run the gate again.
 8. **The reference's lexicon carries the new words** (G3). This prints one `en` row and one `cs` row:
    ```bash
-   git show 'origin/demo/returns-review:generated/lexicon.tar.zst' | zstd -dcq | tar -xO docs/lexicon.json \
+   git show "origin/${DEMO_REF}:generated/lexicon.tar.zst" | zstd -dcq | tar -xO docs/lexicon.json \
      | jq -r '.entries[] | select(.targetRef == "er.entity.returns_review") | "\(.lang)\t\(.sourceTag)\t\(.termNormalized)"'
    ```
    It printed nothing before ttr-core#325 was fixed (`grammar/v0.18.17`, G3). If it prints nothing now, the branch was
@@ -127,8 +130,10 @@ STUDIO=https://studio.hartland.collite.cz
 1. **Model** → the catalog: **er**, then **db**, then **md** with the sales star. *"This is the Hartland model: the
    business view, the physical tables, the cubes. All of it is text in git; this page reads what's served."*
 2. **Model language** EN → CS → EN. *"The words are part of the model, in both languages."*
-3. Open the **sales** layout. *"A working view somebody saved."* Then open the Golem's layout, **agent_hartland**.
-   *"This is what the assistant knows: generated from its agent definition, never hand-drawn."*
+3. Open the **sales** layout from **Entities → Custom**. *"A working view somebody saved."* Then open
+   **Entities → Agents → Hartland Analytics**. *"The Studio computes this view from the agent definition and the
+   model's area."* In an older demo viewer, open the saved **sales** layout and show the scope in
+   `agents/hartland.yaml` if the Agents group is unavailable.
 
 ## Beat E — change the model (Maya → Dan, ~12 min including the waits)
 
@@ -203,7 +208,7 @@ E6. **The report it will feed** (beat R's half).
   Then **Create report**. The Studio commits `report.yaml` and `template.xlsx` together.
 
 E7. **Propose.** The header shows *Regenerating the model before review…* for about 30 s while the bot rebuilds
-`generated/` and the Golem's layout on the branch. Then the change is *In review*, and **View pull request** opens it.
+`generated/` and any affected recipe artifacts on the branch. Then the change is *In review*, and **View pull request** opens it.
 - **Dan, in GitHub:** open the PR → **Files changed**. *"Plain text — the query, the entity, its binding, two words,
   a report."* The bot's regenerate commit sits beside Maya's. The checks run about 5 minutes (`model-gate`, with the
   Kotlin load). Fill the wait with what the gate checks: the model loads strict, the lexicon and the snapshot are
@@ -213,8 +218,10 @@ E7. **Propose.** The header shows *Regenerating the model before review…* for 
 - **Operator:** run the compare on Maya's branch once *In review* shows, before the merge, so the branch exists and
   holds the bot's commit:
   ```bash
-  scripts/demo-compare.sh model/maya/<n>   # exit 0 = clean; else the paths that differ
+  DEMO_COMPARE_REF="$DEMO_REF" scripts/demo-compare.sh model/maya/<n>   # exit 0 = clean; else the paths that differ
   ```
+  A comparison across the retirement boundary reports the two removed layouts. Verify both baselines and account
+  for those exact paths separately. Investigate every other difference as usual.
 - **The Golem** (Iris, as Maya; "a couple of minutes" on stage). The words reach fuzzy on its 120 s tick. The entity
   reaches the Golem only on a refresh (G6). So once *served* shows, the operator runs:
   ```bash
@@ -256,7 +263,7 @@ ttr-server#261.)
 
 | it fails | do |
 |---|---|
-| Propose: `diagnostics-red`, or the regenerate run fails (the change shows `diagnostics.regenerate.runUrl`) | Show the run. Then open the pre-authored PR by hand: `gh pr create -R Collite/ttr-demo --base master --head demo/returns-review --title "Returns review" --body "Pre-authored (SO demo)."`. Dan reviews and approves that. |
+| Propose: `diagnostics-red`, or the regenerate run fails (the change shows `diagnostics.regenerate.runUrl`) | Show the run. Then open the pre-authored PR by hand using the verified reference: `gh pr create -R Collite/ttr-demo --base master --head "$DEMO_REF" --title "Returns review" --body "Pre-authored (SO demo)."`. Dan reviews and approves that. |
 | Merge in the Studio: `409 not-mergeable` | Dan merges on the PR page in GitHub (merge commit). The protection applies there too. |
 | *served* lags (> 2 min after the merge; check 2's command shows the old SHA) | The operator triggers metadata from inside the cluster: `POST http://metadata.ttr-server:7260/refresh`, e.g. from a one-off curl pod in `ttr-server`. This is the operator's hand, never the Studio's (`06` 4.1, RF-3). |
 | The Golem doesn't bind the new words | Run the golem refresh again. Check fuzzy's `Compiled lexicon loaded` after the merge and pre-show check 8 on `origin/master`. Read the turn's protocol. |
@@ -277,7 +284,7 @@ ttr-server#261.)
 
 ## Re-authoring the branch (when G4/G5 land, or the compare reports a difference)
 
-`demo/returns-review` must hold exactly what the Studio writes. That means the Studio's own ops through the published
+The verified reference branch must hold exactly what the Studio writes. That means the Studio's own ops through the published
 synthesizer, not the inline-`terms` vector. Reproduce them against a master checkout:
 1. The drawer's file, as in E2.
 2. `insert-entity { name, on }` with no `file` or `terms`.
