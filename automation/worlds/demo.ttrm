@@ -92,6 +92,7 @@ def world demo {
     def deployment release_event_cz   { program: release_on_placement_cz, target: engine, run_as: identity.automation_decider, startable_by: role.sales_manager }
     def deployment decide_event_cz    { program: decide_on_request_cz,    target: engine, run_as: identity.automation_decider }
     def deployment decide_batch_cz    { program: decide_catch_up_cz,      target: engine, run_as: identity.automation_decider }
+    def deployment decide_try_cz      { program: decide_on_request_cz,    target: engine, enabled: true, debug: true, dry_run: true, run_as: caller }
     // removed: def process return_line_flow + deployment returns_n8n — the flow is hartland/processes/returns.bpmn (`20` rule 5)
 
     // Ops deployments resume in Server P4 when automation.ops is served. The authoring stubs

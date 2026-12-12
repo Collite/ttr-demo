@@ -353,7 +353,7 @@ test('S2.1 T4 — the five grants (D-91, D-158; the CZ twin, D-174), as triples'
   ]);
 });
 
-// deployment → [program, target, run_as] — `20` §2: one program on one target; no trigger, no process, no native (D-167: no debug)
+// deployment → [program, target, run_as] — `20` §2, with D-332 / SC D-135's single forced-dry Try alias.
 const DEPLOYMENTS = {
   release_morning: ['morning_release', 'engine', 'identity.automation_decider'],
   release_event: ['release_on_placement', 'engine', 'identity.automation_decider'],
@@ -370,26 +370,35 @@ const DEPLOYMENTS = {
   release_event_cz: ['release_on_placement_cz', 'engine', 'identity.automation_decider'],
   decide_event_cz: ['decide_on_request_cz', 'engine', 'identity.automation_decider'],
   decide_batch_cz: ['decide_catch_up_cz', 'engine', 'identity.automation_decider'],
+  decide_try_cz: ['decide_on_request_cz', 'engine', 'caller'],
 };
 
-test('S2.1 T4 — the deployments: four H-1 (two on the engine), six H-2 and four CZ on the engine; no process, trigger or debug (20 §2, D-167, D-174); ops await Server P4', () => {
+test('S2.1 T4 — the standing deployments plus the single forced-dry caller Try alias (D-332, SC D-135); no process or trigger', () => {
   const { w } = worlds[0];
   const got = Object.fromEntries(w.deployments.map((d) => [d.name, [render(entry(d, 'program')), d.target?.path, render(entry(d, 'run_as'))]]));
   assert.deepEqual(got, DEPLOYMENTS);
-  for (const d of w.deployments) for (const k of ['trigger', 'process', 'debug']) assert.equal(entry(d, k), undefined, `${d.name}: ${k}`);
+  for (const d of w.deployments) {
+    for (const k of ['trigger', 'process']) assert.equal(entry(d, k), undefined, `${d.name}: ${k}`);
+    if (d.name !== 'decide_try_cz') assert.equal(entry(d, 'debug'), undefined, `${d.name}: debug`);
+  }
+  const tryDeployment = w.deployments.find((d) => d.name === 'decide_try_cz');
+  assert.deepEqual(Object.fromEntries(tryDeployment.entries.map((e) => [e.key, render(e.value)])), {
+    program: 'decide_on_request_cz', enabled: 'true', debug: 'true', dry_run: 'true', run_as: 'caller',
+  });
   assert.equal(render(entry(w.deployments.find((d) => d.name === 'release_n8n'), 'granularity')), 'parts');
   assert.equal(render(entry(w.deployments.find((d) => d.name === 'release_event'), 'startable_by')), 'role.sales_manager');
   assert.deepEqual(w.processes ?? [], []);
 });
 
 // D-174: every CZ program twin has exactly one engine deployment, `<name>_cz`, the same shape as the engine deployment of
-// its US program (every property but the name and the program), and every grant naming the US program names the twin too,
+// its US program (every property but the name and the program), apart from the exact D-332 Try alias checked above;
+// every grant naming the US program names the twin too,
 // with the world's own persona (R236-A): a US persona maps through PERSONA_CZ, every other identity stays as it is.
 const PERSONA_CZ = { 'identity.maya': 'identity.marketa' };
 test('D-174 — each CZ program twin has one engine deployment shaped like its US twin\'s, and the same grants with the CZ persona', () => {
   const { w } = worlds[0];
   const props = (d) => Object.fromEntries(d.entries.filter((e) => e.key !== 'program').map((e) => [e.key, render(e.value)]));
-  const engine = w.deployments.filter((d) => d.target?.path === 'engine');
+  const engine = w.deployments.filter((d) => d.target?.path === 'engine' && d.name !== 'decide_try_cz');
   const twins = [...ofKind('program').keys()].filter((n) => n.endsWith('_cz'));
   assert.equal(twins.length, 4);
   for (const twin of twins) {
