@@ -62,7 +62,7 @@ jobs:
       # The branch head, not a pull request's merge commit: the commit goes onto the branch. The default token, and no
       # credentials left in .git/config (R11); the push authenticates per command with the App's token. Depth 1: the
       # job needs the branch and master trees, with no history (R14).
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.BRANCH }}
           persist-credentials: false
@@ -101,7 +101,7 @@ jobs:
       # Minted after the build and only when there is something to push (R11).
       - id: app-token
         if: steps.regen.outputs.stale == 'true' && env.STUDIO_APP_ID != ''
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           app-id: ${{ secrets.STUDIO_APP_ID }}
           private-key: ${{ secrets.STUDIO_APP_PRIVATE_KEY }}

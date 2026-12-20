@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Deliberately not named hartland: the verifier must use declared packages, never checkout paths.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: bundle
           persist-credentials: false
@@ -30,14 +30,14 @@ jobs:
           : "${AU_PREVIEW_SERVER_REF:?toolchain.lock must pin automation-preview.server-ref}"
           echo "$pins" >> "$GITHUB_ENV"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: Collite/ttr-server
           ref: ${{ env.AU_PREVIEW_SERVER_REF }}
           path: server
           persist-credentials: false
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
@@ -53,7 +53,7 @@ jobs:
 
       - name: Retain named preview results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: writer-preview-results
           path: server/services/automation/build/test-results/test/TEST-*.xml
