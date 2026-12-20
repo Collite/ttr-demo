@@ -65,7 +65,7 @@ runs:
         path: ${{ env.TOOLCHAIN_CACHE_PATHS }}
         key: ttr-toolchain-${{ runner.os }}-${{ env.TTR_CORE_REF }}-${{ env.TTR_CORE_SHA }}-${{ hashFiles('hartland/.github/actions/toolchain/action.yml') }}
 
-    - uses: extractions/setup-just@v2
+    - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
 
     # The installed Kotlin CLIs run on it, cached or not.
     - uses: actions/setup-java@v6
@@ -74,7 +74,7 @@ runs:
         java-version: '21'
 
     # ── a toolchain cache miss: build ───────────────────────────────────────────────────────────────────────────────
-    - uses: pnpm/action-setup@v4
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       if: steps.restore.outputs.cache-hit != 'true'
       with:
         package_json_file: tatrman/package.json
@@ -143,7 +143,7 @@ runs:
         key: ttrp-cli-${{ runner.os }}-${{ env.TTRP_VERSION }}-${{ env.TTRP_SHA }}-${{ hashFiles('hartland/.github/actions/toolchain/action.yml') }}
 
     # ── Gradle builds (a toolchain miss, a loader miss) ─────────────────────────────────────────────────────────────
-    - uses: gradle/actions/setup-gradle@v4
+    - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
       if: steps.restore.outputs.cache-hit != 'true' || (inputs.with-loader == 'true' && env.STRICT_LOAD == 'true' && steps.loader-restore.outputs.cache-hit != 'true') || (inputs.with-recipes == 'true' && steps.ttrp-restore.outputs.cache-hit != 'true')
 
     # The model pin supplies the lexicon and the conceptual model's `ttr` (ttr-concept: `ttr cn hygiene`, CN-P6 S6.1);
