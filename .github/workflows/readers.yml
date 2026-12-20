@@ -16,9 +16,9 @@ jobs:
   readers:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: extractions/setup-just@v2
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'

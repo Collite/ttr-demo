@@ -58,7 +58,7 @@ jobs:
   model-gate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: hartland
 
@@ -155,8 +155,9 @@ jobs:
       # The routing corpus: uv runs the runner (inline script metadata: httpx + pyyaml). Python is
       # PINNED: with no interpreter that satisfies requires-python, uv fetches the newest one and may
       # have to build a dependency from source.
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          version: '0.14.0'
           python-version: '3.12'
 
       - name: Routing corpus schema
@@ -256,7 +257,7 @@ jobs:
 
       - name: Upload the loader's diagnostics
         if: ${{ !cancelled() && hashFiles('hartland/gate-diagnostics.json') != '' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: gate-diagnostics
           path: hartland/gate-diagnostics.json
