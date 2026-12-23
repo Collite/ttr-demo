@@ -1,9 +1,8 @@
-# Regenerate model and recipe artifacts on a change's branch (SO D-21, SC D-63).
+# Regenerate the model artifacts on a change's branch.
 #
 # The Studio BFF's Propose dispatches this on the change's branch (`model/<user>/<n>`; `demo/*` is the pre-authored
 # demo change), and a save to an already proposed change re-runs it through `pull_request`. It rebuilds
-# generated/ at the [ttr-core] pin. When recipe inputs differ from master, it also rebuilds
-# derived recipes at the [ttrp] pin and annotates recipe diagnostics. scripts/regenerate-local.sh is the
+# generated/ at the [ttr-core] pin. scripts/regenerate-local.sh is the
 # script a person runs locally, so the local run is this job's dry run — and when they moved, commits them as the
 # GitHub App and pushes (scripts/regenerate-push.sh). The App token makes the push re-trigger `pull_request:
 # synchronize` (model-gate and this workflow on the new head) when the branch has an open PR, which a GITHUB_TOKEN push
@@ -11,11 +10,11 @@
 # opening (review-121 R13).
 #
 # The loop guard is idempotence: the bot's push re-runs this workflow (pull_request: synchronize), which finds
-# all artifacts current and pushes nothing. The script refuses a build that changes an authored model or recipe file.
+# all artifacts current and pushes nothing. The script refuses a build that changes a file under model/ or automation/.
 #
 # What the BFF reads: the dispatched run's conclusion (it finds the run as the first `workflow_dispatch` run on the
 # branch created after its dispatch — Actions returns no run id) and the branch head after it. `success` means the
-# artifacts are current at that head. On a recipe failure, the run's annotations carry the compiler diagnostics.
+# artifacts are current at that head.
 #
 # The App's token is minted only after the build, when there is something to push (review-121 R11): the checkout
 # persists no credentials, so nothing the toolchain build runs (pnpm scripts, Gradle plugins) can read a write token.
@@ -30,8 +29,7 @@ on:
     # Everything generated/ is built from: model/ and automation/ ([ttrp].extra-model-roots — resolved-packages.json
     # lists the automation packages; review-121 R10), the lexicon area, the manifest, and toolchain.lock (a pin moved
     # without generated/ rebuilt is exactly what this job repairs). model/tests/workflows.test.mjs G7 keeps it complete.
-    # Ops authoring stubs feed TTR-P and resolve-packages through extra-model-roots.
-    paths: ['model/**', 'automation/**', 'authoring-stubs/**', 'modeler.toml', 'lexicon/**', 'toolchain.lock']
+    paths: ['model/**', 'automation/**', 'modeler.toml', 'lexicon/**', 'toolchain.lock']
 
 permissions:
   contents: read
@@ -61,27 +59,16 @@ jobs:
     steps:
       # The branch head, not a pull request's merge commit: the commit goes onto the branch. The default token, and no
       # credentials left in .git/config (R11); the push authenticates per command with the App's token. Depth 1: the
-      # job needs the branch and master trees, with no history (R14).
+      # job needs the branch tree, with no history (R14).
       - uses: actions/checkout@v7
         with:
           ref: ${{ env.BRANCH }}
           persist-credentials: false
           path: hartland
 
-      - name: Detect recipe changes against master
-        id: recipes
-        working-directory: hartland
-        run: |
-          git fetch --no-tags --depth=1 origin refs/heads/master:refs/remotes/origin/master
-          # PRs can use this workflow with a branch whose local script predates the probe.
-          needed="$(bash scripts/regenerate-local.sh --recipes-needed)" || needed=true
-          echo "needed=$needed" >> "$GITHUB_OUTPUT"
-
       - uses: ./hartland/.github/actions/toolchain
-        with:
-          with-recipes: ${{ steps.recipes.outputs.needed }}
 
-      - name: Regenerate model and recipe artifacts
+      - name: Regenerate the model artifacts
         id: regen
         working-directory: hartland
         run: |

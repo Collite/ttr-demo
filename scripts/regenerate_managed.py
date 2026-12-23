@@ -9,14 +9,12 @@ import re
 import subprocess
 import tempfile
 
-from .recipe_paths import derived
-
 
 REPOSITORY = "Collite/ttr-demo"
 MANAGED_REF = re.compile(r"refs/heads/model/bpdsk-[a-z0-9]+(?:-[a-z0-9]+)*/[1-9][0-9]*")
 OID = re.compile(r"[0-9a-f]{40}")
 REQUEST_ID = re.compile(r"[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}")
-INPUT_PATHS = ("model", "automation", "authoring-stubs", "agents", "lexicon", "generated", "modeler.toml")
+INPUT_PATHS = ("model", "automation", "agents", "lexicon", "generated", "modeler.toml")
 ARCHIVES = {"generated/lexicon.tar.zst", "generated/model.tar.zst", "generated/resolved-packages.json"}
 COMMIT = """
 mutation($input: CreateCommitOnBranchInput!) {
@@ -112,11 +110,6 @@ def validate_path(name, before, after):
         if name in entries and not regular(entries, path):
             raise ValueError(f"artifact must be a regular non-executable file: {name!r}")
     if name in ARCHIVES:
-        return
-    if path.parts[0] == "automation" and all(
-        derived(path, lambda sidecar: regular(entries, sidecar))
-        for entries in (before, after) if name in entries
-    ):
         return
     raise ValueError(f"change outside the generated artifacts: {name!r}")
 

@@ -40,22 +40,16 @@ jobs:
           persist-credentials: false
 
       - name: Materialize expected inputs over trusted master
-        id: inputs
         working-directory: hartland
-        run: |
-          python3 -m scripts.regenerate_managed prepare-build
-          needed="$(REGENERATE_BASE_REF="$GITHUB_WORKFLOW_SHA" bash scripts/regenerate-local.sh --recipes-needed)"
-          echo "recipes=$needed" >> "$GITHUB_OUTPUT"
+        run: python3 -m scripts.regenerate_managed prepare-build
 
       - uses: ./hartland/.github/actions/toolchain
-        with:
-          with-recipes: ${{ steps.inputs.outputs.recipes }}
 
-      - name: Rebuild model and recipe artifacts
+      - name: Rebuild the model artifacts
         working-directory: hartland
         run: |
           code=0
-          REGENERATE_BASE_REF="$GITHUB_WORKFLOW_SHA" REGENERATE_NO_TOOLCHAIN_BUILD=1 bash scripts/regenerate-local.sh || code=$?
+          bash scripts/regenerate-local.sh || code=$?
           case "$code" in 0|10) ;; *) exit "$code";; esac
           git add -A -- .
           git diff --cached --binary --no-renames --no-ext-diff --no-textconv HEAD -- > "$RUNNER_TEMP/derived.patch"

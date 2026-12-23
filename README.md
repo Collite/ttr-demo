@@ -41,11 +41,9 @@ ships the CLI, the Kotlin loader's strict load at the version metadata serves wi
 readers, with `generated/` rebuilt by the new toolchain in the same commit.
 
 The **`regenerate`** workflow runs when Studio proposes a change and when a pull request touches
-model or recipe inputs. It rebuilds `generated/` and agent layouts. If a recipe input differs from
-master, it also rebuilds derived recipe files at the `[ttrp]` pin. The Studio's GitHub App commits
-the artifacts together. The run fails if a build changes an authored file and annotates recipe
-compiler errors with their source locations. Run `scripts/regenerate-local.sh` for the same rebuild
-locally.
+model inputs. It rebuilds `generated/`, and the Studio's GitHub App commits the result. The run fails
+if a build changes a file under `model/` or `automation/`. Run `scripts/regenerate-local.sh` for the
+same rebuild locally.
 
 ## OpenMetadata
 
@@ -62,7 +60,7 @@ pending the separate Studio deployment; the catalog URL is
 > commercial modules of the Server, the Kantheon personas and the Studio are closed source; the Golem, Iris, Kleio and
 > Studio Free are free to run.
 
-- The repository contains the Hartland demo model, lexicon, recipes and data build. Apache-2.0 covers Collite’s original application code, scripts and wrappers. The NOTICE sets out the terms for generated datasets, schemas and TPC-derived queries.
+- The repository contains the Hartland demo model, lexicon and data build. Apache-2.0 covers Collite’s original application code, scripts and wrappers. The NOTICE sets out the terms for generated datasets, schemas and TPC-derived queries.
 - It also carries demo content for commercial modules and the Studio (D-35); running that content needs the module.
 
 See the [Apache License 2.0](LICENSE) and [NOTICE](NOTICE).
