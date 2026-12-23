@@ -494,6 +494,6 @@ test('S0.1 (e) — the whole project parses, nothing is unresolved, and no diagn
 });
 
 // ── the world (contracts §3, S0.2) ──────────────────────────────────────────────────────────────────────────────
-// Moved to automation/tests/package.test.mjs with the world itself at AU-hartland P2: the world's automation half
-// names the package's programs and roles, so it lives in `automation/worlds/demo.ttrm`, beside them — `model/` is
+// Moved to automation/tests/package.test.mjs with the world itself at AU-hartland P2: the world
+// names the toolchain's automation entities, so it lives in `automation/worlds/demo.ttrm`, beside them — `model/` is
 // what veles and the lexicon build read, and nothing there may name an automation object.

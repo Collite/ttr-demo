@@ -137,8 +137,7 @@ One file per recipe — `release_order`, `decide_return`, `monitor_inbound`, `se
 | `detail_count` | the rows each detail context of the route carries, `context:rows` (`shortfall:1 price_differences:0`; `receipts:2`; `open_obligations:1` — the obligation P4 seeds) |
 
 A `none` row (monitor_inbound inside the window; a customer mailed inside the win-back window) asserts the key
-gets **no** verdict row. The files are the seeds of each recipe's `tests/*.yaml` (contracts §7: no `pinned_from`
-— a seed); P3 pins goldens from debug runs. The committed files come from the certification builds (`hartland`, the
+gets **no** verdict row. The committed files come from the certification builds (`hartland`, the
 demo machine's own worlds, both as of 2026-11-02); a build anywhere writes them under `AUTOMATION_OUT` (default: this
 directory) — the suite writes under `$TMPDIR`.
 
@@ -151,12 +150,8 @@ shipment of a line **in flight** (the planted inbound / settle lines) on its day
 events (those lines were settled before the platform ran). `seq` = time order; `demo` flags the 15 events of
 the demo day the runbook replays live, its documents first.
 
-`scripts/automation-events.py` (`just automation-events <world> [flags]`) replays the file as webhooks to the
-Server's HTTP connector: one `{deployment, event, payload, idempotencyKey: "events:<world>:<seq>"}` per event, the
-deployment per kind from `automation.conf` (`events_deployment_*`), the timeline's gaps ÷ `--speed`, 5xx retried
-three times, 409 = already posted (fine), any other 4xx stops. `--dry-run` posts nothing; `--demo` replays the
-subset; `--from` / `--to` cut the window. `just automation-events-check <world>` validates the file with no
-cluster.
+`just automation-events-check <world>` (`scripts/automation-events.py`) validates the file with no cluster: its order,
+its kinds and its payload keys.
 
 ## Recon — R-A (`recon/R-A-<world>.md`)
 
@@ -215,11 +210,10 @@ only). `ONLY=<name>` picks scripts; `KEEP_SCRATCH=1` keeps the copies.
 | `test-plants.sh` | every §5 kind at its count, and the recipes replayed in SQL (`probe_release`, `probe_decide`, `probe_reorder`) route every key as planned; the inbound / settle documents and working-day lateness; the win-back list |
 | `test-fx.sh` | a CZ world (made the localize-cz way on the scratch copy): every money parameter × 25 |
 | `test-expected.sh` | the six seed files, a row per planted key and route, 17's reasons with their `{fills}`, the detail counts |
-| `test-events.sh` | the timeline is monotone, every key real as its kind says, nothing after the demo day, the demo subset, the CSV = the table — and the driver's own `check` passes on it |
+| `test-events.sh` | the timeline is monotone, every key real as its kind says, nothing after the demo day, the demo subset, the CSV = the table — and `scripts/automation-events.py check` passes on it |
 | `test-recon.sh` | R-A against a baseline: none = 2, itself = 0, a changed row = 3 with the diff |
 
-`scripts/test_automation_events.py` (`just automation-events-test`) specs the driver: the timeline check, the
-body, `--dry-run`, the window and demo filters, the speed mapping, retry / 409 / stop (httpx's mock transport).
+`scripts/test_automation_events.py` (`just automation-events-test`) specs that check.
 CI: `.github/workflows/data-gate.yml` runs both suites and checks the committed timelines.
 
 ## Files

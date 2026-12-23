@@ -35,7 +35,7 @@ test('W1 — the job is still `model-gate`: the required status check on master 
   assert.deepEqual(Object.keys(gate.jobs), ['model-gate']);
 });
 
-test('W2 — exactly three ttr-core checkouts, all in the action: model, serving loader and recipe compiler pins', () => {
+test('W2 — exactly two ttr-core checkouts, both in the action: the model and serving loader pins', () => {
   const uses = gateSteps.filter((s) => s.uses === './hartland/.github/actions/toolchain');
   assert.equal(uses.length, 1);
   for (const [name, steps] of [['model-gate.yml', gateSteps], ['regenerate.yml', regenSteps]]) {
@@ -47,7 +47,6 @@ test('W2 — exactly three ttr-core checkouts, all in the action: model, serving
   assert.deepEqual(checkouts, [
     ['tatrman', '${{ env.TTR_CORE_REF }}'],
     ['ttr-loader', 'grammar/v${{ env.VELES_TTR_METADATA }}'],
-    ['ttrp', '${{ env.TTRP_REF }}'],
   ]);
 });
 
@@ -66,13 +65,13 @@ test('W3 — the ttr-core ref comes from toolchain.lock and is written nowhere e
 test('W4 — the caches: keyed by the commit (a re-cut tag misses), one path list, builds only on a miss', () => {
   const restores = actionSteps.filter((s) => s.uses?.startsWith('actions/cache/restore@'));
   const saves = actionSteps.filter((s) => s.uses?.startsWith('actions/cache/save@'));
-  assert.equal(restores.length, 3);
-  assert.equal(saves.length, 3);
+  assert.equal(restores.length, 2);
+  assert.equal(saves.length, 2);
   const [restore, loaderRestore] = [restores.find((s) => s.id === 'restore'), restores.find((s) => s.id === 'loader-restore')];
   assert.ok(restore && loaderRestore);
   assert.match(restore.with.key, /\$\{\{ env\.TTR_CORE_SHA \}\}/);
   assert.match(loaderRestore.with.key, /\$\{\{ env\.TTR_LOADER_SHA \}\}/);
-  for (const [sha, dir] of [['TTR_CORE_SHA', 'tatrman'], ['TTR_LOADER_SHA', 'ttr-loader'], ['TTRP_SHA', 'ttrp']]) {
+  for (const [sha, dir] of [['TTR_CORE_SHA', 'tatrman'], ['TTR_LOADER_SHA', 'ttr-loader']]) {
     const writes = actionSteps.findIndex((s) => new RegExp(`${sha}="?\\$\\(git -C ${dir} rev-parse HEAD\\)`).test(s.run ?? ''));
     const checkout = actionSteps.findIndex((s) => s.with?.repository === 'Collite/ttr-core' && s.with.path === dir);
     assert.ok(checkout >= 0 && writes > checkout, `${sha} is written after the ${dir} checkout`);
@@ -197,13 +196,6 @@ test('G4 — the job runs the local dry-run script itself, its exit code read wi
   assert.match(step.run, /0\)\s*echo "stale=false"/);
   const checkout = regenSteps.find((s) => s.uses?.startsWith('actions/checkout@'));
   assert.ok(!('fetch-depth' in checkout.with), 'the branch checkout needs the head only');
-  const detect = regenSteps.find((s) => s.id === 'recipes');
-  const toolchain = regenSteps.find((s) => s.uses === './hartland/.github/actions/toolchain');
-  assert.ok(regenSteps.indexOf(detect) < regenSteps.indexOf(toolchain));
-  assert.match(detect.run, /git fetch --no-tags --depth=1 origin refs\/heads\/master:refs\/remotes\/origin\/master/);
-  assert.match(detect.run, /needed="\$\(bash scripts\/regenerate-local\.sh --recipes-needed\)" \|\| needed=true/,
-    'a branch cut before the recipe probe can still run regeneration');
-  assert.equal(toolchain.with['with-recipes'], '${{ steps.recipes.outputs.needed }}');
 });
 
 test('G5 — the push: scripts/regenerate-push.sh, only when stale with a token; stale without one fails a dispatch', async () => {
@@ -214,11 +206,9 @@ test('G5 — the push: scripts/regenerate-push.sh, only when stale with a token;
   assert.match(push.run, /BOT_EMAIL="\$\{bot_id\}\+\$\{APP_SLUG\}\[bot\]@users\.noreply\.github\.com"/);
   assert.ok(!/\$\{\{/.test(push.run), 'no ${{ }} inside run: — a branch name reaches the shell only through env');
   assert.ok(!regenSteps.some((s) => /git (push|commit|add)/.test(s.run ?? '')), 'the workflow commits through the script only');
-  // The script stages just the derived paths, with the agreed commit message.
+  // The script stages just generated/, with the agreed commit message.
   const script = await readText('scripts/regenerate-push.sh');
-  assert.match(script, /local built=\(generated\)/);
-  assert.match(script, /bash scripts\/regenerate-local\.sh --derived-recipe-paths/);
-  assert.deepEqual([...script.matchAll(/git add ([^\n]+)/g)].map((m) => m[1].trim()), ['-A -- "${present[@]}"']);
+  assert.deepEqual([...script.matchAll(/git add ([^\n]+)/g)].map((m) => m[1].trim()), ['-A -- generated']);
   assert.match(script, /commit -q -m "regenerate: derived artifacts for \$\(git rev-parse --short HEAD\)"/);
   // Stale and no token: a dispatch exits non-zero, a pull request warns.
   const skips = regenSteps.filter((s) => /steps\.app-token\.outputs\.token == ''/.test(s.if ?? ''));
@@ -253,19 +243,6 @@ test('G7 — pull requests cover model regeneration inputs and reader fixtures',
 test('G6 — concurrency per event and branch: a pull request run never cancels a dispatched one', () => {
   assert.equal(regen.concurrency.group, 'regenerate-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}');
   assert.equal(regen.concurrency['cancel-in-progress'], "${{ github.event_name == 'pull_request' }}");
-});
-
-test('recipe toolchain is opt-in, pinned, stamped and cached per commit', () => {
-  assert.equal(gateSteps.find(s => s.uses === './hartland/.github/actions/toolchain').with['with-recipes'], 'true');
-  assert.notEqual(regenSteps.find(s => s.uses === './hartland/.github/actions/toolchain').with?.['with-recipes'], 'true');
-  const restore = actionSteps.find(s => s.id === 'ttrp-restore');
-  assert.match(restore.with.key, /env\.TTRP_SHA/);
-  assert.match(restore.with.key, /env\.TTRP_VERSION/);
-  const builds = actionSteps.filter(s => /ttrp-cli:installDist/.test(s.run ?? ''));
-  assert.equal(builds.length, 1);
-  assert.equal(builds[0]['working-directory'], 'ttrp');
-  assert.match(builds[0].run, /-Pversion="\$TTRP_VERSION"/);
-  assert.match(actionText, /TTRP_SRC=\$GITHUB_WORKSPACE\/ttrp/);
 });
 
 test('env/output writes propagate command failures before echo', async () => {

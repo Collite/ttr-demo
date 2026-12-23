@@ -34,7 +34,7 @@ class ManagedWriterTest(unittest.TestCase):
             self.write(self.seed, name if name.endswith(".toml") else f"{name}/source", "master\n")
         for name in (
             "toolchain.lock", "scripts/writer.py",
-            "automation/example/source.ttrp", "automation/example/old.bundle/old.yaml",
+            "automation/example.ttrm",
             "generated/README.md",
         ):
             self.write(self.seed, name, "master\n")
@@ -114,22 +114,17 @@ class ManagedWriterTest(unittest.TestCase):
         self.assertEqual(self.git(self.builder, "status", "--porcelain"), b"")
         self.assertEqual(self.git(self.builder, "rev-parse", "HEAD^").decode().strip(), self.master)
 
-    def test_binary_model_and_recipe_delta_keeps_publisher_on_master(self):
+    def test_binary_model_delta_keeps_publisher_on_master(self):
         self.prepare()
         revised = {
             "generated/model.tar.zst": b"\0\xff",
-            "automation/example/derived.ttrd": b"provenance\n",
-            "automation/example/derived.ttrp": b"canonical\n",
-            "automation/example/derived.bundle/file.yaml": b"bundle\n",
         }
         for name, contents in revised.items():
             self.write(self.builder, name, contents)
-        old = "automation/example/old.bundle/old.yaml"
-        (self.builder / old).unlink()
         self.emit_patch()
         changes = self.candidate()
         self.assertEqual({row["path"]: base64.b64decode(row["contents"]) for row in changes["additions"]}, revised)
-        self.assertEqual(changes["deletions"], [{"path": old}])
+        self.assertEqual(changes["deletions"], [])
         self.assertEqual(self.git(self.publisher, "rev-parse", "HEAD").decode().strip(), self.master)
         self.assertEqual(self.git(self.publisher, "status", "--porcelain"), b"")
 
@@ -156,13 +151,11 @@ class ManagedWriterTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "outside the generated artifacts"):
             self.candidate()
 
-    def test_writer_refuses_authored_paths_even_with_new_sidecar(self):
+    def test_writer_refuses_authored_paths(self):
         self.prepare()
-        for name in ("model/source", "generated/README.md", "scripts/injected.py", "automation/example/source.ttrp"):
+        for name in ("model/source", "generated/README.md", "scripts/injected.py", "automation/example.ttrm", "automation/new.ttrm"):
             with self.subTest(name=name):
                 self.write(self.builder, name, "unexpected\n")
-                if name.endswith(".ttrp"):
-                    self.write(self.builder, "automation/example/source.ttrd", "new sidecar\n")
                 self.emit_patch()
                 with self.assertRaisesRegex(ValueError, "outside the generated artifacts"):
                     self.candidate()

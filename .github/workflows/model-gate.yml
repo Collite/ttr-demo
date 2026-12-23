@@ -10,9 +10,6 @@
 #
 # What it runs:
 #   just verify-model             every model/agents/lexicon/automation suite
-#   just build-recipes            build six recipe bundles at the independent [ttrp] pin
-#   just check-recipe-drift       committed bundles reproduce without drift
-#   just goldens-test             the recipes' golden cases and seeds — ADDED 2026-10-19, AU P2
 #   just check-model              generated/resolved-packages.json is not stale
 #   just check-lexicon            generated/lexicon.tar.zst is not stale — ADDED 2026-09-16, after a
 #                                 model change went live with an archive that predated it: the model
@@ -150,7 +147,6 @@ jobs:
       - uses: ./hartland/.github/actions/toolchain
         with:
           with-loader: 'true'
-          with-recipes: 'true'
 
       # The routing corpus: uv runs the runner (inline script metadata: httpx + pyyaml). Python is
       # PINNED: with no interpreter that satisfies requires-python, uv fetches the newest one and may
@@ -180,27 +176,17 @@ jobs:
         working-directory: hartland
         run: just hebe-seed-test
 
-      - name: Literate recipe derivations are current (EN + CS)
-        working-directory: hartland
-        run: just check-literate-recipes
-
       - name: n8n seed and verification rig (local fakes)
         working-directory: hartland
         run: just n8n-test
-
-      # AU-hartland P4·S4.1: the processes' specs read BPMN with bpmn-moddle (processes/tests/package-lock.json) and
-      # run the due-date scripts on Groovy 5.0.4, the engine image's jar (sha-pinned; the JDK is the toolchain's).
-      - name: Process spec dependencies
-        working-directory: hartland
-        run: npm ci --prefix processes/tests --ignore-scripts --no-audit --no-fund && just processes-tools
 
       - name: Model suites
         working-directory: hartland
         run: just verify-model
 
-      - name: Recipe build script regressions
+      - name: Metadata pin and managed regeneration specs
         working-directory: hartland
-        run: python3 -m unittest scripts/test_build_recipes.py scripts/test_toolchain_ttrp.py scripts/test_writer_preview.py scripts/test_check_metadata_pin.py scripts/test_regenerate_managed.py
+        run: python3 -m unittest scripts/test_check_metadata_pin.py scripts/test_regenerate_managed.py
 
       - name: OpenMetadata rig regressions (offline)
         working-directory: hartland
@@ -209,18 +195,6 @@ jobs:
       - name: Hebe rig specs (Keycloak form parsing, verify.sh helpers)
         working-directory: hartland
         run: just hebe-verify-test
-
-      - name: Build the recipe bundles
-        working-directory: hartland
-        run: just build-recipes
-
-      - name: Recipe bundles are not stale
-        working-directory: hartland
-        run: just check-recipe-drift
-
-      - name: The golden cases (contracts §7) and their seeds
-        working-directory: hartland
-        run: just goldens-test
 
       - name: resolved-packages.json is not stale
         working-directory: hartland

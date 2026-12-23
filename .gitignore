@@ -1,8 +1,6 @@
 # TTR-M build artifacts (regenerated)
 dist/
 node_modules/
-# AU-hartland P4·S4.1: the due-date specs' Groovy jar (just processes-tools)
-processes/tests/.tools/
 .modeler/
 *.log
 
@@ -20,9 +18,6 @@ data/recon/results/*.tmp
 # model build scratch — hermetic physical-schema reference pulled from the live DB
 # (Stage 2.1 pre-flight); regenerate with `psql -c "\d+ <table>"`, don't commit.
 model/db/.schema-ref/
-
-*.bundle.new/
-*.bundle.old/
 
 # Ignore accidental old relative content-seed state.
 /hartland-n8n/

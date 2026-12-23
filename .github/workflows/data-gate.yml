@@ -1,4 +1,4 @@
-# The data gate (AU-hartland P1): the automation extension's generator, its event driver and the calendar
+# The data gate (AU-hartland P1): the automation extension's generator, its event timeline and the calendar
 # correction, on every push to master and every pull request that touches them.
 #
 # The generator's suite needs a Postgres, not a world: data/automation/tests/run-all.sh starts a throwaway one
@@ -39,7 +39,7 @@ jobs:
       - name: The label retype's suite (a throwaway Postgres, dsdgen's CHAR labels)
         run: just labels-test
 
-      - name: The event driver's specs
+      - name: The timeline check's specs
         run: just automation-events-test
 
       # The committed timelines (from the certification builds) must still check.

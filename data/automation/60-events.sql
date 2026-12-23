@@ -1,7 +1,7 @@
--- AU-hartland P1 · S1.3 — the demo day's event timeline (contracts §6): what happens up to and on the demo day, as
--- the webhooks scripts/automation-events.py posts to the Server's HTTP connector. On the Prague clock:
---   order_placed       every open order, on its placement day (8–18 h) — H-1's release_on_placement opens on it;
---   line_received      every received return line, on its request day (9–17 h) — decide_on_request;
+-- AU-hartland P1 · S1.3 — the demo day's event timeline (contracts §6): what happens up to and on the demo day,
+-- on the Prague clock (scripts/automation-events.py checks the file):
+--   order_placed       every open order, on its placement day (8–18 h);
+--   line_received      every received return line, on its request day (9–17 h);
 --   receipt_posted     every receipt of a line in flight (the planted inbound / settle lines), on its day (10–16 h);
 --   settlement_posted  every credit note, payment and shipment of such a line, on its day (11–17 h).
 -- History's documents are not events: those lines were settled before the platform ran. `seq` orders the timeline
