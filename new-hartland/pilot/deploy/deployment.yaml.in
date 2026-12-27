@@ -1,0 +1,498 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nh-pilot
+spec:
+  replicas: 0
+  strategy:
+    type: Recreate
+  revisionHistoryLimit: 2
+  progressDeadlineSeconds: 3600
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: nh-pilot
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: nh-pilot
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 90
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 70
+        runAsGroup: 70
+        fsGroup: 70
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+      - name: prepare
+        image: docker.io/library/postgres@sha256:a21b89cba8b1d2fde2c32d6bf5b50d540ab370ac05e93dfc63ad36a8893341ae
+        imagePullPolicy: IfNotPresent
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        env:
+        - name: HOME
+          value: /tmp
+        command:
+        - /bin/sh
+        - /config/bootstrap.sh
+        resources:
+          requests:
+            cpu: 500m
+            memory: 512Mi
+            ephemeral-storage: 256Mi
+          limits:
+            cpu: '2'
+            memory: 2Gi
+            ephemeral-storage: 1Gi
+        volumeMounts:
+        - name: work
+          mountPath: /work
+          readOnly: false
+        - name: seed
+          mountPath: /seed
+          readOnly: true
+        - name: bootstrap
+          mountPath: /config
+          readOnly: true
+        - name: scratch
+          mountPath: /scratch
+          readOnly: false
+        - name: pg-tmp
+          mountPath: /tmp
+          readOnly: false
+        - name: worker-key
+          mountPath: /worker-key
+          readOnly: false
+        - name: model
+          mountPath: /model-root
+          readOnly: false
+      containers:
+      - name: postgres
+        image: docker.io/library/postgres@sha256:a21b89cba8b1d2fde2c32d6bf5b50d540ab370ac05e93dfc63ad36a8893341ae
+        imagePullPolicy: IfNotPresent
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        env:
+        - name: HOME
+          value: /tmp
+        command:
+        - /bin/sh
+        - /start/postgres.sh
+        readinessProbe:
+          exec:
+            command:
+            - pg_isready
+            - -q
+            - -h
+            - /tmp/sock
+            - -U
+            - postgres
+            - -d
+            - hartland
+          periodSeconds: 4
+          timeoutSeconds: 3
+        resources:
+          requests:
+            cpu: 500m
+            memory: 512Mi
+            ephemeral-storage: 256Mi
+          limits:
+            cpu: '2'
+            memory: 2Gi
+            ephemeral-storage: 1Gi
+        volumeMounts:
+        - name: work
+          mountPath: /work
+          readOnly: false
+        - name: pg-tmp
+          mountPath: /tmp
+          readOnly: false
+        - name: pg-start
+          mountPath: /start
+          readOnly: true
+      - name: metadata
+        image: registry.invalid/metadata@sha256:8068d49657c4c87ee7bc21d2dfb075ef235cd3fadc73e0fb6abfdfb3ddc99a77
+        imagePullPolicy: IfNotPresent
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+          runAsUser: 1000
+          runAsGroup: 70
+        resources:
+          requests:
+            cpu: 500m
+            memory: 768Mi
+          limits:
+            cpu: '2'
+            memory: 2500Mi
+        volumeMounts:
+        - name: metadata-tmp
+          mountPath: /tmp
+          readOnly: false
+        - name: model
+          mountPath: /input
+          readOnly: true
+        command:
+        - /bin/sh
+        - -ec
+        args:
+        - 'umask 077
+
+          exec java -Xmx1000m -XX:ActiveProcessorCount=2 -Duser.home=/tmp -Dmetadata.sources.github-model.enabled=false
+          -Dmetadata.sources.second-model.enabled=false -Dmetadata.sources.local-model.enabled=true
+          -cp ''/app/resources:/app/classes:/app/libs/*'' org.tatrman.metadata.ApplicationKt'
+        env:
+        - name: METADATA_TTR_ROOT
+          value: /input/model
+        - name: METADATA_GIT_REMOTE_URI
+          value: ''
+        - name: METADATA_GIT2_REMOTE_URI
+          value: ''
+        - name: METADATA_STRICT_SWAP
+          value: 'true'
+        - name: METADATA_REFRESH_INTERVAL_SECONDS
+          value: '0'
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 7260
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 6
+      - name: translate
+        image: registry.invalid/translate@sha256:f31405bde7d23a66b7c257e8efe421d3872a55e5b6e968538ff8f51da712ad83
+        imagePullPolicy: IfNotPresent
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+          runAsUser: 1000
+          runAsGroup: 70
+        resources:
+          requests:
+            cpu: 200m
+            memory: 512Mi
+          limits:
+            cpu: 1500m
+            memory: 1800Mi
+        volumeMounts:
+        - name: translate-tmp
+          mountPath: /tmp
+          readOnly: false
+        command:
+        - /bin/sh
+        - -ec
+        args:
+        - 'umask 077
+
+          exec java -XX:ActiveProcessorCount=2 -Xmx840m -Duser.home=/tmp  -cp ''/app/resources:/app/classes:/app/libs/*''
+          org.tatrman.translate.ApplicationKt'
+        env:
+        - name: METADATA_GRPC_HOST
+          value: 127.0.0.1
+        - name: TRANSLATE_USE_FIXTURE_MODEL
+          value: 'false'
+        - name: METADATA_POLL_INTERVAL_SECONDS
+          value: '10'
+        - name: METADATA_INITIAL_RETRY_SECONDS
+          value: '3'
+        - name: TRANSLATE_REFUSE_UNCONDITIONED_BARE_JOINS
+          value: 'true'
+        - name: TRANSLATE_PLACED_PACKAGES
+          value: hartland.automation.generated
+        - name: TRANSLATE_PLACED_ENTITIES
+          value: obligation,state_history,approvals
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 7275
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 6
+      - name: validate
+        image: registry.invalid/validate@sha256:35c713673d34ab5fc1cafe7f80f277763ed4e776c5aaf63bc99ff5e080c1ef89
+        imagePullPolicy: IfNotPresent
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+          runAsUser: 1000
+          runAsGroup: 70
+        resources:
+          requests:
+            cpu: 200m
+            memory: 512Mi
+          limits:
+            cpu: 1500m
+            memory: 1800Mi
+        volumeMounts:
+        - name: validate-tmp
+          mountPath: /tmp
+          readOnly: false
+        command:
+        - /bin/sh
+        - -ec
+        args:
+        - 'umask 077
+
+          exec java -XX:ActiveProcessorCount=2 -Xmx840m -Duser.home=/tmp  -cp ''/app/resources:/app/classes:/app/libs/*''
+          org.tatrman.validate.ApplicationKt'
+        env:
+        - name: METADATA_HOST
+          value: 127.0.0.1
+        - name: METADATA_SERVER
+          value: 127.0.0.1
+        - name: METADATA_POLL_INTERVAL_SECONDS
+          value: '10'
+        - name: VALIDATE_USE_FIXTURE_MODEL
+          value: 'false'
+        - name: VALIDATE_ROLE_SOURCE
+          value: bearer
+        - name: VALIDATE_DEP_POLL_INTERVAL_SECONDS
+          value: '5'
+        - name: VALIDATE_DEFAULT_TOP_N
+          value: '200'
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 7285
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 6
+      - name: worker
+        image: registry.invalid/worker@sha256:fdacb2c22ebe91101d7ddf1b9c1c386851ccfaeed12a06867388e24943727527
+        imagePullPolicy: IfNotPresent
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+          runAsUser: 1000
+          runAsGroup: 70
+        resources:
+          requests:
+            cpu: 200m
+            memory: 512Mi
+          limits:
+            cpu: 1500m
+            memory: 1800Mi
+        volumeMounts:
+        - name: worker-tmp
+          mountPath: /tmp
+          readOnly: false
+        - name: worker-settings
+          mountPath: /input
+          readOnly: true
+        - name: worker-key
+          mountPath: /worker-key
+          readOnly: true
+        command:
+        - /bin/sh
+        - -ec
+        args:
+        - 'umask 077
+
+          exec java -XX:ActiveProcessorCount=2 -Xmx840m -Duser.home=/tmp --add-opens=java.base/java.nio=ALL-UNNAMED
+          --add-opens=java.base/sun.nio.ch=ALL-UNNAMED -XX:MaxDirectMemorySize=256m
+          -Dconfig.file=/input/worker.conf -cp ''/app/resources:/app/classes:/app/libs/*''
+          org.tatrman.worker.postgres.ApplicationKt'
+        env:
+        - name: POSTGRES_USE_FIXTURE
+          value: 'false'
+        - name: TRANSLATE_SERVER
+          value: 127.0.0.1
+        - name: POSTGRES_SERVER_GRPC_BIND_ADDRESS
+          value: 127.0.0.1
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 7302
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 6
+      - name: dispatch
+        image: registry.invalid/dispatch@sha256:3b1174bb4d9dee11ea2bfc366ceec58b6823b277ee940956346b2f1d2985f11d
+        imagePullPolicy: IfNotPresent
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+          runAsUser: 1000
+          runAsGroup: 70
+        resources:
+          requests:
+            cpu: 200m
+            memory: 512Mi
+          limits:
+            cpu: 1500m
+            memory: 1800Mi
+        volumeMounts:
+        - name: dispatch-tmp
+          mountPath: /tmp
+          readOnly: false
+        command:
+        - /bin/sh
+        - -ec
+        args:
+        - 'umask 077
+
+          exec java -XX:ActiveProcessorCount=2 -Xmx840m -Duser.home=/tmp  -cp ''/app/resources:/app/classes:/app/libs/*''
+          org.tatrman.dispatch.ApplicationKt'
+        env:
+        - name: DISPATCH_USE_FIXTURE
+          value: 'false'
+        - name: DISPATCH_SERVER_GRPC_BIND_ADDRESS
+          value: 127.0.0.1
+        - name: DISPATCH_WORKER_POSTGRES_ENDPOINT
+          value: 127.0.0.1:7303
+        - name: DISPATCH_CAP_REFRESH_INTERVAL
+          value: '5'
+        - name: WORLD_DEFAULT_CONNECTION
+          value: pg-hartland
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 7290
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 6
+      - name: query
+        image: registry.invalid/query@sha256:fb752a2190744d7255447562fd8e08db30d4f98c2ffc0547c974fc09747d70a3
+        imagePullPolicy: IfNotPresent
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+          runAsUser: 1000
+          runAsGroup: 70
+        resources:
+          requests:
+            cpu: 200m
+            memory: 512Mi
+          limits:
+            cpu: 1500m
+            memory: 1800Mi
+        volumeMounts:
+        - name: query-tmp
+          mountPath: /tmp
+          readOnly: false
+        command:
+        - /bin/sh
+        - -ec
+        args:
+        - 'umask 077
+
+          exec java -XX:ActiveProcessorCount=2 -Xmx840m -Duser.home=/tmp --add-opens=java.base/java.nio=ALL-UNNAMED
+          --add-opens=java.base/sun.nio.ch=ALL-UNNAMED -XX:MaxDirectMemorySize=256m
+          -cp ''/app/resources:/app/classes:/app/libs/*'' org.tatrman.query.ApplicationKt'
+        env:
+        - name: QUERY_USE_FIXTURE
+          value: 'false'
+        - name: QUERY_FLIGHT_ENABLED
+          value: 'false'
+        - name: QUERY_SERVER_GRPC_BIND_ADDRESS
+          value: 127.0.0.1
+        - name: TRANSLATE_SERVER
+          value: 127.0.0.1
+        - name: VALIDATE_SERVER
+          value: 127.0.0.1
+        - name: DISPATCH_SERVER
+          value: 127.0.0.1
+        - name: METADATA_GRPC_HOST
+          value: 127.0.0.1
+        - name: QUERY_WORLDS
+          value: hartland=pg-hartland
+        - name: QUERY_REQUIRE_WORLD
+          value: 'true'
+        - name: QUERY_ROW_WRITES_PRINCIPALS
+          value: ''
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 7305
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 6
+      volumes:
+      - name: work
+        persistentVolumeClaim:
+          claimName: nh-pilot-pg
+      - name: seed
+        persistentVolumeClaim:
+          claimName: nh-pilot-seed
+          readOnly: true
+      - name: scratch
+        emptyDir:
+          sizeLimit: 128Mi
+          medium: ''
+      - name: worker-key
+        emptyDir:
+          sizeLimit: 1Mi
+          medium: Memory
+      - name: model
+        emptyDir:
+          sizeLimit: 8Mi
+          medium: ''
+      - name: pg-tmp
+        emptyDir:
+          sizeLimit: 256Mi
+          medium: ''
+      - name: pg-start
+        configMap:
+          name: pg-start
+          defaultMode: 292
+      - name: bootstrap
+        configMap:
+          name: bootstrap
+          defaultMode: 292
+      - name: worker-settings
+        configMap:
+          name: worker-settings
+          defaultMode: 292
+      - name: metadata-tmp
+        emptyDir:
+          sizeLimit: 256Mi
+          medium: ''
+      - name: translate-tmp
+        emptyDir:
+          sizeLimit: 256Mi
+          medium: ''
+      - name: validate-tmp
+        emptyDir:
+          sizeLimit: 256Mi
+          medium: ''
+      - name: worker-tmp
+        emptyDir:
+          sizeLimit: 256Mi
+          medium: ''
+      - name: dispatch-tmp
+        emptyDir:
+          sizeLimit: 256Mi
+          medium: ''
+      - name: query-tmp
+        emptyDir:
+          sizeLimit: 256Mi
+          medium: ''

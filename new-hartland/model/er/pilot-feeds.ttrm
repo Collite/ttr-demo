@@ -1,0 +1,267 @@
+package hartland
+
+model er
+
+def entity d207_attainment {
+    description: "Poptávka před oceněním za plánované období. Neznámé plnění není nesplnění."
+    displayLabel: { cs: "Plnění cíle akce" }
+    attributes: [
+        def attribute snapshot_row_id { type: bigint, isKey: true },
+        def attribute promotion_id { type: bigint, optional: true },
+        def attribute promotion_code { type: text, optional: true },
+        def attribute valid_from { type: date, optional: true },
+        def attribute valid_to { type: date, optional: true },
+        def attribute target_period_weeks { type: int, optional: true },
+        def attribute planned_weeks { type: text, optional: true },
+        def attribute observed_weeks { type: text, optional: true },
+        def attribute complete_weeks { type: text, optional: true },
+        def attribute missing_weeks { type: text, optional: true },
+        def attribute duplicate_weeks { type: text, optional: true },
+        def attribute baseline_cases { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute actual_cases { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute uplift_pct { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute target_uplift_pct { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute attained { type: bool, optional: true },
+        def attribute status { type: text, optional: true },
+        def attribute reason { type: text, optional: true },
+        def attribute basis { type: text, optional: true }
+    ]
+}
+
+def entity d207_fifo {
+    description: "Simulovaná část výdeje podle položky a skladu. Původ zásoby může být neznámý."
+    displayLabel: { cs: "Rozdělení výdeje FIFO" }
+    attributes: [
+        def attribute snapshot_row_id { type: bigint, isKey: true },
+        def attribute stock_movement_id { type: bigint, optional: true },
+        def attribute day { type: date, optional: true },
+        def attribute dc_site_id { type: bigint, optional: true },
+        def attribute sku_id { type: bigint, optional: true },
+        def attribute sales_order_line_id { type: bigint, optional: true },
+        def attribute sales_order_id { type: bigint, optional: true },
+        def attribute shipment_id { type: bigint, optional: true },
+        def attribute goods_receipt_line_id { type: bigint, optional: true },
+        def attribute batch { type: text, optional: true },
+        def attribute qty_cases { type: { type: decimal, length: 18, precision: 3 }, optional: true },
+        def attribute provenance { type: text, optional: true }
+    ]
+}
+
+def entity d206_stock_cover {
+    description: "Stav položky v distribučním centru ke dni a tehdy platné meze. Chybějící výhled se liší od nulového."
+    displayLabel: { cs: "Denní krytí zásob podle výhledu" }
+    attributes: [
+        def attribute snapshot_row_id { type: bigint, isKey: true },
+        def attribute day { type: date, optional: true },
+        def attribute sku_id { type: bigint, optional: true },
+        def attribute dc_site_id { type: bigint, optional: true },
+        def attribute on_hand_cases { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute reserved_cases { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute in_transit_cases { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute forecast_cases_14d { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute forecast_status { type: text, optional: true },
+        def attribute days_cover { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute min_days { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute max_days { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute below_min { type: bool, optional: true },
+        def attribute above_max { type: bool, optional: true }
+    ]
+}
+
+def relation rel_d207_attainment_promotion {
+    from: er.entity.d207_attainment
+    to: er.entity.promotion
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_attainment.promotion_id, to: er.entity.promotion.id }]
+}
+
+def relation rel_d207_attainment_valid_from {
+    from: er.entity.d207_attainment
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_attainment.valid_from, to: er.entity.calendar.day }]
+}
+
+def relation rel_d207_attainment_valid_to {
+    from: er.entity.d207_attainment
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_attainment.valid_to, to: er.entity.calendar.day }]
+}
+
+def relation rel_d207_fifo_stock_movement {
+    from: er.entity.d207_fifo
+    to: er.entity.stock_movement
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_fifo.stock_movement_id, to: er.entity.stock_movement.id }]
+}
+
+def relation rel_d207_fifo_dc_site {
+    from: er.entity.d207_fifo
+    to: er.entity.site
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_fifo.dc_site_id, to: er.entity.site.id }]
+}
+
+def relation rel_d207_fifo_sku {
+    from: er.entity.d207_fifo
+    to: er.entity.sku
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_fifo.sku_id, to: er.entity.sku.id }]
+}
+
+def relation rel_d207_fifo_sales_order_line {
+    from: er.entity.d207_fifo
+    to: er.entity.sales_order_line
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_fifo.sales_order_line_id, to: er.entity.sales_order_line.id }]
+}
+
+def relation rel_d207_fifo_sales_order {
+    from: er.entity.d207_fifo
+    to: er.entity.sales_order
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_fifo.sales_order_id, to: er.entity.sales_order.id }]
+}
+
+def relation rel_d207_fifo_shipment {
+    from: er.entity.d207_fifo
+    to: er.entity.shipment
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_fifo.shipment_id, to: er.entity.shipment.id }]
+}
+
+def relation rel_d207_fifo_goods_receipt_line {
+    from: er.entity.d207_fifo
+    to: er.entity.goods_receipt_line
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_fifo.goods_receipt_line_id, to: er.entity.goods_receipt_line.id }]
+}
+
+def relation rel_d207_fifo_day {
+    from: er.entity.d207_fifo
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_fifo.day, to: er.entity.calendar.day }]
+}
+
+def relation rel_d206_stock_cover_sku {
+    description: "Volitelná položka denního snímku zásob."
+    from: er.entity.d206_stock_cover
+    to: er.entity.sku
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d206_stock_cover.sku_id, to: er.entity.sku.id }]
+}
+
+def relation rel_d206_stock_cover_site_dc {
+    description: "Volitelné distribuční centrum denního snímku zásob."
+    from: er.entity.d206_stock_cover
+    to: er.entity.site
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d206_stock_cover.dc_site_id, to: er.entity.site.id }]
+}
+
+def relation rel_d206_stock_cover_calendar_day {
+    description: "Kalendářní den denního snímku zásob."
+    from: er.entity.d206_stock_cover
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d206_stock_cover.day, to: er.entity.calendar.day }]
+}
+
+def entity d214_returns {
+    description: "Původní dobropis a doložená platba k datu uzávěrky. Nevytváří další účetní zápis."
+    displayLabel: { cs: "Vypořádání řádku žádosti" }
+    attributes: [
+        def attribute snapshot_row_id { type: bigint, isKey: true },
+        def attribute request_line_id { type: bigint, optional: true },
+        def attribute request_number { type: bigint, optional: true },
+        def attribute requested_resolution { type: text, optional: true },
+        def attribute sales_order_line_id { type: bigint, optional: true },
+        def attribute return_id { type: bigint, optional: true },
+        def attribute credit_invoice_id { type: bigint, optional: true },
+        def attribute credit_note_id { type: bigint, optional: true },
+        def attribute issued_on { type: date, optional: true },
+        def attribute signed_gross { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute refund_payment_id { type: bigint, optional: true },
+        def attribute source_payment_id { type: bigint, optional: true },
+        def attribute paid_on { type: date, optional: true },
+        def attribute signed_refund { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute status { type: text, optional: true }
+    ]
+}
+
+def entity d214_media {
+    description: "Samostatně simulované množství a sazba pro kampaň, měsíc a médium."
+    displayLabel: { cs: "Simulovaný nákup médií" }
+    attributes: [
+        def attribute snapshot_row_id { type: bigint, isKey: true },
+        def attribute campaign_cost_id { type: bigint, optional: true },
+        def attribute campaign_id { type: bigint, optional: true },
+        def attribute purchased_on { type: date, optional: true },
+        def attribute month { type: date, optional: true },
+        def attribute media { type: text, optional: true },
+        def attribute quantity { type: int, optional: true },
+        def attribute unit { type: text, optional: true },
+        def attribute unit_rate { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute currency { type: text, optional: true },
+        def attribute source { type: text, optional: true }
+    ]
+}
+
+def relation rel_d214_returns_request_line_id {
+    from: er.entity.d214_returns
+    to: er.entity.return_request_line
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d214_returns.request_line_id, to: er.entity.return_request_line.id }]
+}
+
+def relation rel_d214_returns_request_number {
+    from: er.entity.d214_returns
+    to: er.entity.return_request
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d214_returns.request_number, to: er.entity.return_request.id }]
+}
+
+def relation rel_d214_returns_sales_order_line_id {
+    from: er.entity.d214_returns
+    to: er.entity.sales_order_line
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d214_returns.sales_order_line_id, to: er.entity.sales_order_line.id }]
+}
+
+def relation rel_d214_returns_return_id {
+    from: er.entity.d214_returns
+    to: er.entity.return
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d214_returns.return_id, to: er.entity.return.id }]
+}
+
+def relation rel_d214_returns_credit_invoice_id {
+    from: er.entity.d214_returns
+    to: er.entity.invoice
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d214_returns.credit_invoice_id, to: er.entity.invoice.id }]
+}
+
+def relation rel_d214_returns_source_payment_id {
+    from: er.entity.d214_returns
+    to: er.entity.payment
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d214_returns.source_payment_id, to: er.entity.payment.id }]
+}
+
+def relation rel_d214_media_campaign_id {
+    from: er.entity.d214_media
+    to: er.entity.campaign
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d214_media.campaign_id, to: er.entity.campaign.id }]
+}
+
+def relation rel_d214_media_campaign_cost_id {
+    from: er.entity.d214_media
+    to: er.entity.campaign_cost
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d214_media.campaign_cost_id, to: er.entity.campaign_cost.id }]
+}

@@ -1,0 +1,157 @@
+package hartland
+
+model binding
+
+def er2db_entity d207_attainment_map { entity: er.entity.d207_attainment, target: { view: db.hartland.d207_attainment } }
+
+def er2db_attribute d207_attainment_snapshot_row_id_map { attribute: er.entity.d207_attainment.snapshot_row_id, target: { column: db.hartland.d207_attainment.snapshot_row_id } }
+
+def er2db_attribute d207_attainment_promotion_id_map { attribute: er.entity.d207_attainment.promotion_id, target: { column: db.hartland.d207_attainment.promotion_id } }
+
+def er2db_attribute d207_attainment_promotion_code_map { attribute: er.entity.d207_attainment.promotion_code, target: { column: db.hartland.d207_attainment.promotion_code } }
+
+def er2db_attribute d207_attainment_valid_from_map { attribute: er.entity.d207_attainment.valid_from, target: { column: db.hartland.d207_attainment.valid_from } }
+
+def er2db_attribute d207_attainment_valid_to_map { attribute: er.entity.d207_attainment.valid_to, target: { column: db.hartland.d207_attainment.valid_to } }
+
+def er2db_attribute d207_attainment_target_period_weeks_map { attribute: er.entity.d207_attainment.target_period_weeks, target: { column: db.hartland.d207_attainment.target_period_weeks } }
+
+def er2db_attribute d207_attainment_planned_weeks_map { attribute: er.entity.d207_attainment.planned_weeks, target: { column: db.hartland.d207_attainment.planned_weeks } }
+
+def er2db_attribute d207_attainment_observed_weeks_map { attribute: er.entity.d207_attainment.observed_weeks, target: { column: db.hartland.d207_attainment.observed_weeks } }
+
+def er2db_attribute d207_attainment_complete_weeks_map { attribute: er.entity.d207_attainment.complete_weeks, target: { column: db.hartland.d207_attainment.complete_weeks } }
+
+def er2db_attribute d207_attainment_missing_weeks_map { attribute: er.entity.d207_attainment.missing_weeks, target: { column: db.hartland.d207_attainment.missing_weeks } }
+
+def er2db_attribute d207_attainment_duplicate_weeks_map { attribute: er.entity.d207_attainment.duplicate_weeks, target: { column: db.hartland.d207_attainment.duplicate_weeks } }
+
+def er2db_attribute d207_attainment_baseline_cases_map { attribute: er.entity.d207_attainment.baseline_cases, target: { column: db.hartland.d207_attainment.baseline_cases } }
+
+def er2db_attribute d207_attainment_actual_cases_map { attribute: er.entity.d207_attainment.actual_cases, target: { column: db.hartland.d207_attainment.actual_cases } }
+
+def er2db_attribute d207_attainment_uplift_pct_map { attribute: er.entity.d207_attainment.uplift_pct, target: { column: db.hartland.d207_attainment.uplift_pct } }
+
+def er2db_attribute d207_attainment_target_uplift_pct_map { attribute: er.entity.d207_attainment.target_uplift_pct, target: { column: db.hartland.d207_attainment.target_uplift_pct } }
+
+def er2db_attribute d207_attainment_attained_map { attribute: er.entity.d207_attainment.attained, target: { column: db.hartland.d207_attainment.attained } }
+
+def er2db_attribute d207_attainment_status_map { attribute: er.entity.d207_attainment.status, target: { column: db.hartland.d207_attainment.status } }
+
+def er2db_attribute d207_attainment_reason_map { attribute: er.entity.d207_attainment.reason, target: { column: db.hartland.d207_attainment.reason } }
+
+def er2db_attribute d207_attainment_basis_map { attribute: er.entity.d207_attainment.basis, target: { column: db.hartland.d207_attainment.basis } }
+
+def er2db_entity d207_fifo_map { entity: er.entity.d207_fifo, target: { view: db.hartland.d207_fifo } }
+
+def er2db_attribute d207_fifo_snapshot_row_id_map { attribute: er.entity.d207_fifo.snapshot_row_id, target: { column: db.hartland.d207_fifo.snapshot_row_id } }
+
+def er2db_attribute d207_fifo_stock_movement_id_map { attribute: er.entity.d207_fifo.stock_movement_id, target: { column: db.hartland.d207_fifo.stock_movement_id } }
+
+def er2db_attribute d207_fifo_day_map { attribute: er.entity.d207_fifo.day, target: { column: db.hartland.d207_fifo.day } }
+
+def er2db_attribute d207_fifo_dc_site_id_map { attribute: er.entity.d207_fifo.dc_site_id, target: { column: db.hartland.d207_fifo.dc_site_id } }
+
+def er2db_attribute d207_fifo_sku_id_map { attribute: er.entity.d207_fifo.sku_id, target: { column: db.hartland.d207_fifo.sku_id } }
+
+def er2db_attribute d207_fifo_sales_order_line_id_map { attribute: er.entity.d207_fifo.sales_order_line_id, target: { column: db.hartland.d207_fifo.sales_order_line_id } }
+
+def er2db_attribute d207_fifo_sales_order_id_map { attribute: er.entity.d207_fifo.sales_order_id, target: { column: db.hartland.d207_fifo.sales_order_id } }
+
+def er2db_attribute d207_fifo_shipment_id_map { attribute: er.entity.d207_fifo.shipment_id, target: { column: db.hartland.d207_fifo.shipment_id } }
+
+def er2db_attribute d207_fifo_goods_receipt_line_id_map { attribute: er.entity.d207_fifo.goods_receipt_line_id, target: { column: db.hartland.d207_fifo.goods_receipt_line_id } }
+
+def er2db_attribute d207_fifo_batch_map { attribute: er.entity.d207_fifo.batch, target: { column: db.hartland.d207_fifo.batch } }
+
+def er2db_attribute d207_fifo_qty_cases_map { attribute: er.entity.d207_fifo.qty_cases, target: { column: db.hartland.d207_fifo.qty_cases } }
+
+def er2db_attribute d207_fifo_provenance_map { attribute: er.entity.d207_fifo.provenance, target: { column: db.hartland.d207_fifo.provenance } }
+
+def er2db_entity d206_stock_cover_map { entity: er.entity.d206_stock_cover, target: { view: db.hartland.d206_stock_cover } }
+
+def er2db_attribute d206_stock_cover_snapshot_row_id_map { attribute: er.entity.d206_stock_cover.snapshot_row_id, target: { column: db.hartland.d206_stock_cover.snapshot_row_id } }
+
+def er2db_attribute d206_stock_cover_day_map { attribute: er.entity.d206_stock_cover.day, target: { column: db.hartland.d206_stock_cover.day } }
+
+def er2db_attribute d206_stock_cover_sku_id_map { attribute: er.entity.d206_stock_cover.sku_id, target: { column: db.hartland.d206_stock_cover.sku_id } }
+
+def er2db_attribute d206_stock_cover_dc_site_id_map { attribute: er.entity.d206_stock_cover.dc_site_id, target: { column: db.hartland.d206_stock_cover.dc_site_id } }
+
+def er2db_attribute d206_stock_cover_on_hand_cases_map { attribute: er.entity.d206_stock_cover.on_hand_cases, target: { column: db.hartland.d206_stock_cover.on_hand_cases } }
+
+def er2db_attribute d206_stock_cover_reserved_cases_map { attribute: er.entity.d206_stock_cover.reserved_cases, target: { column: db.hartland.d206_stock_cover.reserved_cases } }
+
+def er2db_attribute d206_stock_cover_in_transit_cases_map { attribute: er.entity.d206_stock_cover.in_transit_cases, target: { column: db.hartland.d206_stock_cover.in_transit_cases } }
+
+def er2db_attribute d206_stock_cover_forecast_cases_14d_map { attribute: er.entity.d206_stock_cover.forecast_cases_14d, target: { column: db.hartland.d206_stock_cover.forecast_cases_14d } }
+
+def er2db_attribute d206_stock_cover_forecast_status_map { attribute: er.entity.d206_stock_cover.forecast_status, target: { column: db.hartland.d206_stock_cover.forecast_status } }
+
+def er2db_attribute d206_stock_cover_days_cover_map { attribute: er.entity.d206_stock_cover.days_cover, target: { column: db.hartland.d206_stock_cover.days_cover } }
+
+def er2db_attribute d206_stock_cover_min_days_map { attribute: er.entity.d206_stock_cover.min_days, target: { column: db.hartland.d206_stock_cover.min_days } }
+
+def er2db_attribute d206_stock_cover_max_days_map { attribute: er.entity.d206_stock_cover.max_days, target: { column: db.hartland.d206_stock_cover.max_days } }
+
+def er2db_attribute d206_stock_cover_below_min_map { attribute: er.entity.d206_stock_cover.below_min, target: { column: db.hartland.d206_stock_cover.below_min } }
+
+def er2db_attribute d206_stock_cover_above_max_map { attribute: er.entity.d206_stock_cover.above_max, target: { column: db.hartland.d206_stock_cover.above_max } }
+
+def er2db_entity d214_returns_map { entity: er.entity.d214_returns, target: { view: db.hartland.d214_returns } }
+
+def er2db_attribute d214_returns_snapshot_row_id_map { attribute: er.entity.d214_returns.snapshot_row_id, target: { column: db.hartland.d214_returns.snapshot_row_id } }
+
+def er2db_attribute d214_returns_request_line_id_map { attribute: er.entity.d214_returns.request_line_id, target: { column: db.hartland.d214_returns.request_line_id } }
+
+def er2db_attribute d214_returns_request_number_map { attribute: er.entity.d214_returns.request_number, target: { column: db.hartland.d214_returns.request_number } }
+
+def er2db_attribute d214_returns_requested_resolution_map { attribute: er.entity.d214_returns.requested_resolution, target: { column: db.hartland.d214_returns.requested_resolution } }
+
+def er2db_attribute d214_returns_sales_order_line_id_map { attribute: er.entity.d214_returns.sales_order_line_id, target: { column: db.hartland.d214_returns.sales_order_line_id } }
+
+def er2db_attribute d214_returns_return_id_map { attribute: er.entity.d214_returns.return_id, target: { column: db.hartland.d214_returns.return_id } }
+
+def er2db_attribute d214_returns_credit_invoice_id_map { attribute: er.entity.d214_returns.credit_invoice_id, target: { column: db.hartland.d214_returns.credit_invoice_id } }
+
+def er2db_attribute d214_returns_credit_note_id_map { attribute: er.entity.d214_returns.credit_note_id, target: { column: db.hartland.d214_returns.credit_note_id } }
+
+def er2db_attribute d214_returns_issued_on_map { attribute: er.entity.d214_returns.issued_on, target: { column: db.hartland.d214_returns.issued_on } }
+
+def er2db_attribute d214_returns_signed_gross_map { attribute: er.entity.d214_returns.signed_gross, target: { column: db.hartland.d214_returns.signed_gross } }
+
+def er2db_attribute d214_returns_refund_payment_id_map { attribute: er.entity.d214_returns.refund_payment_id, target: { column: db.hartland.d214_returns.refund_payment_id } }
+
+def er2db_attribute d214_returns_source_payment_id_map { attribute: er.entity.d214_returns.source_payment_id, target: { column: db.hartland.d214_returns.source_payment_id } }
+
+def er2db_attribute d214_returns_paid_on_map { attribute: er.entity.d214_returns.paid_on, target: { column: db.hartland.d214_returns.paid_on } }
+
+def er2db_attribute d214_returns_signed_refund_map { attribute: er.entity.d214_returns.signed_refund, target: { column: db.hartland.d214_returns.signed_refund } }
+
+def er2db_attribute d214_returns_status_map { attribute: er.entity.d214_returns.status, target: { column: db.hartland.d214_returns.status } }
+
+def er2db_entity d214_media_map { entity: er.entity.d214_media, target: { view: db.hartland.d214_media } }
+
+def er2db_attribute d214_media_snapshot_row_id_map { attribute: er.entity.d214_media.snapshot_row_id, target: { column: db.hartland.d214_media.snapshot_row_id } }
+
+def er2db_attribute d214_media_campaign_cost_id_map { attribute: er.entity.d214_media.campaign_cost_id, target: { column: db.hartland.d214_media.campaign_cost_id } }
+
+def er2db_attribute d214_media_campaign_id_map { attribute: er.entity.d214_media.campaign_id, target: { column: db.hartland.d214_media.campaign_id } }
+
+def er2db_attribute d214_media_purchased_on_map { attribute: er.entity.d214_media.purchased_on, target: { column: db.hartland.d214_media.purchased_on } }
+
+def er2db_attribute d214_media_month_map { attribute: er.entity.d214_media.month, target: { column: db.hartland.d214_media.month } }
+
+def er2db_attribute d214_media_media_map { attribute: er.entity.d214_media.media, target: { column: db.hartland.d214_media.media } }
+
+def er2db_attribute d214_media_quantity_map { attribute: er.entity.d214_media.quantity, target: { column: db.hartland.d214_media.quantity } }
+
+def er2db_attribute d214_media_unit_map { attribute: er.entity.d214_media.unit, target: { column: db.hartland.d214_media.unit } }
+
+def er2db_attribute d214_media_unit_rate_map { attribute: er.entity.d214_media.unit_rate, target: { column: db.hartland.d214_media.unit_rate } }
+
+def er2db_attribute d214_media_amount_map { attribute: er.entity.d214_media.amount, target: { column: db.hartland.d214_media.amount } }
+
+def er2db_attribute d214_media_currency_map { attribute: er.entity.d214_media.currency, target: { column: db.hartland.d214_media.currency } }
+
+def er2db_attribute d214_media_source_map { attribute: er.entity.d214_media.source, target: { column: db.hartland.d214_media.source } }
