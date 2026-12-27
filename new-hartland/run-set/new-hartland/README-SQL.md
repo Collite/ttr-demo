@@ -1,5 +1,7 @@
 # Offline demo SQL
 
+The [integrated pilot loader](../../pilot/README.md) supplies the direct base tables and all five observation views. Its session settings are recommended for the full-size pilot. The smaller standalone projection remains an alternative.
+
 This pack contains nine PostgreSQL queries for the scenes in `Presenter.md`. Queries preserve the D216 source; the loan query adds its missing final statement terminator. `sql/run.sql` includes them in scene order inside one read-only transaction and rolls it back. It sets a fixed search path and timeouts and stops on the first error. Start it from a **fresh** `psql` session that is already connected to a trusted, disposable PostgreSQL 16 pilot database, using `\i sql/run.sql` from this directory. The pack supplies no connection settings or credentials. SQL file inclusion is relative to the entrypoint.
 
 This directory does **not** contain the source database, provider, schema or CSVs. The entrypoint does not create, load or repair them. It requires the caller's prepared `hartland` schema to expose compatible base tables and derived observation views. `pg_catalog`, followed by the trusted `hartland` schema, is used for name resolution; temporary relations come last. Do not use the script with an untrusted schema or a transaction containing other work. On an error, the script stops; close or roll back the failed session before reuse.

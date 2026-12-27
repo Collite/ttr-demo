@@ -1,0 +1,148 @@
+package hartland
+
+model db schema hartland
+
+def view d207_attainment {
+    columns: [
+        def column snapshot_row_id { type: bigint },
+        def column promotion_id { type: bigint, optional: true },
+        def column promotion_code { type: text, optional: true },
+        def column valid_from { type: date, optional: true },
+        def column valid_to { type: date, optional: true },
+        def column target_period_weeks { type: int, optional: true },
+        def column planned_weeks { type: text, optional: true },
+        def column observed_weeks { type: text, optional: true },
+        def column complete_weeks { type: text, optional: true },
+        def column missing_weeks { type: text, optional: true },
+        def column duplicate_weeks { type: text, optional: true },
+        def column baseline_cases { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column actual_cases { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column uplift_pct { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column target_uplift_pct { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column attained { type: bool, optional: true },
+        def column status { type: text, optional: true },
+        def column reason { type: text, optional: true },
+        def column basis { type: text, optional: true }
+    ]
+    definitionSql: """
+        SELECT
+            "snapshot_row_id",
+            "promotion_id",
+            "promotion_code",
+            "valid_from",
+            "valid_to",
+            "target_period_weeks",
+            "planned_weeks",
+            "observed_weeks",
+            "complete_weeks",
+            "missing_weeks",
+            "duplicate_weeks",
+            "baseline_cases",
+            "actual_cases",
+            "uplift_pct",
+            "target_uplift_pct",
+            "attained",
+            "status",
+            "reason",
+            "basis"
+        FROM nh_input.d207_attainment
+    """
+}
+
+def view d207_fifo {
+    columns: [
+        def column snapshot_row_id { type: bigint },
+        def column stock_movement_id { type: bigint, optional: true },
+        def column day { type: date, optional: true },
+        def column dc_site_id { type: bigint, optional: true },
+        def column sku_id { type: bigint, optional: true },
+        def column sales_order_line_id { type: bigint, optional: true },
+        def column sales_order_id { type: bigint, optional: true },
+        def column shipment_id { type: bigint, optional: true },
+        def column goods_receipt_line_id { type: bigint, optional: true },
+        def column batch { type: text, optional: true },
+        def column qty_cases { type: { type: decimal, length: 18, precision: 3 }, optional: true },
+        def column provenance { type: text, optional: true }
+    ]
+    definitionSql: """
+        SELECT
+            "snapshot_row_id",
+            "stock_movement_id",
+            "day",
+            "dc_site_id",
+            "sku_id",
+            "sales_order_line_id",
+            "sales_order_id",
+            "shipment_id",
+            "goods_receipt_line_id",
+            "batch",
+            "qty_cases",
+            "provenance"
+        FROM nh_input.d207_fifo
+    """
+}
+
+def view d206_stock_cover {
+    columns: [
+        def column snapshot_row_id { type: bigint },
+        def column day { type: date, optional: true },
+        def column sku_id { type: bigint, optional: true },
+        def column dc_site_id { type: bigint, optional: true },
+        def column on_hand_cases { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column reserved_cases { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column in_transit_cases { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column forecast_cases_14d { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column forecast_status { type: text, optional: true },
+        def column days_cover { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column min_days { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column max_days { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column below_min { type: bool, optional: true },
+        def column above_max { type: bool, optional: true }
+    ]
+    definitionSql: """
+        SELECT "snapshot_row_id", "day", "sku_id", "dc_site_id", "on_hand_cases", "reserved_cases", "in_transit_cases", "forecast_cases_14d", "forecast_status", "days_cover", "min_days", "max_days", "below_min", "above_max" FROM nh_input.d206_stock_cover
+    """
+}
+
+def view d214_returns {
+    columns: [
+        def column snapshot_row_id { type: bigint },
+        def column request_line_id { type: bigint, optional: true },
+        def column request_number { type: bigint, optional: true },
+        def column requested_resolution { type: text, optional: true },
+        def column sales_order_line_id { type: bigint, optional: true },
+        def column return_id { type: bigint, optional: true },
+        def column credit_invoice_id { type: bigint, optional: true },
+        def column credit_note_id { type: bigint, optional: true },
+        def column issued_on { type: date, optional: true },
+        def column signed_gross { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column refund_payment_id { type: bigint, optional: true },
+        def column source_payment_id { type: bigint, optional: true },
+        def column paid_on { type: date, optional: true },
+        def column signed_refund { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column status { type: text, optional: true }
+    ]
+    definitionSql: """
+        SELECT "snapshot_row_id", "request_line_id", "request_number", "requested_resolution", "sales_order_line_id", "return_id", "credit_invoice_id", "credit_note_id", "issued_on", "signed_gross", "refund_payment_id", "source_payment_id", "paid_on", "signed_refund", "status" FROM nh_input.d214_returns
+    """
+}
+
+def view d214_media {
+    columns: [
+        def column snapshot_row_id { type: bigint },
+        def column campaign_cost_id { type: bigint, optional: true },
+        def column campaign_id { type: bigint, optional: true },
+        def column purchased_on { type: date, optional: true },
+        def column month { type: date, optional: true },
+        def column media { type: text, optional: true },
+        def column quantity { type: int, optional: true },
+        def column unit { type: text, optional: true },
+        def column unit_rate { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column currency { type: text, optional: true },
+        def column source { type: text, optional: true }
+    ]
+    definitionSql: """
+        SELECT "snapshot_row_id", "campaign_cost_id", "campaign_id", "purchased_on", "month", "media", "quantity", "unit", "unit_rate", "amount", "currency", "source" FROM nh_input.d214_media
+    """
+}

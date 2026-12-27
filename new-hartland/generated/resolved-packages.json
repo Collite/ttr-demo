@@ -1,6 +1,6 @@
 {
   "formatVersion": 1,
-  "generatedFrom": "ttr-demo",
+  "generatedFrom": "new-hartland",
   "root": "",
   "packages": [
     {
@@ -118,6 +118,31 @@
     },
     {
       "qname": "hartland.er.entity.customer_condition",
+      "package": "hartland",
+      "schema": "er"
+    },
+    {
+      "qname": "hartland.er.entity.d206_stock_cover",
+      "package": "hartland",
+      "schema": "er"
+    },
+    {
+      "qname": "hartland.er.entity.d207_attainment",
+      "package": "hartland",
+      "schema": "er"
+    },
+    {
+      "qname": "hartland.er.entity.d207_fifo",
+      "package": "hartland",
+      "schema": "er"
+    },
+    {
+      "qname": "hartland.er.entity.d214_media",
+      "package": "hartland",
+      "schema": "er"
+    },
+    {
+      "qname": "hartland.er.entity.d214_returns",
       "package": "hartland",
       "schema": "er"
     },

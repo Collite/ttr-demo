@@ -3,7 +3,7 @@
   "publication": "staged only",
   "attribution": "See LICENSE-DATA.md and data/reference/SOURCES.md",
   "agent_runtime_verified": false,
-  "candidate_model_sha256": "66373f3de8215305c7f2a261ab4f197f056f13defd5ebb01349c727bbc66dd1d",
+  "candidate_model_sha256": "037a5292534f0a9e8c2c7afc620520f826be1313603d5770bbd498168d3d8815",
   "data": [
     {
       "file": "nh-pilot-tables.tar.zst",
@@ -67,5 +67,6 @@
       "group": "nine-scene projection",
       "relations": 29
     }
-  ]
+  ],
+  "pilot_seed_manifest_sha256": "d8c17b77fa593c74dfc032ae41d2d45d6bfde37ba9b9e9962c6cffe314f6503f"
 }
