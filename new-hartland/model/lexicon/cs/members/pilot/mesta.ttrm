@@ -1,0 +1,1506 @@
+package hartland
+
+model lexicon locale cs
+
+// Soukromé kandidátní tvary z místního běhu; cílem je atribut, nikoli identita člena.
+// Původní klíče a případná víceznačnost jsou v sousedním indexu.
+
+def term member_mesta_820d6c26b61a87bd7fce_cs {
+    for: er.entity.store.town
+    forms: ["Adamov"]
+}
+
+def term member_mesta_6997ca107bbce6fdbae4_cs {
+    for: er.entity.store.town
+    forms: ["Aš"]
+}
+
+def term member_mesta_4b6706a65de858ccb1a9_cs {
+    for: er.entity.store.town
+    forms: ["Bahno"]
+}
+
+def term member_mesta_c1af3f6db93abf694fe3_cs {
+    for: er.entity.store.town
+    forms: ["Bakov nad Jizerou"]
+}
+
+def term member_mesta_35b88987f446ca5b2dc4_cs {
+    for: er.entity.store.town
+    forms: ["Batelov"]
+}
+
+def term member_mesta_d7cec8b78fbe631b77c3_cs {
+    for: er.entity.store.town
+    forms: ["Bechyně"]
+}
+
+def term member_mesta_12aac9d8167c5a0f1d5f_cs {
+    for: er.entity.store.town
+    forms: ["Benátky nad Jizerou"]
+}
+
+def term member_mesta_b1d5668f2731ece235e6_cs {
+    for: er.entity.store.town
+    forms: ["Beroun"]
+}
+
+def term member_mesta_0169c10ee1a247e71611_cs {
+    for: er.entity.store.town
+    forms: ["Blansko"]
+}
+
+def term member_mesta_cee8125a954f6f471e66_cs {
+    for: er.entity.store.town
+    forms: ["Bohumín"]
+}
+
+def term member_mesta_7f9d4705042f507a9fe3_cs {
+    for: er.entity.store.town
+    forms: ["Boskovice"]
+}
+
+def term member_mesta_154298517a5c18ed138c_cs {
+    for: er.entity.store.town
+    forms: ["Brandýs nad Labem-Stará Boleslav"]
+}
+
+def term member_mesta_e59f88c546f651ebbadf_cs {
+    for: er.entity.store.town
+    forms: ["Brno"]
+}
+
+def term member_mesta_fedacf7f02b0b480b057_cs {
+    for: er.entity.store.town
+    forms: ["Broumov"]
+}
+
+def term member_mesta_4b856a7d1e73db28fb04_cs {
+    for: er.entity.store.town
+    forms: ["Brtnice"]
+}
+
+def term member_mesta_3831d5f7c8a31d450763_cs {
+    for: er.entity.store.town
+    forms: ["Brumov-Bylnice"]
+}
+
+def term member_mesta_a440a42e172655ee2cee_cs {
+    for: er.entity.store.town
+    forms: ["Bruntál"]
+}
+
+def term member_mesta_85aea9b34cc6a3ec8be7_cs {
+    for: er.entity.store.town
+    forms: ["Bučovice"]
+}
+
+def term member_mesta_fae7ed3cf28495ae95fa_cs {
+    for: er.entity.store.town
+    forms: ["Bystřice"]
+}
+
+def term member_mesta_c1690a650d77c6314172_cs {
+    for: er.entity.store.town
+    forms: ["Bystřice nad Pernštejnem"]
+}
+
+def term member_mesta_b749944fa6a605bce531_cs {
+    for: er.entity.store.town
+    forms: ["Bzenec"]
+}
+
+def term member_mesta_5cde60e2ac12f9258f2c_cs {
+    for: er.entity.store.town
+    forms: ["Bílina"]
+}
+
+def term member_mesta_b551e7a0b0d48cc32d87_cs {
+    for: er.entity.store.town
+    forms: ["Bílovec"]
+}
+
+def term member_mesta_932b25e8636d1acd0729_cs {
+    for: er.entity.store.town
+    forms: ["Bítov"]
+}
+
+def term member_mesta_e2d19243ef9633a72fc0_cs {
+    for: er.entity.store.town
+    forms: ["Břeclav"]
+}
+
+def term member_mesta_af2059e0b043025d2cea_cs {
+    for: er.entity.store.town
+    forms: ["Březnice"]
+}
+
+def term member_mesta_01fa52e23fcff7b6e69a_cs {
+    for: er.entity.store.town
+    forms: ["Cheb"]
+}
+
+def term member_mesta_31fad92085b8eaa2c41d_cs {
+    for: er.entity.store.town
+    forms: ["Choceň"]
+}
+
+def term member_mesta_38279273542ac7c0286b_cs {
+    for: er.entity.store.town
+    forms: ["Chodov"]
+}
+
+def term member_mesta_220658821594a05cb8a1_cs {
+    for: er.entity.store.town
+    forms: ["Chomutov"]
+}
+
+def term member_mesta_25a47bdff8c7cce61102_cs {
+    for: er.entity.store.town
+    forms: ["Chotěboř"]
+}
+
+def term member_mesta_1f17b00bb0337fa165d6_cs {
+    for: er.entity.store.town
+    forms: ["Chrudim"]
+}
+
+def term member_mesta_d4bcafbca18b2035f995_cs {
+    for: er.entity.store.town
+    forms: ["Chuderov"]
+}
+
+def term member_mesta_425ea6b3717a8ff337d6_cs {
+    for: er.entity.store.town
+    forms: ["Chvalovice"]
+}
+
+def term member_mesta_da44db7ba99f55a169a3_cs {
+    for: er.entity.store.town
+    forms: ["Cínovec"]
+}
+
+def term member_mesta_a63edc053ba033ea59c3_cs {
+    for: er.entity.store.town
+    forms: ["Dačice"]
+}
+
+def term member_mesta_19daeeb7e1348d4fcb04_cs {
+    for: er.entity.store.town
+    forms: ["Dobrá"]
+}
+
+def term member_mesta_49de0b3c08b768c38fa2_cs {
+    for: er.entity.store.town
+    forms: ["Dobřichovice"]
+}
+
+def term member_mesta_77bc61a54ee6f7e1914a_cs {
+    for: er.entity.store.town
+    forms: ["Dobříš"]
+}
+
+def term member_mesta_44d382bafb02d24c5880_cs {
+    for: er.entity.store.town
+    forms: ["Doksy"]
+}
+
+def term member_mesta_6a0bd351f5f0048b371b_cs {
+    for: er.entity.store.town
+    forms: ["Dolní Lutyně"]
+}
+
+def term member_mesta_4a265134b5ce7dcfbad0_cs {
+    for: er.entity.store.town
+    forms: ["Domamyslice"]
+}
+
+def term member_mesta_f1e0c8ce734277bbe586_cs {
+    for: er.entity.store.town
+    forms: ["Domažlice"]
+}
+
+def term member_mesta_78ec6c9a05217680c6ee_cs {
+    for: er.entity.store.town
+    forms: ["Dubňany"]
+}
+
+def term member_mesta_d81031813615cfa3eccb_cs {
+    for: er.entity.store.town
+    forms: ["Dvůr Králové nad Labem"]
+}
+
+def term member_mesta_ff6055c72808580f79c1_cs {
+    for: er.entity.store.town
+    forms: ["Děčín"]
+}
+
+def term member_mesta_61a4a074a3ac8c16d691_cs {
+    for: er.entity.store.town
+    forms: ["Františkovy Lázně"]
+}
+
+def term member_mesta_60af062aca7154324b23_cs {
+    for: er.entity.store.town
+    forms: ["Frenštát pod Radhoštěm"]
+}
+
+def term member_mesta_55fd1149bd4cb7b1e8ca_cs {
+    for: er.entity.store.town
+    forms: ["Frýdek-Místek"]
+}
+
+def term member_mesta_6feb363521468f55075c_cs {
+    for: er.entity.store.town
+    forms: ["Frýdlant"]
+}
+
+def term member_mesta_5a4669023ac32ced9b35_cs {
+    for: er.entity.store.town
+    forms: ["Frýdlant nad Ostravicí"]
+}
+
+def term member_mesta_fbd207f799819c1ae649_cs {
+    for: er.entity.store.town
+    forms: ["Habartov"]
+}
+
+def term member_mesta_c4ce76c1e91815e504f3_cs {
+    for: er.entity.store.town
+    forms: ["Hamr"]
+}
+
+def term member_mesta_c4e97a08eb36e483c41b_cs {
+    for: er.entity.store.town
+    forms: ["Harrachov"]
+}
+
+def term member_mesta_593da4686074fbd4ca3e_cs {
+    for: er.entity.store.town
+    forms: ["Havlíčkův Brod"]
+}
+
+def term member_mesta_85984e6c8ec946b1028c_cs {
+    for: er.entity.store.town
+    forms: ["Havířov"]
+}
+
+def term member_mesta_e05968227b48d1513d62_cs {
+    for: er.entity.store.town
+    forms: ["Heřmanův Městec"]
+}
+
+def term member_mesta_df9c032feccb4cc2c914_cs {
+    for: er.entity.store.town
+    forms: ["Hlinsko"]
+}
+
+def term member_mesta_c44a8581f1a31916bdb4_cs {
+    for: er.entity.store.town
+    forms: ["Hlučín"]
+}
+
+def term member_mesta_33c8594dd1c73b7b8ee2_cs {
+    for: er.entity.store.town
+    forms: ["Hodonín"]
+}
+
+def term member_mesta_a554997d5fdf9e7e4b7b_cs {
+    for: er.entity.store.town
+    forms: ["Holešov"]
+}
+
+def term member_mesta_68e1d6ac686a57e4a9ab_cs {
+    for: er.entity.store.town
+    forms: ["Horažďovice"]
+}
+
+def term member_mesta_c69ec04ab6d924bfdc51_cs {
+    for: er.entity.store.town
+    forms: ["Horní Folmava"]
+}
+
+def term member_mesta_4815d5e8f004b164f75a_cs {
+    for: er.entity.store.town
+    forms: ["Hořice"]
+}
+
+def term member_mesta_f66041d3693db2bc307e_cs {
+    for: er.entity.store.town
+    forms: ["Hořovice"]
+}
+
+def term member_mesta_f6339f54d5d0f7b7ee40_cs {
+    for: er.entity.store.town
+    forms: ["Hradec Králové"]
+}
+
+def term member_mesta_ce6f1063eb63c89e1eca_cs {
+    for: er.entity.store.town
+    forms: ["Hranice"]
+}
+
+def term member_mesta_4c5c6f0ddd5877b924f8_cs {
+    for: er.entity.store.town
+    forms: ["Hronov"]
+}
+
+def term member_mesta_638340f11d4128d85f99_cs {
+    for: er.entity.store.town
+    forms: ["Hruškové Dvory"]
+}
+
+def term member_mesta_cc1ca025f4294ef82945_cs {
+    for: er.entity.store.town
+    forms: ["Hrádek"]
+}
+
+def term member_mesta_b2198be4a36f6990c87a_cs {
+    for: er.entity.store.town
+    forms: ["Hrádek nad Nisou"]
+}
+
+def term member_mesta_0761580a7e73e1ecc20a_cs {
+    for: er.entity.store.town
+    forms: ["Humpolec"]
+}
+
+def term member_mesta_070f0f89ba4019d90e82_cs {
+    for: er.entity.store.town
+    forms: ["Hustopeče"]
+}
+
+def term member_mesta_447c2cd44047b5d8af83_cs {
+    for: er.entity.store.town
+    forms: ["Ivančice"]
+}
+
+def term member_mesta_33ce31a31cd80bad1e41_cs {
+    for: er.entity.store.town
+    forms: ["Jablonec nad Jizerou"]
+}
+
+def term member_mesta_cc879500bde177f13d0a_cs {
+    for: er.entity.store.town
+    forms: ["Jablonec nad Nisou"]
+}
+
+def term member_mesta_133344b1eb8548497c22_cs {
+    for: er.entity.store.town
+    forms: ["Jablunkov"]
+}
+
+def term member_mesta_f172d5783791297b67c8_cs {
+    for: er.entity.store.town
+    forms: ["Jaroměř"]
+}
+
+def term member_mesta_605e81e83c020e49c788_cs {
+    for: er.entity.store.town
+    forms: ["Jaroměřice nad Rokytnou"]
+}
+
+def term member_mesta_4c3580e1ea6169c00180_cs {
+    for: er.entity.store.town
+    forms: ["Javorník"]
+}
+
+def term member_mesta_0626ccdd7aaf88ee5791_cs {
+    for: er.entity.store.town
+    forms: ["Jedovnice"]
+}
+
+def term member_mesta_f032a1d96c84f1db756c_cs {
+    for: er.entity.store.town
+    forms: ["Jemníky"]
+}
+
+def term member_mesta_312ed554f4a9a1df5506_cs {
+    for: er.entity.store.town
+    forms: ["Jesenice"]
+}
+
+def term member_mesta_2c1435829cd4551596b8_cs {
+    for: er.entity.store.town
+    forms: ["Jeseník"]
+}
+
+def term member_mesta_f73fd90634c6d6f7d943_cs {
+    for: er.entity.store.town
+    forms: ["Jihlava"]
+}
+
+def term member_mesta_9a642336ed22b6b8c40e_cs {
+    for: er.entity.store.town
+    forms: ["Jilemnice"]
+}
+
+def term member_mesta_2ea4ba5bb5adc7e8c743_cs {
+    for: er.entity.store.town
+    forms: ["Jindřichův Hradec"]
+}
+
+def term member_mesta_0db7988b7a132d091fb4_cs {
+    for: er.entity.store.town
+    forms: ["Jičín"]
+}
+
+def term member_mesta_67d7018931c8f6ec1a60_cs {
+    for: er.entity.store.town
+    forms: ["Kadaň"]
+}
+
+def term member_mesta_ebc9f01559a86826784c_cs {
+    for: er.entity.store.town
+    forms: ["Kamenice nad Lipou"]
+}
+
+def term member_mesta_8f30ea6687903d8b8684_cs {
+    for: er.entity.store.town
+    forms: ["Kaplice"]
+}
+
+def term member_mesta_065177aee166c8fdd9a1_cs {
+    for: er.entity.store.town
+    forms: ["Karlovy Vary"]
+}
+
+def term member_mesta_ef9186b089c1ca0cd1ed_cs {
+    for: er.entity.store.town
+    forms: ["Karviná"]
+}
+
+def term member_mesta_0386ce36928595636c81_cs {
+    for: er.entity.store.town
+    forms: ["Kaznějov"]
+}
+
+def term member_mesta_724d2e5a0bdeaee6c355_cs {
+    for: er.entity.store.town
+    forms: ["Kdyně"]
+}
+
+def term member_mesta_706cb3021feefc19bc59_cs {
+    for: er.entity.store.town
+    forms: ["Kladno"]
+}
+
+def term member_mesta_26281e030967f4aea6d4_cs {
+    for: er.entity.store.town
+    forms: ["Kladruby"]
+}
+
+def term member_mesta_c84894d06d96b40c26a2_cs {
+    for: er.entity.store.town
+    forms: ["Klatovy"]
+}
+
+def term member_mesta_e00db8a55206ddc61168_cs {
+    for: er.entity.store.town
+    forms: ["Klášterec nad Ohří"]
+}
+
+def term member_mesta_bb5cdb76a7429f4e40ab_cs {
+    for: er.entity.store.town
+    forms: ["Kojetín"]
+}
+
+def term member_mesta_d93daba1401b8af85536_cs {
+    for: er.entity.store.town
+    forms: ["Kolín"]
+}
+
+def term member_mesta_d0ff378f51387151748e_cs {
+    for: er.entity.store.town
+    forms: ["Konice"]
+}
+
+def term member_mesta_007c3683e611c5396004_cs {
+    for: er.entity.store.town
+    forms: ["Kopřivnice"]
+}
+
+def term member_mesta_9d92261cc001f02cf396_cs {
+    for: er.entity.store.town
+    forms: ["Kosmonosy"]
+}
+
+def term member_mesta_33889c550fb935e6d187_cs {
+    for: er.entity.store.town
+    forms: ["Kostelec nad Orlicí"]
+}
+
+def term member_mesta_a1f0eef9c8319a5c8aa9_cs {
+    for: er.entity.store.town
+    forms: ["Kostelec nad Černými lesy"]
+}
+
+def term member_mesta_729c421a7a723ea84d90_cs {
+    for: er.entity.store.town
+    forms: ["Kralupy nad Vltavou"]
+}
+
+def term member_mesta_7aa3768a9f4ba6c3a4d5_cs {
+    for: er.entity.store.town
+    forms: ["Kraslice"]
+}
+
+def term member_mesta_96e97ad1b4632446caff_cs {
+    for: er.entity.store.town
+    forms: ["Krnov"]
+}
+
+def term member_mesta_9a9fd4fbdbd354d64303_cs {
+    for: er.entity.store.town
+    forms: ["Kroměříž"]
+}
+
+def term member_mesta_5f1642665519281cc54f_cs {
+    for: er.entity.store.town
+    forms: ["Králův Dvůr"]
+}
+
+def term member_mesta_ff65c6464c58686037d4_cs {
+    for: er.entity.store.town
+    forms: ["Kunovice"]
+}
+
+def term member_mesta_48bc4b2d673eb1fb45c6_cs {
+    for: er.entity.store.town
+    forms: ["Kutná Hora"]
+}
+
+def term member_mesta_8fba587bd565a3d35c4b_cs {
+    for: er.entity.store.town
+    forms: ["Kuřim"]
+}
+
+def term member_mesta_2078f01ab024adb5be77_cs {
+    for: er.entity.store.town
+    forms: ["Kyjov"]
+}
+
+def term member_mesta_f01f0187abb8257c7f36_cs {
+    for: er.entity.store.town
+    forms: ["Lanškroun"]
+}
+
+def term member_mesta_0144b75d5ff45c9e38ba_cs {
+    for: er.entity.store.town
+    forms: ["Letohrad"]
+}
+
+def term member_mesta_385788e10730c2fb0a56_cs {
+    for: er.entity.store.town
+    forms: ["Liberec"]
+}
+
+def term member_mesta_f108579ee19f0ee16e36_cs {
+    for: er.entity.store.town
+    forms: ["Lipník nad Bečvou"]
+}
+
+def term member_mesta_412d8ac4a476ed666671_cs {
+    for: er.entity.store.town
+    forms: ["Litomyšl"]
+}
+
+def term member_mesta_7a5531b92ba385143359_cs {
+    for: er.entity.store.town
+    forms: ["Litoměřice"]
+}
+
+def term member_mesta_3a864b9bbb5434340ef3_cs {
+    for: er.entity.store.town
+    forms: ["Litovel"]
+}
+
+def term member_mesta_9160ff0ee1e83020e1db_cs {
+    for: er.entity.store.town
+    forms: ["Litvínov"]
+}
+
+def term member_mesta_5f0cb77704a88fd86055_cs {
+    for: er.entity.store.town
+    forms: ["Lišov"]
+}
+
+def term member_mesta_269d5c2976239b44b245_cs {
+    for: er.entity.store.town
+    forms: ["Loket"]
+}
+
+def term member_mesta_49fe0cb97e2cb8560b77_cs {
+    for: er.entity.store.town
+    forms: ["Louky"]
+}
+
+def term member_mesta_1498de246e413f11e4cd_cs {
+    for: er.entity.store.town
+    forms: ["Louny"]
+}
+
+def term member_mesta_b36c6a409efd2f976d52_cs {
+    for: er.entity.store.town
+    forms: ["Loučka"]
+}
+
+def term member_mesta_9cda44762a7e43b2b37a_cs {
+    for: er.entity.store.town
+    forms: ["Lovosice"]
+}
+
+def term member_mesta_2a37d1bb87e7a60f4b8f_cs {
+    for: er.entity.store.town
+    forms: ["Lysá nad Labem"]
+}
+
+def term member_mesta_18e5f206d453aed08c34_cs {
+    for: er.entity.store.town
+    forms: ["Lázně Bělohrad"]
+}
+
+def term member_mesta_d8b7c14647dca62b7188_cs {
+    for: er.entity.store.town
+    forms: ["Mariánské Lázně"]
+}
+
+def term member_mesta_0ea13e80865935341c2b_cs {
+    for: er.entity.store.town
+    forms: ["Merklín"]
+}
+
+def term member_mesta_7abc726fd7d70dde25f0_cs {
+    for: er.entity.store.town
+    forms: ["Mikulov"]
+}
+
+def term member_mesta_554e6d18de41830f6f4f_cs {
+    for: er.entity.store.town
+    forms: ["Milevsko"]
+}
+
+def term member_mesta_5a6a3b6a952c40b8dc0a_cs {
+    for: er.entity.store.town
+    forms: ["Milovice"]
+}
+
+def term member_mesta_46e770265834f1757828_cs {
+    for: er.entity.store.town
+    forms: ["Mimoň"]
+}
+
+def term member_mesta_fecb10fd060f00cf0ab6_cs {
+    for: er.entity.store.town
+    forms: ["Mirošov"]
+}
+
+def term member_mesta_b28d097b21a7fd241fae_cs {
+    for: er.entity.store.town
+    forms: ["Mladá Boleslav"]
+}
+
+def term member_mesta_c0877eb31e8f1156e5c6_cs {
+    for: er.entity.store.town
+    forms: ["Mnichovice"]
+}
+
+def term member_mesta_49235150b5eea8869bb1_cs {
+    for: er.entity.store.town
+    forms: ["Mnichovo Hradiště"]
+}
+
+def term member_mesta_749d971a27c43e1ddddc_cs {
+    for: er.entity.store.town
+    forms: ["Modřice"]
+}
+
+def term member_mesta_101ee3bec01f1cbfd393_cs {
+    for: er.entity.store.town
+    forms: ["Mohelnice"]
+}
+
+def term member_mesta_8c6831bb01dc621d561f_cs {
+    for: er.entity.store.town
+    forms: ["Moravská Třebová"]
+}
+
+def term member_mesta_fb47278271bfd4a15b99_cs {
+    for: er.entity.store.town
+    forms: ["Moravský Krumlov"]
+}
+
+def term member_mesta_448c32490c131fe5ef68_cs {
+    for: er.entity.store.town
+    forms: ["Morkovice-Slížany"]
+}
+
+def term member_mesta_7189e9102317fe23c2d2_cs {
+    for: er.entity.store.town
+    forms: ["Most"]
+}
+
+def term member_mesta_c5068a03c4b40a695f08_cs {
+    for: er.entity.store.town
+    forms: ["Mosty u Jablunkova"]
+}
+
+def term member_mesta_bcb6a7a232516ca7d516_cs {
+    for: er.entity.store.town
+    forms: ["Mělník"]
+}
+
+def term member_mesta_696a3dfcc05f9634080e_cs {
+    for: er.entity.store.town
+    forms: ["Městec Králové"]
+}
+
+def term member_mesta_9add9d58f2b60ea786cc_cs {
+    for: er.entity.store.town
+    forms: ["Napajedla"]
+}
+
+def term member_mesta_b746faacce46b591fdaa_cs {
+    for: er.entity.store.town
+    forms: ["Nejdek"]
+}
+
+def term member_mesta_0409c255ae0e33fc3ccb_cs {
+    for: er.entity.store.town
+    forms: ["Nepomuk"]
+}
+
+def term member_mesta_29796078a2785b9932bd_cs {
+    for: er.entity.store.town
+    forms: ["Neratovice"]
+}
+
+def term member_mesta_111ac236034fdd8e9a4d_cs {
+    for: er.entity.store.town
+    forms: ["Nová Bystřice"]
+}
+
+def term member_mesta_1794f5c3efafe2084dff_cs {
+    for: er.entity.store.town
+    forms: ["Nová Paka"]
+}
+
+def term member_mesta_2605254a21b818d4db00_cs {
+    for: er.entity.store.town
+    forms: ["Nová Ves"]
+}
+
+def term member_mesta_896aa48eef7dc66950fc_cs {
+    for: er.entity.store.town
+    forms: ["Nové Město na Moravě"]
+}
+
+def term member_mesta_c76b07bcffb88ad0e3e7_cs {
+    for: er.entity.store.town
+    forms: ["Nové Město nad Metují"]
+}
+
+def term member_mesta_3caaf2a5dde924c03200_cs {
+    for: er.entity.store.town
+    forms: ["Nové Město pod Smrkem"]
+}
+
+def term member_mesta_e9fb4336bdf17d1200f1_cs {
+    for: er.entity.store.town
+    forms: ["Nové Strašecí"]
+}
+
+def term member_mesta_84ca1f6c267e866ce26d_cs {
+    for: er.entity.store.town
+    forms: ["Nový Bor"]
+}
+
+def term member_mesta_3e05b1e15e8731c8ffec_cs {
+    for: er.entity.store.town
+    forms: ["Nový Jičín"]
+}
+
+def term member_mesta_24d77f494b9c5f4ab3c9_cs {
+    for: er.entity.store.town
+    forms: ["Nymburk"]
+}
+
+def term member_mesta_ab11eeed6e1cccf3a615_cs {
+    for: er.entity.store.town
+    forms: ["Náchod"]
+}
+
+def term member_mesta_511e5010c3767129ee69_cs {
+    for: er.entity.store.town
+    forms: ["Návsí"]
+}
+
+def term member_mesta_5fe8826cc1da0cdfa30b_cs {
+    for: er.entity.store.town
+    forms: ["Odolena Voda"]
+}
+
+def term member_mesta_2e7bc33325060de54e48_cs {
+    for: er.entity.store.town
+    forms: ["Oldřichovice"]
+}
+
+def term member_mesta_4ebfac01a4d97ba0accc_cs {
+    for: er.entity.store.town
+    forms: ["Olešnice"]
+}
+
+def term member_mesta_4dabecbd8caea9743add_cs {
+    for: er.entity.store.town
+    forms: ["Olomouc"]
+}
+
+def term member_mesta_ea4ca0501ce22c0fa4c3_cs {
+    for: er.entity.store.town
+    forms: ["Opava"]
+}
+
+def term member_mesta_69658f63a213028917e8_cs {
+    for: er.entity.store.town
+    forms: ["Opočno"]
+}
+
+def term member_mesta_50851d7f0a2188ebbf19_cs {
+    for: er.entity.store.town
+    forms: ["Orlová"]
+}
+
+def term member_mesta_b9ccd34e002096c63973_cs {
+    for: er.entity.store.town
+    forms: ["Ostrava"]
+}
+
+def term member_mesta_5983bf612caf01e20619_cs {
+    for: er.entity.store.town
+    forms: ["Ostravice"]
+}
+
+def term member_mesta_44238b3fc3c1a9a4cb7b_cs {
+    for: er.entity.store.town
+    forms: ["Ostrov"]
+}
+
+def term member_mesta_fc4e0f05b4e531d8c661_cs {
+    for: er.entity.store.town
+    forms: ["Otrokovice"]
+}
+
+def term member_mesta_8f80e43c241c720c5edb_cs {
+    for: er.entity.store.town
+    forms: ["Pacov"]
+}
+
+def term member_mesta_1775d962718d14134698_cs {
+    for: er.entity.store.town
+    forms: ["Pardubice"]
+}
+
+def term member_mesta_aba0a3c973e10d1d8e2e_cs {
+    for: er.entity.store.town
+    forms: ["Pelhřimov"]
+}
+
+def term member_mesta_7ad6a86262feb3641027_cs {
+    for: er.entity.store.town
+    forms: ["Petrovice"]
+}
+
+def term member_mesta_f1e72bae15b153143e42_cs {
+    for: er.entity.store.town
+    forms: ["Petřvald"]
+}
+
+def term member_mesta_5d34b86377e1abbe54ee_cs {
+    for: er.entity.store.town
+    forms: ["Planá"]
+}
+
+def term member_mesta_3fd740062b5ee799692b_cs {
+    for: er.entity.store.town
+    forms: ["Plzeň"]
+}
+
+def term member_mesta_e43cb415c7f835f456c8_cs {
+    for: er.entity.store.town
+    forms: ["Podivín"]
+}
+
+def term member_mesta_6d19c6345ca9ca6b1bc0_cs {
+    for: er.entity.store.town
+    forms: ["Poděbrady"]
+}
+
+def term member_mesta_a93031f498844575da46_cs {
+    for: er.entity.store.town
+    forms: ["Pohořelice"]
+}
+
+def term member_mesta_26a700f059b963f82411_cs {
+    for: er.entity.store.town
+    forms: ["Polička"]
+}
+
+def term member_mesta_91d04668a19d489441dc_cs {
+    for: er.entity.store.town
+    forms: ["Prachatice"]
+}
+
+def term member_mesta_12a4f5c7706becd0c0c6_cs {
+    for: er.entity.store.town
+    forms: ["Praha"]
+}
+
+def term member_mesta_ce1bbc8ccb2324544cd0_cs {
+    for: er.entity.store.town
+    forms: ["Prostějov"]
+}
+
+def term member_mesta_61435ba04c3999d8350e_cs {
+    for: er.entity.store.town
+    forms: ["Průhonice"]
+}
+
+def term member_mesta_32a7d7684044ad9f1e44_cs {
+    for: er.entity.store.town
+    forms: ["Písek"]
+}
+
+def term member_mesta_b9746585e71082848aba_cs {
+    for: er.entity.store.town
+    forms: ["Přerov"]
+}
+
+def term member_mesta_41d50a5b4fa2537294b2_cs {
+    for: er.entity.store.town
+    forms: ["Příbor"]
+}
+
+def term member_mesta_766b00f240ba6913993a_cs {
+    for: er.entity.store.town
+    forms: ["Příbram"]
+}
+
+def term member_mesta_dad08e82d494a802dd88_cs {
+    for: er.entity.store.town
+    forms: ["Rakovník"]
+}
+
+def term member_mesta_7b66b20d8f9664f139db_cs {
+    for: er.entity.store.town
+    forms: ["Rokycany"]
+}
+
+def term member_mesta_bde0206c153382a9ae29_cs {
+    for: er.entity.store.town
+    forms: ["Rokytnice v Orlických horách"]
+}
+
+def term member_mesta_5c7908daa81c3b2a9cbd_cs {
+    for: er.entity.store.town
+    forms: ["Rosice"]
+}
+
+def term member_mesta_bf5fcc31633a579116cd_cs {
+    for: er.entity.store.town
+    forms: ["Roudnice nad Labem"]
+}
+
+def term member_mesta_21b3a0eec563f5f8318b_cs {
+    for: er.entity.store.town
+    forms: ["Rousínov"]
+}
+
+def term member_mesta_eb64eafdd91f82221a62_cs {
+    for: er.entity.store.town
+    forms: ["Roztoky"]
+}
+
+def term member_mesta_af751bd69214bf2250cb_cs {
+    for: er.entity.store.town
+    forms: ["Rozvadov"]
+}
+
+def term member_mesta_b5aa6ed06be88696a811_cs {
+    for: er.entity.store.town
+    forms: ["Rožnov pod Radhoštěm"]
+}
+
+def term member_mesta_b3091ba62314af883cdb_cs {
+    for: er.entity.store.town
+    forms: ["Rumburk"]
+}
+
+def term member_mesta_d1baedee6c7872535297_cs {
+    for: er.entity.store.town
+    forms: ["Rychnov nad Kněžnou"]
+}
+
+def term member_mesta_3587e5355b75ff465b10_cs {
+    for: er.entity.store.town
+    forms: ["Sady"]
+}
+
+def term member_mesta_7989a953b374b41acc69_cs {
+    for: er.entity.store.town
+    forms: ["Sedlčany"]
+}
+
+def term member_mesta_1e21ff480cf7fdad42e0_cs {
+    for: er.entity.store.town
+    forms: ["Sezimovo Ústí"]
+}
+
+def term member_mesta_385f10d1c3da8837bcc0_cs {
+    for: er.entity.store.town
+    forms: ["Seč"]
+}
+
+def term member_mesta_18dd7c3ac7b9dbca3679_cs {
+    for: er.entity.store.town
+    forms: ["Slaný"]
+}
+
+def term member_mesta_9975fbf87f4bfcb4f851_cs {
+    for: er.entity.store.town
+    forms: ["Slavičín"]
+}
+
+def term member_mesta_dc82612d05ffd272b77a_cs {
+    for: er.entity.store.town
+    forms: ["Slavkov u Brna"]
+}
+
+def term member_mesta_c867b5bdebffed357eba_cs {
+    for: er.entity.store.town
+    forms: ["Sobědruhy"]
+}
+
+def term member_mesta_75cd0227f4d24f7c80d0_cs {
+    for: er.entity.store.town
+    forms: ["Soběslav"]
+}
+
+def term member_mesta_0f8963b08d00b00e82e6_cs {
+    for: er.entity.store.town
+    forms: ["Sokolov"]
+}
+
+def term member_mesta_b03aa8a85dfb414f1b8d_cs {
+    for: er.entity.store.town
+    forms: ["Spojil"]
+}
+
+def term member_mesta_038684c012c14ae131d1_cs {
+    for: er.entity.store.town
+    forms: ["Staré Město"]
+}
+
+def term member_mesta_e70c56eacab348d31ddf_cs {
+    for: er.entity.store.town
+    forms: ["Strakonice"]
+}
+
+def term member_mesta_356f36c17c2cb39fe3fa_cs {
+    for: er.entity.store.town
+    forms: ["Stráž nad Nisou"]
+}
+
+def term member_mesta_fcc09a7e79f8f13f9a9e_cs {
+    for: er.entity.store.town
+    forms: ["Strážnice"]
+}
+
+def term member_mesta_7dbe8deb948ec5be88ba_cs {
+    for: er.entity.store.town
+    forms: ["Studená"]
+}
+
+def term member_mesta_4ec63bbf526d70418733_cs {
+    for: er.entity.store.town
+    forms: ["Studénka"]
+}
+
+def term member_mesta_548de1dc47055f7be084_cs {
+    for: er.entity.store.town
+    forms: ["Stříbro"]
+}
+
+def term member_mesta_d6247da461cad04212dd_cs {
+    for: er.entity.store.town
+    forms: ["Sušice"]
+}
+
+def term member_mesta_658309fb1ed8a10c4d64_cs {
+    for: er.entity.store.town
+    forms: ["Sviadnov"]
+}
+
+def term member_mesta_acb039c4867ac3b76312_cs {
+    for: er.entity.store.town
+    forms: ["Svitavy"]
+}
+
+def term member_mesta_c1d9bc631e4974a3ee21_cs {
+    for: er.entity.store.town
+    forms: ["Sázava"]
+}
+
+def term member_mesta_1b453d3a8ca874a76721_cs {
+    for: er.entity.store.town
+    forms: ["Tachov"]
+}
+
+def term member_mesta_b7dc8cd2874e761e8a33_cs {
+    for: er.entity.store.town
+    forms: ["Tanvald"]
+}
+
+def term member_mesta_385c7559dc87b1307a19_cs {
+    for: er.entity.store.town
+    forms: ["Telč"]
+}
+
+def term member_mesta_c8b35588113c1efb8868_cs {
+    for: er.entity.store.town
+    forms: ["Teplice"]
+}
+
+def term member_mesta_5867a5f24dc36bb9e6f1_cs {
+    for: er.entity.store.town
+    forms: ["Terezín"]
+}
+
+def term member_mesta_153d759df66eaca5abf0_cs {
+    for: er.entity.store.town
+    forms: ["Tišnov"]
+}
+
+def term member_mesta_f463e5066b8bf6084d96_cs {
+    for: er.entity.store.town
+    forms: ["Tovačov"]
+}
+
+def term member_mesta_9eddd19f52396cec4169_cs {
+    for: er.entity.store.town
+    forms: ["Trutnov"]
+}
+
+def term member_mesta_50ad5d94ece77d96b284_cs {
+    for: er.entity.store.town
+    forms: ["Turnov"]
+}
+
+def term member_mesta_c63f53999acad612cd87_cs {
+    for: er.entity.store.town
+    forms: ["Tábor"]
+}
+
+def term member_mesta_6a1dfaabb3b489acdfc0_cs {
+    for: er.entity.store.town
+    forms: ["Týniště nad Orlicí"]
+}
+
+def term member_mesta_584461ba2e6fae7f7c4c_cs {
+    for: er.entity.store.town
+    forms: ["Třeboň"]
+}
+
+def term member_mesta_524bc43c920636997aa8_cs {
+    for: er.entity.store.town
+    forms: ["Třebíč"]
+}
+
+def term member_mesta_81c790d50a401ef577ba_cs {
+    for: er.entity.store.town
+    forms: ["Třešť"]
+}
+
+def term member_mesta_d99648c7aa42cb0b739c_cs {
+    for: er.entity.store.town
+    forms: ["Třinec"]
+}
+
+def term member_mesta_8d2b3ab8abf6d84dbb7a_cs {
+    for: er.entity.store.town
+    forms: ["Uherské Hradiště"]
+}
+
+def term member_mesta_869c5f3d31a42cb37fff_cs {
+    for: er.entity.store.town
+    forms: ["Uherský Brod"]
+}
+
+def term member_mesta_f01769a23c0edd172223_cs {
+    for: er.entity.store.town
+    forms: ["Uhlířské Janovice"]
+}
+
+def term member_mesta_beceaaeac31ef3445d84_cs {
+    for: er.entity.store.town
+    forms: ["Uničov"]
+}
+
+def term member_mesta_ba06ae1a726a76d545f5_cs {
+    for: er.entity.store.town
+    forms: ["Valašské Meziříčí"]
+}
+
+def term member_mesta_d75d19d2c934329a1658_cs {
+    for: er.entity.store.town
+    forms: ["Vamberk"]
+}
+
+def term member_mesta_21d238ae0f81c87a69ce_cs {
+    for: er.entity.store.town
+    forms: ["Varnsdorf"]
+}
+
+def term member_mesta_42765600a4d965b9243d_cs {
+    for: er.entity.store.town
+    forms: ["Velká Bíteš"]
+}
+
+def term member_mesta_5b365ba8f7b658f1b2c4_cs {
+    for: er.entity.store.town
+    forms: ["Velké Losiny"]
+}
+
+def term member_mesta_8a95d57f5c16561df49b_cs {
+    for: er.entity.store.town
+    forms: ["Velké Meziříčí"]
+}
+
+def term member_mesta_454cd3e87955ef9f5a26_cs {
+    for: er.entity.store.town
+    forms: ["Veselí nad Lužnicí"]
+}
+
+def term member_mesta_652e18a3b97217237fad_cs {
+    for: er.entity.store.town
+    forms: ["Vimperk"]
+}
+
+def term member_mesta_d1cb23a527363f03da76_cs {
+    for: er.entity.store.town
+    forms: ["Vinařice"]
+}
+
+def term member_mesta_8c6dadf0360aa578944f_cs {
+    for: er.entity.store.town
+    forms: ["Vlašim"]
+}
+
+def term member_mesta_61c729e5b2ec791a89cc_cs {
+    for: er.entity.store.town
+    forms: ["Vodňany"]
+}
+
+def term member_mesta_f0697121827f3903f820_cs {
+    for: er.entity.store.town
+    forms: ["Volary"]
+}
+
+def term member_mesta_139ea1078982fd72b770_cs {
+    for: er.entity.store.town
+    forms: ["Vracov"]
+}
+
+def term member_mesta_ecc09e04a5d176959cd3_cs {
+    for: er.entity.store.town
+    forms: ["Vrchlabí"]
+}
+
+def term member_mesta_2442463f2b79286e34ea_cs {
+    for: er.entity.store.town
+    forms: ["Vsetín"]
+}
+
+def term member_mesta_da0d238ce6a099837ad2_cs {
+    for: er.entity.store.town
+    forms: ["Vsisko"]
+}
+
+def term member_mesta_082b4a25dc829df5d476_cs {
+    for: er.entity.store.town
+    forms: ["Vysoké Mýto"]
+}
+
+def term member_mesta_e37c73b496478cddc888_cs {
+    for: er.entity.store.town
+    forms: ["Vyškov"]
+}
+
+def term member_mesta_a38d0d9b174bf75e0924_cs {
+    for: er.entity.store.town
+    forms: ["Vítkov"]
+}
+
+def term member_mesta_8da42d34fc325089f5cf_cs {
+    for: er.entity.store.town
+    forms: ["Zavadilka"]
+}
+
+def term member_mesta_c999e31edb3cf04e8632_cs {
+    for: er.entity.store.town
+    forms: ["Zbiroh"]
+}
+
+def term member_mesta_1e94acbf4d54ab91141f_cs {
+    for: er.entity.store.town
+    forms: ["Zlaté Hory"]
+}
+
+def term member_mesta_8e6c06ac6bc92f19f8a9_cs {
+    for: er.entity.store.town
+    forms: ["Zlín"]
+}
+
+def term member_mesta_0f1a3f426950bb435561_cs {
+    for: er.entity.store.town
+    forms: ["Znojmo"]
+}
+
+def term member_mesta_47a95c2dc40d21db1b75_cs {
+    for: er.entity.store.town
+    forms: ["Zábřeh"]
+}
+
+def term member_mesta_b798f0639bc1fcd86ce9_cs {
+    for: er.entity.store.town
+    forms: ["Újezd u Brna"]
+}
+
+def term member_mesta_0a9f5a0b50dab494c5ae_cs {
+    for: er.entity.store.town
+    forms: ["Ústí nad Labem"]
+}
+
+def term member_mesta_128ccb196296b7ebe9f1_cs {
+    for: er.entity.store.town
+    forms: ["Ústí nad Orlicí"]
+}
+
+def term member_mesta_139d60f63dbc3b8f9f87_cs {
+    for: er.entity.store.town
+    forms: ["Úvaly"]
+}
+
+def term member_mesta_8cfd39dccb7fb5e7e7b1_cs {
+    for: er.entity.store.town
+    forms: ["Čelákovice"]
+}
+
+def term member_mesta_35dfa2c32c0fec8e4a73_cs {
+    for: er.entity.store.town
+    forms: ["Černošice"]
+}
+
+def term member_mesta_b62dcb2f37d6e609f4e1_cs {
+    for: er.entity.store.town
+    forms: ["Červený Kostelec"]
+}
+
+def term member_mesta_1cbdd83d44916075b8ee_cs {
+    for: er.entity.store.town
+    forms: ["Česká Kamenice"]
+}
+
+def term member_mesta_3dbe10360fc593249519_cs {
+    for: er.entity.store.town
+    forms: ["Česká Lípa"]
+}
+
+def term member_mesta_3e3eb8d3615923c58f38_cs {
+    for: er.entity.store.town
+    forms: ["Česká Skalice"]
+}
+
+def term member_mesta_ca9a7b6010293c89af63_cs {
+    for: er.entity.store.town
+    forms: ["Česká Třebová"]
+}
+
+def term member_mesta_cf8f59b9e9802093f9e7_cs {
+    for: er.entity.store.town
+    forms: ["České Budějovice"]
+}
+
+def term member_mesta_3d7eca86c6a48a271f77_cs {
+    for: er.entity.store.town
+    forms: ["Český Brod"]
+}
+
+def term member_mesta_cd7abbf78521737c8682_cs {
+    for: er.entity.store.town
+    forms: ["Český Krumlov"]
+}
+
+def term member_mesta_171f9963efe2390aff31_cs {
+    for: er.entity.store.town
+    forms: ["Český Těšín"]
+}
+
+def term member_mesta_8d08e825de277a973a68_cs {
+    for: er.entity.store.town
+    forms: ["Čáslav"]
+}
+
+def term member_mesta_3d67ab4672a2e96d16c4_cs {
+    for: er.entity.store.town
+    forms: ["Říčany"]
+}
+
+def term member_mesta_cc72a59d2fea7158693a_cs {
+    for: er.entity.store.town
+    forms: ["Šestajovice"]
+}
+
+def term member_mesta_a7e9bd894b507320ae1d_cs {
+    for: er.entity.store.town
+    forms: ["Šlapanice"]
+}
+
+def term member_mesta_3efabeb317114f107f5e_cs {
+    for: er.entity.store.town
+    forms: ["Špindlerův Mlýn"]
+}
+
+def term member_mesta_a6dc1d406890467dccd3_cs {
+    for: er.entity.store.town
+    forms: ["Šternberk"]
+}
+
+def term member_mesta_42d7c93c5cb956dbe931_cs {
+    for: er.entity.store.town
+    forms: ["Šumperk"]
+}
+
+def term member_mesta_d9c52b316fedf557ce34_cs {
+    for: er.entity.store.town
+    forms: ["Žamberk"]
+}
+
+def term member_mesta_29673e899f1bb4829b7a_cs {
+    for: er.entity.store.town
+    forms: ["Žatec"]
+}
+
+def term member_mesta_3d2d5d8ce7e81e3d3b8c_cs {
+    for: er.entity.store.town
+    forms: ["Železná Ruda"]
+}
+
+def term member_mesta_3d6cc6181d7f4dd68cc6_cs {
+    for: er.entity.store.town
+    forms: ["Železný Brod"]
+}
+
+def term member_mesta_df47475d0b713090302d_cs {
+    for: er.entity.store.town
+    forms: ["Žďár nad Sázavou"]
+}

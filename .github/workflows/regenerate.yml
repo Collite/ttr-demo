@@ -29,7 +29,8 @@ on:
     # Everything generated/ is built from: model/ and automation/ ([ttrp].extra-model-roots — resolved-packages.json
     # lists the automation packages; review-121 R10), the lexicon area, the manifest, and toolchain.lock (a pin moved
     # without generated/ rebuilt is exactly what this job repairs). model/tests/workflows.test.mjs G7 keeps it complete.
-    paths: ['model/**', 'automation/**', 'modeler.toml', 'lexicon/**', 'toolchain.lock']
+    # Track nested TTR sources too (G7). This job still regenerates the served root only.
+    paths: ['model/**', 'automation/**', 'modeler.toml', 'lexicon/**', 'new-hartland/**', 'toolchain.lock']
 
 permissions:
   contents: read

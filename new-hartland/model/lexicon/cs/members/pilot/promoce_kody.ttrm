@@ -1,0 +1,386 @@
+package hartland
+
+model lexicon locale cs
+
+// Soukromé kandidátní tvary z místního běhu; cílem je atribut, nikoli identita člena.
+// Původní klíče a případná víceznačnost jsou v sousedním indexu.
+
+def term member_promoce_kody_09037040ce10eaca05b6_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2023-12-PREMIUM-VANOCE"]
+}
+
+def term member_promoce_kody_832ff7c2cb527b65fc7c_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-01-POLEVKY-ZIMA"]
+}
+
+def term member_promoce_kody_7fc1e6d5ad4eafd34f9d_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-01-PROFIKAVA-GASTRO"]
+}
+
+def term member_promoce_kody_c8b1157a51b83c175a8e_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-02-GOLD-VALENTYN"]
+}
+
+def term member_promoce_kody_c5b88ed9e6d9c957727f_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-02-KELIMKY-ZIMA"]
+}
+
+def term member_promoce_kody_5da5e407cf94288c6037_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-03-CLASSIC-TV"]
+}
+
+def term member_promoce_kody_0eac48c6213aeccad7cc_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-03-GOLD-TV"]
+}
+
+def term member_promoce_kody_4bc21a82e2a7fe496764_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-03-PROFIGASTRO-GASTRO"]
+}
+
+def term member_promoce_kody_fcea62e0b4b6f1e5346a_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-04-NUDLE-JARO"]
+}
+
+def term member_promoce_kody_fa91d224722fde40b78a_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-04-SMESI-KA"]
+}
+
+def term member_promoce_kody_173f5a35bf16baf6ae90_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-05-BEZKOFEIN-JARO"]
+}
+
+def term member_promoce_kody_b4b583ffaa923694fd79_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-05-ESPRESSO-TV"]
+}
+
+def term member_promoce_kody_ddd5ea880529c4247589_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-06-CLASSIC-KA"]
+}
+
+def term member_promoce_kody_6932333d14f74b7746d4_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-06-SMESI-LETO"]
+}
+
+def term member_promoce_kody_aaa0c49fe57fdf084f8c_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-08-GOLD-KA"]
+}
+
+def term member_promoce_kody_9ebc1e846424ebbf7acb_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-08-KELIMKY-SKOLA"]
+}
+
+def term member_promoce_kody_2b3bbfcc58e71d0f6fee_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-08-NUDLE-LETO"]
+}
+
+def term member_promoce_kody_e16f5436464ac5a8faa6_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-09-GOLD-11"]
+}
+
+def term member_promoce_kody_3f281570e1439f8326ae_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-09-SMESI-11"]
+}
+
+def term member_promoce_kody_0fd1c9bf54a47574b6a1_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-10-CLASSIC-200"]
+}
+
+def term member_promoce_kody_058b0497180c56a3755e_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-10-POLEVKY-PODZIM"]
+}
+
+def term member_promoce_kody_c6c45d7813d89d67f02c_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-10-PREMIUM-11"]
+}
+
+def term member_promoce_kody_61fb9d8679220bca85a0_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-11-GOLD-VANOCE"]
+}
+
+def term member_promoce_kody_5d75baebe380da1ad105_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-11-POLEVKY-TV"]
+}
+
+def term member_promoce_kody_ae78da578444d36bed7a_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-11-SMESI-VANOCE"]
+}
+
+def term member_promoce_kody_1f855e873c994dd0a7af_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2024-12-PREMIUM-VANOCE"]
+}
+
+def term member_promoce_kody_365c760b5c64927e5876_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-01-POLEVKY-ZIMA"]
+}
+
+def term member_promoce_kody_92d1d910c11f2859b0bd_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-01-PROFIKAVA-GASTRO"]
+}
+
+def term member_promoce_kody_458a2a152992ba726867_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-02-GOLD-VALENTYN"]
+}
+
+def term member_promoce_kody_0425bca41f226a8919d9_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-02-KELIMKY-ZIMA"]
+}
+
+def term member_promoce_kody_df9e79781a303c2f09dd_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-03-CLASSIC-TV"]
+}
+
+def term member_promoce_kody_4084ac2320fa92d27561_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-03-GOLD-TV"]
+}
+
+def term member_promoce_kody_7d55c0c2cb58df6898b2_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-03-PROFIGASTRO-GASTRO"]
+}
+
+def term member_promoce_kody_67581c7c2ea17d7f999d_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-04-NUDLE-JARO"]
+}
+
+def term member_promoce_kody_34625a8d754869dd8952_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-04-SMESI-KA"]
+}
+
+def term member_promoce_kody_d266f400314d3e240cd0_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-05-BEZKOFEIN-JARO"]
+}
+
+def term member_promoce_kody_531fe2727aae59b48685_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-05-ESPRESSO-TV"]
+}
+
+def term member_promoce_kody_266bcf378e538e986eb5_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-06-CLASSIC-KA"]
+}
+
+def term member_promoce_kody_a1ffce8f00c629129776_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-06-SMESI-LETO"]
+}
+
+def term member_promoce_kody_5c552cbdbfff995ba21c_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-08-GOLD-KA"]
+}
+
+def term member_promoce_kody_4017196c1972a3247dc7_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-08-KELIMKY-SKOLA"]
+}
+
+def term member_promoce_kody_9ac1fa992a65bc9778af_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-08-NUDLE-LETO"]
+}
+
+def term member_promoce_kody_704405e00ea669f29b14_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-09-GOLD-11"]
+}
+
+def term member_promoce_kody_7328c79bec770de59e58_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-09-SMESI-11"]
+}
+
+def term member_promoce_kody_362c271a462fcb09b2b1_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-10-CLASSIC-200"]
+}
+
+def term member_promoce_kody_bf4c5029f10c7f870758_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-10-POLEVKY-PODZIM"]
+}
+
+def term member_promoce_kody_280f0ef8676467945c4e_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-10-PREMIUM-11"]
+}
+
+def term member_promoce_kody_c7ccb3b591be58243742_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-11-GOLD-VANOCE"]
+}
+
+def term member_promoce_kody_ca47a9076bdefacea22a_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-11-POLEVKY-TV"]
+}
+
+def term member_promoce_kody_65700cd9aefbe8575b1c_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-11-SMESI-VANOCE"]
+}
+
+def term member_promoce_kody_2048ca45179416ef4d3d_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2025-12-PREMIUM-VANOCE"]
+}
+
+def term member_promoce_kody_3f9b59f39b82fcf0de72_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-01-POLEVKY-ZIMA"]
+}
+
+def term member_promoce_kody_4b01c72419a6fa3048b9_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-01-PROFIKAVA-GASTRO"]
+}
+
+def term member_promoce_kody_b682763a26ef21f884ac_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-02-GOLD-VALENTYN"]
+}
+
+def term member_promoce_kody_a15f3146eb539d5febad_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-02-KELIMKY-ZIMA"]
+}
+
+def term member_promoce_kody_471359e06605319e3b65_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-03-CLASSIC-TV"]
+}
+
+def term member_promoce_kody_2ebb4137c45fc6ce38bf_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-03-GOLD-TV"]
+}
+
+def term member_promoce_kody_35ba3b754f1c922cfcc9_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-03-PROFIGASTRO-GASTRO"]
+}
+
+def term member_promoce_kody_92817004fcc50985bdc5_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-04-NUDLE-JARO"]
+}
+
+def term member_promoce_kody_c75439d5fe619926749d_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-04-SMESI-KA"]
+}
+
+def term member_promoce_kody_07e8533acba2c8c5d9d7_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-05-BEZKOFEIN-JARO"]
+}
+
+def term member_promoce_kody_fcf9106811cf36a21ede_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-05-ESPRESSO-TV"]
+}
+
+def term member_promoce_kody_cfd63218e47955c0ac9d_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-06-CLASSIC-KA"]
+}
+
+def term member_promoce_kody_b9214f9336113cd53275_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-06-SMESI-LETO"]
+}
+
+def term member_promoce_kody_a619eddf51e06099818f_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-08-GOLD-KA"]
+}
+
+def term member_promoce_kody_dd75e496da2e732afa10_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-08-KELIMKY-SKOLA"]
+}
+
+def term member_promoce_kody_c9158759d13c50fc2555_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-08-NUDLE-LETO"]
+}
+
+def term member_promoce_kody_8c63c03701034af9107d_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-09-GOLD-11"]
+}
+
+def term member_promoce_kody_e8bcf0973c2111af67af_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-09-SMESI-11"]
+}
+
+def term member_promoce_kody_06f1a068ff8f71e3b881_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-10-CLASSIC-200"]
+}
+
+def term member_promoce_kody_21ede4209d02d7f7635a_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-10-POLEVKY-PODZIM"]
+}
+
+def term member_promoce_kody_bd69bb5f05deed0bf5c3_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-10-PREMIUM-11"]
+}
+
+def term member_promoce_kody_89fcd75078327c4fea8e_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-11-GOLD-VANOCE"]
+}
+
+def term member_promoce_kody_863e26ebdd46aaa101ca_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-11-POLEVKY-TV"]
+}
+
+def term member_promoce_kody_27c9dc73589bccf311c8_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-11-SMESI-VANOCE"]
+}
+
+def term member_promoce_kody_d23b712a6fa75d4f76f2_cs {
+    for: er.entity.promotion.code
+    forms: ["PR-2026-12-PREMIUM-VANOCE"]
+}

@@ -1,0 +1,426 @@
+package hartland
+
+model lexicon locale cs
+
+// Soukromé kandidátní tvary z místního běhu; cílem je atribut, nikoli identita člena.
+// Původní klíče a případná víceznačnost jsou v sousedním indexu.
+
+def term member_pracovnici_kody_bdc1ffffa1740f5d6a07_cs {
+    for: er.entity.employee_name.code
+    forms: ["benes01"]
+}
+
+def term member_pracovnici_kody_1bea9ab8f28b356eabe3_cs {
+    for: er.entity.employee_name.code
+    forms: ["benesova01"]
+}
+
+def term member_pracovnici_kody_62eb062d77aa15cf2dc9_cs {
+    for: er.entity.employee_name.code
+    forms: ["blazek02"]
+}
+
+def term member_pracovnici_kody_d04d2d44ed4ab42027ef_cs {
+    for: er.entity.employee_name.code
+    forms: ["blazek03"]
+}
+
+def term member_pracovnici_kody_dd86456b65c8659db190_cs {
+    for: er.entity.employee_name.code
+    forms: ["bures01"]
+}
+
+def term member_pracovnici_kody_7d2f26788df0601bd013_cs {
+    for: er.entity.employee_name.code
+    forms: ["cermak01"]
+}
+
+def term member_pracovnici_kody_e0264701e6b30e87c210_cs {
+    for: er.entity.employee_name.code
+    forms: ["cermakova01"]
+}
+
+def term member_pracovnici_kody_472f82b33f377116bd8f_cs {
+    for: er.entity.employee_name.code
+    forms: ["dolezalova01"]
+}
+
+def term member_pracovnici_kody_3ab8a2cd9ae4d3b8a639_cs {
+    for: er.entity.employee_name.code
+    forms: ["dostal01"]
+}
+
+def term member_pracovnici_kody_68e1a1e194654fa5f88e_cs {
+    for: er.entity.employee_name.code
+    forms: ["dostalova01"]
+}
+
+def term member_pracovnici_kody_8a624093375541d5a3e4_cs {
+    for: er.entity.employee_name.code
+    forms: ["dvorakova01"]
+}
+
+def term member_pracovnici_kody_0155db710506fd48b142_cs {
+    for: er.entity.employee_name.code
+    forms: ["fialova01"]
+}
+
+def term member_pracovnici_kody_7f3c4be519870f7d7da0_cs {
+    for: er.entity.employee_name.code
+    forms: ["hajek01"]
+}
+
+def term member_pracovnici_kody_bea3f44b79082d22e1d7_cs {
+    for: er.entity.employee_name.code
+    forms: ["hajkova01"]
+}
+
+def term member_pracovnici_kody_ff42a004fcb20b973395_cs {
+    for: er.entity.employee_name.code
+    forms: ["hruba01"]
+}
+
+def term member_pracovnici_kody_6d763ec00b2479b7b10d_cs {
+    for: er.entity.employee_name.code
+    forms: ["hruska01"]
+}
+
+def term member_pracovnici_kody_1340504333f0737080f0_cs {
+    for: er.entity.employee_name.code
+    forms: ["janda01"]
+}
+
+def term member_pracovnici_kody_ad3d5e8d303908f30f25_cs {
+    for: er.entity.employee_name.code
+    forms: ["jelinek01"]
+}
+
+def term member_pracovnici_kody_9552b391d5401ffc2f12_cs {
+    for: er.entity.employee_name.code
+    forms: ["jelinek02"]
+}
+
+def term member_pracovnici_kody_3c84ea5c13e0fa4ffdde_cs {
+    for: er.entity.employee_name.code
+    forms: ["kadlec01"]
+}
+
+def term member_pracovnici_kody_1976d1dda774c0ac23cb_cs {
+    for: er.entity.employee_name.code
+    forms: ["kaspar01"]
+}
+
+def term member_pracovnici_kody_87c00bc09aeb82ccf8dc_cs {
+    for: er.entity.employee_name.code
+    forms: ["kolarova01"]
+}
+
+def term member_pracovnici_kody_6603669e65785b3dd2c7_cs {
+    for: er.entity.employee_name.code
+    forms: ["kolarova02"]
+}
+
+def term member_pracovnici_kody_cd2f491a04e829f76dca_cs {
+    for: er.entity.employee_name.code
+    forms: ["konecna01"]
+}
+
+def term member_pracovnici_kody_05af6b803d14dee16c25_cs {
+    for: er.entity.employee_name.code
+    forms: ["kopecka01"]
+}
+
+def term member_pracovnici_kody_b870923748ff05564abc_cs {
+    for: er.entity.employee_name.code
+    forms: ["kovarova01"]
+}
+
+def term member_pracovnici_kody_c9557c0a163e9a1f95a8_cs {
+    for: er.entity.employee_name.code
+    forms: ["kral01"]
+}
+
+def term member_pracovnici_kody_c5afac6d1245dae1105d_cs {
+    for: er.entity.employee_name.code
+    forms: ["kralova01"]
+}
+
+def term member_pracovnici_kody_c2a2193e63ed52440afb_cs {
+    for: er.entity.employee_name.code
+    forms: ["kratochvil01"]
+}
+
+def term member_pracovnici_kody_d8a4e31fa47a302fa91d_cs {
+    for: er.entity.employee_name.code
+    forms: ["kratochvilova01"]
+}
+
+def term member_pracovnici_kody_27ae4b7363f7fd2040fb_cs {
+    for: er.entity.employee_name.code
+    forms: ["kriz01"]
+}
+
+def term member_pracovnici_kody_f623c58a75610c2f7109_cs {
+    for: er.entity.employee_name.code
+    forms: ["kriz02"]
+}
+
+def term member_pracovnici_kody_a7bc698a11466a4a322b_cs {
+    for: er.entity.employee_name.code
+    forms: ["kubicek01"]
+}
+
+def term member_pracovnici_kody_b210f5286dfed576e278_cs {
+    for: er.entity.employee_name.code
+    forms: ["kubicek02"]
+}
+
+def term member_pracovnici_kody_6a85612f33289908d4d3_cs {
+    for: er.entity.employee_name.code
+    forms: ["kucera01"]
+}
+
+def term member_pracovnici_kody_d6924e49cd63dcddb7ab_cs {
+    for: er.entity.employee_name.code
+    forms: ["kucera02"]
+}
+
+def term member_pracovnici_kody_7d1087e1374e7f2e4e84_cs {
+    for: er.entity.employee_name.code
+    forms: ["kucerova01"]
+}
+
+def term member_pracovnici_kody_c37b19ca22ba182ca941_cs {
+    for: er.entity.employee_name.code
+    forms: ["kucerova02"]
+}
+
+def term member_pracovnici_kody_8719dc5aa623f4b7a01a_cs {
+    for: er.entity.employee_name.code
+    forms: ["lukas01"]
+}
+
+def term member_pracovnici_kody_28df8c2c8987ffd0c8bc_cs {
+    for: er.entity.employee_name.code
+    forms: ["marek01"]
+}
+
+def term member_pracovnici_kody_0d320e090f78a240c02a_cs {
+    for: er.entity.employee_name.code
+    forms: ["mares01"]
+}
+
+def term member_pracovnici_kody_f27494d75a6765e1c1f1_cs {
+    for: er.entity.employee_name.code
+    forms: ["masek01"]
+}
+
+def term member_pracovnici_kody_6d37391f42ff93d62799_cs {
+    for: er.entity.employee_name.code
+    forms: ["masek02"]
+}
+
+def term member_pracovnici_kody_e34504f1288221052ae5_cs {
+    for: er.entity.employee_name.code
+    forms: ["moravcova01"]
+}
+
+def term member_pracovnici_kody_78aae8e94605243a0bcd_cs {
+    for: er.entity.employee_name.code
+    forms: ["moravec01"]
+}
+
+def term member_pracovnici_kody_ba901799ac69cf1ff27c_cs {
+    for: er.entity.employee_name.code
+    forms: ["musilova01"]
+}
+
+def term member_pracovnici_kody_554a85ead42d9886dbb8_cs {
+    for: er.entity.employee_name.code
+    forms: ["navratilova01"]
+}
+
+def term member_pracovnici_kody_224103d7b6a0188266b9_cs {
+    for: er.entity.employee_name.code
+    forms: ["novak01"]
+}
+
+def term member_pracovnici_kody_bfe8b6e7bb06d54e538e_cs {
+    for: er.entity.employee_name.code
+    forms: ["novak02"]
+}
+
+def term member_pracovnici_kody_e6daf87c73d7b1e9ac57_cs {
+    for: er.entity.employee_name.code
+    forms: ["novotna01"]
+}
+
+def term member_pracovnici_kody_b55e8b4b3f77ff42e96a_cs {
+    for: er.entity.employee_name.code
+    forms: ["pokorny01"]
+}
+
+def term member_pracovnici_kody_3d733fb5a3f9a505714f_cs {
+    for: er.entity.employee_name.code
+    forms: ["pokorny02"]
+}
+
+def term member_pracovnici_kody_fe894a54290f26c16104_cs {
+    for: er.entity.employee_name.code
+    forms: ["pokorny03"]
+}
+
+def term member_pracovnici_kody_6e3205b36b4676ce2986_cs {
+    for: er.entity.employee_name.code
+    forms: ["riha01"]
+}
+
+def term member_pracovnici_kody_39ed8158d6c373f73d0c_cs {
+    for: er.entity.employee_name.code
+    forms: ["ruzicka01"]
+}
+
+def term member_pracovnici_kody_85284dacc958f26c9bff_cs {
+    for: er.entity.employee_name.code
+    forms: ["ruzickova01"]
+}
+
+def term member_pracovnici_kody_0e2dfb5612031f0f2028_cs {
+    for: er.entity.employee_name.code
+    forms: ["sedlacek01"]
+}
+
+def term member_pracovnici_kody_0474314b062a9b84e636_cs {
+    for: er.entity.employee_name.code
+    forms: ["sevcikova01"]
+}
+
+def term member_pracovnici_kody_e7ac28a44493ffc49495_cs {
+    for: er.entity.employee_name.code
+    forms: ["skalova01"]
+}
+
+def term member_pracovnici_kody_56b934454000002d2d91_cs {
+    for: er.entity.employee_name.code
+    forms: ["stastna01"]
+}
+
+def term member_pracovnici_kody_fb95be4d20ab0a98b5d1_cs {
+    for: er.entity.employee_name.code
+    forms: ["stastna02"]
+}
+
+def term member_pracovnici_kody_dd097fc6166071549658_cs {
+    for: er.entity.employee_name.code
+    forms: ["stastny01"]
+}
+
+def term member_pracovnici_kody_7d5a250338cbc143dbdb_cs {
+    for: er.entity.employee_name.code
+    forms: ["svoboda01"]
+}
+
+def term member_pracovnici_kody_6a73a86734b37f6304f1_cs {
+    for: er.entity.employee_name.code
+    forms: ["svobodova01"]
+}
+
+def term member_pracovnici_kody_3f7cb8fa58cb0d73d2dc_cs {
+    for: er.entity.employee_name.code
+    forms: ["sykora01"]
+}
+
+def term member_pracovnici_kody_21ae2bc5de9475aaa89c_cs {
+    for: er.entity.employee_name.code
+    forms: ["sykorova01"]
+}
+
+def term member_pracovnici_kody_89d875fbffd3afd2f863_cs {
+    for: er.entity.employee_name.code
+    forms: ["ticha01"]
+}
+
+def term member_pracovnici_kody_6461dc968d287a71563f_cs {
+    for: er.entity.employee_name.code
+    forms: ["ticha02"]
+}
+
+def term member_pracovnici_kody_f87f6eea5c7c7faffd31_cs {
+    for: er.entity.employee_name.code
+    forms: ["tichy01"]
+}
+
+def term member_pracovnici_kody_a7e9bd62dcb2061386c0_cs {
+    for: er.entity.employee_name.code
+    forms: ["urban01"]
+}
+
+def term member_pracovnici_kody_df7a2364f647fa13d440_cs {
+    for: er.entity.employee_name.code
+    forms: ["urban02"]
+}
+
+def term member_pracovnici_kody_18d3269fd4ddf925ab5f_cs {
+    for: er.entity.employee_name.code
+    forms: ["urbanova01"]
+}
+
+def term member_pracovnici_kody_413f2975ca0b9210ac1e_cs {
+    for: er.entity.employee_name.code
+    forms: ["urbanova02"]
+}
+
+def term member_pracovnici_kody_514d3fc32d79156057fd_cs {
+    for: er.entity.employee_name.code
+    forms: ["vacek01"]
+}
+
+def term member_pracovnici_kody_1c9c6d78e176a2ba2b52_cs {
+    for: er.entity.employee_name.code
+    forms: ["valentova01"]
+}
+
+def term member_pracovnici_kody_aa9d0895825d39ff2331_cs {
+    for: er.entity.employee_name.code
+    forms: ["valentova02"]
+}
+
+def term member_pracovnici_kody_94c0975042b8091023fc_cs {
+    for: er.entity.employee_name.code
+    forms: ["valentova03"]
+}
+
+def term member_pracovnici_kody_b6c2bc0c8cc27c30809e_cs {
+    for: er.entity.employee_name.code
+    forms: ["vanek01"]
+}
+
+def term member_pracovnici_kody_500af5608b5961f802d4_cs {
+    for: er.entity.employee_name.code
+    forms: ["vankova01"]
+}
+
+def term member_pracovnici_kody_ef6a24f1528ce7ac0382_cs {
+    for: er.entity.employee_name.code
+    forms: ["vavra01"]
+}
+
+def term member_pracovnici_kody_3dc81c629e80ec55f79c_cs {
+    for: er.entity.employee_name.code
+    forms: ["vavra02"]
+}
+
+def term member_pracovnici_kody_d3ced58a548c72c704fa_cs {
+    for: er.entity.employee_name.code
+    forms: ["vesela01"]
+}
+
+def term member_pracovnici_kody_12183fbe15f40722abc1_cs {
+    for: er.entity.employee_name.code
+    forms: ["vlcek01"]
+}
+
+def term member_pracovnici_kody_0c411a401a12778edf60_cs {
+    for: er.entity.employee_name.code
+    forms: ["zeman01"]
+}

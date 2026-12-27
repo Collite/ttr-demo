@@ -1,0 +1,131 @@
+package hartland
+
+model lexicon locale cs
+
+// Soukromé kandidátní tvary z místního běhu; cílem je atribut, nikoli identita člena.
+// Původní klíče a případná víceznačnost jsou v sousedním indexu.
+
+def term member_kampane_182d32b0fb473f722cb0_cs {
+    for: er.entity.campaign.name
+    forms: ["Harcafé Classic 2+1 zdarma v řetězcích"]
+}
+
+def term member_kampane_a5a40b289ceb10b73a89_cs {
+    for: er.entity.campaign.name
+    forms: ["Harcafé Classic 200 g – podzimní sleva na velké balení"]
+}
+
+def term member_kampane_fb05d203932eb80d3f8a_cs {
+    for: er.entity.campaign.name
+    forms: ["Harcafé Classic – jarní televizní sleva"]
+}
+
+def term member_kampane_a566cf000aa14ba6b233_cs {
+    for: er.entity.campaign.name
+    forms: ["Harcafé Espresso – květnová televizní sleva"]
+}
+
+def term member_kampane_304a327a0cb7664f0d18_cs {
+    for: er.entity.campaign.name
+    forms: ["Harcafé Gold 1+1 zdarma"]
+}
+
+def term member_kampane_3a31cd0f80a9636c2701_cs {
+    for: er.entity.campaign.name
+    forms: ["Harcafé Gold – jarní televizní sleva"]
+}
+
+def term member_kampane_8a5c116bbfbb249fbe73_cs {
+    for: er.entity.campaign.name
+    forms: ["Harcafé Gold – letní akce v řetězcích"]
+}
+
+def term member_kampane_e0590ac179959b7c7412_cs {
+    for: er.entity.campaign.name
+    forms: ["Harcafé Gold – valentýnská nabídka v e-shopu"]
+}
+
+def term member_kampane_6d0c544a1715fcf9920d_cs {
+    for: er.entity.campaign.name
+    forms: ["Harcafé Gold – vánoční televizní sleva"]
+}
+
+def term member_kampane_01464fb0cdc52ed5e668_cs {
+    for: er.entity.campaign.name
+    forms: ["Instantní nudle na cesty – letní sleva"]
+}
+
+def term member_kampane_bef36f4c25e854994df6_cs {
+    for: er.entity.campaign.name
+    forms: ["Instantní nudle – ke dvěma vícebalením kelímek zdarma"]
+}
+
+def term member_kampane_57356eab95b0911a6f40_cs {
+    for: er.entity.campaign.name
+    forms: ["Káva bez kofeinu – jarní sleva"]
+}
+
+def term member_kampane_fddef1ebd6fba7ca8de6_cs {
+    for: er.entity.campaign.name
+    forms: ["Kávové směsi 1+1 zdarma"]
+}
+
+def term member_kampane_28a1994f4b665fca0502_cs {
+    for: er.entity.campaign.name
+    forms: ["Kávové směsi – jarní akce v řetězcích"]
+}
+
+def term member_kampane_f059c262e2376cd0cf32_cs {
+    for: er.entity.campaign.name
+    forms: ["Kávové směsi – předvánoční akce v řetězcích"]
+}
+
+def term member_kampane_76081cde1e193d21d1ab_cs {
+    for: er.entity.campaign.name
+    forms: ["Letní směsi – ke dvěma balením 3v1 Cappuccino se slevou"]
+}
+
+def term member_kampane_daacdc7c013a09c2f32a_cs {
+    for: er.entity.campaign.name
+    forms: ["Podzimní polévky – k šesti hovězím koprová zdarma"]
+}
+
+def term member_kampane_50cfde77233f89028a47_cs {
+    for: er.entity.campaign.name
+    forms: ["Polévky v kelímku na cesty"]
+}
+
+def term member_kampane_103598a39839a39e9fb4_cs {
+    for: er.entity.campaign.name
+    forms: ["Polévky v kelímku – zpátky do školy"]
+}
+
+def term member_kampane_b7376838211ecff191b2_cs {
+    for: er.entity.campaign.name
+    forms: ["Profi gastro – jarní bujóny pro kuchyně"]
+}
+
+def term member_kampane_6ef5786d257ec8abcce3_cs {
+    for: er.entity.campaign.name
+    forms: ["Profi káva – zimní nabídka pro gastro a automaty"]
+}
+
+def term member_kampane_e13beb406bee1d973cdb_cs {
+    for: er.entity.campaign.name
+    forms: ["Prémiové polévky 1+1 zdarma"]
+}
+
+def term member_kampane_fb910da3ba539c2faa46_cs {
+    for: er.entity.campaign.name
+    forms: ["Prémiové polévky – sváteční sleva"]
+}
+
+def term member_kampane_062cf6a3e3518a689e72_cs {
+    for: er.entity.campaign.name
+    forms: ["Sáčkové polévky – zimní televizní sleva"]
+}
+
+def term member_kampane_ec576be91e353e42a033_cs {
+    for: er.entity.campaign.name
+    forms: ["Zimní polévky – ke čtyřem kuřecím gulášová se slevou"]
+}
