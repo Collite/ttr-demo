@@ -37,26 +37,29 @@ verify-prompts:
 # Emit the deterministic resolved-packages.json artifact (packages, entities, areas) via
 # the tatrman Modeler CLI — the same tool ai-models uses (`just resolve-packages`).
 #
-# ⛔ Both recipes resolve THROUGH A SYMLINK NAMED `hartland`, never through "$(pwd)". The CLI writes
-# `generatedFrom` = the project directory's BASENAME and has no option to name it, so an artifact
-# regenerated in a worktree (`hartland-ie`, `hartland-gx`, …) carried that worktree's name — master's
-# did, for weeks — and every local check from the same worktree blessed it while a checkout called
-# `hartland` (CI's) called it stale. Through the link the name is the repo's, whatever the checkout is
-# called.
-resolve-packages cli="node ../tatrman/packages/migrate/dist/cli.js":
-    #!/usr/bin/env bash
-    set -euo pipefail
-    link="$(mktemp -d)"; trap 'rm -rf "$link"' EXIT
-    ln -s "$(pwd)" "$link/hartland"
-    {{cli}} resolve-packages "$link/hartland" --out "$(pwd)/generated/resolved-packages.json" --verbose
+# The resolver scans every subdirectory it can reach. Stage only the served
+# model and its automation extension (modeler.toml, ttrp.extra-model-roots).
+# Keep the basename hartland for generatedFrom, even in a named worktree.
+resolve-packages cli="node ../tatrman/packages/migrate/dist/cli.js": (_root-packages cli "--verbose")
 
-# Drift check: fail if the committed snapshot is stale.
-check-model cli="node ../tatrman/packages/migrate/dist/cli.js":
+# Drift must use precisely the same inputs as regeneration.
+check-model cli="node ../tatrman/packages/migrate/dist/cli.js": (_root-packages cli "--check")
+
+_root-packages cli mode:
     #!/usr/bin/env bash
     set -euo pipefail
-    link="$(mktemp -d)"; trap 'rm -rf "$link"' EXIT
-    ln -s "$(pwd)" "$link/hartland"
-    {{cli}} resolve-packages "$link/hartland" --check --out "$(pwd)/generated/resolved-packages.json"
+    stage="$(mktemp -d)"; trap 'rm -rf "$stage"' EXIT
+    root="$stage/hartland"
+    mkdir "$root"
+    cp -R model "$root/"
+    # The minimal regeneration fixture has only model/.
+    if [[ -f modeler.toml ]]; then
+        cp modeler.toml "$root/"
+    fi
+    if [[ -d automation ]]; then
+        cp -R automation "$root/"
+    fi
+    {{cli}} resolve-packages "$root" {{mode}} --out "$(pwd)/generated/resolved-packages.json"
 
 # ── lexicon (RV-P3.2) ─────────────────────────────────────────────────────────
 # Compile the DECLARED (lexicon/ area + model/lexicon/*.ttrm sugar) and METADATA layers
