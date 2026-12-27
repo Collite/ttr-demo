@@ -1,0 +1,33 @@
+package hartland
+
+model er
+
+// Samostatná jmenná projekce používá uložený klíč i kód zaměstnance.
+// Jméno tvoří jméno, jedna mezera a příjmení; shodná jména neslučují osoby.
+// Přímá entita employee a její kód zůstávají beze změny.
+def query employee_name_q {
+    description: "Sestavení celého jména zaměstnance ze dvou uložených polí při zachování klíče a kódu."
+    sourceText: """sql
+SELECT e.id,
+       e.code,
+       e.first_name,
+       e.last_name,
+       e.first_name || ' ' || e.last_name AS full_name
+FROM er.entity.employee e
+"""
+}
+
+def entity employee_name {
+    description: "Jeden řádek představuje jmenný záznam zaměstnance s převzatým klíčem, kódem a celým jménem."
+    displayLabel: { cs: "Jmenný záznam zaměstnance" }
+    labelPlural: "jmenné záznamy zaměstnanců"
+    semantics { name: full_name, code: code }
+    binding: { target: { query: er.query.employee_name_q } }
+    attributes: [
+        def attribute id { type: bigint, isKey: true, description: "Převzatý klíč zaměstnance." },
+        def attribute code { type: text, description: "Převzatý kód zaměstnance." },
+        def attribute first_name { type: text, displayLabel: { cs: "Jméno" } },
+        def attribute last_name { type: text, displayLabel: { cs: "Příjmení" } },
+        def attribute full_name { type: text, displayLabel: { cs: "Celé jméno" }, description: "Jméno a příjmení v uvedeném pořadí, oddělené mezerou." }
+    ]
+}
