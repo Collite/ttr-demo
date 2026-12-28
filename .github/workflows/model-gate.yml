@@ -16,16 +16,10 @@
 #                                 was served and its words were not, so questions about it came back
 #                                 as "I don't recognise …". `check-model` already guards the other
 #                                 generated artifact; this is its missing twin.
-#   just check-cn-hygiene         model/cn/tests/hygiene.md is what `ttr cn hygiene` prints now — ADDED
-#                                 2026-10-24, CN-P6 S6.1: the conceptual model's report (every concept's grounding
-#                                 grade and hop, the definitions' findings) is a golden the cn suite reads
-#   just routing-check            the routing corpus's schema (run-set/routing/) — ADDED 2026-10-15
-#   just routing-test             the corpus runner's own specs (scripts/test_routing_run.py) — ADDED
-#                                 2026-10-15. Both need no cluster and no secrets; before, they ran
-#                                 only locally, so a runner change could break the corpus with the
-#                                 gate green.
-#   just bi-one-number-test       the one-number cases' schema + runner specs (run-set/bi-one-number/,
-#                                 scripts/test_bi_one_number.py) — ADDED 2026-10-23, BI-4 S4.1 T5
+#   just check-cn-hygiene         compare the concept report to scripts/cn-hygiene.expected.md
+#   just hartland-run-set-test   only the offline pack and its nine scene queries ship
+#   just routing-test             synthetic schema and routing runner specs
+#   just bi-one-number-test       synthetic case and runner specs
 #   just hebe-verify-test         the HB-P1 rig's Keycloak form parsing (design/hebe-demo/rig-hb/) — ADDED
 #                                 2026-10-23, HE-P1 S1.2 T1
 #   just dashboards-check         the Superset bundles (dashboards/) against the import's rules, and
@@ -156,15 +150,15 @@ jobs:
           version: '0.14.0'
           python-version: '3.12'
 
-      - name: Routing corpus schema
+      - name: Hartland offline pack and retirement of live corpora
         working-directory: hartland
-        run: just routing-check
+        run: just hartland-run-set-test
 
-      - name: Routing runner specs
+      - name: Routing runner specs (synthetic)
         working-directory: hartland
         run: just routing-test
 
-      - name: One-number cases and runner specs
+      - name: One-number runner specs (synthetic)
         working-directory: hartland
         run: just bi-one-number-test
 
@@ -207,8 +201,7 @@ jobs:
         working-directory: hartland
         run: just check-lexicon
 
-      # CN-P6 S6.1: the conceptual model's hygiene report, over model/ plus the automation package (the parametric
-      # phases read its parameters) — the golden model/cn/tests/cn.test.mjs reads (A-H-5: no hop missing, no md2er).
+      # Keep the report checked even when the Czech model declares no concepts.
       - name: cn hygiene report is not stale
         working-directory: hartland
         run: just check-cn-hygiene
