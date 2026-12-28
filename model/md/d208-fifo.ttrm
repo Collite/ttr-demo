@@ -1,0 +1,56 @@
+package hartland
+
+model md
+
+// One row is one synthetic pick-to-lot allocation, not one shipment or one
+// complaint. snapshot_row_id is unique only within this feed and snapshot;
+// history and pilot must be assembled as separate inputs.
+def dimension fifoRow {
+    description: { cs: "Řádek rozdělení FIFO" }, key: rowId,
+    attributes: [def attribute rowId { domain: md.Id, isKey: true, description: { cs: "Řádek rozdělení FIFO" } }]
+}
+def dimension fifoMovement {
+    description: { cs: "Skladový pohyb FIFO" }, key: movementId,
+    attributes: [def attribute movementId { domain: md.Id, isKey: true, description: { cs: "Skladový pohyb" } }]
+}
+def dimension fifoOrderLine {
+    description: { cs: "Řádek objednávky FIFO" }, key: lineId,
+    attributes: [def attribute lineId { domain: md.Id, isKey: true, description: { cs: "Řádek objednávky" } }]
+}
+def dimension fifoOrder {
+    description: { cs: "Objednávka FIFO" }, key: orderId,
+    attributes: [def attribute orderId { domain: md.Id, isKey: true, description: { cs: "Objednávka" } }]
+}
+def dimension fifoShipment {
+    description: { cs: "Zásilka FIFO" }, key: shipmentId,
+    attributes: [def attribute shipmentId { domain: md.Id, isKey: true, description: { cs: "Zásilka" } }]
+}
+def dimension fifoReceiptLine {
+    description: { cs: "Řádek příjemky FIFO" }, key: receiptLineId,
+    attributes: [def attribute receiptLineId { domain: md.Id, isKey: true, description: { cs: "Řádek příjemky" } }]
+}
+def dimension fifoBatch {
+    description: { cs: "Šarže FIFO" }, key: batch,
+    attributes: [def attribute batch { domain: md.Text, isKey: true, description: { cs: "Šarže" } }]
+}
+def dimension fifoProvenance {
+    description: { cs: "Původ přiřazení FIFO" }, key: provenance,
+    attributes: [def attribute provenance { domain: md.Text, isKey: true, description: { cs: "Původ přiřazení" } }]
+}
+
+def measure fifoCases {
+    domain: md.Decimal, description: { cs: "Přiřazené kartony FIFO" }, aggregation: sum
+}
+
+def cubelet fifoAllocations {
+    description: { cs: "Syntetické rozdělení výdejů FIFO" },
+    grain: [fifoRow.rowId, fifoMovement.movementId, fifoOrderLine.lineId, fifoOrder.orderId,
+            fifoShipment.shipmentId, fifoReceiptLine.receiptLineId, fifoBatch.batch,
+            fifoProvenance.provenance, Product.skuId, DistributionCentre.siteId, Calendar.day],
+    measures: [fifoCases]
+}
+
+// A null shipment, order, receipt line or batch is unknown, not a missing
+// allocation to be inferred. Provenance identifies unknown stock separately
+// from synthetic FIFO. Receipt and shipment membership are modelled links,
+// not physical batch tracking or a count of A-15 complaints.

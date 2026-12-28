@@ -9,8 +9,8 @@ version = "0.1.0"
 preferred = "cs"   # Czech only (NH-D8): the one authored lexicon locale; the en locale is not authored
 
 [schemas]
-# The model kinds in use. `cn` joins at M4 (cn's `variant`, CN-P8 S8.6, is in the pinned grammar 0.21.1).
-declared = ["db", "er", "md", "binding", "lexicon"]
+# Czech Hartland includes conceptual definitions in the same model.
+declared = ["db", "er", "md", "cn", "binding", "lexicon"]
 
 [schemas.hartland]
 # One physical schema: Postgres DB `hartland`, schema `hartland` (contracts §8). The TTR handle is the schema's own

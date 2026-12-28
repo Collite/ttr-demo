@@ -1,0 +1,26 @@
+package hartland
+
+model binding
+
+// Direct binding to the private feed. The producer groups recorded invoice
+// lines by invoice and recorded rate; negative credits remain negative.
+def md2db_cubelet vatInvoiceRateFact {
+    cubelet: md.vatInvoiceRate,
+    target: db.hartland.d212_vat,
+    shape: wide,
+    attributes: {
+        vatObservation.rowId: snapshot_row_id,
+        vatObservation.invoiceId: invoice_id,
+        vatObservation.issuerId: legal_entity_id,
+        Customer.customerId: customer_id,
+        vatObservation.kind: kind,
+        vatObservation.issuedOn: issued_on,
+        vatObservation.issueMonth: issue_month,
+        vatObservation.rate: vat_rate,
+        vatObservation.status: status
+    },
+    measures: {
+        vatSignedNetAmount: net_amount,
+        vatSignedTaxAmount: vat_amount
+    }
+}

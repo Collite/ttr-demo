@@ -1,0 +1,23 @@
+package hartland
+
+model binding
+
+// Separate feed from period attainment and recorded sales. Input nulls remain
+// nullable, including unknown uplift when its baseline is missing or zero.
+def md2db_cubelet weeklyDemandPromotionFact {
+    cubelet: md.weeklyDemandPromotion,
+    target: db.hartland.d206_promotion_volume,
+    shape: wide,
+    attributes: {
+        weeklyDemandObservation.rowId: snapshot_row_id,
+        Promotion.promotionId: promotion_id,
+        weeklyDemandObservation.weekStart: week,
+        weeklyDemandObservation.weekEnd: week_end,
+        weeklyDemandObservation.observedDays: observed_days
+    },
+    measures: {
+        weeklyDemandBaselineCases: baseline_cases,
+        weeklyDemandActualCases: actual_cases,
+        weeklyDemandUpliftPct: uplift_pct
+    }
+}

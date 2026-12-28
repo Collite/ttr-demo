@@ -1,0 +1,183 @@
+package hartland
+
+model binding
+
+def er2db_entity d207_price_candidate_map { entity: er.entity.d207_price_candidate, target: { view: db.hartland.d207_price_candidate } }
+
+def er2db_attribute d207_price_candidate_snapshot_row_id_map { attribute: er.entity.d207_price_candidate.snapshot_row_id, target: { column: db.hartland.d207_price_candidate.snapshot_row_id } }
+
+def er2db_attribute d207_price_candidate_sales_order_line_id_map { attribute: er.entity.d207_price_candidate.sales_order_line_id, target: { column: db.hartland.d207_price_candidate.sales_order_line_id } }
+
+def er2db_attribute d207_price_candidate_sales_order_id_map { attribute: er.entity.d207_price_candidate.sales_order_id, target: { column: db.hartland.d207_price_candidate.sales_order_id } }
+
+def er2db_attribute d207_price_candidate_customer_id_map { attribute: er.entity.d207_price_candidate.customer_id, target: { column: db.hartland.d207_price_candidate.customer_id } }
+
+def er2db_attribute d207_price_candidate_sku_id_map { attribute: er.entity.d207_price_candidate.sku_id, target: { column: db.hartland.d207_price_candidate.sku_id } }
+
+def er2db_attribute d207_price_candidate_product_line_id_map { attribute: er.entity.d207_price_candidate.product_line_id, target: { column: db.hartland.d207_price_candidate.product_line_id } }
+
+def er2db_attribute d207_price_candidate_ordered_on_map { attribute: er.entity.d207_price_candidate.ordered_on, target: { column: db.hartland.d207_price_candidate.ordered_on } }
+
+def er2db_attribute d207_price_candidate_channel_map { attribute: er.entity.d207_price_candidate.channel, target: { column: db.hartland.d207_price_candidate.channel } }
+
+def er2db_attribute d207_price_candidate_standard_list_ids_map { attribute: er.entity.d207_price_candidate.standard_list_ids, target: { column: db.hartland.d207_price_candidate.standard_list_ids } }
+
+def er2db_attribute d207_price_candidate_standard_price_case_map { attribute: er.entity.d207_price_candidate.standard_price_case, target: { column: db.hartland.d207_price_candidate.standard_price_case } }
+
+def er2db_attribute d207_price_candidate_standard_price_piece_map { attribute: er.entity.d207_price_candidate.standard_price_piece, target: { column: db.hartland.d207_price_candidate.standard_price_piece } }
+
+def er2db_attribute d207_price_candidate_standard_basis_map { attribute: er.entity.d207_price_candidate.standard_basis, target: { column: db.hartland.d207_price_candidate.standard_basis } }
+
+def er2db_attribute d207_price_candidate_channel_list_ids_map { attribute: er.entity.d207_price_candidate.channel_list_ids, target: { column: db.hartland.d207_price_candidate.channel_list_ids } }
+
+def er2db_attribute d207_price_candidate_channel_price_case_map { attribute: er.entity.d207_price_candidate.channel_price_case, target: { column: db.hartland.d207_price_candidate.channel_price_case } }
+
+def er2db_attribute d207_price_candidate_channel_price_piece_map { attribute: er.entity.d207_price_candidate.channel_price_piece, target: { column: db.hartland.d207_price_candidate.channel_price_piece } }
+
+def er2db_attribute d207_price_candidate_channel_basis_map { attribute: er.entity.d207_price_candidate.channel_basis, target: { column: db.hartland.d207_price_candidate.channel_basis } }
+
+def er2db_attribute d207_price_candidate_agreement_ids_map { attribute: er.entity.d207_price_candidate.agreement_ids, target: { column: db.hartland.d207_price_candidate.agreement_ids } }
+
+def er2db_attribute d207_price_candidate_promotion_ids_map { attribute: er.entity.d207_price_candidate.promotion_ids, target: { column: db.hartland.d207_price_candidate.promotion_ids } }
+
+def er2db_attribute d207_price_candidate_candidate_price_case_map { attribute: er.entity.d207_price_candidate.candidate_price_case, target: { column: db.hartland.d207_price_candidate.candidate_price_case } }
+
+def er2db_attribute d207_price_candidate_candidate_basis_map { attribute: er.entity.d207_price_candidate.candidate_basis, target: { column: db.hartland.d207_price_candidate.candidate_basis } }
+
+def er2db_attribute d207_price_candidate_status_map { attribute: er.entity.d207_price_candidate.status, target: { column: db.hartland.d207_price_candidate.status } }
+
+def er2db_attribute d207_price_candidate_reasons_map { attribute: er.entity.d207_price_candidate.reasons, target: { column: db.hartland.d207_price_candidate.reasons } }
+
+def er2db_entity d207_order_price_map { entity: er.entity.d207_order_price, target: { view: db.hartland.d207_order_price } }
+
+def er2db_attribute d207_order_price_snapshot_row_id_map { attribute: er.entity.d207_order_price.snapshot_row_id, target: { column: db.hartland.d207_order_price.snapshot_row_id } }
+
+def er2db_attribute d207_order_price_sales_order_line_id_map { attribute: er.entity.d207_order_price.sales_order_line_id, target: { column: db.hartland.d207_order_price.sales_order_line_id } }
+
+def er2db_attribute d207_order_price_sales_order_id_map { attribute: er.entity.d207_order_price.sales_order_id, target: { column: db.hartland.d207_order_price.sales_order_id } }
+
+def er2db_attribute d207_order_price_line_no_map { attribute: er.entity.d207_order_price.line_no, target: { column: db.hartland.d207_order_price.line_no } }
+
+def er2db_attribute d207_order_price_customer_id_map { attribute: er.entity.d207_order_price.customer_id, target: { column: db.hartland.d207_order_price.customer_id } }
+
+def er2db_attribute d207_order_price_channel_map { attribute: er.entity.d207_order_price.channel, target: { column: db.hartland.d207_order_price.channel } }
+
+def er2db_attribute d207_order_price_ordered_on_map { attribute: er.entity.d207_order_price.ordered_on, target: { column: db.hartland.d207_order_price.ordered_on } }
+
+def er2db_attribute d207_order_price_sku_id_map { attribute: er.entity.d207_order_price.sku_id, target: { column: db.hartland.d207_order_price.sku_id } }
+
+def er2db_attribute d207_order_price_qty_cases_map { attribute: er.entity.d207_order_price.qty_cases, target: { column: db.hartland.d207_order_price.qty_cases } }
+
+def er2db_attribute d207_order_price_qty_pieces_map { attribute: er.entity.d207_order_price.qty_pieces, target: { column: db.hartland.d207_order_price.qty_pieces } }
+
+def er2db_attribute d207_order_price_list_price_case_map { attribute: er.entity.d207_order_price.list_price_case, target: { column: db.hartland.d207_order_price.list_price_case } }
+
+def er2db_attribute d207_order_price_discount_total_case_map { attribute: er.entity.d207_order_price.discount_total_case, target: { column: db.hartland.d207_order_price.discount_total_case } }
+
+def er2db_attribute d207_order_price_discount_total_map { attribute: er.entity.d207_order_price.discount_total, target: { column: db.hartland.d207_order_price.discount_total } }
+
+def er2db_attribute d207_order_price_invoice_price_case_map { attribute: er.entity.d207_order_price.invoice_price_case, target: { column: db.hartland.d207_order_price.invoice_price_case } }
+
+def er2db_attribute d207_order_price_is_free_goods_map { attribute: er.entity.d207_order_price.is_free_goods, target: { column: db.hartland.d207_order_price.is_free_goods } }
+
+def er2db_attribute d207_order_price_vat_rate_map { attribute: er.entity.d207_order_price.vat_rate, target: { column: db.hartland.d207_order_price.vat_rate } }
+
+def er2db_attribute d207_order_price_price_basis_map { attribute: er.entity.d207_order_price.price_basis, target: { column: db.hartland.d207_order_price.price_basis } }
+
+def er2db_attribute d207_order_price_context_status_map { attribute: er.entity.d207_order_price.context_status, target: { column: db.hartland.d207_order_price.context_status } }
+
+def er2db_entity d207_order_discount_map { entity: er.entity.d207_order_discount, target: { view: db.hartland.d207_order_discount } }
+
+def er2db_attribute d207_order_discount_snapshot_row_id_map { attribute: er.entity.d207_order_discount.snapshot_row_id, target: { column: db.hartland.d207_order_discount.snapshot_row_id } }
+
+def er2db_attribute d207_order_discount_sales_order_line_id_map { attribute: er.entity.d207_order_discount.sales_order_line_id, target: { column: db.hartland.d207_order_discount.sales_order_line_id } }
+
+def er2db_attribute d207_order_discount_sales_order_id_map { attribute: er.entity.d207_order_discount.sales_order_id, target: { column: db.hartland.d207_order_discount.sales_order_id } }
+
+def er2db_attribute d207_order_discount_line_no_map { attribute: er.entity.d207_order_discount.line_no, target: { column: db.hartland.d207_order_discount.line_no } }
+
+def er2db_attribute d207_order_discount_seq_map { attribute: er.entity.d207_order_discount.seq, target: { column: db.hartland.d207_order_discount.seq } }
+
+def er2db_attribute d207_order_discount_kind_map { attribute: er.entity.d207_order_discount.kind, target: { column: db.hartland.d207_order_discount.kind } }
+
+def er2db_attribute d207_order_discount_code_map { attribute: er.entity.d207_order_discount.code, target: { column: db.hartland.d207_order_discount.code } }
+
+def er2db_attribute d207_order_discount_promotion_id_map { attribute: er.entity.d207_order_discount.promotion_id, target: { column: db.hartland.d207_order_discount.promotion_id } }
+
+def er2db_attribute d207_order_discount_price_agreement_id_map { attribute: er.entity.d207_order_discount.price_agreement_id, target: { column: db.hartland.d207_order_discount.price_agreement_id } }
+
+def er2db_attribute d207_order_discount_pct_map { attribute: er.entity.d207_order_discount.pct, target: { column: db.hartland.d207_order_discount.pct } }
+
+def er2db_attribute d207_order_discount_amount_case_map { attribute: er.entity.d207_order_discount.amount_case, target: { column: db.hartland.d207_order_discount.amount_case } }
+
+def er2db_attribute d207_order_discount_amount_line_map { attribute: er.entity.d207_order_discount.amount_line, target: { column: db.hartland.d207_order_discount.amount_line } }
+
+def er2db_attribute d207_order_discount_budget_map { attribute: er.entity.d207_order_discount.budget, target: { column: db.hartland.d207_order_discount.budget } }
+
+def er2db_entity d207_invoice_balance_map { entity: er.entity.d207_invoice_balance, target: { view: db.hartland.d207_invoice_balance } }
+
+def er2db_attribute d207_invoice_balance_snapshot_row_id_map { attribute: er.entity.d207_invoice_balance.snapshot_row_id, target: { column: db.hartland.d207_invoice_balance.snapshot_row_id } }
+
+def er2db_attribute d207_invoice_balance_as_of_map { attribute: er.entity.d207_invoice_balance.as_of, target: { column: db.hartland.d207_invoice_balance.as_of } }
+
+def er2db_attribute d207_invoice_balance_invoice_id_map { attribute: er.entity.d207_invoice_balance.invoice_id, target: { column: db.hartland.d207_invoice_balance.invoice_id } }
+
+def er2db_attribute d207_invoice_balance_invoice_no_map { attribute: er.entity.d207_invoice_balance.invoice_no, target: { column: db.hartland.d207_invoice_balance.invoice_no } }
+
+def er2db_attribute d207_invoice_balance_kind_map { attribute: er.entity.d207_invoice_balance.kind, target: { column: db.hartland.d207_invoice_balance.kind } }
+
+def er2db_attribute d207_invoice_balance_customer_id_map { attribute: er.entity.d207_invoice_balance.customer_id, target: { column: db.hartland.d207_invoice_balance.customer_id } }
+
+def er2db_attribute d207_invoice_balance_channel_map { attribute: er.entity.d207_invoice_balance.channel, target: { column: db.hartland.d207_invoice_balance.channel } }
+
+def er2db_attribute d207_invoice_balance_currency_map { attribute: er.entity.d207_invoice_balance.currency, target: { column: db.hartland.d207_invoice_balance.currency } }
+
+def er2db_attribute d207_invoice_balance_issued_on_map { attribute: er.entity.d207_invoice_balance.issued_on, target: { column: db.hartland.d207_invoice_balance.issued_on } }
+
+def er2db_attribute d207_invoice_balance_due_on_map { attribute: er.entity.d207_invoice_balance.due_on, target: { column: db.hartland.d207_invoice_balance.due_on } }
+
+def er2db_attribute d207_invoice_balance_gross_amount_map { attribute: er.entity.d207_invoice_balance.gross_amount, target: { column: db.hartland.d207_invoice_balance.gross_amount } }
+
+def er2db_attribute d207_invoice_balance_paid_amount_map { attribute: er.entity.d207_invoice_balance.paid_amount, target: { column: db.hartland.d207_invoice_balance.paid_amount } }
+
+def er2db_attribute d207_invoice_balance_outstanding_amount_map { attribute: er.entity.d207_invoice_balance.outstanding_amount, target: { column: db.hartland.d207_invoice_balance.outstanding_amount } }
+
+def er2db_attribute d207_invoice_balance_overdue_days_map { attribute: er.entity.d207_invoice_balance.overdue_days, target: { column: db.hartland.d207_invoice_balance.overdue_days } }
+
+def er2db_attribute d207_invoice_balance_overdue_amount_map { attribute: er.entity.d207_invoice_balance.overdue_amount, target: { column: db.hartland.d207_invoice_balance.overdue_amount } }
+
+def er2db_attribute d207_invoice_balance_ageing_bucket_map { attribute: er.entity.d207_invoice_balance.ageing_bucket, target: { column: db.hartland.d207_invoice_balance.ageing_bucket } }
+
+def er2db_attribute d207_invoice_balance_balance_status_map { attribute: er.entity.d207_invoice_balance.balance_status, target: { column: db.hartland.d207_invoice_balance.balance_status } }
+
+def er2db_attribute d207_invoice_balance_allocation_date_basis_map { attribute: er.entity.d207_invoice_balance.allocation_date_basis, target: { column: db.hartland.d207_invoice_balance.allocation_date_basis } }
+
+def er2db_entity d207_customer_balance_map { entity: er.entity.d207_customer_balance, target: { view: db.hartland.d207_customer_balance } }
+
+def er2db_attribute d207_customer_balance_snapshot_row_id_map { attribute: er.entity.d207_customer_balance.snapshot_row_id, target: { column: db.hartland.d207_customer_balance.snapshot_row_id } }
+
+def er2db_attribute d207_customer_balance_as_of_map { attribute: er.entity.d207_customer_balance.as_of, target: { column: db.hartland.d207_customer_balance.as_of } }
+
+def er2db_attribute d207_customer_balance_customer_id_map { attribute: er.entity.d207_customer_balance.customer_id, target: { column: db.hartland.d207_customer_balance.customer_id } }
+
+def er2db_attribute d207_customer_balance_channel_map { attribute: er.entity.d207_customer_balance.channel, target: { column: db.hartland.d207_customer_balance.channel } }
+
+def er2db_attribute d207_customer_balance_currency_map { attribute: er.entity.d207_customer_balance.currency, target: { column: db.hartland.d207_customer_balance.currency } }
+
+def er2db_attribute d207_customer_balance_observed_invoice_count_map { attribute: er.entity.d207_customer_balance.observed_invoice_count, target: { column: db.hartland.d207_customer_balance.observed_invoice_count } }
+
+def er2db_attribute d207_customer_balance_unknown_invoice_count_map { attribute: er.entity.d207_customer_balance.unknown_invoice_count, target: { column: db.hartland.d207_customer_balance.unknown_invoice_count } }
+
+def er2db_attribute d207_customer_balance_observed_outstanding_amount_map { attribute: er.entity.d207_customer_balance.observed_outstanding_amount, target: { column: db.hartland.d207_customer_balance.observed_outstanding_amount } }
+
+def er2db_attribute d207_customer_balance_observed_overdue_amount_map { attribute: er.entity.d207_customer_balance.observed_overdue_amount, target: { column: db.hartland.d207_customer_balance.observed_overdue_amount } }
+
+def er2db_attribute d207_customer_balance_observed_credit_amount_map { attribute: er.entity.d207_customer_balance.observed_credit_amount, target: { column: db.hartland.d207_customer_balance.observed_credit_amount } }
+
+def er2db_attribute d207_customer_balance_balance_status_map { attribute: er.entity.d207_customer_balance.balance_status, target: { column: db.hartland.d207_customer_balance.balance_status } }
+
+def er2db_attribute d207_customer_balance_credit_limit_map { attribute: er.entity.d207_customer_balance.credit_limit, target: { column: db.hartland.d207_customer_balance.credit_limit } }
+
+def er2db_attribute d207_customer_balance_credit_headroom_map { attribute: er.entity.d207_customer_balance.credit_headroom, target: { column: db.hartland.d207_customer_balance.credit_headroom } }
+
+def er2db_attribute d207_customer_balance_headroom_status_map { attribute: er.entity.d207_customer_balance.headroom_status, target: { column: db.hartland.d207_customer_balance.headroom_status } }

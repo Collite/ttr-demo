@@ -1,0 +1,112 @@
+package hartland
+model cn
+
+// Společný partner nemá vlastní zdrojovou entitu; obchodní role jsou odlišné.
+def kind Party { label: { cs: "Partner" }, abstract: true }
+def kind Product { label: { cs: "Výrobek" }, grounds: er.entity.product }
+def kind ProductLine { label: { cs: "Produktová řada" }, grounds: er.entity.product_line }
+def kind SKU { label: { cs: "Prodejní položka" }, grounds: er.entity.sku }
+def kind Channel { label: { cs: "Obchodní kanál" }, grounds: er.entity.sales.channel }
+def kind Store { label: { cs: "Prodejna" }, grounds: er.entity.store }
+def kind Site { label: { cs: "Provozní místo" }, grounds: er.entity.site }
+def kind Area { label: { cs: "Oblast" }, grounds: er.entity.area }
+def kind Employee { label: { cs: "Zaměstnanec" }, grounds: er.entity.employee }
+def kind Document { label: { cs: "Dokument" }, grounds: er.entity.document }
+// Znám je den vystavení; konec životnosti faktury není určen.
+def kind Invoice { label: { cs: "Faktura" } }
+// Znám je den objednání; konec životnosti objednávky není určen.
+def kind Order { label: { cs: "Objednávka" }, involves: [Customer] }
+def kind PriceList { label: { cs: "Ceníková položka" }, involves: [SKU], period: { start: price_valid_from, end: price_valid_to } }
+def kind PriceAgreement { label: { cs: "Cenová dohoda" }, period: { start: agreement_valid_from, end: agreement_valid_to } }
+def kind Promotion { label: { cs: "Promoce" }, period: { start: promotion_valid_from, end: promotion_valid_to } }
+def kind Campaign { label: { cs: "Kampaň" }, period: { start: campaign_valid_from, end: campaign_valid_to } }
+def kind Policy { label: { cs: "Směrnice" }, abstract: true }
+def kind Rule { label: { cs: "Pravidlo" }, abstract: true }
+// Znám je plánovaný odjezd; konec životnosti trasy není určen.
+def kind Route { label: { cs: "Trasa" } }
+def kind PosAsset { label: { cs: "Stojan" }, grounds: er.entity.pos_asset }
+def kind PosLoan { label: { cs: "Zápůjčka vybavení" }, involves: [PosAsset, Customer, Store], period: { start: loan_start, end: loan_return, end_open: open } }
+def kind Tourplan { label: { cs: "Plán návštěv" }, period: { start: tourplan_from, end: tourplan_to } }
+def kind Assignment { label: { cs: "Pověření" }, involves: [Employee, Area], period: { start: assignment_from, end: assignment_to } }
+def kind Competitor { label: { cs: "Konkurent" }, grounds: er.entity.competitor }
+def kind CompetitorProduct { label: { cs: "Výrobek konkurenta" }, grounds: er.entity.competitor_product }
+def kind StockoutEpisode { label: { cs: "Výpadek zásob" }, involves: [SKU, Site], period: { start: stockout_start, end: stockout_end, end_open: open } }
+def kind StockSnapshot { label: { cs: "Denní snímek zásob" }, grounds: er.entity.stock_cover }
+def kind Complaint { label: { cs: "Stížnost" }, grounds: er.entity.complaint }
+def kind Weather { label: { cs: "Denní počasí" }, grounds: er.entity.weather_daily }
+
+// Rozlišení partnerů vyžaduje schválenou klasifikaci obchodních rolí.
+def variant Chain { of: Party, label: { cs: "Řetězec" } }
+def variant IndependentStore { of: Party, label: { cs: "Nezávislá prodejna" } }
+def variant StationShop { of: Party, label: { cs: "Čerpací stanice" } }
+def variant VendingOperator { of: Party, label: { cs: "Provozovatel automatu" } }
+def variant HoReCa { of: Party, label: { cs: "Gastro provoz" } }
+def variant Wholesaler { of: Party, label: { cs: "Velkoobchod" } }
+def variant OwnShop { of: Party, label: { cs: "Vlastní prodejna jako partner" } }
+def variant Consumer { of: Party, label: { cs: "Spotřebitel" } }
+def variant Factory { of: Party, label: { cs: "Závod jako partner" } }
+def variant Carrier { of: Party, label: { cs: "Dopravce" } }
+def variant DistributionCentre { of: Site, label: { cs: "Distribuční centrum" }, definition: """site_type = 'dc'""" }
+def variant FactorySite { of: Site, label: { cs: "Závod" }, definition: """site_type = 'factory'""" }
+def variant OwnShopSite { of: Site, label: { cs: "Vlastní prodejna jako místo" }, definition: """site_type = 'shop'""" }
+def variant Headquarters { of: Site, label: { cs: "Centrála" }, definition: """site_type = 'hq'""" }
+def variant ReturnRequestDocument { of: Document, label: { cs: "Žádost o vrácení" } }
+def variant ComplaintDocument { of: Document, label: { cs: "Dokument stížnosti" } }
+def variant PromotionSheet { of: Document, label: { cs: "Promoční list" } }
+def variant PriceMemo { of: Document, label: { cs: "Cenové sdělení" } }
+def variant ProductAnnouncement { of: Document, label: { cs: "Oznámení výrobku" } }
+def variant PolicyDocument { of: Document, label: { cs: "Dokument směrnice" } }
+def variant CampaignBrief { of: Document, label: { cs: "Zadání kampaně" } }
+def variant CompetitorNote { of: Document, label: { cs: "Záznam o konkurenci" } }
+def variant StandardPriceList { of: PriceList, label: { cs: "Standardní ceník" }, definition: """list_kind = 'standard'""" }
+def variant ChannelPriceList { of: PriceList, label: { cs: "Kanálový ceník" }, definition: """list_kind = 'channel'""" }
+def variant AgreedDiscount { of: PriceAgreement, label: { cs: "Dohodnutá sleva" }, definition: """agreement_type = 'agreed_discount'""" }
+def variant IndividualPrice { of: PriceAgreement, label: { cs: "Individuální cena" }, definition: """agreement_type = 'individual_price'""" }
+def variant RetroBonus { of: PriceAgreement, label: { cs: "Retro bonus" }, definition: """agreement_type = 'retro_bonus'""" }
+def variant PriceOff { of: Promotion, label: { cs: "Cenová sleva" }, definition: """mechanic = 'price_off'""" }
+def variant ConditionalPriceOff { of: Promotion, label: { cs: "Podmíněná cenová sleva" }, definition: """mechanic = 'conditional_price_off'""" }
+def variant FreeGoodsSame { of: Promotion, label: { cs: "Stejné zboží zdarma" }, definition: """mechanic = 'free_goods_same'""" }
+def variant FreeGoodsOther { of: Promotion, label: { cs: "Jiné zboží zdarma" }, definition: """mechanic = 'free_goods_other'""" }
+def variant DiscountPolicy { of: Policy, label: { cs: "Slevová směrnice" } }
+def variant PosPolicy { of: Policy, label: { cs: "Směrnice pro vybavení prodejen" } }
+def variant CreditPolicy { of: Policy, label: { cs: "Úvěrová směrnice" } }
+def variant ReturnPolicy { of: Policy, label: { cs: "Směrnice pro vrácení" } }
+// Zamýšlený zdroj er.entity.prompt_rule není zatím připojen platnou vazbou.
+def variant PromptRule { of: Rule, label: { cs: "Pravidlo podnětu" } }
+// Zamýšlený zdroj er.entity.lifecycle_rule není zatím připojen platnou vazbou.
+def variant LifecycleRule { of: Rule, label: { cs: "Pravidlo životního cyklu" } }
+// Zamýšlený zdroj er.entity.stock_policy není zatím připojen platnou vazbou.
+def variant StockPolicy { of: Rule, label: { cs: "Pravidlo zásob" } }
+
+// Každý řádek je uložená epizoda konkrétního zákazníka; mimo evidovaný kanál
+// se absence řádku nepovažuje za žádnou konkrétní fázi.
+def kind LifecycleEpisode { label: { cs: "Evidovaná epizoda zákazníka" }, involves: [Customer], period: { start: lifecycle_from, end: lifecycle_to } }
+
+// Týdenní zdroj uchovává množství samostatně pro každou promoci a týden.
+// Přítomnost deklarace neprokazuje, že zapisovač daný týden skutečně vytvořil.
+def kind PromotionWeek {
+    label: { cs: "Týdenní objem promoce" }, involves: [Promotion],
+    // Začátek je uložen jako promotion_week; konec období zatím není určen.
+    description: "Jeden zdrojový týdenní řádek promoce s uloženým výchozím a skutečným množstvím."
+}
+
+// Množství příjmu patří jedné položce příjemky; samotná zásilka neurčuje šarži.
+def kind ReceiptBatch {
+    label: { cs: "Přijatá šarže položky" }, involves: [SKU],
+    description: "Jedna položka příjemky se šarží a přijatým množstvím; vazba na zásilku vyžaduje samostatný výsledek sledování."
+}
+def kind Shipment {
+    label: { cs: "Zásilka" }, grounds: er.entity.shipment,
+    description: "Jedna evidovaná zásilka; její celkové množství samo neurčuje skladovou šarži."
+}
+
+// Přiřazení platby k dokladu je samostatný uložený vztah, nikoli datum snímku.
+def kind PaymentApplication {
+    label: { cs: "Přiřazení platby k dokladu" }, involves: [Invoice, Payment],
+    description: "Jedna evidovaná dvojice platby a dokladu s přiřazenou částkou."
+}
+
+def relation_type fifo_batch_shipment {
+    label: { cs: "Šarže přiřazená zásilce podle pořadí příjmu" },
+    description: "Vztah má zachovat konkrétní příjem, zásilku a množství; jeho zdroj ani provedení nejsou touto deklarací vytvořeny."
+}

@@ -1,0 +1,40 @@
+package hartland
+model cn
+
+// Jednotkou je pozorování v jednom výstupu. Neznámý stav není záporný výsledek.
+// Přímé vazby na zákazníka, akci a doklad jsou v d208-relations.ttrm.
+def phase D208UnresolvedPrice {
+    // WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+    of: D208PriceCandidate, label: { cs: "Neurčená cena řádku" },
+    definition: """d207_price_candidate_status = 'unknown'"""
+}
+def phase D208RecordedGift {
+    // WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+    of: D208RecordedOrderPrice, label: { cs: "Bezplatný řádek objednávky" },
+    definition: """d207_order_price_is_free_goods = true"""
+}
+def phase D208MissedPeriodTarget {
+    // WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+    of: D208PromotionAttainment, label: { cs: "Nesplnění cíle za úplné období" },
+    definition: """d207_attainment_status = 'known' and d207_attainment_attained = false"""
+}
+def phase D208MetPeriodTarget {
+    // WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+    of: D208PromotionAttainment, label: { cs: "Splnění cíle za úplné období" },
+    definition: """d207_attainment_status = 'known' and d207_attainment_attained = true"""
+}
+def phase D208UnknownStock {
+    // WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+    of: D208FifoObservation, label: { cs: "Výdej ze zásoby neznámého původu" },
+    definition: """d207_fifo_provenance = 'unknown_stock'"""
+}
+def phase D208OverdueAtCutoff {
+    // WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+    of: D208InvoiceBalance, label: { cs: "Doklad s kladnou částkou po splatnosti ke dni řezu" },
+    definition: """d207_invoice_balance_as_of = :as_of and d207_invoice_balance_balance_status = 'known' and d207_invoice_balance_overdue_amount > 0"""
+}
+def phase D208ObservedCustomerArrears {
+    // WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+    of: D208CustomerBalance, label: { cs: "Doložená částka zákazníka po splatnosti ke dni řezu" },
+    definition: """d207_customer_balance_as_of = :as_of and d207_customer_balance_observed_overdue_amount > 0"""
+}

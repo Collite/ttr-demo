@@ -1,0 +1,78 @@
+package hartland
+
+model binding
+
+// Vazby používají samostatné soubory vybraného světa; žádná oprávnění ani data nevytvářejí.
+
+def cn2er_kind d212_billing_kind { kind: cn.D212BillingSchedule, target: er.entity.d212_billing }
+def cn2er_quality d212_billing_snapshot_row_id_binding { quality: cn.d212_billing_snapshot_row_id, target: er.entity.d212_billing.snapshot_row_id }
+def cn2er_quality d212_billing_shipment_id_binding { quality: cn.d212_billing_shipment_id, target: er.entity.d212_billing.shipment_id }
+def cn2er_quality d212_billing_sales_order_id_binding { quality: cn.d212_billing_sales_order_id, target: er.entity.d212_billing.sales_order_id }
+def cn2er_quality d212_billing_customer_id_binding { quality: cn.d212_billing_customer_id, target: er.entity.d212_billing.customer_id }
+def cn2er_quality d212_billing_channel_binding { quality: cn.d212_billing_channel, target: er.entity.d212_billing.channel }
+def cn2er_quality d212_billing_delivered_on_binding { quality: cn.d212_billing_delivered_on, target: er.entity.d212_billing.delivered_on }
+def cn2er_quality d212_billing_billing_month_binding { quality: cn.d212_billing_billing_month, target: er.entity.d212_billing.billing_month }
+def cn2er_quality d212_billing_scheduled_issue_on_binding { quality: cn.d212_billing_scheduled_issue_on, target: er.entity.d212_billing.scheduled_issue_on }
+def cn2er_quality d212_billing_carried_binding { quality: cn.d212_billing_carried, target: er.entity.d212_billing.carried }
+def cn2er_quality d212_billing_status_binding { quality: cn.d212_billing_status, target: er.entity.d212_billing.status }
+
+def cn2er_kind d212_vat_kind { kind: cn.D212VatObservation, target: er.entity.d212_vat }
+def cn2er_quality d212_vat_snapshot_row_id_binding { quality: cn.d212_vat_snapshot_row_id, target: er.entity.d212_vat.snapshot_row_id }
+def cn2er_quality d212_vat_invoice_id_binding { quality: cn.d212_vat_invoice_id, target: er.entity.d212_vat.invoice_id }
+def cn2er_quality d212_vat_legal_entity_id_binding { quality: cn.d212_vat_legal_entity_id, target: er.entity.d212_vat.legal_entity_id }
+def cn2er_quality d212_vat_customer_id_binding { quality: cn.d212_vat_customer_id, target: er.entity.d212_vat.customer_id }
+def cn2er_quality d212_vat_kind_binding { quality: cn.d212_vat_kind, target: er.entity.d212_vat.kind }
+def cn2er_quality d212_vat_issued_on_binding { quality: cn.d212_vat_issued_on, target: er.entity.d212_vat.issued_on }
+def cn2er_quality d212_vat_issue_month_binding { quality: cn.d212_vat_issue_month, target: er.entity.d212_vat.issue_month }
+def cn2er_quality d212_vat_vat_rate_binding { quality: cn.d212_vat_vat_rate, target: er.entity.d212_vat.vat_rate }
+def cn2er_quality d212_vat_net_amount_binding { quality: cn.d212_vat_net_amount, target: er.entity.d212_vat.net_amount }
+def cn2er_quality d212_vat_vat_amount_binding { quality: cn.d212_vat_vat_amount, target: er.entity.d212_vat.vat_amount }
+def cn2er_quality d212_vat_status_binding { quality: cn.d212_vat_status, target: er.entity.d212_vat.status }
+
+def cn2er_kind d212_terms_kind { kind: cn.D212BusinessTerms, target: er.entity.d212_terms }
+def cn2er_quality d212_terms_snapshot_row_id_binding { quality: cn.d212_terms_snapshot_row_id, target: er.entity.d212_terms.snapshot_row_id }
+def cn2er_quality d212_terms_customer_id_binding { quality: cn.d212_terms_customer_id, target: er.entity.d212_terms.customer_id }
+def cn2er_quality d212_terms_chain_id_binding { quality: cn.d212_terms_chain_id, target: er.entity.d212_terms.chain_id }
+def cn2er_quality d212_terms_price_agreement_id_binding { quality: cn.d212_terms_price_agreement_id, target: er.entity.d212_terms.price_agreement_id }
+def cn2er_quality d212_terms_sku_id_binding { quality: cn.d212_terms_sku_id, target: er.entity.d212_terms.sku_id }
+def cn2er_quality d212_terms_product_line_id_binding { quality: cn.d212_terms_product_line_id, target: er.entity.d212_terms.product_line_id }
+def cn2er_quality d212_terms_kind_binding { quality: cn.d212_terms_kind, target: er.entity.d212_terms.kind }
+def cn2er_quality d212_terms_valid_from_binding { quality: cn.d212_terms_valid_from, target: er.entity.d212_terms.valid_from }
+def cn2er_quality d212_terms_valid_to_binding { quality: cn.d212_terms_valid_to, target: er.entity.d212_terms.valid_to }
+def cn2er_quality d212_terms_discount_pct_binding { quality: cn.d212_terms_discount_pct, target: er.entity.d212_terms.discount_pct }
+def cn2er_quality d212_terms_price_case_binding { quality: cn.d212_terms_price_case, target: er.entity.d212_terms.price_case }
+def cn2er_quality d212_terms_source_binding { quality: cn.d212_terms_source, target: er.entity.d212_terms.source }
+def cn2er_quality d212_terms_status_binding { quality: cn.d212_terms_status, target: er.entity.d212_terms.status }
+
+def cn2er_kind d212_budget_kind { kind: cn.D212CampaignBudget, target: er.entity.d212_budget }
+def cn2er_quality d212_budget_snapshot_row_id_binding { quality: cn.d212_budget_snapshot_row_id, target: er.entity.d212_budget.snapshot_row_id }
+def cn2er_quality d212_budget_campaign_id_binding { quality: cn.d212_budget_campaign_id, target: er.entity.d212_budget.campaign_id }
+def cn2er_quality d212_budget_product_line_id_binding { quality: cn.d212_budget_product_line_id, target: er.entity.d212_budget.product_line_id }
+def cn2er_quality d212_budget_valid_from_binding { quality: cn.d212_budget_valid_from, target: er.entity.d212_budget.valid_from }
+def cn2er_quality d212_budget_valid_to_binding { quality: cn.d212_budget_valid_to, target: er.entity.d212_budget.valid_to }
+def cn2er_quality d212_budget_budget_binding { quality: cn.d212_budget_budget, target: er.entity.d212_budget.budget }
+def cn2er_quality d212_budget_has_tv_binding { quality: cn.d212_budget_has_tv, target: er.entity.d212_budget.has_tv }
+def cn2er_quality d212_budget_has_outdoor_binding { quality: cn.d212_budget_has_outdoor, target: er.entity.d212_budget.has_outdoor }
+def cn2er_quality d212_budget_has_digital_binding { quality: cn.d212_budget_has_digital, target: er.entity.d212_budget.has_digital }
+def cn2er_quality d212_budget_has_instore_binding { quality: cn.d212_budget_has_instore, target: er.entity.d212_budget.has_instore }
+
+def cn2er_kind d212_spend_kind { kind: cn.D212CampaignSpend, target: er.entity.d212_spend }
+def cn2er_quality d212_spend_snapshot_row_id_binding { quality: cn.d212_spend_snapshot_row_id, target: er.entity.d212_spend.snapshot_row_id }
+def cn2er_quality d212_spend_campaign_id_binding { quality: cn.d212_spend_campaign_id, target: er.entity.d212_spend.campaign_id }
+def cn2er_quality d212_spend_campaign_cost_id_binding { quality: cn.d212_spend_campaign_cost_id, target: er.entity.d212_spend.campaign_cost_id }
+def cn2er_quality d212_spend_month_binding { quality: cn.d212_spend_month, target: er.entity.d212_spend.month }
+def cn2er_quality d212_spend_media_binding { quality: cn.d212_spend_media, target: er.entity.d212_spend.media }
+def cn2er_quality d212_spend_amount_binding { quality: cn.d212_spend_amount, target: er.entity.d212_spend.amount }
+def cn2er_quality d212_spend_ap_invoice_id_binding { quality: cn.d212_spend_ap_invoice_id, target: er.entity.d212_spend.ap_invoice_id }
+def cn2er_quality d212_spend_status_binding { quality: cn.d212_spend_status, target: er.entity.d212_spend.status }
+
+def cn2er_kind d212_inputs_kind { kind: cn.D212BusinessInput, target: er.entity.d212_inputs }
+def cn2er_quality d212_inputs_snapshot_row_id_binding { quality: cn.d212_inputs_snapshot_row_id, target: er.entity.d212_inputs.snapshot_row_id }
+def cn2er_quality d212_inputs_month_binding { quality: cn.d212_inputs_month, target: er.entity.d212_inputs.month }
+def cn2er_quality d212_inputs_category_binding { quality: cn.d212_inputs_category, target: er.entity.d212_inputs.category }
+def cn2er_quality d212_inputs_cost_centre_id_binding { quality: cn.d212_inputs_cost_centre_id, target: er.entity.d212_inputs.cost_centre_id }
+def cn2er_quality d212_inputs_gl_account_id_binding { quality: cn.d212_inputs_gl_account_id, target: er.entity.d212_inputs.gl_account_id }
+def cn2er_quality d212_inputs_amount_binding { quality: cn.d212_inputs_amount, target: er.entity.d212_inputs.amount }
+def cn2er_quality d212_inputs_annual_rate_pct_binding { quality: cn.d212_inputs_annual_rate_pct, target: er.entity.d212_inputs.annual_rate_pct }
+def cn2er_quality d212_inputs_source_binding { quality: cn.d212_inputs_source, target: er.entity.d212_inputs.source }
+def cn2er_quality d212_inputs_status_binding { quality: cn.d212_inputs_status, target: er.entity.d212_inputs.status }

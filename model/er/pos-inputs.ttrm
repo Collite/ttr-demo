@@ -1,0 +1,82 @@
+package hartland
+
+model er
+
+def query pos_loan_context_q {
+    description: "Evidované zápůjčky vybavení se samostatným regionem kusu a regionem prodejny zápůjčky."
+    sourceText: """sql
+SELECT l.id AS pos_loan_id,
+       l.pos_asset_id,
+       l.customer_id AS loan_customer_id,
+       l.store_id AS loan_store_id,
+       l.lent_on,
+       l.returned_on,
+       l.placed_by_id,
+       l.approved_by_id,
+       l.condition_on_return,
+       a.region_id AS asset_region_id,
+       st.area_id AS loan_store_area_id,
+       ar.region_id AS loan_store_region_id
+FROM er.entity.pos_loan l
+JOIN er.entity.pos_asset a ON a.id = l.pos_asset_id
+LEFT JOIN er.entity.store st ON st.id = l.store_id
+LEFT JOIN er.entity.area ar ON ar.id = st.area_id
+"""
+}
+
+def entity pos_loan_context {
+    description: "Jeden řádek na evidovanou zápůjčku vybavení. Obě regionální vazby mají samostatný původ."
+    binding: { target: { query: er.query.pos_loan_context_q } }
+    attributes: [
+        def attribute pos_loan_id { type: bigint, isKey: true },
+        def attribute pos_asset_id { type: bigint },
+        def attribute loan_customer_id { type: bigint },
+        def attribute loan_store_id { type: bigint, optional: true },
+        def attribute lent_on { type: date, description: "První den evidované zápůjčky včetně." },
+        def attribute returned_on { type: date, optional: true, description: "Evidovaný den vrácení už do trvání zápůjčky nepatří." },
+        def attribute placed_by_id { type: bigint, description: "Evidovaný pracovník, který vybavení umístil." },
+        def attribute approved_by_id { type: bigint, description: "Evidovaný pracovník, který zápůjčku schválil." },
+        def attribute condition_on_return { type: text, optional: true },
+        def attribute asset_region_id { type: bigint, description: "Region z evidence inventárního kusu." },
+        def attribute loan_store_area_id { type: bigint, optional: true },
+        def attribute loan_store_region_id { type: bigint, optional: true, description: "Region obchodní oblasti evidované prodejny zápůjčky." }
+    ]
+}
+
+def query pos_sales_line_input_q {
+    description: "Prodejní podklady na zrnu objednávkového řádku pro případné srovnání zápůjček."
+    sourceText: """sql
+SELECT s.line_id,
+       s.order_id,
+       s.customer_id AS order_customer_id,
+       s.delivery_point_id,
+       s.store_id AS sales_store_id,
+       s.ordered_on,
+       s.delivered_on,
+       s.channel,
+       s.sku_id,
+       s.product_line_id,
+       s.area_id AS delivery_area_id,
+       s.cases
+FROM er.entity.sales s
+"""
+}
+
+def entity pos_sales_line_input {
+    description: "Jeden řádek prodejní objednávky se samostatným dnem objednání a evidovaným dnem doručení objednávky."
+    binding: { target: { query: er.query.pos_sales_line_input_q } }
+    attributes: [
+        def attribute line_id { type: bigint, isKey: true },
+        def attribute order_id { type: bigint },
+        def attribute order_customer_id { type: bigint },
+        def attribute delivery_point_id { type: bigint },
+        def attribute sales_store_id { type: bigint, optional: true, description: "Prodejna evidovaná u místa dodání." },
+        def attribute ordered_on { type: date },
+        def attribute delivered_on { type: date, optional: true, description: "Pražské datum posledního zaznamenaného doručení zásilky na úrovni objednávky." },
+        def attribute channel { type: text },
+        def attribute sku_id { type: bigint },
+        def attribute product_line_id { type: bigint },
+        def attribute delivery_area_id { type: bigint, optional: true, description: "Oblast prodejny místa dodání, případně oblast přiřazená okresu místa dodání." },
+        def attribute cases { type: { type: decimal, length: 12, precision: 3 }, description: "Množství objednané na řádku v kartonech." }
+    ]
+}

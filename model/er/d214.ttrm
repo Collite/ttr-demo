@@ -1,0 +1,10 @@
+package hartland
+
+model er
+
+def relation rel_d212_spend_campaign_cost_id {
+    from: er.entity.d212_spend
+    to: er.entity.campaign_cost
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_spend.campaign_cost_id, to: er.entity.campaign_cost.id }]
+}

@@ -1,0 +1,77 @@
+package hartland
+model cn
+
+// Řádky zápůjček a výpadků jsou epizody; vrácení a konec mohou chybět.
+def phase OnLoan { of: PosAsset, label: { cs: "Zapůjčený stojan" }, involves: [PosAsset], period: { start: loan_episode_start, end: loan_episode_end, end_open: open } }
+def phase InStockout { of: SKU, label: { cs: "Výpadek zásob" }, involves: [SKU, Site], period: { start: outage_episode_start, end: outage_episode_end, end_open: open } }
+
+// Životní fáze se čte pouze z uložených epizod; chybějící epizoda není důkazem stavu.
+def phase CustomerLifecycle { of: Customer, label: { cs: "Životní fáze zákazníka" }, involves: [Customer], period: { start: lifecycle_episode_from, end: lifecycle_episode_to } }
+// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+def phase Potential { of: Customer, label: { cs: "Potenciální zákazník" }, definition: """exists LifecycleEpisode involving this as customer where lifecycle_code = 'potential' and lifecycle_from <= :as_of and lifecycle_to >= :as_of""" }
+// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+def phase Occasional { of: Customer, label: { cs: "Příležitostný zákazník" }, definition: """exists LifecycleEpisode involving this as customer where lifecycle_code = 'occasional' and lifecycle_from <= :as_of and lifecycle_to >= :as_of""" }
+// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+def phase Regular { of: Customer, label: { cs: "Pravidelný zákazník" }, definition: """exists LifecycleEpisode involving this as customer where lifecycle_code = 'regular' and lifecycle_from <= :as_of and lifecycle_to >= :as_of""" }
+// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+def phase VIP { of: Customer, label: { cs: "Významný zákazník" }, definition: """exists LifecycleEpisode involving this as customer where lifecycle_code = 'vip' and lifecycle_from <= :as_of and lifecycle_to >= :as_of""" }
+// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+def phase Lost { of: Customer, label: { cs: "Ztracený zákazník" }, definition: """exists LifecycleEpisode involving this as customer where lifecycle_code = 'lost' and lifecycle_from <= :as_of and lifecycle_to >= :as_of""" }
+// Stavy objednávek, stížností a promoce níže jsou stavem uloženého snímku, nikoli historií změn.
+// Pět fází faktury a plánovaná promoce čekají na určení hranic vlastníkem.
+def phase IssuedInvoice { of: Invoice, label: { cs: "Vystavená faktura" }, abstract: true }
+def phase DueInvoice { of: Invoice, label: { cs: "Splatná faktura" }, abstract: true }
+def phase OverdueInvoice { of: Invoice, label: { cs: "Faktura po splatnosti" }, abstract: true, description: "Neuhrazený doklad po dni splatnosti k požadovanému dni; chybějící historický zůstatek se nepovažuje za nulu." }
+def phase PartlyPaidInvoice { of: Invoice, label: { cs: "Částečně uhrazená faktura" }, abstract: true }
+def phase PaidInvoice { of: Invoice, label: { cs: "Uhrazená faktura" }, abstract: true }
+// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+def phase OpenOrder { of: Order, label: { cs: "Otevřená objednávka" }, definition: """order_status = 'open'""" }
+// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+def phase HeldOrder { of: Order, label: { cs: "Pozastavená objednávka" }, definition: """order_status = 'held'""" }
+// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+def phase ReleasedOrder { of: Order, label: { cs: "Uvolněná objednávka" }, definition: """order_status = 'released'""" }
+// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+def phase ShippedOrder { of: Order, label: { cs: "Odeslaná objednávka" }, definition: """order_status = 'shipped'""" }
+// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+def phase InvoicedOrder { of: Order, label: { cs: "Vyfakturovaná objednávka" }, definition: """order_status = 'invoiced'""" }
+def phase PlannedPromotion { of: Promotion, label: { cs: "Plánovaná promoce" }, abstract: true }
+// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+def phase RunningPromotion { of: Promotion, label: { cs: "Probíhající promoce" }, definition: """promotion_status = 'running'""" }
+// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+def phase ClosedPromotion { of: Promotion, label: { cs: "Ukončená promoce" }, definition: """promotion_status = 'closed'""" }
+// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+def phase BelowMin { of: StockSnapshot, label: { cs: "Zásoba pod minimem" }, definition: """snapshot_day = :as_of and snapshot_below_min = true""" }
+// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+def phase AboveMax { of: StockSnapshot, label: { cs: "Zásoba nad maximem" }, definition: """snapshot_day = :as_of and snapshot_above_max = true""" }
+def phase LateRoute { of: Route, label: { cs: "Zpožděná trasa" }, abstract: true }
+// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+def phase OpenComplaint { of: Complaint, label: { cs: "Otevřená stížnost" }, definition: """complaint_status = 'open'""" }
+// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+def phase AcknowledgedComplaint { of: Complaint, label: { cs: "Potvrzená stížnost" }, definition: """complaint_status = 'acknowledged'""" }
+// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+def phase ResolvedComplaint { of: Complaint, label: { cs: "Vyřešená stížnost" }, definition: """complaint_status = 'resolved'""" }
+// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+def phase RejectedComplaint { of: Complaint, label: { cs: "Zamítnutá stížnost" }, definition: """complaint_status = 'rejected'""" }
+
+// Jde o platnost jedné již určené položky vydání k předanému dni.
+// Nevybírá větev, kanál, vydání ani vítěze mezi překryvy a nedokládá cenu dohody.
+// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+def phase PriceListItemValid { of: PriceList, label: { cs: "Položka ceníku platná ke dni" }, definition: """price_valid_from <= :as_of and price_valid_to >= :as_of""" }
+
+// Samotné uplynutí dne splatnosti nedokládá neuhrazený zůstatek.
+def phase InvoiceMaturityPassed {
+    // WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+    of: Invoice, label: { cs: "Uplynul den splatnosti dokladu" },
+    definition: """invoice_issued_on <= :as_of and invoice_due_on < :as_of"""
+}
+// Výběry platí pro konkrétní již určené záznamy a zadaný den; nerozhodují překryvy.
+def phase PriceAgreementValid {
+    // WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+    of: PriceAgreement, label: { cs: "Cenová dohoda platná ke dni" },
+    definition: """agreement_valid_from <= :as_of and agreement_valid_to >= :as_of"""
+}
+def phase PromotionValid {
+    // WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+    of: Promotion, label: { cs: "Promoce platná ke dni" },
+    definition: """promotion_valid_from <= :as_of and promotion_valid_to >= :as_of"""
+}

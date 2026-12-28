@@ -1,0 +1,108 @@
+package hartland
+model binding
+
+// Každý pojem se váže jednou; neúplné intervaly zůstávají bez časové vazby.
+// Známé začátky: invoice.issued_on, sales_order.ordered_on, route.planned_departure, promotion_result.week.
+def cn2er_kind invoice_cn { kind: cn.Invoice, target: er.entity.invoice }
+def cn2er_kind order_cn {
+    kind: cn.Order, target: er.entity.sales_order,
+    participants: { customer: [er.relation.rel_sales_order_customer] }
+}
+def cn2er_kind price_list_cn {
+    kind: cn.PriceList, target: er.entity.price_list_item,
+    period: { start: er.entity.price_list_item.valid_from, end: er.entity.price_list_item.valid_to },
+    participants: { sku: [er.relation.rel_price_list_item_sku] }
+}
+def cn2er_kind agreement_cn { kind: cn.PriceAgreement, target: er.entity.price_agreement, period: { start: er.entity.price_agreement.valid_from, end: er.entity.price_agreement.valid_to } }
+def cn2er_kind promotion_cn { kind: cn.Promotion, target: er.entity.promotion, period: { start: er.entity.promotion.valid_from, end: er.entity.promotion.valid_to } }
+def cn2er_kind campaign_cn { kind: cn.Campaign, target: er.entity.campaign, period: { start: er.entity.campaign.valid_from, end: er.entity.campaign.valid_to } }
+def cn2er_kind route_cn { kind: cn.Route, target: er.entity.route }
+def cn2er_kind loan_cn {
+    kind: cn.PosLoan, target: er.entity.pos_loan,
+    period: { start: er.entity.pos_loan.lent_on, end: er.entity.pos_loan.returned_on },
+    participants: { posasset: [er.relation.rel_pos_loan_pos_asset], customer: [er.relation.rel_pos_loan_customer], store: [er.relation.rel_pos_loan_store] }
+}
+def cn2er_kind tourplan_cn { kind: cn.Tourplan, target: er.entity.tourplan, period: { start: er.entity.tourplan.valid_from, end: er.entity.tourplan.valid_to } }
+def cn2er_kind assignment_cn {
+    kind: cn.Assignment, target: er.entity.assignment,
+    period: { start: er.entity.assignment.valid_from, end: er.entity.assignment.valid_to },
+    participants: { employee: [er.relation.rel_assignment_employee], area: [er.relation.rel_assignment_area] }
+}
+def cn2er_kind stockout_cn {
+    kind: cn.StockoutEpisode, target: er.entity.stockout,
+    period: { start: er.entity.stockout.started_on, end: er.entity.stockout.ended_on },
+    participants: { sku: [er.relation.rel_stockout_sku], site: [er.relation.rel_stockout_site] }
+}
+
+def cn2er_event sale_cn {
+    event: cn.Sale, target: er.entity.sales, period: { at: er.entity.sales.ordered_on },
+    participants: { customer: [er.relation.rel_sales_customer], sku: [er.relation.rel_sales_sku], rep: [er.relation.rel_sales_employee_derived_rep] }
+}
+def cn2er_event order_placed_cn {
+    event: cn.OrderPlaced, target: er.entity.sales_order, period: { at: er.entity.sales_order.ordered_on },
+    participants: { order: [], customer: [er.relation.rel_sales_order_customer] }
+}
+def cn2er_event delivery_cn { event: cn.Delivery, target: er.entity.shipment, period: { at: er.entity.shipment.delivered_at } }
+def cn2er_event delivery_event_cn { event: cn.DeliveryEvent, target: er.entity.delivery_event, period: { at: er.entity.delivery_event.occurred_at } }
+def cn2er_event visit_cn {
+    event: cn.Visit, target: er.entity.visit, period: { at: er.entity.visit.arrived_at },
+    participants: { rep: [er.relation.rel_visit_employee], store: [er.relation.rel_visit_store] }
+}
+def cn2er_event payment_cn { event: cn.Payment, target: er.entity.payment, period: { at: er.entity.payment.received_on } }
+def cn2er_event receipt_cn { event: cn.GoodsReceipt, target: er.entity.goods_receipt, period: { at: er.entity.goods_receipt.received_on } }
+def cn2er_event placement_cn { event: cn.Placement, target: er.entity.pos_loan, period: { at: er.entity.pos_loan.lent_on } }
+def cn2er_event withdrawal_cn { event: cn.Withdrawal, target: er.entity.pos_loan, period: { at: er.entity.pos_loan.returned_on } }
+def cn2er_event complaint_received_cn { event: cn.ComplaintReceived, target: er.entity.complaint, period: { at: er.entity.complaint.received_on } }
+def cn2er_event prompt_generated_cn { event: cn.PromptGenerated, target: er.entity.rep_prompt, period: { at: er.entity.rep_prompt.generated_on } }
+def cn2er_event assignment_started_cn { event: cn.AssignmentStarted, target: er.entity.assignment, period: { at: er.entity.assignment.valid_from }, participants: { employee: [er.relation.rel_assignment_employee] } }
+def cn2er_event dispatch_opened_cn { event: cn.DispatchCaseOpened, target: er.entity.dispatch_case, period: { at: er.entity.dispatch_case.opened_at }, participants: { dispatcher: [er.relation.rel_dispatch_case_employee] } }
+
+def cn2er_phase loan_episode_cn {
+    phase: cn.OnLoan, episodes: er.entity.pos_loan,
+    period: { start: er.entity.pos_loan.lent_on, end: er.entity.pos_loan.returned_on },
+    participants: { posasset: [er.relation.rel_pos_loan_pos_asset] }
+}
+def cn2er_phase stockout_episode_cn {
+    phase: cn.InStockout, episodes: er.entity.stockout,
+    period: { start: er.entity.stockout.started_on, end: er.entity.stockout.ended_on },
+    participants: { sku: [er.relation.rel_stockout_sku], site: [er.relation.rel_stockout_site] }
+}
+// Výběr výsledné ceny, historické fáze a parametry receptů čekají na schválené zdroje.
+
+// Epizody a pověření čtou explicitní zákazníkovu či zaměstnancovu vazbu a hranice.
+def cn2er_kind lifecycle_episode_cn {
+    kind: cn.LifecycleEpisode, target: er.entity.lifecycle_phase,
+    period: { start: er.entity.lifecycle_phase.valid_from, end: er.entity.lifecycle_phase.valid_to },
+    participants: { customer: [er.relation.rel_lifecycle_phase_customer] }
+}
+def cn2er_event launch_cn { event: cn.Launch, target: er.entity.sku, period: { at: er.entity.sku.launched_on }, participants: { sku: [] } }
+def cn2er_event delisting_cn { event: cn.Delisting, target: er.entity.sku, period: { at: er.entity.sku.delisted_on }, participants: { sku: [] } }
+def cn2er_event prompt_classified_cn { event: cn.PromptClassified, target: er.entity.rep_prompt, period: { at: er.entity.rep_prompt.classified_on } }
+
+// Neaktivní: podmínka členství role dosud není vyjádřena. def cn2er_role rep_cn { role: cn.Rep, target: er.entity.employee }
+// Neaktivní: podmínka členství role dosud není vyjádřena. def cn2er_role kam_cn { role: cn.KeyAccountManager, target: er.entity.employee }
+// Neaktivní: podmínka členství role dosud není vyjádřena. def cn2er_role area_manager_cn { role: cn.AreaManager, target: er.entity.employee }
+// Neaktivní: podmínka členství role dosud není vyjádřena. def cn2er_role product_manager_cn { role: cn.ProductManager, target: er.entity.employee }
+// Neaktivní: podmínka členství role dosud není vyjádřena. def cn2er_role dispatcher_cn { role: cn.Dispatcher, target: er.entity.employee }
+
+// Epizody jsou výslovně uloženy; hranice zůstávají beze změny včetně posledního dne.
+def cn2er_phase lifecycle_history_cn {
+    phase: cn.CustomerLifecycle, episodes: er.entity.lifecycle_phase,
+    period: { start: er.entity.lifecycle_phase.valid_from, end: er.entity.lifecycle_phase.valid_to },
+    participants: { customer: [er.relation.rel_lifecycle_phase_customer] }
+}
+
+// D207: dosavadní ER řádky jsou vstupy, nikoli výsledek úplného vyhodnocení.
+def cn2er_kind promotion_week_cn {
+    kind: cn.PromotionWeek, target: er.entity.promotion_result,
+    participants: { promotion: [er.relation.rel_promotion_result_promotion] }
+}
+def cn2er_kind receipt_batch_cn {
+    kind: cn.ReceiptBatch, target: er.entity.goods_receipt_line,
+    participants: { sku: [er.relation.rel_goods_receipt_line_sku] }
+}
+def cn2er_kind payment_application_cn {
+    kind: cn.PaymentApplication, target: er.entity.payment_allocation,
+    participants: { invoice: [er.relation.rel_payment_allocation_invoice], payment: [er.relation.rel_payment_allocation_payment] }
+}
+// Není vazba z FIFO vztahu na soubor, tabulku ani neexistující ER entitu.

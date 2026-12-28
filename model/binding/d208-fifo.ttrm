@@ -1,0 +1,23 @@
+package hartland
+
+model binding
+
+// The source is the snapshot-local D207 CSV adapter. Its row id preserves
+// multiple lot fragments from the same pick; do not combine pilot and history.
+def md2db_cubelet fifo_allocations_fact {
+    cubelet: md.fifoAllocations, target: db.hartland.d207_fifo, shape: wide,
+    attributes: {
+        fifoRow.rowId: snapshot_row_id,
+        fifoMovement.movementId: stock_movement_id,
+        fifoOrderLine.lineId: sales_order_line_id,
+        fifoOrder.orderId: sales_order_id,
+        fifoShipment.shipmentId: shipment_id,
+        fifoReceiptLine.receiptLineId: goods_receipt_line_id,
+        fifoBatch.batch: batch,
+        fifoProvenance.provenance: provenance,
+        Product.skuId: sku_id,
+        DistributionCentre.siteId: dc_site_id,
+        Calendar.day: day
+    },
+    measures: { fifoCases: qty_cases }
+}

@@ -4,7 +4,7 @@
 
 - [Devět ukázek](run-set/hartland/Hartland.html) a [poznámky pro prezentaci](run-set/hartland/Presenter.md)
 - [České pokyny pro interpretaci výsledků](run-set/hartland/prompts/cs/business-guidance.md)
-- [Model](model/) a [manifest](modeler.toml)
+- [Stav modelu M1–M5](model/README.md) a [manifest](modeler.toml)
 - [Datové soubory](data/DELIVERY.md) a [původ údajů](data/reference/SOURCES.md)
 - [Dotazy SQL](run-set/hartland/README-SQL.md) a [omezení pilotních dat](pilot/README.md)
 

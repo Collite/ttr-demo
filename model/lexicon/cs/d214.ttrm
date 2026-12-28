@@ -1,0 +1,133 @@
+package hartland
+
+model lexicon locale cs
+
+// Jeden řádek popisuje žádost a doložené vypořádání ke dni řezu;
+// nepředstavuje nové zaúčtování ani potvrzení převzetí či odeslání zboží.
+def term d214_returns_cs {
+    description: "Pozorování řádku žádosti o vrácení a souvisejícího doloženého dobropisu a úhrady; neznámé vazby zůstávají neznámé."
+    for: er.entity.d214_returns
+    forms: ["dokladové vypořádání žádosti o vrácení", "dokladová vypořádání žádostí o vrácení", "dokladových vypořádání žádostí o vrácení"]
+}
+def term d214_return_observation_id_cs {
+    description: "Identita řádku platí pouze v daném souboru a světě."
+    for: er.entity.d214_returns.snapshot_row_id
+    forms: ["řádek pozorování vypořádání žádosti", "řádky pozorování vypořádání žádostí", "řádků pozorování vypořádání žádostí"]
+}
+def term d214_return_request_line_cs {
+    for: er.entity.d214_returns.request_line_id
+    forms: ["řádek žádosti v dokladovém vypořádání", "řádky žádostí v dokladových vypořádáních", "řádků žádostí v dokladových vypořádáních"]
+}
+def term d214_return_request_number_cs {
+    for: er.entity.d214_returns.request_number
+    forms: ["číslo žádosti v dokladovém vypořádání", "čísla žádostí v dokladových vypořádáních", "čísel žádostí v dokladových vypořádáních"]
+}
+def term d214_return_resolution_cs {
+    description: "Požadovaný způsob vyřízení sám nepotvrzuje skutečné vypořádání ani pohyb zboží."
+    for: er.entity.d214_returns.requested_resolution
+    forms: ["požadovaný způsob vyřízení žádosti o vrácení", "požadované způsoby vyřízení žádostí o vrácení", "požadovaných způsobů vyřízení žádostí o vrácení"]
+}
+def term d214_return_order_line_cs {
+    for: er.entity.d214_returns.sales_order_line_id
+    forms: ["původní řádek objednávky vráceného zboží", "původní řádky objednávek vráceného zboží", "původních řádků objednávek vráceného zboží"]
+}
+def term d214_return_fact_cs {
+    for: er.entity.d214_returns.return_id
+    forms: ["zdrojový záznam vrácení pro žádost", "zdrojové záznamy vrácení pro žádosti", "zdrojových záznamů vrácení pro žádosti"]
+}
+def term d214_return_credit_invoice_cs {
+    for: er.entity.d214_returns.credit_invoice_id
+    forms: ["zdrojový dobropisový doklad žádosti", "zdrojové dobropisové doklady žádostí", "zdrojových dobropisových dokladů žádostí"]
+}
+def term d214_return_credit_note_cs {
+    for: er.entity.d214_returns.credit_note_id
+    forms: ["promítnutý dobropis žádosti", "promítnuté dobropisy žádostí", "promítnutých dobropisů žádostí"]
+}
+def term d214_return_issued_cs {
+    for: er.entity.d214_returns.issued_on
+    forms: ["den vystavení dobropisu žádosti", "dny vystavení dobropisů žádostí", "dnů vystavení dobropisů žádostí"]
+}
+def term d214_return_gross_cs {
+    description: "Hrubá částka zachovává znaménko zdrojového dobropisového dokladu."
+    for: er.entity.d214_returns.signed_gross
+    forms: ["hrubá částka dobropisu se zdrojovým znaménkem", "hrubé částky dobropisů se zdrojovým znaménkem", "hrubých částek dobropisů se zdrojovým znaménkem"]
+}
+def term d214_return_refund_projection_cs {
+    for: er.entity.d214_returns.refund_payment_id
+    forms: ["promítnutá vratná platba žádosti", "promítnuté vratné platby žádostí", "promítnutých vratných plateb žádostí"]
+}
+def term d214_return_payment_source_cs {
+    for: er.entity.d214_returns.source_payment_id
+    forms: ["zdrojová platba doloženého vrácení peněz", "zdrojové platby doložených vrácení peněz", "zdrojových plateb doložených vrácení peněz"]
+}
+def term d214_return_paid_on_cs {
+    for: er.entity.d214_returns.paid_on
+    forms: ["den doloženého vrácení peněz k žádosti", "dny doložených vrácení peněz k žádostem", "dnů doložených vrácení peněz k žádostem"]
+}
+def term d214_return_signed_refund_cs {
+    description: "Částka vrácení zachovává zdrojové znaménko; bez doložené platby zůstává neznámá."
+    for: er.entity.d214_returns.signed_refund
+    forms: ["vrácená částka se zdrojovým znaménkem", "vrácené částky se zdrojovým znaménkem", "vrácených částek se zdrojovým znaménkem"]
+}
+def term d214_return_status_cs {
+    description: "Stav rozlišuje doložené zaplacení, otevřený doklad, nulovou částku a neznámý údaj."
+    for: er.entity.d214_returns.status
+    forms: ["stav doloženého vypořádání žádosti", "stavy doložených vypořádání žádostí", "stavů doložených vypořádání žádostí"]
+}
+
+// Nákupy médií jsou samostatně simulované, nikoli odvozené z rozpočtu.
+def term d214_media_cs {
+    description: "Simulovaný nákup média pro kampaň s vlastním datem, množstvím a sazbou; nejde o doklad od dodavatele."
+    for: er.entity.d214_media
+    forms: ["simulovaný nákup média kampaně", "simulované nákupy médií kampaní", "simulovaných nákupů médií kampaní"]
+}
+def term d214_media_observation_id_cs {
+    description: "Identita řádku platí pouze v daném souboru a světě."
+    for: er.entity.d214_media.snapshot_row_id
+    forms: ["řádek pozorování simulovaného nákupu média", "řádky pozorování simulovaných nákupů médií", "řádků pozorování simulovaných nákupů médií"]
+}
+def term d214_media_cost_id_cs {
+    for: er.entity.d214_media.campaign_cost_id
+    forms: ["záznam nákladu simulovaného nákupu média", "záznamy nákladů simulovaných nákupů médií", "záznamů nákladů simulovaných nákupů médií"]
+}
+def term d214_media_campaign_cs {
+    for: er.entity.d214_media.campaign_id
+    forms: ["kampaň simulovaného nákupu média", "kampaně simulovaných nákupů médií", "kampaní simulovaných nákupů médií"]
+}
+def term d214_media_date_cs {
+    for: er.entity.d214_media.purchased_on
+    forms: ["den simulovaného nákupu média", "dny simulovaných nákupů médií", "dnů simulovaných nákupů médií"]
+}
+def term d214_media_month_cs {
+    for: er.entity.d214_media.month
+    forms: ["měsíc simulovaného nákupu média", "měsíce simulovaných nákupů médií", "měsíců simulovaných nákupů médií"]
+}
+def term d214_media_kind_cs {
+    for: er.entity.d214_media.media
+    forms: ["druh média simulovaného nákupu", "druhy médií simulovaných nákupů", "druhů médií simulovaných nákupů"]
+}
+def term d214_media_quantity_cs {
+    for: er.entity.d214_media.quantity
+    forms: ["množství simulovaného nákupu média", "množství simulovaných nákupů médií", "množství simulovaných nákupů médií"]
+}
+def term d214_media_unit_cs {
+    for: er.entity.d214_media.unit
+    forms: ["jednotka simulovaného nákupu média", "jednotky simulovaných nákupů médií", "jednotek simulovaných nákupů médií"]
+}
+def term d214_media_rate_cs {
+    for: er.entity.d214_media.unit_rate
+    forms: ["jednotková sazba simulovaného nákupu média", "jednotkové sazby simulovaných nákupů médií", "jednotkových sazeb simulovaných nákupů médií"]
+}
+def term d214_media_amount_cs {
+    description: "Částka samostatně simulovaného nákupu; není převodem rozpočtu ani dokladem od dodavatele."
+    for: er.entity.d214_media.amount
+    forms: ["částka simulovaného nákupu média", "částky simulovaných nákupů médií", "částek simulovaných nákupů médií"]
+}
+def term d214_media_currency_cs {
+    for: er.entity.d214_media.currency
+    forms: ["měna simulovaného nákupu média", "měny simulovaných nákupů médií", "měn simulovaných nákupů médií"]
+}
+def term d214_media_source_cs {
+    for: er.entity.d214_media.source
+    forms: ["původ simulovaného nákupu média", "původy simulovaných nákupů médií", "původů simulovaných nákupů médií"]
+}

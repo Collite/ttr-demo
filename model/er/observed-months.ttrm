@@ -1,0 +1,201 @@
+package hartland
+
+model er
+
+// NH-D205: provisional descriptive variants, not adopted owner rulings. Missing
+// source rows remain unknown; no allocation or hidden pilot identifiers are used.
+// Counts describe rows visible to the reader, not proven population completeness.
+
+def query customer_month_observed_q {
+    description: "Pozorované zákaznické měsíce podle dne objednání; měsíční podmínka a prodej jsou samostatné vstupy."
+    sourceText: """sql
+WITH sales_by_month AS (
+  SELECT s.customer_id, CAST(date_trunc('month', s.ordered_on) AS date) AS month,
+         COUNT(DISTINCT s.line_id) AS observed_lines,
+         COUNT(DISTINCT s.order_id) AS observed_orders,
+         MIN(s.ordered_on) AS first_ordered_on,
+         MAX(s.ordered_on) AS last_ordered_on
+  FROM er.entity.sales s
+  GROUP BY s.customer_id, CAST(date_trunc('month', s.ordered_on) AS date)
+)
+SELECT COALESCE(c.customer_id, s.customer_id) AS customer_id,
+       COALESCE(c.month, s.month) AS month,
+       c.customer_id AS condition_customer_id,
+       s.customer_id AS sales_customer_id,
+       c.volume_tier, c.cross_sell_tier, c.prev_month_lines_bought,
+       s.observed_lines, s.observed_orders, s.first_ordered_on, s.last_ordered_on
+FROM er.entity.customer_condition c
+FULL OUTER JOIN sales_by_month s ON s.customer_id = c.customer_id AND s.month = c.month
+"""
+}
+
+def entity customer_month {
+    description: "Předběžná sjednocená varianta s podmínkou nebo prodejem. Chybějící strana není doložená nula."
+    displayLabel: { cs: "Pozorovaný měsíc zákazníka" }
+    binding: { target: { query: er.query.customer_month_observed_q } }
+    attributes: [
+        def attribute customer_id { type: bigint, isKey: true },
+        def attribute month { type: date, isKey: true },
+        def attribute condition_customer_id { type: bigint, optional: true },
+        def attribute sales_customer_id { type: bigint, optional: true },
+        def attribute volume_tier { type: text, optional: true },
+        def attribute cross_sell_tier { type: text, optional: true },
+        def attribute prev_month_lines_bought { type: int, optional: true },
+        def attribute observed_lines { type: bigint, optional: true },
+        def attribute observed_orders { type: bigint, optional: true },
+        def attribute first_ordered_on { type: date, optional: true },
+        def attribute last_ordered_on { type: date, optional: true }
+    ]
+}
+
+// Plan, actual visit and order taker are independently aggregated before combining.
+// A person appearing in more than one role is not thereby assigned a common role.
+
+def query rep_month_observed_q {
+    description: "Pozorované měsíce osob podle samostatných rolí plánu, návštěvy a převzetí objednávky."
+    sourceText: """sql
+WITH p AS (
+  SELECT employee_id, CAST(date_trunc('month', planned_day) AS date) AS month,
+         COUNT(DISTINCT id) AS planned_visits, MIN(planned_day) AS first_planned_day,
+         MAX(planned_day) AS last_planned_day
+  FROM er.entity.visit_plan GROUP BY employee_id, CAST(date_trunc('month', planned_day) AS date)
+), v AS (
+  SELECT employee_id, CAST(date_trunc('month', "day") AS date) AS month,
+         COUNT(DISTINCT id) AS observed_visits, MIN("day") AS first_visit_day,
+         MAX("day") AS last_visit_day
+  FROM er.entity.visit GROUP BY employee_id, CAST(date_trunc('month', "day") AS date)
+), o AS (
+  SELECT taken_by_id AS employee_id, CAST(date_trunc('month', ordered_on) AS date) AS month,
+         COUNT(DISTINCT id) AS orders_taken, MIN(ordered_on) AS first_ordered_on,
+         MAX(ordered_on) AS last_ordered_on
+  FROM er.entity.sales_order WHERE taken_by_id IS NOT NULL
+  GROUP BY taken_by_id, CAST(date_trunc('month', ordered_on) AS date)
+), keys AS (
+  SELECT employee_id, month FROM p UNION SELECT employee_id, month FROM v UNION SELECT employee_id, month FROM o
+)
+SELECT k.employee_id, k.month, p.planned_visits, p.first_planned_day, p.last_planned_day,
+       v.observed_visits, v.first_visit_day, v.last_visit_day,
+       o.orders_taken, o.first_ordered_on, o.last_ordered_on
+FROM keys k
+LEFT JOIN p ON p.employee_id = k.employee_id AND p.month = k.month
+LEFT JOIN v ON v.employee_id = k.employee_id AND v.month = k.month
+LEFT JOIN o ON o.employee_id = k.employee_id AND o.month = k.month
+"""
+}
+
+def entity rep_month {
+    description: "Předběžný měsíc osoby; plány, návštěvy a objednávky vyjadřují různé role i data. Bez připsání získání či ztráty."
+    displayLabel: { cs: "Pozorovaný měsíc pracovníka" }
+    binding: { target: { query: er.query.rep_month_observed_q } }
+    attributes: [
+        def attribute employee_id { type: bigint, isKey: true },
+        def attribute month { type: date, isKey: true },
+        def attribute planned_visits { type: bigint, optional: true },
+        def attribute first_planned_day { type: date, optional: true },
+        def attribute last_planned_day { type: date, optional: true },
+        def attribute observed_visits { type: bigint, optional: true },
+        def attribute first_visit_day { type: date, optional: true },
+        def attribute last_visit_day { type: date, optional: true },
+        def attribute orders_taken { type: bigint, optional: true },
+        def attribute first_ordered_on { type: date, optional: true },
+        def attribute last_ordered_on { type: date, optional: true }
+    ]
+}
+
+// The physical view's seven grouping fields form the condition grain. Optional
+// promotion and agreement references remain separate; no line identity is inferred.
+
+def entity trade_spend_observed_source {
+    description: "Měsíční evidované skupiny použitých podmínek bez rozvinutí na objednávkové řádky."
+    binding: { target: { table: db.hartland.trade_spend } }
+    attributes: [
+        def attribute month { type: date, binding: { target: { column: db.hartland.trade_spend.month } } },
+        def attribute channel { type: text, binding: { target: { column: db.hartland.trade_spend.channel } } },
+        def attribute kind { type: text, binding: { target: { column: db.hartland.trade_spend.kind } } },
+        def attribute code { type: text, binding: { target: { column: db.hartland.trade_spend.code } } },
+        def attribute promotion_id { type: bigint, optional: true, binding: { target: { column: db.hartland.trade_spend.promotion_id } } },
+        def attribute price_agreement_id { type: bigint, optional: true, binding: { target: { column: db.hartland.trade_spend.price_agreement_id } } },
+        def attribute budget { type: text, binding: { target: { column: db.hartland.trade_spend.budget } } },
+        def attribute lines { type: bigint, binding: { target: { column: db.hartland.trade_spend.lines } } },
+        def attribute amount { type: decimal, binding: { target: { column: db.hartland.trade_spend.amount } } }
+    ]
+}
+
+def query trade_spend_q {
+    description: "Měsíční skupina evidovaných použití podmínek s volitelným kontextem promoce a kampaně."
+    sourceText: """sql
+SELECT t.month, t.channel, t.kind, t.code, t.promotion_id, t.price_agreement_id,
+       t.budget, t.lines, t.amount, p.mechanic, p.campaign_id, c.has_tv
+FROM er.entity.trade_spend_observed_source t
+LEFT JOIN er.entity.promotion p ON p.id = t.promotion_id
+LEFT JOIN er.entity.campaign c ON c.id = p.campaign_id
+"""
+}
+
+def entity trade_spend {
+    description: "Předběžný měsíční přehled použitých podmínek. Počet je počet položek slev, nikoli odlišných objednávkových řádků."
+    displayLabel: { cs: "Obchodní slevy" }
+    binding: { target: { query: er.query.trade_spend_q } }
+    attributes: [
+        def attribute month { type: date },
+        def attribute channel { type: text },
+        def attribute kind { type: text },
+        def attribute code { type: text },
+        def attribute promotion_id { type: bigint, optional: true },
+        def attribute price_agreement_id { type: bigint, optional: true },
+        def attribute budget { type: text },
+        def attribute lines { type: bigint },
+        def attribute amount { type: decimal },
+        def attribute mechanic { type: text, optional: true },
+        def attribute campaign_id { type: bigint, optional: true },
+        def attribute has_tv { type: bool, optional: true }
+    ]
+}
+
+// Candidate observations are anchored on the recorded store and order date.
+// They do not select a window, impose customer equality, or attribute causation.
+// The left join retains a loan even when no sale or store is visible. The same
+// sale can be a candidate for multiple loans; no allocation is made.
+
+def query pos_return_q {
+    description: "Popisné kandidátní řádky prodeje před, v den a po začátku zápůjčky podle evidované prodejny."
+    sourceText: """sql
+SELECT l.pos_loan_id, l.pos_asset_id, l.loan_customer_id, l.loan_store_id,
+       l.lent_on, l.returned_on, l.placed_by_id, l.approved_by_id,
+       l.asset_region_id, l.loan_store_region_id,
+       s.line_id, s.order_id, s.order_customer_id, s.ordered_on, s.delivered_on,
+       s.product_line_id, s.cases,
+       CASE WHEN s.line_id IS NULL THEN NULL
+            WHEN s.ordered_on < l.lent_on THEN 'before'
+            WHEN s.ordered_on = l.lent_on THEN 'on_day'
+            ELSE 'after' END AS period_role
+FROM er.entity.pos_loan_context l
+LEFT JOIN er.entity.pos_sales_line_input s ON s.sales_store_id = l.loan_store_id
+"""
+}
+
+def entity pos_return {
+    description: "Předběžný detail zápůjčky a případného prodejního řádku podle prodejny; popisné pozorování není návratnost ani kauzální účinek."
+    displayLabel: { cs: "Prodejní pozorování zápůjčky" }
+    binding: { target: { query: er.query.pos_return_q } }
+    attributes: [
+        def attribute pos_loan_id { type: bigint },
+        def attribute pos_asset_id { type: bigint },
+        def attribute loan_customer_id { type: bigint },
+        def attribute loan_store_id { type: bigint, optional: true },
+        def attribute lent_on { type: date },
+        def attribute returned_on { type: date, optional: true },
+        def attribute placed_by_id { type: bigint },
+        def attribute approved_by_id { type: bigint },
+        def attribute asset_region_id { type: bigint },
+        def attribute loan_store_region_id { type: bigint, optional: true },
+        def attribute line_id { type: bigint, optional: true },
+        def attribute order_id { type: bigint, optional: true },
+        def attribute order_customer_id { type: bigint, optional: true },
+        def attribute ordered_on { type: date, optional: true },
+        def attribute delivered_on { type: date, optional: true },
+        def attribute product_line_id { type: bigint, optional: true },
+        def attribute cases { type: { type: decimal, length: 12, precision: 3 }, optional: true },
+        def attribute period_role { type: text, optional: true }
+    ]
+}

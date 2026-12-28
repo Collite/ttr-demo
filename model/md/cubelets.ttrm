@@ -1,0 +1,103 @@
+package hartland
+
+model md
+
+def cubelet sales {
+    description: { cs: "Prodej" },
+    grain: [Product.skuId, Customer.customerId, Calendar.day, Salesforce.employeeId, DistributionCentre.siteId],
+    measures: [grossRevenue, discountVolume, discountCrossSell, discountAgreed, discountIndividual, discountPromotion, freeGoodsValue, netRevenue, cases, pieces, orders, lines]
+}
+
+def cubelet stock {
+    description: { cs: "Zásoby" },
+    grain: [Product.skuId, DistributionCentre.siteId, Calendar.day],
+    measures: [onHand, reserved, inTransit]
+}
+
+def cubelet routes {
+    description: { cs: "Trasy" },
+    grain: [DistributionCentre.siteId, Carrier.carrierId, Calendar.day],
+    measures: [plannedKm, actualKm, stops, routes]
+}
+
+// NH-D89: účetní cubelet zůstává pozastaven; zdrojový deník není uvolněn.
+// def cubelet gl {
+//     description: { cs: "Účetní zápisy" },
+//     grain: [Calendar.day, Account.accountId, CostCentre.costCentreId, Product.productLineId, Channel.channel],
+//     measures: [amount]
+// }
+
+
+// The stored week is a date; no claim that it is an ISO-week identifier.
+// NH-D89: úplný výsledek promoce a návazné nákladové míry zůstávají pozastavené.
+// def cubelet promotionResult {
+//     description: { cs: "Výsledky promocí" }, grain: [Promotion.promotionId, Calendar.day],
+//     measures: [baselineCases, actualCases, upliftPct, promotionCost, incrementalNetRevenue, incrementalCustomerMargin]
+// }
+// Version is explicit: version 0 and version 3 must never be summed together.
+def cubelet plan {
+    description: { cs: "Prodejní plán podle verze" },
+    grain: [Calendar.day, Channel.channel, Product.productLineId, Customer.customerId, Geography.areaId, PlanVersion.version],
+    measures: [plannedCases, plannedNetRevenue]
+}
+// paid/open are one refreshed snapshot; issued_on is not a historical snapshot date.
+def cubelet receivables {
+    description: { cs: "Pohledávky" }, grain: [Customer.customerId, Calendar.day],
+    measures: [amount, paid, open, overdueDays, invoices]
+}
+def cubelet prompts {
+    description: { cs: "Podněty" }, grain: [Customer.customerId, Salesforce.employeeId, PromptKind.kind, Calendar.day], measures: [prompts]
+}
+def cubelet complaints {
+    description: { cs: "Stížnosti" }, grain: [Customer.customerId, Product.skuId, ComplaintKind.kind, Calendar.day], measures: [complaints]
+}
+def cubelet visits {
+    description: { cs: "Uskutečněné návštěvy" }, grain: [Store.storeId, Salesforce.employeeId, Calendar.day], measures: [visits]
+}
+def cubelet visitPlans {
+    description: { cs: "Plánované návštěvy" }, grain: [Store.storeId, Salesforce.employeeId, Calendar.day], measures: [plannedVisits]
+}
+// Observation retains visit identity because its day, store and employee live on visit.
+def cubelet observations {
+    description: { cs: "Pozorování při návštěvě" }, grain: [VisitIdentity.visitId, Product.productLineId], measures: [facings, competitorFacings, shelfShare]
+}
+// A purchase line retains its physical identity; supplier_entity_id is not supplier_id.
+def cubelet purchases {
+    description: { cs: "Položky nákupních objednávek" },
+    grain: [PurchaseOrderLine.lineId, PurchaseOrder.orderId, Product.skuId, SupplierEntity.entityId, DistributionCentre.siteId, Calendar.day],
+    measures: [cases, purchaseValue]
+}
+def cubelet purchaseOrders {
+    description: { cs: "Nákupní objednávky" }, grain: [PurchaseOrder.orderId, SupplierEntity.entityId, DistributionCentre.siteId, Calendar.day], measures: [orders]
+}
+// Shipment quantity is created, not necessarily delivered, quantity; planned_day is the planned day.
+def cubelet deliveries {
+    description: { cs: "Plánované zásilky" }, grain: [DistributionCentre.siteId, Calendar.day], measures: [cases, shipments]
+}
+def cubelet shopSales {
+    description: { cs: "Položky účtenek" },
+    grain: [ShopReceiptLine.lineId, ShopReceipt.receiptId, Site.siteId, Calendar.day, Product.skuId, ShopMenuItem.menuItemId],
+    measures: [qty, receipts, gross]
+}
+def cubelet shopReceipts {
+    description: { cs: "Účtenky prodejen" }, grain: [ShopReceipt.receiptId, Site.siteId], measures: [gross, receipts]
+}
+def cubelet weather {
+    description: { cs: "Počasí" }, grain: [Geography.regionId, Calendar.day], measures: [tempMean, precip]
+}
+// trade_spend is monthly aggregated: its detail SKU and customer cannot be reconstructed.
+def cubelet tradeSpend {
+    description: { cs: "Obchodní náklady" }, grain: [Calendar.day, Channel.channel, DiscountKind.kind, Promotion.promotionId], measures: [amount, cases, appliedDiscountEntries]
+}
+// This is loan-start grain, not active inventory on each calendar day.
+def cubelet posLoans {
+    description: { cs: "Zápůjčky vybavení" }, grain: [Store.storeId, Customer.customerId, PosAsset.assetId, Calendar.day], measures: [assets]
+}
+
+// Separate plan and actual source rows; day is planned_day for planned rows and
+// visited_on for actual rows. Direct visit and visit-plan cubelets remain distinct.
+def cubelet visitActivity {
+    description: { cs: "Plánované a uskutečněné návštěvy" },
+    grain: [Store.storeId, Salesforce.employeeId, Calendar.day, VisitObservationKind.kind],
+    measures: [plannedVisitRows, actualVisitRows, visitsWithRecordedOrder, recordedVisitRows, observedVisitMinutes]
+}

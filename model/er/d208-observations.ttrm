@@ -1,0 +1,123 @@
+package hartland
+
+model er
+
+def entity d207_price_candidate {
+    description: "Kandidátní cena řádku k datu objednávky. Při nejasné použitelnosti zůstává cena neznámá."
+    displayLabel: { cs: "Návrh ceny" }
+    attributes: [
+        def attribute snapshot_row_id { type: bigint, isKey: true },
+        def attribute sales_order_line_id { type: bigint, optional: true },
+        def attribute sales_order_id { type: bigint, optional: true },
+        def attribute customer_id { type: bigint, optional: true },
+        def attribute sku_id { type: bigint, optional: true },
+        def attribute product_line_id { type: bigint, optional: true },
+        def attribute ordered_on { type: date, optional: true },
+        def attribute channel { type: text, optional: true },
+        def attribute standard_list_ids { type: text, optional: true },
+        def attribute standard_price_case { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute standard_price_piece { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute standard_basis { type: text, optional: true },
+        def attribute channel_list_ids { type: text, optional: true },
+        def attribute channel_price_case { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute channel_price_piece { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute channel_basis { type: text, optional: true },
+        def attribute agreement_ids { type: text, optional: true },
+        def attribute promotion_ids { type: text, optional: true },
+        def attribute candidate_price_case { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute candidate_basis { type: text, optional: true },
+        def attribute status { type: text, optional: true },
+        def attribute reasons { type: text, optional: true }
+    ]
+}
+
+def entity d207_order_price {
+    description: "Cena řádku objednávky v Kč bez DPH. Sama nedokládá vystavení faktury."
+    displayLabel: { cs: "Zaznamenaná cena" }
+    attributes: [
+        def attribute snapshot_row_id { type: bigint, isKey: true },
+        def attribute sales_order_line_id { type: bigint, optional: true },
+        def attribute sales_order_id { type: bigint, optional: true },
+        def attribute line_no { type: int, optional: true },
+        def attribute customer_id { type: bigint, optional: true },
+        def attribute channel { type: text, optional: true },
+        def attribute ordered_on { type: date, optional: true },
+        def attribute sku_id { type: bigint, optional: true },
+        def attribute qty_cases { type: { type: decimal, length: 18, precision: 3 }, optional: true },
+        def attribute qty_pieces { type: { type: decimal, length: 18, precision: 3 }, optional: true },
+        def attribute list_price_case { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute discount_total_case { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute discount_total { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute invoice_price_case { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute is_free_goods { type: bool, optional: true },
+        def attribute vat_rate { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute price_basis { type: text, optional: true },
+        def attribute context_status { type: text, optional: true }
+    ]
+}
+
+def entity d207_order_discount {
+    description: "Jeden krok slevy v pořadí na řádku objednávky. Částka za karton a částka za řádek mají odlišný význam."
+    displayLabel: { cs: "Položka slevy" }
+    attributes: [
+        def attribute snapshot_row_id { type: bigint, isKey: true },
+        def attribute sales_order_line_id { type: bigint, optional: true },
+        def attribute sales_order_id { type: bigint, optional: true },
+        def attribute line_no { type: int, optional: true },
+        def attribute seq { type: int, optional: true },
+        def attribute kind { type: text, optional: true },
+        def attribute code { type: text, optional: true },
+        def attribute promotion_id { type: bigint, optional: true },
+        def attribute price_agreement_id { type: bigint, optional: true },
+        def attribute pct { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute amount_case { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute amount_line { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute budget { type: text, optional: true }
+    ]
+}
+
+def entity d207_invoice_balance {
+    description: "Zůstatek jednoho dokladu ke dni řezu. Datum přijetí platby zastupuje datum přiřazení."
+    displayLabel: { cs: "Zůstatek dokladu" }
+    attributes: [
+        def attribute snapshot_row_id { type: bigint, isKey: true },
+        def attribute as_of { type: date, optional: true },
+        def attribute invoice_id { type: bigint, optional: true },
+        def attribute invoice_no { type: text, optional: true },
+        def attribute kind { type: text, optional: true },
+        def attribute customer_id { type: bigint, optional: true },
+        def attribute channel { type: text, optional: true },
+        def attribute currency { type: text, optional: true },
+        def attribute issued_on { type: date, optional: true },
+        def attribute due_on { type: date, optional: true },
+        def attribute gross_amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute paid_amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute outstanding_amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute overdue_days { type: int, optional: true },
+        def attribute overdue_amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute ageing_bucket { type: text, optional: true },
+        def attribute balance_status { type: text, optional: true },
+        def attribute allocation_date_basis { type: text, optional: true }
+    ]
+}
+
+def entity d207_customer_balance {
+    description: "Souhrn dostupných dokladů zákazníka ke dni řezu. Historický úvěrový limit není doložen."
+    displayLabel: { cs: "Zůstatek zákazníka" }
+    attributes: [
+        def attribute snapshot_row_id { type: bigint, isKey: true },
+        def attribute as_of { type: date, optional: true },
+        def attribute customer_id { type: bigint, optional: true },
+        def attribute channel { type: text, optional: true },
+        def attribute currency { type: text, optional: true },
+        def attribute observed_invoice_count { type: bigint, optional: true },
+        def attribute unknown_invoice_count { type: bigint, optional: true },
+        def attribute observed_outstanding_amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute observed_overdue_amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute observed_credit_amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute balance_status { type: text, optional: true },
+        def attribute credit_limit { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute credit_headroom { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute headroom_status { type: text, optional: true }
+    ]
+}

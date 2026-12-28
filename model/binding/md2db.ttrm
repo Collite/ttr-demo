@@ -1,0 +1,132 @@
+package hartland
+
+model binding
+
+// Wide bindings retain the source row grain. Financial cost allocations remain held.
+// Vazba sales_fact je oddělena jako neaktivní návrh do ověření zdroje.
+
+def md2db_cubelet stock_fact {
+    cubelet: md.stock, target: db.hartland.stock_day, shape: wide,
+    attributes: { Product.skuId: sku_id, DistributionCentre.siteId: dc_site_id, Calendar.day: day },
+    measures: { onHand: on_hand_cases, reserved: reserved_cases, inTransit: in_transit_cases }
+}
+def md2db_cubelet routes_fact {
+    cubelet: md.routes, target: db.hartland.route_current, shape: wide,
+    attributes: { DistributionCentre.siteId: dc_site_id, Carrier.carrierId: carrier_id, Calendar.day: day },
+    measures: { plannedKm: planned_km, actualKm: actual_km, stops: stops, routes: route_id }
+}
+// NH-D89: vazba na účetní deník zůstává pozastavena.
+// def md2db_cubelet gl_fact {
+//     cubelet: md.gl, target: db.hartland.gl_journal, shape: wide,
+//     attributes: { Calendar.day: month, Account.accountId: gl_account_id, CostCentre.costCentreId: cost_centre_id, Product.productLineId: product_line_id, Channel.channel: channel },
+//     measures: { amount: amount }
+// }
+
+def md2db_map sku_to_product_map { map: md.sku_to_product, target: db.hartland.sku, columns: { Id: sku_id, ProductId: product_id } }
+def md2db_map product_to_line_map { map: md.product_to_line, target: db.hartland.product, columns: { ProductId: product_id, ProductLineId: product_line_id } }
+def md2db_map line_to_brand_map { map: md.line_to_brand, target: db.hartland.product_line, columns: { ProductLineId: product_line_id, BrandId: brand_id } }
+def md2db_map brand_to_business_map { map: md.brand_to_business, target: db.hartland.brand, columns: { BrandId: brand_id, BusinessId: business_id } }
+
+// NH-D89: vazba na úplný výsledek promoce zůstává pozastavena.
+// def md2db_cubelet promotion_result_fact {
+//     cubelet: md.promotionResult, target: db.hartland.promotion_result, shape: wide,
+//     attributes: { Promotion.promotionId: promotion_id, Calendar.day: week },
+//     measures: { baselineCases: baseline_cases, actualCases: actual_cases, upliftPct: uplift_pct, promotionCost: promotion_cost, incrementalNetRevenue: incremental_net_revenue, incrementalCustomerMargin: incremental_customer_margin }
+// }
+// Native plan and version-specific variants await a binding that enforces the version boundary.
+def md2db_cubelet receivables_fact {
+    cubelet: md.receivables, target: db.hartland.receivable, shape: wide,
+    attributes: { Customer.customerId: customer_id, Calendar.day: issued_on },
+    measures: { amount: gross_amount, paid: paid_amount, open: open_amount, overdueDays: days_overdue, invoices: invoice_id }
+}
+def md2db_cubelet prompts_fact {
+    cubelet: md.prompts, target: db.hartland.rep_prompt, shape: wide,
+    attributes: { Customer.customerId: customer_id, Salesforce.employeeId: employee_id, PromptKind.kind: kind, Calendar.day: generated_on }, measures: { prompts: rep_prompt_id }
+}
+def md2db_cubelet complaints_fact {
+    cubelet: md.complaints, target: db.hartland.complaint, shape: wide,
+    attributes: { Customer.customerId: customer_id, Product.skuId: sku_id, ComplaintKind.kind: kind, Calendar.day: received_on }, measures: { complaints: complaint_id }
+}
+def md2db_cubelet visits_fact {
+    cubelet: md.visits, target: db.hartland.visit, shape: wide,
+    attributes: { Store.storeId: store_id, Salesforce.employeeId: employee_id, Calendar.day: day }, measures: { visits: visit_id }
+}
+def md2db_cubelet visit_plans_fact {
+    cubelet: md.visitPlans, target: db.hartland.visit_plan, shape: wide,
+    attributes: { Store.storeId: store_id, Salesforce.employeeId: employee_id, Calendar.day: planned_day }, measures: { plannedVisits: visit_plan_id }
+}
+def md2db_cubelet observations_fact {
+    cubelet: md.observations, target: db.hartland.visit_observation, shape: wide,
+    attributes: { VisitIdentity.visitId: visit_id, Product.productLineId: product_line_id }, measures: { facings: facings, competitorFacings: competitor_facings, shelfShare: shelf_share_pct }
+}
+def md2db_cubelet purchases_fact {
+    cubelet: md.purchases, target: db.hartland.purchases, shape: wide,
+    attributes: { PurchaseOrderLine.lineId: purchase_order_line_id, PurchaseOrder.orderId: purchase_order_id, Product.skuId: sku_id, SupplierEntity.entityId: supplier_entity_id, DistributionCentre.siteId: dc_site_id, Calendar.day: ordered_on },
+    measures: { cases: qty_cases, purchaseValue: purchase_value }
+}
+def md2db_cubelet purchase_orders_fact {
+    cubelet: md.purchaseOrders, target: db.hartland.purchase_order, shape: wide,
+    attributes: { PurchaseOrder.orderId: purchase_order_id, SupplierEntity.entityId: supplier_entity_id, DistributionCentre.siteId: dc_site_id, Calendar.day: ordered_on }, measures: { orders: purchase_order_id }
+}
+def md2db_cubelet deliveries_fact {
+    cubelet: md.deliveries, target: db.hartland.shipment, shape: wide,
+    attributes: { DistributionCentre.siteId: dc_site_id, Calendar.day: planned_day }, measures: { cases: cases, shipments: shipment_id }
+}
+def md2db_cubelet shop_sales_fact {
+    cubelet: md.shopSales, target: db.hartland.shop_sales, shape: wide,
+    attributes: { ShopReceiptLine.lineId: shop_receipt_line_id, ShopReceipt.receiptId: shop_receipt_id, Site.siteId: site_id, Calendar.day: day, Product.skuId: sku_id, ShopMenuItem.menuItemId: menu_item_id },
+    measures: { qty: qty, receipts: shop_receipt_id, gross: gross }
+}
+def md2db_cubelet shop_receipts_fact {
+    cubelet: md.shopReceipts, target: db.hartland.shop_receipt, shape: wide,
+    attributes: { ShopReceipt.receiptId: shop_receipt_id, Site.siteId: site_id }, measures: { gross: gross_amount, receipts: shop_receipt_id }
+}
+def md2db_cubelet weather_fact {
+    cubelet: md.weather, target: db.hartland.weather_daily, shape: wide,
+    attributes: { Geography.regionId: region_id, Calendar.day: day }, measures: { tempMean: temp_mean_c, precip: precip_mm }
+}
+def md2db_cubelet trade_spend_fact {
+    cubelet: md.tradeSpend, target: db.hartland.trade_spend, shape: wide,
+    attributes: { Calendar.day: month, Channel.channel: channel, DiscountKind.kind: kind, Promotion.promotionId: promotion_id }, measures: { amount: amount, cases: cases, appliedDiscountEntries: lines }
+}
+
+def md2db_map promotion_to_campaign_map { map: md.promotion_to_campaign, target: db.hartland.promotion, columns: { Id: promotion_id, CampaignId: campaign_id } }
+def md2db_map okres_to_kraj_map { map: md.okres_to_kraj, target: db.hartland.okres, columns: { Text: code, KrajId: kraj_id } }
+def md2db_cubelet pos_loans_fact {
+    cubelet: md.posLoans, target: db.hartland.pos_loan, shape: wide,
+    attributes: { Store.storeId: store_id, Customer.customerId: customer_id, PosAsset.assetId: pos_asset_id, Calendar.day: lent_on }, measures: { assets: pos_asset_id }
+}
+
+// One stored condition per customer and calendar month. Its previous-month
+// count and discount percentages remain observation measures, not sums.
+def md2db_cubelet customer_conditions_fact {
+    cubelet: md.customerConditions, target: db.hartland.customer_condition, shape: wide,
+    attributes: { Customer.customerId: customer_id, Calendar.day: month },
+    measures: { customersWithCondition: customer_id, previousMonthLinesBought: prev_month_lines_bought, volumeDiscountPct: volume_pct, crossSellDiscountPct: cross_sell_pct }
+}
+
+// The filtered source views enforce the two version roles before aggregation.
+// A missing version yields no row; it is not replaced with zero.
+def md2db_cubelet plan_budget_fact {
+    cubelet: md.planBudget, target: db.hartland.plan_budget, shape: wide,
+    attributes: {
+        Calendar.day: month, Channel.channel: channel, Product.productLineId: product_line_id,
+        Customer.customerId: customer_id, Geography.areaId: area_id
+    },
+    measures: { budgetCases: budget_cases, budgetNetRevenue: budget_net_revenue }
+}
+def md2db_cubelet plan_forecast_fact {
+    cubelet: md.planForecast, target: db.hartland.plan_forecast, shape: wide,
+    attributes: {
+        Calendar.day: month, Channel.channel: channel, Product.productLineId: product_line_id,
+        Customer.customerId: customer_id, Geography.areaId: area_id
+    },
+    measures: { forecastCases: forecast_cases, forecastNetRevenue: forecast_net_revenue }
+}
+
+// row_kind separates the two populations; NULL minutes mean no usable interval.
+def md2db_cubelet visit_activity_fact {
+    cubelet: md.visitActivity, target: db.hartland.visits, shape: wide,
+    attributes: { Store.storeId: store_id, Salesforce.employeeId: employee_id, Calendar.day: day, VisitObservationKind.kind: row_kind },
+    measures: { plannedVisitRows: planned, actualVisitRows: visits, visitsWithRecordedOrder: with_order, recordedVisitRows: recorded, observedVisitMinutes: minutes }
+}

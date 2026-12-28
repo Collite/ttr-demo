@@ -1,0 +1,56 @@
+package hartland
+
+model md
+
+// Snapshot-local identity only: the same number in another feed, history or
+// pilot is not the same observation. A missing or ambiguous promotion remains
+// an observation and is not assigned an invented promotion key.
+def domain attainmentRowId { type: int }
+def dimension attainmentObservation {
+    description: { cs: "Pozorování plnění promoce" },
+    key: rowId,
+    attributes: [
+        def attribute rowId { domain: md.attainmentRowId, isKey: true, description: { cs: "Řádek snímku" } },
+        def attribute periodStart { domain: md.Day, description: { cs: "Začátek plánovaného období" } },
+        def attribute periodEnd { domain: md.Day, description: { cs: "Konec plánovaného období" } },
+        def attribute targetWeeks { domain: md.Year, description: { cs: "Počet cílových týdnů" } },
+        def attribute plannedWeeks { domain: md.Text, description: { cs: "Plánované týdny" } },
+        def attribute observedWeeks { domain: md.Text, description: { cs: "Pozorované týdny" } },
+        def attribute completeWeeks { domain: md.Text, description: { cs: "Úplné týdny" } },
+        def attribute missingWeeks { domain: md.Text, description: { cs: "Chybějící týdny" } },
+        def attribute duplicateWeeks { domain: md.Text, description: { cs: "Duplicitní týdny" } },
+        def attribute status { domain: md.Text, description: { cs: "Stav vyhodnocení" } },
+        def attribute reason { domain: md.Text, description: { cs: "Důvod neznámého výsledku" } },
+        def attribute basis { domain: md.Text, description: { cs: "Základ pozorování" } },
+        def attribute attained { domain: md.Flag, description: { cs: "Cíl splněn" } }
+    ]
+}
+
+// Row-level facts: max is an identity only at the retained observation grain.
+// Non-additive is a marker, not an engine-enforced rollup restriction. Results
+// across promotions or snapshots must not be interpreted as totals: promotions
+// can overlap, percentages cannot be summed, and NULL means unknown.
+def measure attainmentBaselineCases {
+    domain: md.Decimal, description: { cs: "Základní modelová poptávka v kartonech" }, class: nonAdditive, aggregation: max
+}
+def measure attainmentActualCases {
+    domain: md.Decimal, description: { cs: "Modelová poptávka při promoci v kartonech" }, class: nonAdditive, aggregation: max
+}
+def measure attainmentUpliftPct {
+    domain: md.Decimal, description: { cs: "Nárůst modelové poptávky v procentech" }, class: nonAdditive, aggregation: max
+}
+def measure attainmentTargetPct {
+    domain: md.Decimal, description: { cs: "Cílový nárůst v procentech" }, class: nonAdditive, aggregation: max
+}
+
+def cubelet attainmentPromotion {
+    description: { cs: "Plnění cíle promoce podle modelové poptávky" },
+    grain: [attainmentObservation.rowId, Promotion.promotionId,
+            attainmentObservation.periodStart, attainmentObservation.periodEnd,
+            attainmentObservation.targetWeeks, attainmentObservation.plannedWeeks,
+            attainmentObservation.observedWeeks, attainmentObservation.completeWeeks,
+            attainmentObservation.missingWeeks, attainmentObservation.duplicateWeeks,
+            attainmentObservation.status, attainmentObservation.reason,
+            attainmentObservation.basis, attainmentObservation.attained],
+    measures: [attainmentBaselineCases, attainmentActualCases, attainmentUpliftPct, attainmentTargetPct]
+}

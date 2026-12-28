@@ -1,0 +1,85 @@
+package hartland
+
+model cn
+
+// NH-D209: oddělené privátní výstupy D206. snapshot_row_id je totožnost pouze
+// uvnitř jednoho souboru a jednoho běhu; historie a pilot se nesmějí směšovat.
+// Volitelné hodnoty zůstávají neznámé; neexistující řádek není nulový výsledek.
+
+def kind D209StockCover {
+    label: { cs: "Denní pozorování krytí zásob" },
+    description: "Jeden denní záznam položky a distribučního centra s uloženými zásobami, čtrnáctidenním výhledem a platnými mezemi."
+}
+def quality d206_stock_cover_snapshot_row_id { of: D209StockCover, label: { cs: "Klíč řádku v rámci souboru" } }
+def quality d206_stock_cover_day { of: D209StockCover, label: { cs: "Den snímku zásob" } }
+def quality d206_stock_cover_sku_id { of: D209StockCover, label: { cs: "Klíč položky" } }
+def quality d206_stock_cover_dc_site_id { of: D209StockCover, label: { cs: "Klíč distribučního centra" } }
+def quality d206_stock_cover_on_hand_cases { of: D209StockCover, label: { cs: "Fyzické zásoby v kartonech" } }
+def quality d206_stock_cover_reserved_cases { of: D209StockCover, label: { cs: "Rezervované kartony" } }
+def quality d206_stock_cover_in_transit_cases { of: D209StockCover, label: { cs: "Kartony na cestě" } }
+def quality d206_stock_cover_forecast_cases_14d { of: D209StockCover, label: { cs: "Výhled kartonů na čtrnáct dní" } }
+def quality d206_stock_cover_forecast_status { of: D209StockCover, label: { cs: "Stav výhledu" }, description: "Rozlišuje dostupný, nulový a chybějící výhled; neznámý stav se nedoplňuje." }
+def quality d206_stock_cover_days_cover { of: D209StockCover, label: { cs: "Krytí zásob ve dnech" }, description: "Hodnota není určena při chybějícím či nulovém výhledu." }
+def quality d206_stock_cover_min_days { of: D209StockCover, label: { cs: "Dolní mez krytí ve dnech" } }
+def quality d206_stock_cover_max_days { of: D209StockCover, label: { cs: "Horní mez krytí ve dnech" } }
+def quality d206_stock_cover_below_min { of: D209StockCover, label: { cs: "Příznak pod dolní mezí" } }
+def quality d206_stock_cover_above_max { of: D209StockCover, label: { cs: "Příznak nad horní mezí" } }
+
+// Každá fáze platí jen pro záznam výslovně zvoleného dne. Chybějící příznak
+// nedokazuje ani splnění, ani nesplnění meze.
+def phase D209StockBelowMin {
+    // WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+    of: D209StockCover, label: { cs: "Zásoba pod dolní mezí ke dni" },
+    definition: """d206_stock_cover_day = :as_of and d206_stock_cover_below_min = true"""
+}
+def phase D209StockAboveMax {
+    // WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+    of: D209StockCover, label: { cs: "Zásoba nad horní mezí ke dni" },
+    definition: """d206_stock_cover_day = :as_of and d206_stock_cover_above_max = true"""
+}
+def phase D209ForecastMissing {
+    // WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+    of: D209StockCover, label: { cs: "Chybějící výhled zásob ke dni" },
+    definition: """d206_stock_cover_day = :as_of and d206_stock_cover_forecast_status = 'missing'"""
+}
+def phase D209ForecastZero {
+    // WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+    of: D209StockCover, label: { cs: "Nulový výhled zásob ke dni" },
+    definition: """d206_stock_cover_day = :as_of and d206_stock_cover_forecast_status = 'zero'"""
+}
+def phase D209ForecastAvailable {
+    // WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+    of: D209StockCover, label: { cs: "Dostupný nenulový výhled zásob ke dni" },
+    definition: """d206_stock_cover_day = :as_of and d206_stock_cover_forecast_status = 'available'"""
+}
+
+def kind D209PromotionVolume {
+    label: { cs: "Týdenní poptávka promoce před oceněním" },
+    description: "Jeden výstupní týden promoce s výchozí a skutečnou simulovanou poptávkou před oceněním; nejde o výnos ani doložený kauzální účinek."
+}
+def quality d206_promotion_volume_snapshot_row_id { of: D209PromotionVolume, label: { cs: "Klíč řádku v rámci souboru" } }
+def quality d206_promotion_volume_promotion_id { of: D209PromotionVolume, label: { cs: "Klíč promoce" } }
+def quality d206_promotion_volume_week { of: D209PromotionVolume, label: { cs: "Pondělí týdne" } }
+def quality d206_promotion_volume_week_end { of: D209PromotionVolume, label: { cs: "Neděle týdne" } }
+def quality d206_promotion_volume_baseline_cases { of: D209PromotionVolume, label: { cs: "Výchozí poptávka v kartonech" } }
+def quality d206_promotion_volume_actual_cases { of: D209PromotionVolume, label: { cs: "Simulovaná poptávka v kartonech" } }
+def quality d206_promotion_volume_uplift_pct { of: D209PromotionVolume, label: { cs: "Týdenní nárůst v procentech" }, description: "Při nulovém či chybějícím základu není nárůst určen." }
+def quality d206_promotion_volume_observed_days { of: D209PromotionVolume, label: { cs: "Dny se způsobilou poptávkou" }, description: "Počet dnů s alespoň jedním způsobilým zalistovaným místem; není to počet všech dnů běhu." }
+
+// Podmínky platí pro existující řádek, nikoli pro nepřítomný týden. Úplnost
+// plánované promoce a celoperiodové dosažení cíle patří k samostatnému D207.
+def phase D209PromotionWeekObserved {
+    // WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+    of: D209PromotionVolume, label: { cs: "Týden promoce se způsobilou poptávkou" },
+    definition: """d206_promotion_volume_observed_days > 0"""
+}
+def phase D209PromotionWeekZeroBaseline {
+    // WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+    of: D209PromotionVolume, label: { cs: "Týden promoce s nulovým základem" },
+    definition: """d206_promotion_volume_baseline_cases = 0"""
+}
+def phase D209PromotionWeekPositiveBaseline {
+    // WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+    of: D209PromotionVolume, label: { cs: "Týden promoce s kladným základem" },
+    definition: """d206_promotion_volume_baseline_cases > 0"""
+}

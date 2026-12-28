@@ -1,0 +1,63 @@
+package hartland
+
+model md
+
+def measure grossRevenue { domain: md.Decimal, description: { cs: "Hrubé tržby" }, aggregation: sum }
+def measure discountVolume { domain: md.Decimal, description: { cs: "Množstevní sleva" }, aggregation: sum }
+def measure discountCrossSell { domain: md.Decimal, description: { cs: "Sleva za společný prodej" }, aggregation: sum }
+def measure discountAgreed { domain: md.Decimal, description: { cs: "Smluvní sleva" }, aggregation: sum }
+def measure discountIndividual { domain: md.Decimal, description: { cs: "Individuální sleva" }, aggregation: sum }
+def measure discountPromotion { domain: md.Decimal, description: { cs: "Akční sleva" }, aggregation: sum }
+def measure freeGoodsValue { domain: md.Decimal, description: { cs: "Hodnota zboží zdarma" }, aggregation: sum }
+def measure netRevenue { domain: md.Decimal, description: { cs: "Čisté tržby" }, aggregation: sum }
+def measure cases { domain: md.Decimal, description: { cs: "Kartony" }, aggregation: sum }
+def measure pieces { domain: md.Decimal, description: { cs: "Kusy" }, aggregation: sum }
+def measure orders { domain: md.Decimal, description: { cs: "Objednávky" }, aggregation: countDistinct }
+def measure lines { domain: md.Decimal, description: { cs: "Řádky" }, aggregation: count }
+def measure amount { domain: md.Decimal, description: { cs: "Částka" }, aggregation: sum }
+def measure plannedKm { domain: md.Decimal, description: { cs: "Plánované kilometry" }, aggregation: sum }
+def measure actualKm { domain: md.Decimal, description: { cs: "Skutečné kilometry" }, aggregation: sum }
+def measure stops { domain: md.Decimal, description: { cs: "Zastávky" }, aggregation: sum }
+def measure routes { domain: md.Decimal, description: { cs: "Trasy" }, aggregation: countDistinct }
+
+// Stock quantities are snapshots and must not be summed through time.
+def measure onHand { domain: md.Decimal, description: { cs: "Zásoba" }, class: semiAdditive, aggregation: { default: sum, time: latestValid }, validBy: day }
+def measure reserved { domain: md.Decimal, description: { cs: "Rezervováno" }, class: semiAdditive, aggregation: { default: sum, time: latestValid }, validBy: day }
+def measure inTransit { domain: md.Decimal, description: { cs: "Na cestě" }, class: semiAdditive, aggregation: { default: sum, time: latestValid }, validBy: day }
+
+// Promotion values are stored weekly facts; uplift is an observation, not an additive amount.
+def measure baselineCases { domain: md.Decimal, description: { cs: "Základní objem" }, aggregation: sum }
+def measure actualCases { domain: md.Decimal, description: { cs: "Skutečný objem" }, aggregation: sum }
+def measure upliftPct { domain: md.Decimal, description: { cs: "Nárůst v procentech" }, class: nonAdditive, aggregation: avg }
+// NH-D89: def measure promotionCost { domain: md.Decimal, description: { cs: "Náklady promoce" }, aggregation: sum }
+// NH-D89: def measure incrementalNetRevenue { domain: md.Decimal, description: { cs: "Přírůstkové čisté tržby" }, aggregation: sum }
+// NH-D89: def measure incrementalCustomerMargin { domain: md.Decimal, description: { cs: "Přírůstková zákaznická marže" }, aggregation: sum }
+def measure plannedCases { domain: md.Decimal, description: { cs: "Plánovaný objem" }, aggregation: sum }
+def measure plannedNetRevenue { domain: md.Decimal, description: { cs: "Plánované čisté tržby" }, aggregation: sum }
+def measure paid { domain: md.Decimal, description: { cs: "Uhrazeno" }, aggregation: sum }
+def measure open { domain: md.Decimal, description: { cs: "Neuhrazeno" }, aggregation: sum }
+def measure overdueDays { domain: md.Decimal, description: { cs: "Dny po splatnosti" }, class: nonAdditive, aggregation: max }
+def measure invoices { domain: md.Decimal, description: { cs: "Počet dokladů" }, aggregation: countDistinct }
+def measure prompts { domain: md.Decimal, description: { cs: "Počet podnětů" }, aggregation: countDistinct }
+def measure complaints { domain: md.Decimal, description: { cs: "Počet stížností" }, aggregation: countDistinct }
+def measure plannedVisits { domain: md.Decimal, description: { cs: "Plánované návštěvy" }, aggregation: countDistinct }
+def measure visits { domain: md.Decimal, description: { cs: "Návštěvy" }, aggregation: countDistinct }
+def measure shipments { domain: md.Decimal, description: { cs: "Zásilky" }, aggregation: countDistinct }
+def measure facings { domain: md.Decimal, description: { cs: "Čela na regálu" }, aggregation: sum }
+def measure competitorFacings { domain: md.Decimal, description: { cs: "Čela konkurence" }, aggregation: sum }
+def measure shelfShare { domain: md.Decimal, description: { cs: "Podíl na regálu" }, class: nonAdditive, aggregation: avg }
+def measure qty { domain: md.Decimal, description: { cs: "Množství" }, aggregation: sum }
+def measure receipts { domain: md.Decimal, description: { cs: "Účtenky" }, aggregation: countDistinct }
+def measure gross { domain: md.Decimal, description: { cs: "Hrubá částka" }, aggregation: sum }
+def measure tempMean { domain: md.Decimal, description: { cs: "Průměrná teplota" }, class: nonAdditive, aggregation: avg }
+def measure precip { domain: md.Decimal, description: { cs: "Srážky" }, aggregation: sum }
+def measure assets { domain: md.Decimal, description: { cs: "Počet inventárních kusů" }, aggregation: countDistinct }
+
+// Line value uses the source's quantity × stored unit price, without transport allocation.
+def measure purchaseValue { domain: md.Decimal, description: { cs: "Hodnota nákupu" }, aggregation: sum }
+// Union-view counts are 1/0 markers, not identities shared between populations.
+def measure plannedVisitRows { domain: md.Decimal, description: { cs: "Plánované návštěvy ze záznamů" }, aggregation: sum }
+def measure actualVisitRows { domain: md.Decimal, description: { cs: "Uskutečněné návštěvy ze záznamů" }, aggregation: sum }
+def measure visitsWithRecordedOrder { domain: md.Decimal, description: { cs: "Návštěvy s výsledkem objednávka" }, aggregation: sum }
+def measure recordedVisitRows { domain: md.Decimal, description: { cs: "Zaznamenané návštěvy" }, aggregation: sum }
+def measure observedVisitMinutes { domain: md.Decimal, description: { cs: "Pozorované minuty návštěv" }, aggregation: sum }

@@ -1,0 +1,18 @@
+package hartland
+
+model er
+
+def entity d206_promotion_volume {
+    description: "Očekávaná poptávka před oceněním za týden od pondělí do neděle. Počet pozorovaných dnů se uvádí zvlášť."
+    displayLabel: { cs: "Týdenní poptávka při promoci" }
+    attributes: [
+        def attribute snapshot_row_id { type: bigint, isKey: true },
+        def attribute promotion_id { type: bigint, optional: true },
+        def attribute week { type: date, optional: true },
+        def attribute week_end { type: date, optional: true },
+        def attribute baseline_cases { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute actual_cases { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute uplift_pct { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute observed_days { type: int, optional: true }
+    ]
+}

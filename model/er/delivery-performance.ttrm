@@ -1,0 +1,71 @@
+package hartland
+
+model er
+
+// Pohled route_current má deklaraci v databázovém modelu a vlastní entitu ER nemá.
+// Návrh v ER používá stejnou podmínku koncové verze nad route. Shoda s pohledem
+// předpokládá stejný stav zdrojů jako při jeho obnově a stejné pokrytí oprávnění.
+
+def query delivery_performance_q {
+    description: "Jeden výsledek na každou zastávku verze trasy bez následníka, s uloženými údaji její zásilky a zákazníkem objednávky."
+    sourceText: """sql
+SELECT
+    st.id AS route_stop_id,
+    sh.id AS shipment_id,
+    rt.id AS route_id,
+    so.customer_id AS customer_id,
+    sh.dc_id AS dc_id,
+    rt.carrier_id AS carrier_id,
+    rt."day" AS "day",
+    sh.planned_day AS planned_day,
+    st.planned_arrival AS planned_arrival,
+    st.actual_arrival AS actual_arrival,
+    sh.delivered_at AS delivered_at,
+    sh.otif AS otif,
+    sh.qty_cases AS qty_cases,
+    st.status AS stop_status,
+    sh.status AS shipment_status
+FROM route_stop st
+JOIN shipment sh ON st.shipment_id = sh.id
+JOIN route rt ON st.route_id = rt.id
+JOIN sales_order so ON sh.sales_order_id = so.id
+WHERE rt.successor_id IS NULL
+"""
+}
+
+// Minuty zpoždění čekají na volbu reference, přesnosti a práce se zápornou odchylkou.
+// Události mají vlastní zrno. Pro detail zastávky musí souhlasit její klíč i verze trasy.
+// Událost bez zastávky patří ke kontextu trasy. Text události čeká na deklaraci sloupce description.
+
+def entity delivery_performance {
+    description: "Jeden řádek představuje zastávku koncové verze trasy a přebírá uložené množství a výsledek OTIF z její zásilky."
+    displayLabel: { cs: "Výsledek doručení" }
+    labelPlural: "Výsledky doručení"
+    binding: { target: { query: er.query.delivery_performance_q } }
+    attributes: [
+        def attribute route_stop_id   { type: bigint, isKey: true, displayLabel: { cs: "Klíč zastávky" } },
+        def attribute shipment_id     { type: bigint, displayLabel: { cs: "Klíč zásilky" } },
+        def attribute route_id        { type: bigint, displayLabel: { cs: "Klíč verze trasy" } },
+        def attribute customer_id     { type: bigint, displayLabel: { cs: "Klíč zákazníka objednávky" } },
+        def attribute dc_id           { type: bigint, displayLabel: { cs: "Klíč distribučního centra zásilky" } },
+        def attribute carrier_id      { type: bigint, displayLabel: { cs: "Klíč dopravce trasy" } },
+        def attribute day             { type: date, displayLabel: { cs: "Den trasy" } },
+        def attribute planned_day     { type: date, displayLabel: { cs: "Původní den zásilky" } },
+        def attribute planned_arrival { type: datetime, displayLabel: { cs: "Plánovaný příjezd na zastávku" } },
+        def attribute actual_arrival  { type: datetime, optional: true, displayLabel: { cs: "Skutečný příjezd na zastávku" } },
+        def attribute delivered_at    { type: datetime, optional: true, displayLabel: { cs: "Evidovaný okamžik doručení zásilky" } },
+        def attribute otif {
+            type: bool,
+            optional: true,
+            displayLabel: { cs: "Včas a v plném rozsahu" },
+            description: "Uložený výsledek zásilky, prázdný u nevyhodnocené zásilky."
+        },
+        def attribute qty_cases {
+            type: { type: decimal, length: 12, precision: 3 },
+            displayLabel: { cs: "Evidované množství zásilky v kartonech" },
+            description: "Množství vytvořené zásilky se může opakovat na jejích zastávkách a samo nedokládá skutečně doručené množství."
+        },
+        def attribute stop_status     { type: text, displayLabel: { cs: "Stav zastávky" } },
+        def attribute shipment_status { type: text, displayLabel: { cs: "Stav zásilky" } }
+    ]
+}

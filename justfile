@@ -85,7 +85,7 @@ check-lexicon cli="../tatrman/packages/kotlin/ttr-lexicon-cli/build/install/ttr-
     {{cli}} build "$(pwd)" --check --out generated/lexicon.tar.zst
     node scripts/cn-model-snapshot.mjs --check
 
-# Keep a golden even when Hartland declares zero concepts. The CLI still loads
+# Check the Czech model against the reviewed concept report. The CLI loads
 # model/ plus Automation's parameters and must report any future change.
 # Store the report outside the serving root to keep it out of the model snapshot.
 # Refresh with just cn-hygiene > scripts/cn-hygiene.expected.md and review the diff.

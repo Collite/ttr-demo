@@ -1,0 +1,72 @@
+package hartland
+
+model er
+
+// NH-D161 · Statický návrh nad aafbd209, gramatika a Metadata 0.21.1.
+// Zdroj: model/db/views.ttrm:100–117 a data/ddl/views/receivable.sql:4–17,21,33–39.
+// Zrno: jeden řádek na převzatý klíč dokladu v jediném snímku. Klíč bere pohled
+// z faktury; pohled vlastní primární klíč nedeklaruje a vzniká bez naplnění.
+// Zachováváme snímek pohledu včetně dobropisů a vyrovnaných dokladů. Vyřazení
+// vnitropodnikových dokladů už provedl pohled. Den snímku stanovuje pohled před
+// vyřazením, podle nejpozdějšího dne vystavení faktury nebo přijetí platby;
+// při absenci obou používá aktuální den. Zde se den ani výběr řádků nepřepočítává.
+// Volitelný zákazník a jeho kanál přecházejí ze snímku beze změny a bez doplnění.
+//
+// Zdroj používá explicitní vazbu na deklaraci `def table`; v PostgreSQL
+// je cílem stávající materializovaný pohled hartland.receivable. Jméno zdroje ER
+// se liší od výsledné entity receivable, aby dotaz nečetl vlastní výsledek.
+// Přísný uložený dotaz ER čte tento zdroj ER. Přímý fyzický odkaz v těle dotazu ER
+// poruší oddělení vrstev. Vazba je návrh pouze pro izolovaný model. Chybějící
+// popisek soukromí nezajišťuje. Převod na fyzický jmenný prostor hartland, typy
+// a oprávnění vyžadují zvláštní ověření připnutého spotřebitele.
+
+def entity receivable_snapshot_source {
+    description: "Interní nefinanční zdroj dokladů z posledního obnoveného snímku pohledávek."
+    binding: { target: { table: db.hartland.receivable } }
+    attributes: [
+        def attribute invoice_id  { type: bigint, isKey: true, binding: { target: { column: db.hartland.receivable.invoice_id } } },
+        def attribute invoice_no  { type: text, binding: { target: { column: db.hartland.receivable.invoice_no } } },
+        def attribute kind        { type: text, binding: { target: { column: db.hartland.receivable.kind } } },
+        def attribute customer_id { type: bigint, optional: true, binding: { target: { column: db.hartland.receivable.customer_id } } },
+        def attribute channel     { type: text, optional: true, binding: { target: { column: db.hartland.receivable.channel } } },
+        def attribute issued_on   { type: date, binding: { target: { column: db.hartland.receivable.issued_on } } },
+        def attribute due_on      { type: date, binding: { target: { column: db.hartland.receivable.due_on } } },
+        def attribute as_of       { type: date, binding: { target: { column: db.hartland.receivable.as_of } } }
+    ]
+}
+
+def query receivable_q {
+    description: "Identita dokladu, data a volitelný zákazník z existujícího snímku pohledávek."
+    sourceText: """sql
+SELECT r.invoice_id,
+       r.invoice_no,
+       r.kind,
+       r.customer_id,
+       r.channel,
+       r.issued_on,
+       r.due_on,
+       r.as_of
+FROM receivable_snapshot_source r
+"""
+}
+
+def entity receivable {
+    description: "Jeden řádek představuje doklad evidovaný v posledním obnoveném snímku pohledávek, s daty a případným zákazníkem."
+    displayLabel: { cs: "Pohledávka" }
+    labelPlural: "Pohledávky"
+    binding: { target: { query: er.query.receivable_q } }
+    attributes: [
+        def attribute invoice_id  { type: bigint, isKey: true, displayLabel: { cs: "Klíč dokladu" } },
+        def attribute invoice_no  { type: text, displayLabel: { cs: "Číslo dokladu" } },
+        def attribute kind        { type: text, displayLabel: { cs: "Druh dokladu" } },
+        def attribute customer_id { type: bigint, optional: true, displayLabel: { cs: "Klíč zákazníka" } },
+        def attribute channel     { type: text, optional: true, displayLabel: { cs: "Kanál zákazníka ve snímku" } },
+        def attribute issued_on   { type: date, displayLabel: { cs: "Den vystavení" } },
+        def attribute due_on      { type: date, displayLabel: { cs: "Den splatnosti" } },
+        def attribute as_of       { type: date, displayLabel: { cs: "Referenční den snímku" } }
+    ]
+}
+
+// Rozsah návrhu vynechává gross_amount, paid_amount, open_amount, days_overdue
+// a ageing_bucket. Dny po splatnosti pohled podmiňuje otevřenou částkou.
+// Fáze, stav faktury, vztahy a přístupová pravidla zde nejsou deklarovány.

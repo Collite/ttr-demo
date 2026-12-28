@@ -1,0 +1,70 @@
+package hartland
+
+model md
+
+// A row belongs to one selected pilot or history feed only. Nullable links
+// remain unknown; a request is not evidence of physical receipt or dispatch.
+def dimension returnObservation {
+    description: { cs: "Řádek pozorování dobropisu a vratky" }, key: rowId,
+    attributes: [
+        def attribute rowId { domain: md.Id, isKey: true, description: { cs: "Řádek snímku" } },
+        def attribute requestLineId { domain: md.Id, description: { cs: "Řádek žádosti" } },
+        def attribute requestNumber { domain: md.Id, description: { cs: "Číslo žádosti" } },
+        def attribute resolution { domain: md.Text, description: { cs: "Požadované řešení" } },
+        def attribute orderLineId { domain: md.Id, description: { cs: "Řádek objednávky" } },
+        def attribute returnId { domain: md.Id, description: { cs: "Vrácení" } },
+        def attribute creditInvoiceId { domain: md.Id, description: { cs: "Opravná faktura" } },
+        def attribute creditNoteId { domain: md.Id, description: { cs: "Dobropis" } },
+        def attribute issuedOn { domain: md.Day, description: { cs: "Den vystavení" } },
+        def attribute refundPaymentId { domain: md.Id, description: { cs: "Vratná platba" } },
+        def attribute sourcePaymentId { domain: md.Id, description: { cs: "Původní platba" } },
+        def attribute paidOn { domain: md.Day, description: { cs: "Den platby" } },
+        def attribute status { domain: md.Text, description: { cs: "Stav" } }
+    ]
+}
+// Signed values can repeat across request lines. max is only a row-level
+// selector; it does not make totals or netting safe across observations.
+def measure returnSignedGross {
+    domain: md.Decimal, description: { cs: "Podepsaná částka dobropisu" }, class: nonAdditive, aggregation: max
+}
+def measure returnSignedRefund {
+    domain: md.Decimal, description: { cs: "Podepsaná vrácená platba" }, class: nonAdditive, aggregation: max
+}
+def cubelet returnCreditObservation {
+    description: { cs: "Pozorování dobropisů a vratek" },
+    grain: [returnObservation.rowId, returnObservation.requestLineId, returnObservation.requestNumber,
+            returnObservation.resolution, returnObservation.orderLineId, returnObservation.returnId,
+            returnObservation.creditInvoiceId, returnObservation.creditNoteId, returnObservation.issuedOn,
+            returnObservation.refundPaymentId, returnObservation.sourcePaymentId, returnObservation.paidOn,
+            returnObservation.status],
+    measures: [returnSignedGross, returnSignedRefund]
+}
+
+// Purchases are simulated campaign inputs, not evidence of outcomes. Row IDs
+// are local to the selected feed. Currency and units must not be mixed.
+def dimension mediaObservation {
+    description: { cs: "Řádek pozorování nákupu médií" }, key: rowId,
+    attributes: [
+        def attribute rowId { domain: md.Id, isKey: true, description: { cs: "Řádek snímku" } },
+        def attribute campaignCostId { domain: md.Id, description: { cs: "Náklad kampaně" } },
+        def attribute campaignId { domain: md.Id, description: { cs: "Kampaň" } },
+        def attribute purchasedOn { domain: md.Day, description: { cs: "Den nákupu" } },
+        def attribute month { domain: md.Day, description: { cs: "Měsíc" } },
+        def attribute media { domain: md.Text, description: { cs: "Médium" } },
+        def attribute unit { domain: md.Text, description: { cs: "Jednotka" } },
+        def attribute currency { domain: md.Text, description: { cs: "Měna" } },
+        def attribute source { domain: md.Text, description: { cs: "Zdroj" } }
+    ]
+}
+// max retains the observed value at row grain; it is not a revenue, ROI,
+// mixed-currency total or a rate aggregated over purchases.
+def measure mediaQuantity { domain: md.Decimal, description: { cs: "Množství" }, class: nonAdditive, aggregation: max }
+def measure mediaUnitRate { domain: md.Decimal, description: { cs: "Jednotková cena" }, class: nonAdditive, aggregation: max }
+def measure mediaAmount { domain: md.Decimal, description: { cs: "Částka nákupu médií" }, class: nonAdditive, aggregation: max }
+def cubelet mediaPurchaseObservation {
+    description: { cs: "Simulované nákupy médií" },
+    grain: [mediaObservation.rowId, mediaObservation.campaignCostId, mediaObservation.campaignId,
+            mediaObservation.purchasedOn, mediaObservation.month, mediaObservation.media,
+            mediaObservation.unit, mediaObservation.currency, mediaObservation.source],
+    measures: [mediaQuantity, mediaUnitRate, mediaAmount]
+}

@@ -1,0 +1,71 @@
+package hartland
+
+model er
+
+def query rep_month_visit_plan_input_q {
+    sourceText: """sql
+SELECT p.id AS visit_plan_id, p.planned_day, p.employee_id AS planned_employee_id,
+       p.store_id, p.tourplan_id
+FROM er.entity.visit_plan p
+"""
+}
+
+def query rep_month_visit_input_q {
+    sourceText: """sql
+SELECT v.id AS visit_id, v."day" AS visit_day, v.employee_id AS visitor_employee_id,
+       v.store_id, v.visit_plan_id, v.customer_id, v.visit_type, v.outcome, v.recorded
+FROM er.entity.visit v
+"""
+}
+
+def query rep_month_order_input_q {
+    sourceText: """sql
+SELECT o.id AS sales_order_id, o.ordered_on, o.requested_on, o.taken_by_id,
+       o.visit_id, o.customer_id, o.delivery_point_id, o.channel, o.source, o.status
+FROM er.entity.sales_order o
+"""
+}
+
+def query rep_month_tourplan_input_q {
+    sourceText: """sql
+SELECT t.id AS tourplan_id, t.employee_id AS cycle_employee_id, t.store_id,
+       t.customer_id, t.cycle_weeks, t.weekday, t.valid_from, t.valid_to
+FROM er.entity.tourplan t
+"""
+}
+
+def query rep_month_customer_input_q {
+    sourceText: """sql
+SELECT c.id AS customer_id, c.relationship_from, c.relationship_to,
+       c.status, c.channel, c.sub_channel, c.store_id
+FROM er.entity.customer c
+"""
+}
+
+def query rep_month_lifecycle_input_q {
+    sourceText: """sql
+SELECT l.id AS lifecycle_phase_id, l.customer_id, l.phase, l.valid_from, l.valid_to
+FROM er.entity.lifecycle_phase l
+"""
+}
+
+def query rep_month_assignment_input_q {
+    sourceText: """sql
+SELECT a.id AS assignment_id, a.employee_id AS assigned_employee_id,
+       a.assignment_type, a.valid_from, a.valid_to,
+       a.area_id, a.region_id, a.customer_id, a.product_line_id, a.site_id
+FROM er.entity.assignment a
+"""
+}
+
+def query rep_month_order_line_input_q {
+    sourceText: """sql
+SELECT l.id AS sales_order_line_id, l.sales_order_id, l.line_no,
+       l.sku_id, l.is_free_goods, o.ordered_on, o.customer_id, o.channel,
+       p.product_line_id
+FROM er.entity.sales_order_line l
+JOIN er.entity.sales_order o ON o.id = l.sales_order_id
+JOIN er.entity.sku s ON s.id = l.sku_id
+JOIN er.entity.product p ON p.id = s.product_id
+"""
+}

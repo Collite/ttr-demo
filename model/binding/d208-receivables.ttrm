@@ -1,0 +1,46 @@
+package hartland
+
+model binding
+
+// The principal supplies these local-only adapter relations. Row identities
+// are valid only inside their own input file; no history/pilot union is implied.
+def md2db_cubelet receivables_invoice_snapshot_fact {
+    cubelet: md.receivablesInvoiceSnapshot, target: db.hartland.d207_invoice_balance, shape: wide,
+    attributes: {
+        receivablesInvoiceRow.rowId: snapshot_row_id,
+        receivablesInvoice.invoiceId: invoice_id,
+        Customer.customerId: customer_id,
+        Calendar.day: as_of,
+        receivablesIssueDate.day: issued_on,
+        receivablesDueDate.day: due_on,
+        receivablesCurrency.currency: currency,
+        receivablesBalanceStatus.status: balance_status
+    },
+    measures: {
+        receivablesInvoiceGross: gross_amount,
+        receivablesInvoicePaid: paid_amount,
+        receivablesInvoiceOutstanding: outstanding_amount,
+        receivablesInvoiceOverdue: overdue_amount,
+        receivablesInvoiceOverdueDays: overdue_days
+    }
+}
+def md2db_cubelet receivables_customer_snapshot_fact {
+    cubelet: md.receivablesCustomerSnapshot, target: db.hartland.d207_customer_balance, shape: wide,
+    attributes: {
+        receivablesCustomerRow.rowId: snapshot_row_id,
+        Customer.customerId: customer_id,
+        Calendar.day: as_of,
+        receivablesCurrency.currency: currency,
+        receivablesBalanceStatus.status: balance_status,
+        receivablesHeadroomStatus.status: headroom_status
+    },
+    measures: {
+        receivablesCustomerObservedOutstanding: observed_outstanding_amount,
+        receivablesCustomerObservedOverdue: observed_overdue_amount,
+        receivablesCustomerObservedCredit: observed_credit_amount,
+        receivablesCustomerObservedInvoices: observed_invoice_count,
+        receivablesCustomerUnknownInvoices: unknown_invoice_count,
+        receivablesCustomerCreditLimit: credit_limit,
+        receivablesCustomerHeadroom: credit_headroom
+    }
+}

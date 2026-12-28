@@ -1,0 +1,196 @@
+package hartland
+
+model er
+
+// NH-D169 · Statický návrh nad aafbd209, Core a Metadata 0.21.1.
+// Zdroj Prodej: sales-strict-er.ttrm:94–115,119–190.
+// Zdroj Pohledávka: receivable.ttrm:38–66. Klíče rozměrů jsou ve stejném modelu
+// v customers.ttrm, products.ttrm, reference.ttrm, org.ttrm a finance.ttrm.
+// Fyzické mapy klíčů: model/binding/er2db.ttrm:6,39,57,75,
+// 30–31,117,123,138,169,187,215,443. Syntaxe: tatrman grammar/v0.21.1,
+// docs/manual/en/07-er-schema.md:63–88 a 12-queries-and-procedures.md:71–96.
+// Jde o přímé dvojice atributů z výsledné entity na primární klíč nebo doložený
+// jedinečný kód rozměru.
+// Kardinality popisují vazby při konzistentní obnově a odpovídajících rozměrech.
+// Jsou oddělené od dostupnosti protějšku a od typu JOIN v budoucím dotazu.
+// Vazby nemění dotazy, mapování ani oprávnění. Překlad a obousměrná navigace
+// připnutého spotřebitele nejsou ověřeny. Formální přijetí zůstává pozastavené.
+// Prodej · zákazník z hlavičky, místo dodání a jeho prodejna mají odlišné role.
+// sales_pl.sql:18–20,50–56 a relations.ttrm:41–44,63–65.
+
+def relation rel_sales_customer {
+    description: "Zákazník objednávky uvedený v hlavičce."
+    from: er.entity.sales,
+    to: er.entity.customer,
+    cardinality: { from: "0..*", to: "1" },
+    join: [{ from: er.entity.sales.customer_id, to: er.entity.customer.id }]
+}
+
+def relation rel_sales_delivery_point {
+    description: "Místo dodání uvedené v hlavičce objednávky."
+    from: er.entity.sales,
+    to: er.entity.delivery_point,
+    cardinality: { from: "0..*", to: "1" },
+    join: [{ from: er.entity.sales.delivery_point_id, to: er.entity.delivery_point.id }]
+}
+
+def relation rel_sales_store {
+    description: "Volitelná prodejna uvedená u místa dodání."
+    from: er.entity.sales,
+    to: er.entity.store,
+    cardinality: { from: "0..*", to: "0..1" },
+    join: [{ from: er.entity.sales.store_id, to: er.entity.store.id }]
+}
+
+// Prodej · převzatá SKU, řada a značka podle katalogu při obnově pohledu.
+// sales_pl.sql:21–23,57–59 a relations.ttrm:52–57,69–70.
+
+def relation rel_sales_sku {
+    description: "Prodejní položka na objednávkovém řádku."
+    from: er.entity.sales,
+    to: er.entity.sku,
+    cardinality: { from: "0..*", to: "1" },
+    join: [{ from: er.entity.sales.sku_id, to: er.entity.sku.id }]
+}
+
+def relation rel_sales_product_line {
+    description: "Produktová řada převzatá z katalogu do snímku."
+    from: er.entity.sales,
+    to: er.entity.product_line,
+    cardinality: { from: "0..*", to: "1" },
+    join: [{ from: er.entity.sales.product_line_id, to: er.entity.product_line.id }]
+}
+
+def relation rel_sales_brand {
+    description: "Značka produktové řady převzatá do snímku."
+    from: er.entity.sales,
+    to: er.entity.brand,
+    cardinality: { from: "0..*", to: "1" },
+    join: [{ from: er.entity.sales.brand_id, to: er.entity.brand.id }]
+}
+
+// Prodej · pohled již vybral zástupce ke dni objednání podle kanálu. Při chybějícím
+// pověření použil příjemce objednávky. Vazba zachovává výsledek i jeho případné NULL.
+// Oblast je samostatný výstup pohledu z prodejny či mapy okresu. Okresní náhrada
+// do výběru zástupce nevstupuje. Centrum je z hlavičky objednávky.
+// sales_pl.sql:24–30,53–56,85–99 a relations.ttrm:13–15,26–28,35,42,64–66.
+
+def relation rel_sales_employee_derived_rep {
+    description: "Volitelný zástupce odvozený ve snímku prodeje."
+    from: er.entity.sales,
+    to: er.entity.employee,
+    cardinality: { from: "0..*", to: "0..1" },
+    join: [{ from: er.entity.sales.rep_employee_id, to: er.entity.employee.id }]
+}
+
+def relation rel_sales_area {
+    description: "Volitelná oblast místa dodání odvozená ve snímku prodeje."
+    from: er.entity.sales,
+    to: er.entity.area,
+    cardinality: { from: "0..*", to: "0..1" },
+    join: [{ from: er.entity.sales.area_id, to: er.entity.area.id }]
+}
+
+def relation rel_sales_site_order_dc {
+    description: "Provozní místo v roli distribučního centra objednávky."
+    from: er.entity.sales,
+    to: er.entity.site,
+    cardinality: { from: "0..*", to: "1" },
+    join: [{ from: er.entity.sales.dc_site_id, to: er.entity.site.id }]
+}
+
+// Okres místa dodání. Pohled přebírá povinný kód přes povinný okres_id místa
+// dodání. Fyzický okres.code je UNIQUE NOT NULL a dává jeden cíl při
+// konzistentním snímku. Primární klíč okres.id i původní FK zůstávají beze změny.
+// business-model-sales-trade-spend-navigation-261221.md:11, sales_pl.sql:29,53–54,
+// data/ddl/schema.sql:26–35,240–259, reference.ttrm:60–68 a er2db.ttrm:30–31.
+
+def relation rel_sales_okres {
+    description: "Okres místa dodání podle jedinečného kódu uloženého ve snímku prodeje."
+    from: er.entity.sales,
+    to: er.entity.okres,
+    cardinality: { from: "0..*", to: "1" },
+    join: [{ from: er.entity.sales.okres_code, to: er.entity.okres.code }]
+}
+
+// Kalendář · každá role má vlastní klíčovou dvojici. calendar.day je jedinečný.
+// Úplnost kalendářního pokrytí všech dat není vynucena. Proto je každý protějšek
+// 0..1 i u povinného výstupního data. NULL je možné pouze u delivered_on.
+// Žádné datum nenahrazuje jiné. Pro stejnou dvojici entit je nutné určit roli.
+// data/ddl/schema.sql:56–69 a data/sim/hartland_sim/setup/calendar.py:1–5.
+// sales_pl.sql:14–15,80–84. Doručení je nejpozdější záznam zásilky objednávky.
+
+def relation rel_sales_calendar_ordered_on {
+    description: "Kalendářní den objednání."
+    from: er.entity.sales,
+    to: er.entity.calendar,
+    cardinality: { from: "0..*", to: "0..1" },
+    join: [{ from: er.entity.sales.ordered_on, to: er.entity.calendar.day }]
+}
+
+def relation rel_sales_calendar_delivered_on {
+    description: "Volitelný pražský den posledního zaznamenaného doručení objednávky."
+    from: er.entity.sales,
+    to: er.entity.calendar,
+    cardinality: { from: "0..*", to: "0..1" },
+    join: [{ from: er.entity.sales.delivered_on, to: er.entity.calendar.day }]
+}
+
+// Pohledávka · nejvýše jeden řádek snímku na doklad a právě jeden zdrojový
+// doklad při konzistentní obnově. Intercompany se z pohledu vyřazuje. Zákazník
+// z dokladu je samostatný volitelný protějšek bez náhrady z objednávky či platby.
+// receivable.sql:10–17,33–39, data/ddl/schema.sql:1207–1226 a relations.ttrm:86.
+
+def relation rel_receivable_invoice {
+    description: "Zdrojový doklad pohledávky ve stávajícím snímku."
+    from: er.entity.receivable,
+    to: er.entity.invoice,
+    cardinality: { from: "0..1", to: "1" },
+    join: [{ from: er.entity.receivable.invoice_id, to: er.entity.invoice.id }]
+}
+
+def relation rel_receivable_customer {
+    description: "Volitelný zákazník převzatý ze zdrojového dokladu."
+    from: er.entity.receivable,
+    to: er.entity.customer,
+    cardinality: { from: "0..*", to: "0..1" },
+    join: [{ from: er.entity.receivable.customer_id, to: er.entity.customer.id }]
+}
+
+// Pohledávka · vystavení, splatnost a společný referenční den snímku.
+// Referenční den je výstup pohledu, nikoli datum konkrétní platby. Povinné
+// výstupní datum samo nezaručuje kalendářní protějšek. receivable.sql:4–9,16–21.
+
+def relation rel_receivable_calendar_issued_on {
+    description: "Kalendářní den vystavení dokladu."
+    from: er.entity.receivable,
+    to: er.entity.calendar,
+    cardinality: { from: "0..*", to: "0..1" },
+    join: [{ from: er.entity.receivable.issued_on, to: er.entity.calendar.day }]
+}
+
+def relation rel_receivable_calendar_due_on {
+    description: "Kalendářní den splatnosti dokladu."
+    from: er.entity.receivable,
+    to: er.entity.calendar,
+    cardinality: { from: "0..*", to: "0..1" },
+    join: [{ from: er.entity.receivable.due_on, to: er.entity.calendar.day }]
+}
+
+def relation rel_receivable_calendar_as_of {
+    description: "Společný referenční kalendářní den obnoveného snímku."
+    from: er.entity.receivable,
+    to: er.entity.calendar,
+    cardinality: { from: "0..*", to: "0..1" },
+    join: [{ from: er.entity.receivable.as_of, to: er.entity.calendar.day }]
+}
+
+// Vynecháno · sales_q neprojektuje příjemce objednávky, požadovaný den dodání,
+// okres_id, produkt_id, promotion_id ani ID zásilky. Cesta přes místo
+// dodání zůstává dostupná jako rel_delivery_point_okres. Přímou vazbu na region
+// návrh nepřidává.
+// line_id a order_id zůstávají identitou a původem, bez nových vazeb na interní
+// řádek nebo hlavičku. Žádný nový výběr pověření, příjemce, zákazníka či období.
+// receivable_q neprojektuje jednotlivé platby, alokace, zásilky či upomínky.
+// Kanál a podkanál jsou textové hodnoty bez ověřeného přímého klíče rozměru.
+// Vazby neprokazují úplnost, obnovu pohledů, oprávnění ani viditelnost protějšků.

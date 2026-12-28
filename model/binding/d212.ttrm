@@ -1,0 +1,137 @@
+package hartland
+
+model binding
+
+def er2db_entity d212_billing_map { entity: er.entity.d212_billing, target: { view: db.hartland.d212_billing } }
+
+def er2db_attribute d212_billing_snapshot_row_id_map { attribute: er.entity.d212_billing.snapshot_row_id, target: { column: db.hartland.d212_billing.snapshot_row_id } }
+
+def er2db_attribute d212_billing_shipment_id_map { attribute: er.entity.d212_billing.shipment_id, target: { column: db.hartland.d212_billing.shipment_id } }
+
+def er2db_attribute d212_billing_sales_order_id_map { attribute: er.entity.d212_billing.sales_order_id, target: { column: db.hartland.d212_billing.sales_order_id } }
+
+def er2db_attribute d212_billing_customer_id_map { attribute: er.entity.d212_billing.customer_id, target: { column: db.hartland.d212_billing.customer_id } }
+
+def er2db_attribute d212_billing_channel_map { attribute: er.entity.d212_billing.channel, target: { column: db.hartland.d212_billing.channel } }
+
+def er2db_attribute d212_billing_delivered_on_map { attribute: er.entity.d212_billing.delivered_on, target: { column: db.hartland.d212_billing.delivered_on } }
+
+def er2db_attribute d212_billing_billing_month_map { attribute: er.entity.d212_billing.billing_month, target: { column: db.hartland.d212_billing.billing_month } }
+
+def er2db_attribute d212_billing_scheduled_issue_on_map { attribute: er.entity.d212_billing.scheduled_issue_on, target: { column: db.hartland.d212_billing.scheduled_issue_on } }
+
+def er2db_attribute d212_billing_carried_map { attribute: er.entity.d212_billing.carried, target: { column: db.hartland.d212_billing.carried } }
+
+def er2db_attribute d212_billing_status_map { attribute: er.entity.d212_billing.status, target: { column: db.hartland.d212_billing.status } }
+
+def er2db_entity d212_vat_map { entity: er.entity.d212_vat, target: { view: db.hartland.d212_vat } }
+
+def er2db_attribute d212_vat_snapshot_row_id_map { attribute: er.entity.d212_vat.snapshot_row_id, target: { column: db.hartland.d212_vat.snapshot_row_id } }
+
+def er2db_attribute d212_vat_invoice_id_map { attribute: er.entity.d212_vat.invoice_id, target: { column: db.hartland.d212_vat.invoice_id } }
+
+def er2db_attribute d212_vat_legal_entity_id_map { attribute: er.entity.d212_vat.legal_entity_id, target: { column: db.hartland.d212_vat.legal_entity_id } }
+
+def er2db_attribute d212_vat_customer_id_map { attribute: er.entity.d212_vat.customer_id, target: { column: db.hartland.d212_vat.customer_id } }
+
+def er2db_attribute d212_vat_kind_map { attribute: er.entity.d212_vat.kind, target: { column: db.hartland.d212_vat.kind } }
+
+def er2db_attribute d212_vat_issued_on_map { attribute: er.entity.d212_vat.issued_on, target: { column: db.hartland.d212_vat.issued_on } }
+
+def er2db_attribute d212_vat_issue_month_map { attribute: er.entity.d212_vat.issue_month, target: { column: db.hartland.d212_vat.issue_month } }
+
+def er2db_attribute d212_vat_vat_rate_map { attribute: er.entity.d212_vat.vat_rate, target: { column: db.hartland.d212_vat.vat_rate } }
+
+def er2db_attribute d212_vat_net_amount_map { attribute: er.entity.d212_vat.net_amount, target: { column: db.hartland.d212_vat.net_amount } }
+
+def er2db_attribute d212_vat_vat_amount_map { attribute: er.entity.d212_vat.vat_amount, target: { column: db.hartland.d212_vat.vat_amount } }
+
+def er2db_attribute d212_vat_status_map { attribute: er.entity.d212_vat.status, target: { column: db.hartland.d212_vat.status } }
+
+def er2db_entity d212_terms_map { entity: er.entity.d212_terms, target: { view: db.hartland.d212_terms } }
+
+def er2db_attribute d212_terms_snapshot_row_id_map { attribute: er.entity.d212_terms.snapshot_row_id, target: { column: db.hartland.d212_terms.snapshot_row_id } }
+
+def er2db_attribute d212_terms_customer_id_map { attribute: er.entity.d212_terms.customer_id, target: { column: db.hartland.d212_terms.customer_id } }
+
+def er2db_attribute d212_terms_chain_id_map { attribute: er.entity.d212_terms.chain_id, target: { column: db.hartland.d212_terms.chain_id } }
+
+def er2db_attribute d212_terms_price_agreement_id_map { attribute: er.entity.d212_terms.price_agreement_id, target: { column: db.hartland.d212_terms.price_agreement_id } }
+
+def er2db_attribute d212_terms_sku_id_map { attribute: er.entity.d212_terms.sku_id, target: { column: db.hartland.d212_terms.sku_id } }
+
+def er2db_attribute d212_terms_product_line_id_map { attribute: er.entity.d212_terms.product_line_id, target: { column: db.hartland.d212_terms.product_line_id } }
+
+def er2db_attribute d212_terms_kind_map { attribute: er.entity.d212_terms.kind, target: { column: db.hartland.d212_terms.kind } }
+
+def er2db_attribute d212_terms_valid_from_map { attribute: er.entity.d212_terms.valid_from, target: { column: db.hartland.d212_terms.valid_from } }
+
+def er2db_attribute d212_terms_valid_to_map { attribute: er.entity.d212_terms.valid_to, target: { column: db.hartland.d212_terms.valid_to } }
+
+def er2db_attribute d212_terms_discount_pct_map { attribute: er.entity.d212_terms.discount_pct, target: { column: db.hartland.d212_terms.discount_pct } }
+
+def er2db_attribute d212_terms_price_case_map { attribute: er.entity.d212_terms.price_case, target: { column: db.hartland.d212_terms.price_case } }
+
+def er2db_attribute d212_terms_source_map { attribute: er.entity.d212_terms.source, target: { column: db.hartland.d212_terms.source } }
+
+def er2db_attribute d212_terms_status_map { attribute: er.entity.d212_terms.status, target: { column: db.hartland.d212_terms.status } }
+
+def er2db_entity d212_budget_map { entity: er.entity.d212_budget, target: { view: db.hartland.d212_budget } }
+
+def er2db_attribute d212_budget_snapshot_row_id_map { attribute: er.entity.d212_budget.snapshot_row_id, target: { column: db.hartland.d212_budget.snapshot_row_id } }
+
+def er2db_attribute d212_budget_campaign_id_map { attribute: er.entity.d212_budget.campaign_id, target: { column: db.hartland.d212_budget.campaign_id } }
+
+def er2db_attribute d212_budget_product_line_id_map { attribute: er.entity.d212_budget.product_line_id, target: { column: db.hartland.d212_budget.product_line_id } }
+
+def er2db_attribute d212_budget_valid_from_map { attribute: er.entity.d212_budget.valid_from, target: { column: db.hartland.d212_budget.valid_from } }
+
+def er2db_attribute d212_budget_valid_to_map { attribute: er.entity.d212_budget.valid_to, target: { column: db.hartland.d212_budget.valid_to } }
+
+def er2db_attribute d212_budget_budget_map { attribute: er.entity.d212_budget.budget, target: { column: db.hartland.d212_budget.budget } }
+
+def er2db_attribute d212_budget_has_tv_map { attribute: er.entity.d212_budget.has_tv, target: { column: db.hartland.d212_budget.has_tv } }
+
+def er2db_attribute d212_budget_has_outdoor_map { attribute: er.entity.d212_budget.has_outdoor, target: { column: db.hartland.d212_budget.has_outdoor } }
+
+def er2db_attribute d212_budget_has_digital_map { attribute: er.entity.d212_budget.has_digital, target: { column: db.hartland.d212_budget.has_digital } }
+
+def er2db_attribute d212_budget_has_instore_map { attribute: er.entity.d212_budget.has_instore, target: { column: db.hartland.d212_budget.has_instore } }
+
+def er2db_entity d212_spend_map { entity: er.entity.d212_spend, target: { view: db.hartland.d212_spend } }
+
+def er2db_attribute d212_spend_snapshot_row_id_map { attribute: er.entity.d212_spend.snapshot_row_id, target: { column: db.hartland.d212_spend.snapshot_row_id } }
+
+def er2db_attribute d212_spend_campaign_id_map { attribute: er.entity.d212_spend.campaign_id, target: { column: db.hartland.d212_spend.campaign_id } }
+
+def er2db_attribute d212_spend_campaign_cost_id_map { attribute: er.entity.d212_spend.campaign_cost_id, target: { column: db.hartland.d212_spend.campaign_cost_id } }
+
+def er2db_attribute d212_spend_month_map { attribute: er.entity.d212_spend.month, target: { column: db.hartland.d212_spend.month } }
+
+def er2db_attribute d212_spend_media_map { attribute: er.entity.d212_spend.media, target: { column: db.hartland.d212_spend.media } }
+
+def er2db_attribute d212_spend_amount_map { attribute: er.entity.d212_spend.amount, target: { column: db.hartland.d212_spend.amount } }
+
+def er2db_attribute d212_spend_ap_invoice_id_map { attribute: er.entity.d212_spend.ap_invoice_id, target: { column: db.hartland.d212_spend.ap_invoice_id } }
+
+def er2db_attribute d212_spend_status_map { attribute: er.entity.d212_spend.status, target: { column: db.hartland.d212_spend.status } }
+
+def er2db_entity d212_inputs_map { entity: er.entity.d212_inputs, target: { view: db.hartland.d212_inputs } }
+
+def er2db_attribute d212_inputs_snapshot_row_id_map { attribute: er.entity.d212_inputs.snapshot_row_id, target: { column: db.hartland.d212_inputs.snapshot_row_id } }
+
+def er2db_attribute d212_inputs_month_map { attribute: er.entity.d212_inputs.month, target: { column: db.hartland.d212_inputs.month } }
+
+def er2db_attribute d212_inputs_category_map { attribute: er.entity.d212_inputs.category, target: { column: db.hartland.d212_inputs.category } }
+
+def er2db_attribute d212_inputs_cost_centre_id_map { attribute: er.entity.d212_inputs.cost_centre_id, target: { column: db.hartland.d212_inputs.cost_centre_id } }
+
+def er2db_attribute d212_inputs_gl_account_id_map { attribute: er.entity.d212_inputs.gl_account_id, target: { column: db.hartland.d212_inputs.gl_account_id } }
+
+def er2db_attribute d212_inputs_amount_map { attribute: er.entity.d212_inputs.amount, target: { column: db.hartland.d212_inputs.amount } }
+
+def er2db_attribute d212_inputs_annual_rate_pct_map { attribute: er.entity.d212_inputs.annual_rate_pct, target: { column: db.hartland.d212_inputs.annual_rate_pct } }
+
+def er2db_attribute d212_inputs_source_map { attribute: er.entity.d212_inputs.source, target: { column: db.hartland.d212_inputs.source } }
+
+def er2db_attribute d212_inputs_status_map { attribute: er.entity.d212_inputs.status, target: { column: db.hartland.d212_inputs.status } }

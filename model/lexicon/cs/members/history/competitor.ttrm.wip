@@ -1,0 +1,20 @@
+package hartland
+
+model lexicon locale cs
+
+// Simulovaní konkurenti D214; návrh pro oddělený historický svět.
+
+def term competitor_kavalir_cs {
+    for: er.entity.competitor.code.KAVALIR
+    forms: ["Kavalír"]
+}
+
+def term competitor_nordcafe_cs {
+    for: er.entity.competitor.code.NORDCAFE
+    forms: ["Nordcafé"]
+}
+
+def term competitor_polevkarna_cs {
+    for: er.entity.competitor.code.POLEVKARNA
+    forms: ["Polévkárna"]
+}

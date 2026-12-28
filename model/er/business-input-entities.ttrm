@@ -1,0 +1,94 @@
+package hartland
+
+model er
+
+// Zdrojová zrna jsou samostatná: žádný měsíc prodeje, pracovník ani
+// přiřazení zápůjčky nejsou výchozí volbou. Nákladové výpočty zůstávají mimo.
+
+def entity trade_spend_applied_input {
+    description: "Jedna uložená sleva v pořadí použití na řádku objednávky; bez volby měsíčního zdroje a částky."
+    displayLabel: { cs: "Použitá obchodní sleva" }
+    binding: { target: { query: er.query.trade_spend_applied_input_q } }
+    attributes: [
+        def attribute sales_order_line_id { type: bigint, isKey: true },
+        def attribute sequence { type: int, isKey: true },
+        def attribute discount_type { type: text },
+        def attribute code { type: text },
+        def attribute promotion_id { type: bigint, optional: true },
+        def attribute price_agreement_id { type: bigint, optional: true },
+        def attribute budget { type: text },
+        def attribute sku_id { type: bigint },
+        def attribute customer_id { type: bigint },
+        def attribute ordered_on { type: date },
+        def attribute channel { type: text }
+    ]
+}
+
+def entity customer_month_condition_source {
+    description: "Podmínka zákazníka pro cílový měsíc; počet řad se vztahuje k předchozímu měsíci."
+    displayLabel: { cs: "Měsíční podmínka zákazníka" }
+    binding: { target: { query: er.query.customer_month_condition_input } }
+    attributes: [
+        def attribute customer_id { type: bigint, isKey: true },
+        def attribute month { type: date, isKey: true },
+        def attribute volume_tier { type: text, optional: true },
+        def attribute cross_sell_tier { type: text, optional: true },
+        def attribute prev_month_lines_bought { type: int }
+    ]
+}
+
+def entity rep_month_planned_visit_source {
+    description: "Jedna plánovaná návštěva se zaměstnancem uvedeným v plánu, bez přiřazení výsledku."
+    displayLabel: { cs: "Podklad plánované návštěvy" }
+    binding: { target: { query: er.query.rep_month_visit_plan_input_q } }
+    attributes: [
+        def attribute visit_plan_id { type: bigint, isKey: true },
+        def attribute planned_day { type: date },
+        def attribute planned_employee_id { type: bigint },
+        def attribute store_id { type: bigint },
+        def attribute tourplan_id { type: bigint }
+    ]
+}
+
+def entity rep_month_visit_source {
+    description: "Jedna evidovaná návštěva; pracovník návštěvy a případný plán zůstávají odděleni."
+    displayLabel: { cs: "Podklad uskutečněné návštěvy" }
+    binding: { target: { query: er.query.rep_month_visit_input_q } }
+    attributes: [
+        def attribute visit_id { type: bigint, isKey: true },
+        def attribute visit_day { type: date },
+        def attribute visitor_employee_id { type: bigint },
+        def attribute store_id { type: bigint },
+        def attribute visit_plan_id { type: bigint, optional: true },
+        def attribute customer_id { type: bigint, optional: true },
+        def attribute visit_type { type: text },
+        def attribute outcome { type: text },
+        def attribute recorded { type: bool }
+    ]
+}
+
+// Vstup evidence kampaně má vlastní klíč a nepřepočítává částku ani náklady.
+// Zapisovač zdroje není doložen; nepřítomnost řádku neznamená nulové náklady.
+
+def query marketing_campaign_cost_context_q {
+    description: "Evidovaný kontext záznamu kampaně podle měsíce, média a produktové řady."
+    sourceText: """sql
+SELECT cc.id AS campaign_cost_id, cc.campaign_id, cc.month, cc.media,
+       c.product_line_id
+FROM er.entity.campaign_cost cc
+JOIN er.entity.campaign c ON c.id = cc.campaign_id
+"""
+}
+
+def entity marketing_campaign_cost_context {
+    description: "Jeden zdrojový záznam kampaně s médiem a produktovou řadou, bez částek a alokací."
+    displayLabel: { cs: "Mediální záznam kampaně" }
+    binding: { target: { query: er.query.marketing_campaign_cost_context_q } }
+    attributes: [
+        def attribute campaign_cost_id { type: bigint, isKey: true },
+        def attribute campaign_id { type: bigint },
+        def attribute month { type: date },
+        def attribute media { type: text },
+        def attribute product_line_id { type: bigint }
+    ]
+}

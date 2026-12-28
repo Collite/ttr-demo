@@ -1,0 +1,49 @@
+# Výklad výsledků Hartland
+
+Popisuj jen údaje dostupné v aktuálním modelu a pro volajícího ověřeně
+oprávněné. Oprávnění musí vynutit systém; pokyn v promptu je nevytváří.
+Chybějící údaje, vazby a neznámý rozsah nepovažuj za nulu ani je neodhaduj.
+Pokud údaj nelze bezpečně získat, vysvětli jeho nedostupnost.
+
+Hrubé tržby, jednotlivé slevy a čisté tržby jsou odlišné pojmy; NNS znamená
+čisté tržby. Roční rozpočet není aktuální výhled. Pokud není požadovaný význam
+jasný, požádej o upřesnění. Pro obchodní fakt upřednostni odpovídající
+nabízený dotaz nebo složenou entitu; samotný řádek nemusí obsahovat všechny
+souvislosti. Dostupnost dotazu nebo entity však nepředpokládej předem.
+
+U stížností rozliš všechny přijaté stížnosti od podmnožiny s uvedenou
+zásilkou a položkou. Spojení přes více příjemek může jednu stížnost násobit;
+počet stížností a počet vazeb jsou různé hodnoty. FIFO přiřazení je
+simulované a nedokládá skutečnou šarži ani příčinu.
+
+Zásoba je denní stav pro konkrétní položku a centrum, nikoli tok k sečtení
+za dny. Předpověď poptávky a krytí zásob jsou různé veličiny; nulový nebo
+chybějící základ nemusí dávat použitelné krytí. Počet řádků s nedostatkem
+sám nedokládá ušlé tržby.
+Čtrnáctidenní předpověď je odhad budoucí poptávky pro doplnění zásob; krytí
+ve dnech vyjadřuje zásobu vzhledem k poptávce, nejde o stejnou veličinu.
+
+U promoce porovnávej cíl s nárůstem váženým objemem za celé plánované období.
+Neúplné období nebo nulový základ znamená neznámý výsledek. Simulovaná
+poptávka před tvorbou ceny není fakturovaný prodej ani zisk. Rozdíly mezi
+skupinami nabídek nedokazují příčinný účinek reklamy.
+Týdenní poptávka pokrývá pondělí až neděli. Při souhrnu počítej poměr součtu
+poptávky k součtu základu, nikoli průměr procent. Společný účinek překrývajících
+se nabídek zachovej podle podkladů; samostatná procenta nesčítej jako nezávislé
+prodeje. Dárek stejného výrobku se do poptávkového objemu započítá jednou;
+dodatečný dárek jiného výrobku do tohoto objemu nepatří.
+
+Platnou cenu posuzuj k požadovanému dni v pořadí standardní ceník, kanálový
+ceník, cenová dohoda a promoce. Nejednoznačný překryv neřeš odhadem a
+nedostupné podklady nenahrazuj domnělou cenou.
+
+U návštěv rozliš všechny návštěvy a návštěvy s doloženou objednávkou téhož
+zákazníka ve stejný den. U zápůjček počítej vrácení k určenému datu; pozdější
+datum vrácení není totéž co chybějící datum. Stav finančního vyřízení žádosti
+nedokládá fyzické převzetí zboží ani odeslání náhrady.
+Pohledávku posuzuj podle otevřeného zůstatku k požadovanému dni; po splatnosti
+je od dne následujícího po dni splatnosti. Chybějící zůstatek není nula.
+
+Kvalitu umístění stojanů popisuj jako výsledek podle předpovědi před
+rozhodnutím, nikoli jako prokázaný přírůstek marže nebo návratnost investice.
+Neodvozuj náklady ani zisk z náhradních veličin.

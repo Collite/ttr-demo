@@ -1,0 +1,112 @@
+package hartland
+
+model db schema hartland
+
+def view d212_billing {
+    columns: [
+        def column snapshot_row_id { type: bigint },
+        def column shipment_id { type: bigint, optional: true },
+        def column sales_order_id { type: bigint, optional: true },
+        def column customer_id { type: bigint, optional: true },
+        def column channel { type: text, optional: true },
+        def column delivered_on { type: date, optional: true },
+        def column billing_month { type: date, optional: true },
+        def column scheduled_issue_on { type: date, optional: true },
+        def column carried { type: bool, optional: true },
+        def column status { type: text, optional: true }
+    ]
+    definitionSql: """
+        SELECT "snapshot_row_id", "shipment_id", "sales_order_id", "customer_id", "channel", "delivered_on", "billing_month", "scheduled_issue_on", "carried", "status" FROM nh_input.d212_billing
+    """
+}
+
+def view d212_vat {
+    columns: [
+        def column snapshot_row_id { type: bigint },
+        def column invoice_id { type: bigint, optional: true },
+        def column legal_entity_id { type: bigint, optional: true },
+        def column customer_id { type: bigint, optional: true },
+        def column kind { type: text, optional: true },
+        def column issued_on { type: date, optional: true },
+        def column issue_month { type: date, optional: true },
+        def column vat_rate { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column net_amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column vat_amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column status { type: text, optional: true }
+    ]
+    definitionSql: """
+        SELECT "snapshot_row_id", "invoice_id", "legal_entity_id", "customer_id", "kind", "issued_on", "issue_month", "vat_rate", "net_amount", "vat_amount", "status" FROM nh_input.d212_vat
+    """
+}
+
+def view d212_terms {
+    columns: [
+        def column snapshot_row_id { type: bigint },
+        def column customer_id { type: bigint, optional: true },
+        def column chain_id { type: bigint, optional: true },
+        def column price_agreement_id { type: bigint, optional: true },
+        def column sku_id { type: bigint, optional: true },
+        def column product_line_id { type: bigint, optional: true },
+        def column kind { type: text, optional: true },
+        def column valid_from { type: date, optional: true },
+        def column valid_to { type: date, optional: true },
+        def column discount_pct { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column price_case { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column source { type: text, optional: true },
+        def column status { type: text, optional: true }
+    ]
+    definitionSql: """
+        SELECT "snapshot_row_id", "customer_id", "chain_id", "price_agreement_id", "sku_id", "product_line_id", "kind", "valid_from", "valid_to", "discount_pct", "price_case", "source", "status" FROM nh_input.d212_terms
+    """
+}
+
+def view d212_budget {
+    columns: [
+        def column snapshot_row_id { type: bigint },
+        def column campaign_id { type: bigint, optional: true },
+        def column product_line_id { type: bigint, optional: true },
+        def column valid_from { type: date, optional: true },
+        def column valid_to { type: date, optional: true },
+        def column budget { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column has_tv { type: bool, optional: true },
+        def column has_outdoor { type: bool, optional: true },
+        def column has_digital { type: bool, optional: true },
+        def column has_instore { type: bool, optional: true }
+    ]
+    definitionSql: """
+        SELECT "snapshot_row_id", "campaign_id", "product_line_id", "valid_from", "valid_to", "budget", "has_tv", "has_outdoor", "has_digital", "has_instore" FROM nh_input.d212_budget
+    """
+}
+
+def view d212_spend {
+    columns: [
+        def column snapshot_row_id { type: bigint },
+        def column campaign_id { type: bigint, optional: true },
+        def column campaign_cost_id { type: bigint, optional: true },
+        def column month { type: date, optional: true },
+        def column media { type: text, optional: true },
+        def column amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column ap_invoice_id { type: bigint, optional: true },
+        def column status { type: text, optional: true }
+    ]
+    definitionSql: """
+        SELECT "snapshot_row_id", "campaign_id", "campaign_cost_id", "month", "media", "amount", "ap_invoice_id", "status" FROM nh_input.d212_spend
+    """
+}
+
+def view d212_inputs {
+    columns: [
+        def column snapshot_row_id { type: bigint },
+        def column month { type: date, optional: true },
+        def column category { type: text, optional: true },
+        def column cost_centre_id { type: bigint, optional: true },
+        def column gl_account_id { type: bigint, optional: true },
+        def column amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column annual_rate_pct { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column source { type: text, optional: true },
+        def column status { type: text, optional: true }
+    ]
+    definitionSql: """
+        SELECT "snapshot_row_id", "month", "category", "cost_centre_id", "gl_account_id", "amount", "annual_rate_pct", "source", "status" FROM nh_input.d212_inputs
+    """
+}

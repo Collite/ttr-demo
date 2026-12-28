@@ -1,0 +1,190 @@
+package hartland
+
+model er
+
+// NH-D162 · Alternativa k NH-D159 nad aafbd209, gramatika 0.21.1.
+// Tělo uloženého dotazu čte pouze ER entitu. Fyzický cíl je výslovný v její vazbě.
+// Cíl typu table odpovídá model/db/views.ttrm:17–36. V PostgreSQL jde o existující
+// materializovaný pohled hartland.sales_pl. Ve zdroji je line_id převzatý PK řádku
+// objednávky. Pohled sám PK nedeklaruje a uchovává stav při poslední obnově.
+// Vzniká WITH NO DATA. Chybějící řádek a existující řádek s NULL jsou různé stavy.
+// Kotvy: data/ddl/schema.sql:974–977,1548–1648 a data/ddl/views/sales_pl.sql:11–32,50–99.
+//
+// Mimo projekci zůstávají list_price_case, gross_revenue, discount_volume,
+// discount_cross_sell, discount_agreed, discount_individual, discount_promotion,
+// free_goods_value, net_revenue, delivery_cost, warehouse_cost, customer_margin,
+// cogs, marketing_cost, product_margin, vat_rate a vat (model/db/views.ttrm:37–53).
+// Pohled samostatně neprojektuje příjemce objednávky (sales_order.taken_by_id,
+// fyzicky taken_by_employee_id). Logické sales.rep ze §2.2 zůstává otevřené.
+// rep_employee_id zůstává odvozenou rolí pohledu, ne dokladem oprávnění.
+//
+// Podmínky před zpřístupněním:
+// Přímé čtení pohledu: jeho úplná deklarace zůstává v DB modelu a oba granty SELECT
+// v data/ddl/views/grants.sql:116,205 jsou na celý pohled. Zúžená ER projekce sama
+// neomezuje přímou SQL ani katalogovou cestu k dalším sloupcům.
+// Přímé čtení interní entity: název a absence popisku, termínu nebo explicitní relace
+// samy neomezují dohledatelnost v Metadata ani přímý dotaz na entitu.
+// Řádky: doložit stávající pravidla §2.3 na sales po rozbalení dotazu. Atribuce
+// zaměstnance a přístup podle oblasti, regionu, zákazníka či produktové řady mají vlastní význam.
+// Zpětné cesty: prověřit dohledatelnost od DB pohledu a sloupců přes mapování a od
+// obchodních dimenzí při zpětné navigaci. Samotné vynechání relací v návrhu toto nedokládá.
+// PhysicalIndex.kt:82–114,145–166 eviduje původ oběma směry i pro inline mapování.
+// Samostatný vstup do sdílené Metadata bez hodnotitele je další podmínka z NH-D160.
+//
+// Překlad: připnutý ModelReconciler.kt:125–132 nastavuje dbo a ErModelHandle.kt:130–148
+// znovu skládá tabulkový cíl z holého názvu. Původní přímý SQL odkaz na db.hartland
+// proto v tomto lokálním katalogu nemá uvedenou cestu. Nové tělo odstraňuje fyzický
+// zdroj z přísné kontroly, chyba jmenného prostoru při překladu vazby zůstává otevřená.
+// RelToSqlUnparser.kt:67–72,98–106 pro PostgreSQL také vypouští jmenný prostor.
+// Je třeba doložit cílový plán s hartland.sales_pl a rozlišení jména na spojení.
+// ErModelHandle.kt:231–237 a DbSchemaAdapter.kt:86–95 sjednocují datum s časovým
+// razítkem a decimal převádějí přes FLOAT. Přesné výstupní typy spotřebitele jsou otevřené.
+// Statický návrh bez přijetí, bez náhradního fyzického dotazu. CR3 má přednost pro
+// kód a nasazení. Formální fáze zůstává pozastavená podle NH-D161 a NH-D162.
+
+def entity sales_snapshot_source {
+    description: "Interní nefinanční projekce materializovaného stavu prodeje na zrnu objednávkového řádku."
+    binding: {
+        target: { table: db.hartland.sales_pl },
+        columns: {
+            line_id: line_id,
+            order_id: order_id,
+            ordered_on: ordered_on,
+            delivered_on: delivered_on,
+            channel: channel,
+            sub_channel: sub_channel,
+            customer_id: customer_id,
+            delivery_point_id: delivery_point_id,
+            store_id: store_id,
+            sku_id: sku_id,
+            product_line_id: product_line_id,
+            brand_id: brand_id,
+            rep_employee_id: rep_employee_id,
+            area_id: area_id,
+            okres_code: okres_code,
+            dc_site_id: dc_site_id,
+            cases: cases,
+            pieces: pieces
+        }
+    }
+    attributes: [
+        def attribute line_id           { type: bigint, isKey: true },
+        def attribute order_id          { type: bigint },
+        def attribute ordered_on        { type: date },
+        def attribute delivered_on      { type: date, optional: true },
+        def attribute channel           { type: text },
+        def attribute sub_channel       { type: text, optional: true },
+        def attribute customer_id       { type: bigint },
+        def attribute delivery_point_id { type: bigint },
+        def attribute store_id          { type: bigint, optional: true },
+        def attribute sku_id            { type: bigint },
+        def attribute product_line_id   { type: bigint },
+        def attribute brand_id          { type: bigint },
+        def attribute rep_employee_id   { type: bigint, optional: true },
+        def attribute area_id           { type: bigint, optional: true },
+        def attribute okres_code        { type: text },
+        def attribute dc_site_id        { type: bigint },
+        def attribute cases             { type: { type: decimal, length: 12, precision: 3 } },
+        def attribute pieces            { type: { type: decimal, length: 12, precision: 3 } }
+    ]
+}
+
+def query sales_q {
+    description: "Nefinanční údaje z materializovaného pohledu prodeje na zrnu objednávkového řádku."
+    sourceText: """sql
+SELECT s.line_id,
+       s.order_id,
+       s.ordered_on,
+       s.delivered_on,
+       s.channel,
+       s.sub_channel,
+       s.customer_id,
+       s.delivery_point_id,
+       s.store_id,
+       s.sku_id,
+       s.product_line_id,
+       s.brand_id,
+       s.rep_employee_id,
+       s.area_id,
+       s.okres_code,
+       s.dc_site_id,
+       s.cases,
+       s.pieces
+FROM er.entity.sales_snapshot_source s
+"""
+}
+
+def entity sales {
+    description: "Jeden evidovaný řádek prodejní objednávky. Den objednání a den posledního zaznamenaného doručení na úrovni objednávky mají samostatný význam."
+    displayLabel: { cs: "Prodej" }
+    labelPlural: "Prodeje"
+    binding: { target: { query: er.query.sales_q } }
+    attributes: [
+        def attribute line_id {
+            type: bigint, isKey: true, displayLabel: { cs: "Klíč řádku objednávky" },
+            description: "Převzatý primární klíč řádku. Různé řádky téže objednávky mají různé klíče i pro stejnou položku."
+        },
+        def attribute order_id {
+            type: bigint, displayLabel: { cs: "Klíč objednávky" },
+            description: "Odkaz na hlavičku, společný všem řádkům objednávky."
+        },
+        def attribute ordered_on {
+            type: date, displayLabel: { cs: "Den objednání" },
+            description: "Den objednání z hlavičky a den události prodeje podle §4.4."
+        },
+        def attribute delivered_on {
+            type: date, optional: true, displayLabel: { cs: "Den zaznamenaného doručení objednávky" },
+            description: "Pražské datum nejpozdějšího zaznamenaného doručení zásilky objednávky, včetně případné částečné dodávky. Bez zaznamenaného času je datum prázdné."
+        },
+        def attribute channel {
+            type: text, displayLabel: { cs: "Kanál objednávky" }, description: "Prodejní kanál z hlavičky objednávky."
+        },
+        def attribute sub_channel {
+            type: text, optional: true, displayLabel: { cs: "Podkanál zákazníka" },
+            description: "Podkanál zákazníka připojeného k objednávce, pokud je evidován."
+        },
+        def attribute customer_id {
+            type: bigint, displayLabel: { cs: "Klíč zákazníka objednávky" },
+            description: "Zákazník uvedený v hlavičce objednávky."
+        },
+        def attribute delivery_point_id {
+            type: bigint, displayLabel: { cs: "Klíč místa dodání" }, description: "Místo dodání uvedené v hlavičce objednávky."
+        },
+        def attribute store_id {
+            type: bigint, optional: true, displayLabel: { cs: "Klíč prodejny místa dodání" },
+            description: "Prodejna uvedená u místa dodání, pokud je přiřazena."
+        },
+        def attribute sku_id {
+            type: bigint, displayLabel: { cs: "Klíč prodejní položky" }, description: "Prodejní položka uvedená na řádku objednávky."
+        },
+        def attribute product_line_id {
+            type: bigint, displayLabel: { cs: "Klíč produktové řady" }, description: "Produktová řada položky podle připojeného katalogu."
+        },
+        def attribute brand_id {
+            type: bigint, displayLabel: { cs: "Klíč značky" }, description: "Značka produktové řady podle připojeného katalogu."
+        },
+        def attribute rep_employee_id {
+            type: bigint, optional: true, displayLabel: { cs: "Klíč odvozeného zástupce" },
+            description: "Zástupce odvozený pohledem z pověření ke dni objednání. Při chybějícím pověření pohled použije příjemce objednávky. Bez obou zdrojů je klíč prázdný."
+        },
+        def attribute area_id {
+            type: bigint, optional: true, displayLabel: { cs: "Klíč oblasti místa dodání" },
+            description: "Oblast prodejny místa dodání, případně oblast přiřazená okresu místa dodání. Může chybět."
+        },
+        def attribute okres_code {
+            type: text, displayLabel: { cs: "Kód okresu místa dodání" }, description: "Kód okresu připojeného přes místo dodání."
+        },
+        def attribute dc_site_id {
+            type: bigint, displayLabel: { cs: "Klíč distribučního centra objednávky" },
+            description: "Provozní místo v roli distribučního centra uvedeného v hlavičce objednávky."
+        },
+        def attribute cases {
+            type: { type: decimal, length: 12, precision: 3 }, displayLabel: { cs: "Počet objednaných kartonů" },
+            description: "Množství v kartonech uložené na řádku objednávky."
+        },
+        def attribute pieces {
+            type: { type: decimal, length: 12, precision: 3 }, displayLabel: { cs: "Počet objednaných kusů" },
+            description: "Množství v kusech uložené na řádku objednávky."
+        }
+    ]
+}

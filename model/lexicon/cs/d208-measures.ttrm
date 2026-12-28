@@ -1,0 +1,126 @@
+package hartland
+
+model lexicon locale cs
+
+// Míry odpovídají zrnu pozorování ve zdrojovém snímku. Neznámá hodnota není nula.
+def term d208_attainment_baseline_cases_measure_cs {
+    description: "Modelový základ v kartonech pro jednu promoci a její plánované období."
+    for: md.measure.attainmentBaselineCases
+    forms: ["modelový základ promoce v kartonech", "modelového základu promoce v kartonech"]
+}
+def term d208_attainment_actual_cases_measure_cs {
+    description: "Modelová poptávka před cenou a zaokrouhlením; nejde o fakturovaný prodej."
+    for: md.measure.attainmentActualCases
+    forms: ["modelová poptávka promoce v kartonech", "modelové poptávky promoce v kartonech"]
+}
+def term d208_attainment_uplift_measure_cs {
+    description: "Nárůst modelové poptávky za plánované období v procentech; nesčítá se přes promoce."
+    for: md.measure.attainmentUpliftPct
+    forms: ["procentní nárůst modelové poptávky promoce", "procentního nárůstu modelové poptávky promoce"]
+}
+def term d208_attainment_target_measure_cs {
+    for: md.measure.attainmentTargetPct
+    forms: ["cílové procento nárůstu promoce", "cílového procenta nárůstu promoce"]
+}
+def term d208_fifo_cases_measure_cs {
+    description: "Kartony synteticky přiřazené podle FIFO, nikoli doložené fyzické sledování šarže."
+    for: md.measure.fifoCases
+    forms: ["kartony syntetického rozdělení FIFO", "kartonů syntetického rozdělení FIFO"]
+}
+def term d208_pricing_candidate_case_cs {
+    description: "Kandidátní cena za karton bez DPH; nejde o doloženou cenu prodeje."
+    for: md.measure.pricingCandidateCase
+    forms: ["navržená cena za karton bez DPH", "navržené ceny za karton bez DPH"]
+}
+def term d208_pricing_standard_case_cs {
+    for: md.measure.pricingStandardCase
+    forms: ["standardní ceníková cena za karton bez DPH", "standardní ceníkové ceny za karton bez DPH"]
+}
+def term d208_pricing_channel_case_cs {
+    description: "Kanálová ceníková cena za karton v původním základu DPH."
+    for: md.measure.pricingChannelCase
+    forms: ["kanálová ceníková cena za karton", "kanálové ceníkové ceny za karton"]
+}
+def term d208_pricing_recorded_list_case_cs {
+    for: md.measure.pricingRecordedListCase
+    forms: ["evidovaná objednávková ceníková cena za karton bez DPH", "evidované objednávkové ceníkové ceny za karton bez DPH"]
+}
+def term d208_pricing_recorded_order_case_cs {
+    description: "Evidovaná objednávková cena za karton; není důkazem vystavené faktury."
+    for: md.measure.pricingRecordedOrderCase
+    forms: ["evidovaná objednávková cena za karton bez DPH", "evidované objednávkové ceny za karton bez DPH"]
+}
+def term d208_pricing_recorded_cases_cs {
+    for: md.measure.pricingRecordedCases
+    forms: ["evidované objednané kartony", "evidovaných objednaných kartonů"]
+}
+def term d208_pricing_recorded_pieces_cs {
+    for: md.measure.pricingRecordedPieces
+    forms: ["evidované objednané kusy", "evidovaných objednaných kusů"]
+}
+def term d208_pricing_discount_line_cs {
+    for: md.measure.pricingDiscountLineAmount
+    forms: ["evidovaná částka slevy řádku", "evidované částky slev řádků"]
+}
+def term d208_pricing_discount_case_cs {
+    for: md.measure.pricingDiscountCaseAmount
+    forms: ["evidovaná částka slevy za karton", "evidované částky slev za karton"]
+}
+def term d208_pricing_discount_pct_cs {
+    for: md.measure.pricingDiscountPercent
+    forms: ["evidované procento objednávkové slevy", "evidovaná procenta objednávkových slev"]
+}
+def term d208_invoice_gross_measure_cs {
+    description: "Hrubá částka jednoho dokladu ve snímku k datu a v uvedené měně."
+    for: md.measure.receivablesInvoiceGross
+    forms: ["hrubá částka dokladu ve snímku", "hrubé částky dokladů ve snímku"]
+}
+def term d208_invoice_paid_measure_cs {
+    description: "Přiřazené úhrady dokladu k datu snímku; datum přijetí zastupuje datum přiřazení."
+    for: md.measure.receivablesInvoicePaid
+    forms: ["přiřazené úhrady dokladu ve snímku", "přiřazených úhrad dokladu ve snímku"]
+}
+def term d208_invoice_outstanding_measure_cs {
+    for: md.measure.receivablesInvoiceOutstanding
+    forms: ["zůstatek dokladu ve snímku", "zůstatky dokladů ve snímku"]
+}
+def term d208_invoice_overdue_measure_cs {
+    description: "Zůstatek dokladu po splatnosti k datu snímku; prodlení začíná den po splatnosti."
+    for: md.measure.receivablesInvoiceOverdue
+    forms: ["zůstatek dokladu po splatnosti ve snímku", "zůstatky dokladů po splatnosti ve snímku"]
+}
+def term d208_invoice_overdue_days_measure_cs {
+    for: md.measure.receivablesInvoiceOverdueDays
+    forms: ["dny prodlení dokladu ve snímku", "dnů prodlení dokladu ve snímku"]
+}
+def term d208_customer_outstanding_measure_cs {
+    description: "Pozorovaný zůstatek zákazníka k datu snímku a v uvedené měně; neúplný soubor není úplný stav."
+    for: md.measure.receivablesCustomerObservedOutstanding
+    forms: ["pozorovaný zůstatek zákazníka ve snímku", "pozorované zůstatky zákazníků ve snímku"]
+}
+def term d208_customer_overdue_measure_cs {
+    for: md.measure.receivablesCustomerObservedOverdue
+    forms: ["pozorovaný zůstatek zákazníka po splatnosti ve snímku", "pozorované zůstatky zákazníků po splatnosti ve snímku"]
+}
+def term d208_customer_credit_measure_cs {
+    for: md.measure.receivablesCustomerObservedCredit
+    forms: ["pozorované dobropisy zákazníka ve snímku", "pozorovaných dobropisů zákazníka ve snímku"]
+}
+def term d208_customer_invoices_measure_cs {
+    for: md.measure.receivablesCustomerObservedInvoices
+    forms: ["počet pozorovaných dokladů zákazníka ve snímku"]
+}
+def term d208_customer_unknown_invoices_measure_cs {
+    for: md.measure.receivablesCustomerUnknownInvoices
+    forms: ["počet dokladů zákazníka s neznámým zůstatkem ve snímku"]
+}
+def term d208_customer_limit_measure_cs {
+    description: "Doložený limit k datu snímku; historický limit nelze předpokládat."
+    for: md.measure.receivablesCustomerCreditLimit
+    forms: ["doložený úvěrový limit zákazníka ve snímku", "doložené úvěrové limity zákazníků ve snímku"]
+}
+def term d208_customer_headroom_measure_cs {
+    description: "Doložený úvěrový prostor k datu snímku; bez datovaného limitu zůstává neznámý."
+    for: md.measure.receivablesCustomerHeadroom
+    forms: ["doložený úvěrový prostor zákazníka ve snímku", "doložené úvěrové prostory zákazníků ve snímku"]
+}

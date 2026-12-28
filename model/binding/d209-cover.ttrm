@@ -1,0 +1,27 @@
+package hartland
+
+model binding
+
+// This is an additive local source overlay. The principal supplies the adapter;
+// NULL source values and file-local row identity are not replaced or shared.
+def md2db_cubelet dailyCoverSnapshotFact {
+    cubelet: md.dailyCoverSnapshot, target: db.hartland.d206_stock_cover, shape: wide,
+    attributes: {
+        dailyCoverSnapshotRow.rowId: snapshot_row_id,
+        Product.skuId: sku_id,
+        DistributionCentre.siteId: dc_site_id,
+        Calendar.day: day,
+        dailyCoverForecastStatus.status: forecast_status,
+        dailyCoverBelowMinimum.flag: below_min,
+        dailyCoverAboveMaximum.flag: above_max
+    },
+    measures: {
+        dailyCoverOnHand: on_hand_cases,
+        dailyCoverReserved: reserved_cases,
+        dailyCoverInTransit: in_transit_cases,
+        dailyCoverForecastCases14d: forecast_cases_14d,
+        dailyCoverDays: days_cover,
+        dailyCoverMinimumDays: min_days,
+        dailyCoverMaximumDays: max_days
+    }
+}

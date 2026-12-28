@@ -1,0 +1,55 @@
+package hartland
+
+model lexicon locale cs
+
+// Denní snímek: položka, distribuční centrum a den v jednom zdrojovém souboru.
+def term d209_daily_on_hand_measure_cs {
+    description: "Pozorovaná skladová zásoba v kartonech; denní stavy se přes čas nesčítají."
+    for: md.measure.dailyCoverOnHand
+    forms: ["skladové kartony denního snímku", "skladových kartonů denního snímku"]
+}
+def term d209_daily_reserved_measure_cs {
+    description: "Rezervovaná zásoba v kartonech v denním snímku."
+    for: md.measure.dailyCoverReserved
+    forms: ["rezervované kartony denního snímku", "rezervovaných kartonů denního snímku"]
+}
+def term d209_daily_in_transit_measure_cs {
+    description: "Zásoba na cestě v kartonech v denním snímku."
+    for: md.measure.dailyCoverInTransit
+    forms: ["kartony na cestě v denním snímku", "kartonů na cestě v denním snímku"]
+}
+def term d209_daily_forecast_measure_cs {
+    description: "Předpověď v kartonech na následujících 14 dní; překrývající se výhledy se nesčítají. Nulový a chybějící výhled se rozlišují."
+    for: md.measure.dailyCoverForecastCases14d
+    forms: ["čtrnáctidenní výhled denního snímku v kartonech", "čtrnáctidenního výhledu denního snímku v kartonech"]
+}
+def term d209_daily_cover_days_measure_cs {
+    description: "Počet dnů krytí v denním snímku; při nulové nebo chybějící předpovědi není číselná hodnota."
+    for: md.measure.dailyCoverDays
+    forms: ["dny krytí denního snímku", "dnů krytí denního snímku"]
+}
+def term d209_daily_min_days_measure_cs {
+    for: md.measure.dailyCoverMinimumDays
+    forms: ["minimální dny krytí denního snímku", "minimálních dnů krytí denního snímku"]
+}
+def term d209_daily_max_days_measure_cs {
+    for: md.measure.dailyCoverMaximumDays
+    forms: ["maximální dny krytí denního snímku", "maximálních dnů krytí denního snímku"]
+}
+
+// Týdenní poptávka se vztahuje k jedné promoci a řádku snímku, nikoli k celému cíli promoce.
+def term d209_weekly_baseline_measure_cs {
+    description: "Týdenní modelový základ v kartonech bez hodnocené promoce při zachování ostatních vlivů."
+    for: md.measure.weeklyDemandBaselineCases
+    forms: ["modelový základ týdne promoce v kartonech", "modelového základu týdne promoce v kartonech"]
+}
+def term d209_weekly_actual_measure_cs {
+    description: "Týdenní modelová poptávka při promoci před cenou a zaokrouhlením, nikoli fakturovaný prodej."
+    for: md.measure.weeklyDemandActualCases
+    forms: ["modelová poptávka týdne promoce v kartonech", "modelové poptávky týdne promoce v kartonech"]
+}
+def term d209_weekly_uplift_measure_cs {
+    description: "Týdenní nárůst v procentech; chybějící nebo nulový základ nezakládá známé procento."
+    for: md.measure.weeklyDemandUpliftPct
+    forms: ["procentní nárůst modelové poptávky za týden promoce", "procentního nárůstu modelové poptávky za týden promoce"]
+}

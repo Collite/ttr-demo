@@ -1,0 +1,96 @@
+package hartland
+
+model lexicon locale cs
+
+// Denní a týdenní pozorování jsou odlišná od existujícího stavu zásob a hodnocení celé promoce.
+def term d209_stock_cover_cs {
+    description: "Denní pozorování krytí zásob pro konkrétní položku a distribuční centrum; chybějící údaje nejsou nulou."
+    for: er.entity.d206_stock_cover
+    forms: ["denní pozorování krytí zásob", "denní pozorování krytí skladu"]
+}
+def term d209_stock_day_cs {
+    for: er.entity.d206_stock_cover.day
+    forms: ["den pozorování krytí zásob", "dny pozorování krytí zásob"]
+}
+def term d209_stock_sku_cs {
+    for: er.entity.d206_stock_cover.sku_id
+    forms: ["položka pozorovaného krytí", "položky pozorovaného krytí"]
+}
+def term d209_stock_dc_cs {
+    for: er.entity.d206_stock_cover.dc_site_id
+    forms: ["distribuční centrum pozorovaného krytí", "distribuční centra pozorovaného krytí"]
+}
+def term d209_stock_on_hand_cs {
+    for: er.entity.d206_stock_cover.on_hand_cases
+    forms: ["pozorované kartony skladem", "pozorovaných kartonů skladem"]
+}
+def term d209_stock_reserved_cs {
+    for: er.entity.d206_stock_cover.reserved_cases
+    forms: ["pozorované rezervované kartony", "pozorovaných rezervovaných kartonů"]
+}
+def term d209_stock_in_transit_cs {
+    for: er.entity.d206_stock_cover.in_transit_cases
+    forms: ["pozorované kartony na cestě", "pozorovaných kartonů na cestě"]
+}
+def term d209_stock_forecast_cs {
+    description: "Předpověď poptávky na 14 dní v kartonech není počtem dní krytí."
+    for: er.entity.d206_stock_cover.forecast_cases_14d
+    forms: ["čtrnáctidenní předpověď v kartonech", "čtrnáctidenní předpovědi v kartonech", "předpověď poptávky na 14 dní"]
+}
+def term d209_stock_forecast_status_cs {
+    description: "Stav rozlišuje chybějící předpověď od skutečné nulové předpovědi."
+    for: er.entity.d206_stock_cover.forecast_status
+    forms: ["stav čtrnáctidenní předpovědi", "stav dostupnosti předpovědi zásob"]
+}
+def term d209_stock_cover_days_cs {
+    for: er.entity.d206_stock_cover.days_cover
+    forms: ["pozorované krytí zásob ve dnech", "počet dní pozorovaného krytí"]
+}
+def term d209_stock_min_days_cs {
+    for: er.entity.d206_stock_cover.min_days
+    forms: ["minimální hranice krytí ve dnech", "minimální hranice krytí zásob"]
+}
+def term d209_stock_max_days_cs {
+    for: er.entity.d206_stock_cover.max_days
+    forms: ["maximální hranice krytí ve dnech", "maximální hranice krytí zásob"]
+}
+def term d209_stock_below_cs {
+    for: er.entity.d206_stock_cover.below_min
+    forms: ["pozorované krytí pod minimem", "překročení dolní hranice krytí"]
+}
+def term d209_stock_above_cs {
+    for: er.entity.d206_stock_cover.above_max
+    forms: ["pozorované krytí nad maximem", "překročení horní hranice krytí"]
+}
+
+def term d209_promotion_volume_cs {
+    description: "Týdenní očekávaná poptávka před cenou a zaokrouhlením; nejde o fakturovaný prodej ani vyhodnocení celého cíle."
+    for: er.entity.d206_promotion_volume
+    forms: ["týdenní modelová poptávka promoce", "týdenní modelové poptávky promocí", "týdenních modelových poptávek promocí"]
+}
+def term d209_promotion_week_cs {
+    for: er.entity.d206_promotion_volume.week
+    forms: ["začátek týdne poptávky promoce", "pondělí týdne poptávky promoce"]
+}
+def term d209_promotion_week_end_cs {
+    for: er.entity.d206_promotion_volume.week_end
+    forms: ["konec týdne poptávky promoce", "neděle týdne poptávky promoce"]
+}
+def term d209_promotion_baseline_cs {
+    for: er.entity.d206_promotion_volume.baseline_cases
+    forms: ["týdenní základní poptávka promoce v kartonech", "týdenní základní poptávky promocí v kartonech"]
+}
+def term d209_promotion_actual_cs {
+    description: "Očekávaná týdenní poptávka při promoci před cenou a zaokrouhlením."
+    for: er.entity.d206_promotion_volume.actual_cases
+    forms: ["týdenní očekávaná poptávka při promoci v kartonech", "týdenní očekávané poptávky při promocích v kartonech"]
+}
+def term d209_promotion_uplift_cs {
+    description: "Nárůst vůči základu; nulový nebo chybějící základ nezakládá známé procento."
+    for: er.entity.d206_promotion_volume.uplift_pct
+    forms: ["týdenní nárůst poptávky promoce v procentech", "týdenní nárůsty poptávky promocí v procentech"]
+}
+def term d209_promotion_observed_days_cs {
+    for: er.entity.d206_promotion_volume.observed_days
+    forms: ["počet pozorovaných dní týdne promoce", "počet dní pozorování týdne promoce"]
+}

@@ -1,0 +1,34 @@
+package hartland
+model cn
+
+// Události mají okamžik nebo uložený den; volitelný čas se nedoplňuje.
+def event Sale { label: { cs: "Prodej" }, involves: [Customer, SKU, Channel, Rep], period: { at: sale_ordered_on } }
+def event OrderPlaced { label: { cs: "Zadání objednávky" }, involves: [Order, Customer], period: { at: placed_event_on } }
+def event Delivery { label: { cs: "Doručení zásilky" }, period: { at: delivery_at } }
+def event DeliveryEvent { label: { cs: "Událost na trase" }, period: { at: delivery_event_at } }
+def event Visit { label: { cs: "Návštěva" }, involves: [Rep, Store], period: { at: visit_arrived_at } }
+def event Payment { label: { cs: "Přijetí platby" }, period: { at: payment_received_on } }
+def event GoodsReceipt { label: { cs: "Příjem zboží" }, period: { at: goods_received_on } }
+def event Placement { label: { cs: "Umístění vybavení" }, period: { at: placement_on } }
+def event Withdrawal { label: { cs: "Vrácení vybavení" }, period: { at: withdrawal_on } }
+def event ComplaintReceived { label: { cs: "Přijetí stížnosti" }, period: { at: complaint_received_on } }
+def event PromptGenerated { label: { cs: "Vznik podnětu" }, period: { at: prompt_generated_on } }
+def event AssignmentStarted { involves: [Employee], label: { cs: "Začátek pověření" }, period: { at: assignment_started_on } }
+
+def variant Breakdown { of: DeliveryEvent, label: { cs: "Porucha" }, definition: """event_type = 'breakdown'""" }
+def variant Late { of: DeliveryEvent, label: { cs: "Zpoždění" }, definition: """event_type = 'late'""" }
+def variant NoShow { of: DeliveryEvent, label: { cs: "Nedostavení dopravce" }, definition: """event_type = 'no_show'""" }
+def variant RoadClosure { of: DeliveryEvent, label: { cs: "Uzavírka silnice" }, definition: """event_type = 'road_closure'""" }
+def variant Refused { of: DeliveryEvent, label: { cs: "Odmítnutí převzetí" }, definition: """event_type = 'refused'""" }
+def variant ShortPicked { of: DeliveryEvent, label: { cs: "Neúplné vychystání" }, definition: """event_type = 'short_picked'""" }
+def variant WeatherEvent { of: DeliveryEvent, label: { cs: "Událost počasí" }, definition: """event_type = 'weather'""" }
+
+def event DispatchCaseOpened { involves: [Dispatcher], label: { cs: "Otevření dispečerského případu" }, period: { at: dispatch_opened_at } }
+
+// Mezery: okamžik zjištění konkurence a vydání promoce a ceníku není ve zdroji doložen.
+// Datum platnosti ani den návštěvy se nesmí vydávat za okamžik vydání či zjištění.
+
+// Zdroj ukládá datum uvedení a případně vyřazení položky, nikoli odvozenou událost z listingu.
+def event Launch { label: { cs: "Uvedení položky" }, involves: [SKU], period: { at: sku_launch_on } }
+def event Delisting { label: { cs: "Vyřazení položky" }, involves: [SKU], period: { at: sku_delist_on } }
+def event PromptClassified { label: { cs: "Vyhodnocení podnětu" }, period: { at: prompt_classified_on } }

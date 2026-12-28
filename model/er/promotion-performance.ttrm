@@ -1,0 +1,81 @@
+package hartland
+
+model er
+
+// NH-D164 · Izolovaný návrh nad aafbd209, gramatika 0.21.1.
+// Přímé ER zdroje: model/er/marketing.ttrm:5–43,111–128, products.ttrm:30–42,
+// relations.ttrm:278,281,293 a model/binding/er2db.ttrm:127,801–807,816–823,850–855.
+//
+// Zrno vychází z PK výsledku (promotion_id, week). Zachovává se uložené datum týdne.
+// Inventář označuje pondělí, DDL den v týdnu ani příslušnost k intervalu promoce neověřuje.
+// Vnitřní základ §2.2 vyžaduje shodu výsledku, promoce a kampaně. FK promotion.campaign_id
+// zůstává ve zdroji volitelný. Při chybějící vazbě tento základ řádek nevrátí. Proto
+// campaign_id a has_tv pocházejí z nalezené kampaně a ve vybraných řádcích jsou povinné.
+// Uložené false se přebírá. Varianta s výsledkem bez kampaně a NULL pro TV zůstává otevřená.
+// is_premium pochází z cílové řady promoce. Kampaň může mít vlastní produktovou řadu.
+// Spojení míří na jednotlivé rodičovské klíče, takže týdenní klíč nerozmnožují.
+//
+// Odloženo: weeks (význam vůči week a target_period_weeks), hit_target (chybí uložený
+// výsledek i schválené vyhodnocení), cost a incremental_margin. baseline_cases a
+// actual_cases zůstávají v přímé entitě, mimo tento výstup podle §2.2. Mimo projekci
+// jsou také promotion_cost_czk, free_goods_cost_czk, incremental_net_revenue_czk a
+// incremental_customer_margin_czk. Plánovaná délka ani stav promoce nevytvářejí týdny.
+//
+// Zapisovač promotion_result zůstává nedoložený. Poznámka v period/month_end.py:89–90
+// nedokládá zápis ani dostupnost výsledků. Stávající viditelnost promoce podle §2.3
+// musí platit i při čtení výsledku. Překlad jmenného prostoru, přesné typy a uplatnění
+// pravidel ve spotřebiteli zůstávají neověřené (NH-D93, NH-D96–97, NH-D164).
+
+def query promotion_performance_q {
+    description: "Uložené týdenní výsledky promoce s cílem promoce a doloženým kontextem kampaně a cílové řady."
+    sourceText: """sql
+SELECT r.promotion_id,
+       r."week",
+       c.id AS campaign_id,
+       p.target_uplift_pct AS target_uplift,
+       r.uplift_pct AS actual_uplift,
+       c.has_tv,
+       l.is_premium
+FROM er.entity.promotion_result r
+JOIN er.entity.promotion p ON p.id = r.promotion_id
+JOIN er.entity.campaign c ON c.id = p.campaign_id
+JOIN er.entity.product_line l ON l.id = p.target_product_line_id
+"""
+}
+
+def entity promotion_performance {
+    description: "Jeden evidovaný týdenní výsledek promoce v rozsahu výsledků s navázanou kampaní."
+    displayLabel: { cs: "Týdenní výsledek promoce" }
+    labelPlural: "Týdenní výsledky promoce"
+    binding: { target: { query: er.query.promotion_performance_q } }
+    attributes: [
+        def attribute promotion_id {
+            type: bigint, isKey: true, displayLabel: { cs: "Klíč promoce" },
+            description: "Klíč promoce převzatý z týdenního výsledku."
+        },
+        def attribute week {
+            type: date, isKey: true, displayLabel: { cs: "Výsledkový týden" },
+            description: "Datum týdne v časové evidenci výsledku, převzaté v původní hodnotě."
+        },
+        def attribute campaign_id {
+            type: bigint, displayLabel: { cs: "Klíč navázané kampaně" },
+            description: "Samostatný klíč kampaně nalezené přes odkaz promoce."
+        },
+        def attribute target_uplift {
+            type: { type: decimal, length: 6, precision: 2 }, displayLabel: { cs: "Cílový nárůst promoce" },
+            description: "Uložený cílový nárůst celé promoce v procentech jako kontext výsledkového týdne."
+        },
+        def attribute actual_uplift {
+            type: { type: decimal, length: 7, precision: 2 }, displayLabel: { cs: "Vykázaný nárůst za týden" },
+            description: "Převzatá procentní hodnota z deklarovaného týdenního výsledku."
+        },
+        def attribute has_tv {
+            type: bool, displayLabel: { cs: "Televizní podpora kampaně" },
+            description: "Uložený příznak mediálního zařazení navázané kampaně."
+        },
+        def attribute is_premium {
+            type: bool, displayLabel: { cs: "Prémiová cílová produktová řada" },
+            description: "Uložený příznak cílové produktové řady promoce."
+        }
+    ]
+}

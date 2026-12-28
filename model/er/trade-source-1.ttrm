@@ -1,0 +1,31 @@
+package hartland
+
+model er
+
+def entity trade_spend_monthly_source {
+    description: "Interní mapování seskupovacích sloupců stávajícího měsíčního pohledu."
+    binding: { target: { table: db.hartland.trade_spend } }
+    attributes: [
+        def attribute month { type: date, binding: { target: { column: db.hartland.trade_spend.month } } },
+        def attribute channel { type: text, binding: { target: { column: db.hartland.trade_spend.channel } } },
+        def attribute kind { type: text, binding: { target: { column: db.hartland.trade_spend.kind } } },
+        def attribute code { type: text, binding: { target: { column: db.hartland.trade_spend.code } } },
+        def attribute promotion_id { type: bigint, optional: true, binding: { target: { column: db.hartland.trade_spend.promotion_id } } },
+        def attribute price_agreement_id { type: bigint, optional: true, binding: { target: { column: db.hartland.trade_spend.price_agreement_id } } },
+        def attribute budget { type: text, binding: { target: { column: db.hartland.trade_spend.budget } } }
+    ]
+}
+
+def query trade_spend_monthly_input_q {
+    description: "Existující měsíční skupiny podle uložených seskupovacích polí."
+    sourceText: """sql
+SELECT m.month,
+       m.channel,
+       m.kind,
+       m.code,
+       m.promotion_id,
+       m.price_agreement_id,
+       m.budget
+FROM trade_spend_monthly_source m
+"""
+}

@@ -1,0 +1,123 @@
+package hartland
+
+model lexicon locale cs
+
+def term gross_revenue_cs {
+    for: md.measure.grossRevenue
+    forms: ["hrubé tržby", "hrubých tržeb"]
+}
+def term discount_volume_cs {
+    for: md.measure.discountVolume
+    forms: ["množstevní sleva", "objemová sleva", "objemové slevy", "objemových slev"]
+}
+def term discount_cross_sell_cs {
+    for: md.measure.discountCrossSell
+    forms: ["sleva za společný prodej", "sleva za šíři sortimentu", "slevy za šíři sortimentu", "cross-sell"]
+}
+def term discount_agreed_cs {
+    for: md.measure.discountAgreed
+    forms: ["smluvní sleva", "dohodnutá sleva", "dohodnuté slevy", "dohodnutých slev"]
+}
+def term discount_individual_cs {
+    for: md.measure.discountIndividual
+    forms: ["individuální sleva", "individuální cena", "individuální ceny"]
+}
+def term discount_promotion_cs {
+    for: md.measure.discountPromotion
+    forms: ["akční sleva", "promoční sleva", "promoční slevy", "promočních slev"]
+}
+def term free_goods_value_cs {
+    for: md.measure.freeGoodsValue
+    forms: ["hodnota zboží zdarma", "hodnoty zboží zdarma"]
+}
+def term net_revenue_cs {
+    for: md.measure.netRevenue
+    forms: ["čisté tržby", "čistých tržeb", "NNS"]
+}
+def term cases_measure_cs {
+    for: md.measure.cases
+    forms: ["počet kartonů", "množství v kartonech"]
+}
+def term pieces_measure_cs {
+    for: md.measure.pieces
+    forms: ["počet kusů", "množství v kusech"]
+}
+def term orders_measure_cs {
+    for: md.measure.orders
+    forms: ["počet objednávek"]
+}
+def term lines_measure_cs {
+    for: md.measure.lines
+    forms: ["počet řádků"]
+}
+def term amount_measure_cs {
+    for: md.measure.amount
+    forms: ["částka", "částky", "částek"]
+}
+def term planned_km_cs {
+    for: md.measure.plannedKm
+    forms: ["plánované kilometry", "plánovaných kilometrů"]
+}
+def term actual_km_cs {
+    for: md.measure.actualKm
+    forms: ["skutečné kilometry", "skutečných kilometrů", "ujetá vzdálenost"]
+}
+def term stops_measure_cs {
+    for: md.measure.stops
+    forms: ["počet zastávek"]
+}
+def term routes_measure_cs {
+    for: md.measure.routes
+    forms: ["počet tras"]
+}
+def term on_hand_cs {
+    for: md.measure.onHand
+    forms: ["zásoba skladem", "zásoby skladem", "zásob skladem"]
+}
+def term reserved_cs {
+    for: md.measure.reserved
+    forms: ["rezervovaná zásoba", "rezervované zásoby", "rezervovaných zásob"]
+}
+def term in_transit_cs {
+    for: md.measure.inTransit
+    forms: ["zásoba na cestě", "zásoby na cestě", "zásob na cestě"]
+}
+
+def term baseline_cases_cs { for: md.measure.baselineCases, forms: ["základní objem promoce", "základního objemu promoce"] }
+def term actual_cases_cs { for: md.measure.actualCases, forms: ["skutečný objem promoce", "skutečného objemu promoce"] }
+def term uplift_pct_cs { for: md.measure.upliftPct, forms: ["nárůst promoce v procentech", "procentní nárůst promoce"] }
+def term planned_cases_cs { for: md.measure.plannedCases, forms: ["plánované kartony", "plánovaných kartonů", "plánovaný objem"] }
+def term planned_net_revenue_cs { for: md.measure.plannedNetRevenue, forms: ["plánované čisté tržby", "plánovaných čistých tržeb"] }
+def term paid_cs { for: md.measure.paid, forms: ["uhrazená částka", "uhrazené částky", "uhrazených částek"] }
+def term open_cs { for: md.measure.open, forms: ["neuhrazená částka", "neuhrazené částky", "neuhrazených částek"] }
+def term overdue_days_cs { for: md.measure.overdueDays, forms: ["dny po splatnosti", "dnů po splatnosti"] }
+def term invoices_measure_cs { for: md.measure.invoices, forms: ["počet dokladů", "počet faktur"] }
+def term prompts_measure_cs { for: md.measure.prompts, forms: ["počet podnětů"] }
+def term complaints_measure_cs { for: md.measure.complaints, forms: ["počet stížností"] }
+def term planned_visits_cs { for: md.measure.plannedVisits, forms: ["počet plánovaných návštěv"] }
+def term visits_measure_cs { for: md.measure.visits, forms: ["počet návštěv"] }
+def term shipments_measure_cs { for: md.measure.shipments, forms: ["počet zásilek"] }
+def term facings_cs { for: md.measure.facings, forms: ["čela na regálu", "čel na regálu"] }
+def term competitor_facings_cs { for: md.measure.competitorFacings, forms: ["čela konkurence", "čel konkurence"] }
+def term shelf_share_cs { for: md.measure.shelfShare, forms: ["podíl na regálu", "podíly na regálu", "podílů na regálu"] }
+def term qty_cs { for: md.measure.qty, forms: ["množství"] }
+def term receipts_measure_cs { for: md.measure.receipts, forms: ["počet účtenek"] }
+def term gross_cs { for: md.measure.gross, forms: ["hrubá částka", "hrubé částky", "hrubých částek"] }
+def term temp_mean_cs { for: md.measure.tempMean, forms: ["průměrná teplota", "průměrné teploty", "průměrných teplot"] }
+def term precip_cs { for: md.measure.precip, forms: ["srážky", "srážek", "úhrn srážek"] }
+def term assets_measure_cs { for: md.measure.assets, forms: ["počet inventárních kusů"] }
+def term purchase_value_cs { for: md.measure.purchaseValue, forms: ["hodnota nákupu", "hodnoty nákupu", "hodnot nákupu"] }
+def term planned_visit_rows_cs { for: md.measure.plannedVisitRows, forms: ["plánované návštěvy ze záznamů", "plánovaných návštěv ze záznamů"] }
+def term actual_visit_rows_cs { for: md.measure.actualVisitRows, forms: ["uskutečněné návštěvy ze záznamů", "uskutečněných návštěv ze záznamů"] }
+def term visits_with_recorded_order_cs { for: md.measure.visitsWithRecordedOrder, forms: ["návštěvy s výsledkem objednávka", "návštěv s výsledkem objednávka"] }
+def term recorded_visit_rows_cs { for: md.measure.recordedVisitRows, forms: ["zaznamenané návštěvy", "zaznamenaných návštěv"] }
+def term observed_visit_minutes_cs { for: md.measure.observedVisitMinutes, forms: ["pozorované minuty návštěv", "pozorovaných minut návštěv"] }
+def term customers_with_condition_cs { for: md.measure.customersWithCondition, forms: ["zákazníci s evidovanou podmínkou", "zákazníků s evidovanou podmínkou"] }
+def term previous_month_lines_bought_cs { for: md.measure.previousMonthLinesBought, forms: ["počet řad v předchozím měsíci", "počet nakoupených řad v předchozím měsíci"] }
+def term volume_discount_pct_cs { for: md.measure.volumeDiscountPct, forms: ["objemová sleva v procentech", "objemové slevy v procentech"] }
+def term cross_sell_discount_pct_cs { for: md.measure.crossSellDiscountPct, forms: ["sortimentní sleva v procentech", "sortimentní slevy v procentech"] }
+def term applied_discount_entries_cs { for: md.measure.appliedDiscountEntries, forms: ["počet použitých slevových položek", "počet použitých slevových podmínek"] }
+def term budget_cases_cs { for: md.measure.budgetCases, forms: ["rozpočtované kartony", "rozpočtovaných kartonů", "kartony v ročním rozpočtu"] }
+def term budget_net_revenue_cs { for: md.measure.budgetNetRevenue, forms: ["rozpočtované čisté tržby", "rozpočtovaných čistých tržeb", "čisté tržby v ročním rozpočtu"] }
+def term forecast_cases_cs { for: md.measure.forecastCases, forms: ["předpovídané kartony", "předpovídaných kartonů", "kartony v aktuálním výhledu"] }
+def term forecast_net_revenue_cs { for: md.measure.forecastNetRevenue, forms: ["předpovídané čisté tržby", "předpovídaných čistých tržeb", "čisté tržby v aktuálním výhledu"] }

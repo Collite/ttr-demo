@@ -1,0 +1,35 @@
+package hartland
+
+model binding
+
+// Přímé vazby na oddělené soubory vybraného světa; nevytvářejí události ani oprávnění.
+def cn2er_kind d214_returns_kind { kind: cn.D214ReturnSettlement, target: er.entity.d214_returns }
+def cn2er_quality d214_returns_snapshot_row_id_binding { quality: cn.d214_returns_snapshot_row_id, target: er.entity.d214_returns.snapshot_row_id }
+def cn2er_quality d214_returns_request_line_id_binding { quality: cn.d214_returns_request_line_id, target: er.entity.d214_returns.request_line_id }
+def cn2er_quality d214_returns_request_number_binding { quality: cn.d214_returns_request_number, target: er.entity.d214_returns.request_number }
+def cn2er_quality d214_returns_requested_resolution_binding { quality: cn.d214_returns_requested_resolution, target: er.entity.d214_returns.requested_resolution }
+def cn2er_quality d214_returns_sales_order_line_id_binding { quality: cn.d214_returns_sales_order_line_id, target: er.entity.d214_returns.sales_order_line_id }
+def cn2er_quality d214_returns_return_id_binding { quality: cn.d214_returns_return_id, target: er.entity.d214_returns.return_id }
+def cn2er_quality d214_returns_credit_invoice_id_binding { quality: cn.d214_returns_credit_invoice_id, target: er.entity.d214_returns.credit_invoice_id }
+def cn2er_quality d214_returns_credit_note_id_binding { quality: cn.d214_returns_credit_note_id, target: er.entity.d214_returns.credit_note_id }
+def cn2er_quality d214_returns_issued_on_binding { quality: cn.d214_returns_issued_on, target: er.entity.d214_returns.issued_on }
+def cn2er_quality d214_returns_signed_gross_binding { quality: cn.d214_returns_signed_gross, target: er.entity.d214_returns.signed_gross }
+def cn2er_quality d214_returns_refund_payment_id_binding { quality: cn.d214_returns_refund_payment_id, target: er.entity.d214_returns.refund_payment_id }
+def cn2er_quality d214_returns_source_payment_id_binding { quality: cn.d214_returns_source_payment_id, target: er.entity.d214_returns.source_payment_id }
+def cn2er_quality d214_returns_paid_on_binding { quality: cn.d214_returns_paid_on, target: er.entity.d214_returns.paid_on }
+def cn2er_quality d214_returns_signed_refund_binding { quality: cn.d214_returns_signed_refund, target: er.entity.d214_returns.signed_refund }
+def cn2er_quality d214_returns_status_binding { quality: cn.d214_returns_status, target: er.entity.d214_returns.status }
+
+def cn2er_kind d214_media_kind { kind: cn.D214MediaPurchase, target: er.entity.d214_media }
+def cn2er_quality d214_media_snapshot_row_id_binding { quality: cn.d214_media_snapshot_row_id, target: er.entity.d214_media.snapshot_row_id }
+def cn2er_quality d214_media_campaign_cost_id_binding { quality: cn.d214_media_campaign_cost_id, target: er.entity.d214_media.campaign_cost_id }
+def cn2er_quality d214_media_campaign_id_binding { quality: cn.d214_media_campaign_id, target: er.entity.d214_media.campaign_id }
+def cn2er_quality d214_media_purchased_on_binding { quality: cn.d214_media_purchased_on, target: er.entity.d214_media.purchased_on }
+def cn2er_quality d214_media_month_binding { quality: cn.d214_media_month, target: er.entity.d214_media.month }
+def cn2er_quality d214_media_media_binding { quality: cn.d214_media_media, target: er.entity.d214_media.media }
+def cn2er_quality d214_media_quantity_binding { quality: cn.d214_media_quantity, target: er.entity.d214_media.quantity }
+def cn2er_quality d214_media_unit_binding { quality: cn.d214_media_unit, target: er.entity.d214_media.unit }
+def cn2er_quality d214_media_unit_rate_binding { quality: cn.d214_media_unit_rate, target: er.entity.d214_media.unit_rate }
+def cn2er_quality d214_media_amount_binding { quality: cn.d214_media_amount, target: er.entity.d214_media.amount }
+def cn2er_quality d214_media_currency_binding { quality: cn.d214_media_currency, target: er.entity.d214_media.currency }
+def cn2er_quality d214_media_source_binding { quality: cn.d214_media_source, target: er.entity.d214_media.source }
