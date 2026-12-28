@@ -1,31 +1,16 @@
-# model/connections.toml — the two Hartland worlds (BM-2). NOT a TTR-M construct: the
-# grammar has no `connection` def and no per-connection currency `unit` on a domain
-# (verified against packages/grammar/src/TTR.g4 — Money is currency-agnostic). This is a
-# repo-level descriptor consumed by Ariadne/Arges at deploy time (Phase 3, plan-cluster.md
-# H3). Both point at the *same* physical model (schema.dbo in modeler.toml) — the two
-# databases are schema-identical (Phase 1); currency is a display fact carried by the
-# lexicon locale (Stage 2.5), not a structural difference.
+# model/connections.toml — the connection descriptor of the Hartland (contracts §8). NOT a TTR-M construct: the
+# grammar has no `connection` def. A repo-level descriptor the cluster's readers consume at deploy time; it points at
+# modeler.toml's [schemas.hartland] handle. Currency and locale are display facts: CZK, Czech (NH-D8).
 
 [[connection]]
-id       = "pg-hartland-us"
-database = "hartland_us"
+id       = "pg-hartland"
+database = "hartland"
 dialect  = "postgres"
-schema   = "dbo"     # binds to modeler.toml's [schemas.dbo] handle
-currency = "USD"     # display fact — surfaces via lexicon locale en
-locale   = "en"
-
-[connection.locators]
-openmetadata.service = "hartland-pg"
-openmetadata.schema = "public"  # dbo is the model handle; modeler.toml [schemas.dbo].db-schema
-
-[[connection]]
-id       = "pg-hartland-cz"
-database = "hartland_cz"
-dialect  = "postgres"
-schema   = "dbo"
-currency = "CZK"     # display fact — surfaces via lexicon locale cs
+schema   = "hartland"   # modeler.toml's [schemas.hartland] handle = the Postgres schema
+currency = "CZK"
 locale   = "cs"
+timezone = "Europe/Prague"
 
 [connection.locators]
 openmetadata.service = "hartland-pg"
-openmetadata.schema = "public"
+openmetadata.schema = "hartland"

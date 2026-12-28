@@ -4,13 +4,8 @@ model world
 // The hartland demo world: where an automation reads and writes, on what it runs, and as whom. Its qname is
 // `hartland.worlds.demo`.
 //
-// ONE WORLD FILE, TWO WORLDS BY CONNECTION. Hartland is one model over two databases (US `hartland_us`,
-// CZ `hartland_cz`), and the world follows: nothing here names a world's database. Credentials come from
-// `TTR_CONN_<ENGINE>` (the engine name upper-cased), so
-//   TTR_CONN_ERP        → `hartland_us` or `hartland_cz`,
-//   TTR_CONN_AUTOMATION → the `automation` database, search_path `us` or `cz`,
-// and the environment that sets them picks the world. The service principal's credential is a different variable,
-// TTR_CONN_AUTOMATION_DECIDER.
+// Both estates use the Czech Hartland model. Engine credentials are supplied by the
+// environment; this declaration does not grant ERP writes. The automation ledger remains separate.
 //
 // WHY THIS FILE IS IN `automation/`, not `model/`: it names the toolchain's automation entities (`obligation`, …), and
 // a reader of `model/` alone (metadata, the lexicon build) would report every one of them unresolved. The automation
@@ -22,10 +17,9 @@ def world demo {
     def engine erp        { type: postgres }
     def engine automation { type: postgres }
 
-    // The writer's targets: the ERP columns and tables an automation may write.
+    // ERP is read-only until its new procedures and rights are defined and approved.
     def storage erp_db {
-        type: postgres, via: erp, hosts: [hartland],
-        writable: [order.state, order.held_for, return_request_line.state, return_request_line.way, reorder_proposal, winback_mail]
+        type: postgres, via: erp, hosts: [hartland]
     }
 
     // The ledger's: the toolchain's automation entities and the generated verdict tables, `_current` included.
@@ -40,8 +34,7 @@ def world demo {
     // ---- who runs, and on what ----
     def identity automation_decider { principal: "svc-hartland-automation", credential: TTR_CONN_AUTOMATION_DECIDER }   // no policy narrows it
     def identity process_engine     { principal: "process-engine",          credential: TTR_CONN_PROCESS_ENGINE }       // the engine's own client
-    def identity maya               { principal: "persona-maya",            credential: TTR_CONN_PERSONA_MAYA }         // the US persona
-    def identity marketa            { principal: "persona-marketa",         credential: TTR_CONN_PERSONA_MARKETA }      // the CZ persona
+    def identity marketa            { principal: "persona-marketa",         credential: TTR_CONN_PERSONA_MARKETA }
 
     // The process engine: REST in-cluster, and the egress proxy its HTTP connector calls the automation service through.
     def executor engine { extends: process_engine, url: "http://process-engine.process-engine.svc/engine-rest",

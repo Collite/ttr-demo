@@ -1,5 +1,5 @@
-// hartland's automation package: the parameters that the model's own definitions read. The conceptual phases of
-// `../model/cn/phases.ttrm` name them (`:tolerance`, …), so a question and an automation use one value.
+// Hartland's retained automation parameters. Their presence does not assert legacy conceptual phases
+// or enable ERP write procedures in the Czech serving model.
 // They live here, not under `../model/`, because a reader of `model/` alone knows no `def parameter`.
 // Every parameter carries a `{ en, cs }` label.
 package hartland.automation
