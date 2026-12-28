@@ -75,7 +75,7 @@ test('T6.d — visibility contrast: the two Shems have disjoint visibility_roles
   assert.deepEqual(overlap, [], `visibility_roles overlap: ${overlap.join(', ')} — finance Shem must be unroutable for the main role`);
 });
 
-test('T6.e — Czech analytics examples and unavailable finance', () => {
+test('T6.e — Czech analytics examples and no finance suggestions', () => {
   assert.deepEqual(mainShem.overlay.example_questions.cs, [
     'Kolik stížností na kvalitu bylo přijato 26. listopadu 2025?',
     'Kolik stížností na kvalitu bylo přijato 27. listopadu 2025?',
@@ -88,7 +88,8 @@ test('T6.e — Czech analytics examples and unavailable finance', () => {
   }
 });
 
-test('T6.f — finance has no preferred queries while unavailable', () => {
+// Deployment and routing must close Finance independently of this content check.
+test('T6.f — finance declares no preferred queries', () => {
   assert.deepEqual(financeShem.overlay.preferred_query_subset, []);
 });
 
