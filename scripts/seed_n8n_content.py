@@ -16,8 +16,9 @@ try:
 except ImportError:
     from n8n_rest import NoRedirect, SeedError, expect, login, password_file, private_file, _private_regular_file, state_home, validate_base_url
 
-CREDENTIAL_TYPES = {'hartland-cz-pg': 'postgres', 'mailpit-smtp': 'smtp', 'webhook-echo-key': 'httpHeaderAuth'}
+CREDENTIAL_TYPES = {'hartland-pg-readonly': 'postgres', 'mailpit-smtp': 'smtp', 'webhook-echo-key': 'httpHeaderAuth'}
 OWNER = {'email': 'marketa@hartland.example'}
+RETIRED_WORKFLOW = 'Denní přehled prodeje'
 # n8n@2.44.6 workflow-helpers.removeDefaultValues; chart 1.24.43/olymp do not
 # override EXECUTIONS_TIMEOUT, whose upstream default is -1.
 DEFAULTABLE_SETTINGS = {'errorWorkflow', 'timezone', 'saveDataErrorExecution',
@@ -72,6 +73,7 @@ def documents(directory):
         require(isinstance(doc, dict) and isinstance(doc.get('name'), str) and bool(doc['name'])
                and type(doc.get('active')) is bool and isinstance(doc.get('nodes'), list) and bool(doc['nodes'])
                and isinstance(doc.get('connections'), dict) and isinstance(doc.get('settings'), dict), 'workflow file')
+        require(doc['name'] != RETIRED_WORKFLOW, 'retired Hartland scheduled workflow is not permitted')
         require(doc['name'] not in names, 'duplicate workflow file name'); names.add(doc['name'])
         for node in doc['nodes']:
             require(isinstance(node, dict) and all(k in node for k in ['name','type','typeVersion','position','parameters']), 'workflow node')
@@ -109,8 +111,8 @@ def workflow_roster(client, filters):
 
 
 def credential_data(pg_password, webhook_key):
-    return {'hartland-cz-pg': {'host': 'hartland-pg-rw.data.svc.cluster.local', 'port': 5432,
-            'database': 'hartland_cz', 'user': 'hartland_cz_readonly', 'password': pg_password, 'ssl': 'disable'},
+    return {'hartland-pg-readonly': {'host': 'hartland-pg-rw.data.svc.cluster.local', 'port': 5432,
+            'database': 'hartland', 'user': 'hartland_cz_readonly', 'password': pg_password, 'ssl': 'disable'},
             'mailpit-smtp': {'host': 'mailpit-smtp.middleware', 'port': 25, 'secure': False, 'disableStartTls': True},
             'webhook-echo-key': {'name': 'X-Demo-Key', 'value': webhook_key}}
 
@@ -204,7 +206,7 @@ def run(args):
     docs = documents(args.dir)
     owner_password = password_file(args.owner_password_file)
     required = referenced_credentials(docs)
-    pg_password = private_file(args.pg_ro_password_file) if 'hartland-cz-pg' in required and not args.verify else None
+    pg_password = private_file(args.pg_ro_password_file) if 'hartland-pg-readonly' in required and not args.verify else None
     client = login(args.url, OWNER, owner_password, 'global:owner')
     project = client.call('/rest/projects/personal')
     expect(isinstance(project, dict) and isinstance(project.get('id'), str)
@@ -216,6 +218,7 @@ def run(args):
     own_flows = workflow_roster(client, {**filters, 'isArchived': False})
     creds = by_name(own_creds, '/rest/credentials')
     flows = by_name(own_flows, '/rest/workflows')
+    require(RETIRED_WORKFLOW not in flows, 'retired Hartland workflow requires separate owner cleanup')
     # Global owner can see peer projects. Count collisions without logging their names/IDs.
     all_creds = client.call('/rest/credentials')
     expect(isinstance(all_creds, list), '/rest/credentials')

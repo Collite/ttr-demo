@@ -15,12 +15,42 @@ import sys
 import tempfile
 import textwrap
 import unittest
+from unittest.mock import patch
 
 HERE = pathlib.Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("routing_run", HERE / "routing-run.py")
 rr = importlib.util.module_from_spec(spec)
 sys.modules["routing_run"] = rr  # dataclasses resolve annotations through sys.modules
 spec.loader.exec_module(rr)
+
+
+class CzechRoutingSafetySpec(unittest.TestCase):
+    def test_retired_world_fails_before_network_or_process(self):
+        args = type("Args", (), {"world": "us"})()
+        with patch.object(rr, "Cluster", side_effect=AssertionError("network")), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(rr.run(args), 2)
+
+    def test_missing_corpus_does_not_open_a_cluster(self):
+        args = type("Args", (), {"cases": str(rr.DEFAULT_CORPUS), "core": ["cz"]})()
+        with patch.object(rr, "Cluster", side_effect=AssertionError("network")), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(rr.check(args), 1)
+
+    def test_reference_database_is_czech_and_inherited_other_database_is_refused(self):
+        cluster = rr.Cluster.__new__(rr.Cluster)
+        cluster.args = type("Args", (), {"pg": "env"})()
+        result = type("Result", (), {"returncode": 0, "stdout": "n\n1\n", "stderr": ""})()
+        with patch.dict("os.environ", {"PGDATABASE": "hartland_us"}), patch.object(rr.subprocess, "run") as call:
+            with self.assertRaises(ValueError):
+                cluster.core("SELECT 1", "cz")
+            call.assert_not_called()
+        with patch.dict("os.environ", {"PGDATABASE": "hartland"}), patch.object(rr.subprocess, "run", return_value=result) as call:
+            cluster.core("SELECT 1", "cz")
+            self.assertEqual(call.call_args.kwargs["env"]["PGDATABASE"], "hartland")
+            self.assertIn("-X", call.call_args.args[0])
+        with patch.object(rr.subprocess, "run") as call:
+            with self.assertRaises(ValueError):
+                cluster.core("SELECT 1", "us")
+            call.assert_not_called()
 
 
 class AssertionSpec(unittest.TestCase):
@@ -155,9 +185,33 @@ class CorpusCheckSpec(unittest.TestCase):
     def write(self, name, body):
         (self.root / "cases" / f"{name}.case.yaml").write_text(textwrap.dedent(body))
 
-    def test_the_real_corpus_is_clean(self):
-        _, _, problems = rr.load_corpus(rr.DEFAULT_CORPUS)
+    def test_no_retired_corpus_is_present_or_claimed_as_coverage(self):
+        cases, _, problems = rr.load_corpus(rr.DEFAULT_CORPUS)
+        self.assertEqual(cases, [])
+        self.assertTrue(any("no approved Czech corpus" in problem for problem in problems))
+
+    def test_empty_corpus_is_not_a_passing_corpus(self):
+        cases, _, problems = rr.load_corpus(self.root)
+        self.assertEqual(cases, [])
+        self.assertTrue(any("no approved cases" in problem for problem in problems))
+
+    def test_synthetic_czech_complaint_case_has_the_declared_source_shape(self):
+        # Schema fixture only: FAST is illustrative and does not assert live routing.
+        (self.root / "validation" / "complaints.yaml").write_text(
+            "core: SELECT count(*) AS n FROM hartland.complaint WHERE kind = 'quality' "
+            "AND received_on >= DATE '2025-11-26' AND received_on < DATE '2025-11-27'\n"
+            "assert:\n  scalar: {value: n}\n")
+        self.write("quality", """
+            id: quality
+            title: Synthetic complaint schema case
+            shape: total
+            question: {cs: "Kolik stížností na kvalitu?", en: "How many quality complaints?"}
+            expected_route: FAST
+            validation: complaints.yaml
+        """)
+        cases, _, problems = rr.load_corpus(self.root)
         self.assertEqual(problems, [])
+        self.assertEqual(cases[0].validation("cs"), "complaints.yaml")
 
     def test_a_good_case_passes(self):
         self.write("ok", """
