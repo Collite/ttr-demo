@@ -75,35 +75,21 @@ test('T6.d — visibility contrast: the two Shems have disjoint visibility_roles
   assert.deepEqual(overlap, [], `visibility_roles overlap: ${overlap.join(', ')} — finance Shem must be unroutable for the main role`);
 });
 
-test('T6.e — every example_question and counter_example is present in BOTH en and cs, non-empty', () => {
-  for (const shem of [mainShem, financeShem]) {
-    for (const field of ['example_questions', 'counter_examples']) {
-      const value = shem.overlay[field];
-      assert.ok(value?.en?.length > 0, `${shem.source.label}.overlay.${field}.en is empty`);
-      assert.ok(value?.cs?.length > 0, `${shem.source.label}.overlay.${field}.cs is empty`);
-    }
+test('T6.e — Czech analytics examples and unavailable finance', () => {
+  assert.deepEqual(mainShem.overlay.example_questions.cs, [
+    'Kolik stížností na kvalitu bylo přijato 26. listopadu 2025?',
+    'Kolik stížností na kvalitu bylo přijato 27. listopadu 2025?',
+  ]);
+  assert.ok(mainShem.overlay.counter_examples.cs.length > 0);
+  for (const field of ['example_questions', 'counter_examples']) {
+    assert.deepEqual(mainShem.overlay[field].en, []);
+    assert.deepEqual(financeShem.overlay[field].cs, []);
+    assert.deepEqual(financeShem.overlay[field].en, []);
   }
 });
 
-test('T6.e2 — golem-hartland example_questions are en/cs TWINS: six each, index for index (LR-P5 S2)', () => {
-  const { en, cs } = mainShem.overlay.example_questions;
-  assert.equal(en.length, 6, `golem-hartland example_questions.en has ${en.length}, want 6`);
-  assert.equal(cs.length, en.length, `cs has ${cs.length} example_questions, en ${en.length} — they are twins`);
-  // The twins name each world's DC 5, never the other world's (Memphis DC / Brno DC).
-  assert.ok(!en.some((q) => /Brno|Praha|Ostrava|Plzeň|Hradec/.test(q)), 'a Czech place in the en examples');
-  assert.ok(!cs.some((q) => /Memphis|Allentown|Columbus|Dallas|Reno/.test(q)), 'a US place in the cs examples');
-});
-
-test('T6.f — finance Shem preferred_query_subset is a subset of the 15 q.hartland.* names', async () => {
-  const { loadHartlandProject } = await import('../../model/tests/project-harness.mjs');
-  const project = await loadHartlandProject();
-  const queryNames = new Set();
-  for (const [, ast] of project.asts) {
-    for (const def of ast.definitions ?? []) if (def.kind === 'query') queryNames.add(def.name);
-  }
-  for (const name of financeShem.overlay.preferred_query_subset) {
-    assert.ok(queryNames.has(name), `finance Shem references unknown query '${name}'`);
-  }
+test('T6.f — finance has no preferred queries while unavailable', () => {
+  assert.deepEqual(financeShem.overlay.preferred_query_subset, []);
 });
 
 test('T6.g — no profit/margin anywhere in either Shem overlay (D-6a)', () => {
