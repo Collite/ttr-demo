@@ -3,10 +3,10 @@ workflow: format_release
 cases:
   - { name: released, inputs: { route: release, because: "no invoice is overdue", effect: done_confirmed }, expect: { outcome: resolved, message: "no invoice is overdue" } }
   - { name: kept, inputs: { route: keep, because: "the customer asks to wait" }, expect: { outcome: not resolved, message: "the customer asks to wait" } }
-  - { name: refused by the procedure, inputs: { route: release, because: "every line is in stock", effect: refused, reason: "the order is not held" }, expect: { outcome: not resolved, message: "the order is not held" } }
+  - { name: refused by the procedure, inputs: { route: release, because: "every ordered item is in stock", effect: refused, reason: "the order is not held" }, expect: { outcome: not resolved, message: "the order is not held" } }
   - { name: the block is gone, inputs: { route: not_active, because: "the block is already released" }, expect: { outcome: not active, message: "the block is already released" } }
-  - { name: the answer of the write was lost, inputs: { route: release, because: "every line is in stock", effect: done_not_confirmed }, expect: { outcome: not yet known, message: "every line is in stock" } }
-  - { name: a dry run, inputs: { route: release, because: "every line is in stock", effect: skipped }, expect: { outcome: "dry run, nothing written", message: "every line is in stock" } }
+  - { name: the answer of the write was lost, inputs: { route: release, because: "every ordered item is in stock", effect: done_not_confirmed }, expect: { outcome: not yet known, message: "the release was sent and its result is not known; the block may be released already" } }
+  - { name: a dry run, inputs: { route: release, because: "every ordered item is in stock", effect: skipped }, expect: { outcome: "dry run, nothing written", message: "every ordered item is in stock" } }
   - { name: a person decides, inputs: { route: hand_over, because: "the order has no line" }, expect: { outcome: to be finished by a worker, message: "the order has no line" } }
   - { name: nothing was decided, inputs: {}, expect: { outcome: to be finished by a worker, message: "no rule covers this block" } }
-  - { name: released by the rules and not written, inputs: { route: release, because: "every line is in stock" }, expect: { outcome: to be finished by a worker, message: "every line is in stock" } }
+  - { name: released by the rules and not written, inputs: { route: release, because: "every ordered item is in stock" }, expect: { outcome: to be finished by a worker, message: "every ordered item is in stock" } }

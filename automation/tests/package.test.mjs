@@ -10,7 +10,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { DatabaseSync } from 'node:sqlite';
 import { loadHartlandProject, ACCEPTED_RESIDUAL_CODES, hartlandRoot } from './project-harness.mjs';
 
-const tatrmanPackages = process.env.TATRMAN_PACKAGES ?? path.resolve(hartlandRoot, '../tatrman/packages');
+const tatrmanPackages = process.env.TATRMAN_PACKAGES ?? path.resolve(hartlandRoot, '../ttrp/packages');
 const { validateWorldDocument, validateAutomationProject } = await import(path.join(tatrmanPackages, 'semantics/dist/index.js'));
 const { loadAutomationStdlib } = await import(path.join(tatrmanPackages, 'semantics/dist/node-only.js'));
 
@@ -203,6 +203,16 @@ test('the release has a key, and every code of the procedure has its meaning', a
   assert.deepEqual(Object.keys(returns), codes);
   assert.equal(returns[0], 'done');
   for (const code of codes.slice(1)) assert.match(returns[code], /^refused "/);
+});
+
+// `ttrp test` skips a file without `rules:` and says so in one line only.
+test('every rule set has its golden cases', async () => {
+  const rules = (await readdir(path.join(automation, 'rules'))).filter((f) => f.endsWith('.ttrp')).map((f) => f.replace('.ttrp', ''));
+  for (const name of rules) {
+    const text = await readFile(path.join(automation, 'rules/tests', `${name}.yaml`), 'utf8');
+    assert.match(text, new RegExp(`^rules: ${name}$`, 'm'));
+    assert.ok((await golden(`rules/tests/${name}.yaml`)).length > 0, name);
+  }
 });
 
 // ── the typing of a remark ──────────────────────────────────────────────────────────────────────────────────────

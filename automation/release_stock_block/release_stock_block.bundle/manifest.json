@@ -9,7 +9,7 @@
   },
   "name": "release_stock_block",
   "fingerprints": {
-    "text": "sha256:eda427588f78a93f07b608aadb24157693c8a129a9ea5fe9434d2d50371fcd7c",
+    "text": "sha256:70c9d1a8334a2c6db8ee8ea6a02b241282e0d3df64c2c0c03771d00c03cc4305",
     "values": "sha256:cf4cebb35ea628b58234678c397e0b46b5222084bbc7d909320e7854c6222e9f",
     "labels": "sha256:5670bba6638db270fb9d3746653b02777e525b24114812e4306d1c80c7ecac5c"
   },
@@ -22,7 +22,7 @@
     {
       "kind": "rule_set",
       "name": "goods_not_in_stock",
-      "fingerprint": "sha256:4ca781801e0719b6b353e2d737740d1d00c929a8bb007495fe35ad8b8a2b7119"
+      "fingerprint": "sha256:af67f71f4cdc6b91403eba7f71fb3897ba3f32bb5260e0308b01f4bc509f61b8"
     }
   ],
   "files": [
@@ -32,31 +32,31 @@
     },
     {
       "path": "catalog/release_stock_block.ttrm",
-      "sha256": "sha256:4c9b3eaa5305e1b1158b6a539ba42e678ebc4f02227dfac2a5e0d409fed0f338"
+      "sha256": "sha256:8781d35d6f1e4a3781aa84df1875f650b7ba53a15a74d2d90dad1bee813aaff5"
     },
     {
       "path": "catalog/release_stock_block_verdict.ttrm",
-      "sha256": "sha256:2215535eeedae610c85f82dfa13e5de9346ffbc7a77400d95b59b3664cea241f"
+      "sha256": "sha256:4f963e1c38f1281b489d6b5976e2afbdaaa298a733314cc4e0d5f836010da73d"
     },
     {
       "path": "islands/blocks.blocks.sql",
       "sha256": "sha256:47759c47a03ab1be2e75c8608285dfc9a65b7ad35858c99137b763956a296525"
     },
     {
-      "path": "islands/lines.rows.sql",
-      "sha256": "sha256:138ef0ce20261c92621b7d9ec23a13b27ebdb9c125c98a7b2f19046d88f8aceb"
+      "path": "islands/items.rows.sql",
+      "sha256": "sha256:af8b24868d8b581dd8bc9a2640780831217e63bbf84d92c36927af3c6756b88a"
     },
     {
       "path": "islands/verdict.verdict.duckdb.sql",
-      "sha256": "sha256:7054feacaefe3c1d84eeea52dcb18901788f639ae7c81fb8ce837fed763a8a8d"
+      "sha256": "sha256:c474a18eb4fea8fa0765f51ad23980d17bee090ed577b0453cf59cde1d809c6d"
+    },
+    {
+      "path": "parts/p_3094530b.sql",
+      "sha256": "sha256:af8b24868d8b581dd8bc9a2640780831217e63bbf84d92c36927af3c6756b88a"
     },
     {
       "path": "parts/p_5091347e.sql",
       "sha256": "sha256:47759c47a03ab1be2e75c8608285dfc9a65b7ad35858c99137b763956a296525"
-    },
-    {
-      "path": "parts/p_5ce1854e.sql",
-      "sha256": "sha256:138ef0ce20261c92621b7d9ec23a13b27ebdb9c125c98a7b2f19046d88f8aceb"
     }
   ],
   "tests": [],
@@ -106,27 +106,27 @@
       "schema": "er"
     },
     {
-      "name": "lines",
+      "name": "items",
       "engine": "erp",
       "executor": "native",
       "invocation": "sql-text",
-      "file": "islands/lines.rows.sql",
-      "sha256": "sha256:138ef0ce20261c92621b7d9ec23a13b27ebdb9c125c98a7b2f19046d88f8aceb",
+      "file": "islands/items.rows.sql",
+      "sha256": "sha256:af8b24868d8b581dd8bc9a2640780831217e63bbf84d92c36927af3c6756b88a",
       "connections": [
         "TTR_CONN_ERP"
       ],
       "outputs": [
         {
           "port": "rows",
-          "file": "islands/lines.rows.sql",
-          "sha256": "sha256:138ef0ce20261c92621b7d9ec23a13b27ebdb9c125c98a7b2f19046d88f8aceb",
+          "file": "islands/items.rows.sql",
+          "sha256": "sha256:af8b24868d8b581dd8bc9a2640780831217e63bbf84d92c36927af3c6756b88a",
           "columns": [
             {
               "name": "id",
               "type": "int"
             },
             {
-              "name": "line_id",
+              "name": "sku_id",
               "type": "bigint"
             },
             {
@@ -150,7 +150,7 @@
       "executor": "native",
       "invocation": "duckdb",
       "file": "islands/verdict.verdict.duckdb.sql",
-      "sha256": "sha256:7054feacaefe3c1d84eeea52dcb18901788f639ae7c81fb8ce837fed763a8a8d",
+      "sha256": "sha256:c474a18eb4fea8fa0765f51ad23980d17bee090ed577b0453cf59cde1d809c6d",
       "connections": [
         "TTR_CONN_ERP"
       ],
@@ -158,7 +158,7 @@
         {
           "port": "verdict",
           "file": "islands/verdict.verdict.duckdb.sql",
-          "sha256": "sha256:7054feacaefe3c1d84eeea52dcb18901788f639ae7c81fb8ce837fed763a8a8d",
+          "sha256": "sha256:c474a18eb4fea8fa0765f51ad23980d17bee090ed577b0453cf59cde1d809c6d",
           "columns": [
             {
               "name": "id",
@@ -173,7 +173,7 @@
               "type": "text"
             },
             {
-              "name": "lines_short",
+              "name": "items_short",
               "type": "int"
             },
             {
@@ -196,10 +196,10 @@
           "keyed": true,
           "combine": {
             "file": "islands/verdict.verdict.duckdb.sql",
-            "sha256": "sha256:7054feacaefe3c1d84eeea52dcb18901788f639ae7c81fb8ce837fed763a8a8d",
+            "sha256": "sha256:c474a18eb4fea8fa0765f51ad23980d17bee090ed577b0453cf59cde1d809c6d",
             "parts": [
               "p_5091347e",
-              "p_5ce1854e"
+              "p_3094530b"
             ],
             "params": [],
             "engine": "duckdb",
@@ -216,7 +216,7 @@
       "blocks"
     ],
     [
-      "lines"
+      "items"
     ],
     [
       "verdict"
@@ -245,7 +245,7 @@
       "candidates": "blocks",
       "contexts": [
         {
-          "name": "lines",
+          "name": "items",
           "class": "per-candidate",
           "kind": "sql"
         }
@@ -310,7 +310,7 @@
           "type": "text"
         },
         {
-          "name": "lines_short",
+          "name": "items_short",
           "type": "int"
         },
         {
@@ -338,12 +338,39 @@
       "er.entity.stock_day"
     ],
     "fingerprints": {
-      "text": "sha256:eda427588f78a93f07b608aadb24157693c8a129a9ea5fe9434d2d50371fcd7c",
+      "text": "sha256:70c9d1a8334a2c6db8ee8ea6a02b241282e0d3df64c2c0c03771d00c03cc4305",
       "values": "sha256:cf4cebb35ea628b58234678c397e0b46b5222084bbc7d909320e7854c6222e9f",
       "labels": "sha256:5670bba6638db270fb9d3746653b02777e525b24114812e4306d1c80c7ecac5c"
     },
     "protocol": "always",
     "parts": [
+      {
+        "name": "p_3094530b",
+        "storage": "erp_db",
+        "engine": "erp",
+        "file": "parts/p_3094530b.sql",
+        "sha256": "sha256:af8b24868d8b581dd8bc9a2640780831217e63bbf84d92c36927af3c6756b88a",
+        "columns": [
+          {
+            "name": "id",
+            "type": "int"
+          },
+          {
+            "name": "sku_id",
+            "type": "bigint"
+          },
+          {
+            "name": "is_short",
+            "type": "int"
+          },
+          {
+            "name": "short_cases",
+            "type": "decimal"
+          }
+        ],
+        "params": [],
+        "keyed": true
+      },
       {
         "name": "p_5091347e",
         "storage": "erp_db",
@@ -374,40 +401,13 @@
         ],
         "params": [],
         "keyed": true
-      },
-      {
-        "name": "p_5ce1854e",
-        "storage": "erp_db",
-        "engine": "erp",
-        "file": "parts/p_5ce1854e.sql",
-        "sha256": "sha256:138ef0ce20261c92621b7d9ec23a13b27ebdb9c125c98a7b2f19046d88f8aceb",
-        "columns": [
-          {
-            "name": "id",
-            "type": "int"
-          },
-          {
-            "name": "line_id",
-            "type": "bigint"
-          },
-          {
-            "name": "is_short",
-            "type": "int"
-          },
-          {
-            "name": "short_cases",
-            "type": "decimal"
-          }
-        ],
-        "params": [],
-        "keyed": true
       }
     ],
     "decision": {
       "ruleSets": [
         {
           "name": "goods_not_in_stock",
-          "fingerprint": "sha256:4ca781801e0719b6b353e2d737740d1d00c929a8bb007495fe35ad8b8a2b7119"
+          "fingerprint": "sha256:af67f71f4cdc6b91403eba7f71fb3897ba3f32bb5260e0308b01f4bc509f61b8"
         },
         {
           "name": "block_state",

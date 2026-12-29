@@ -9,7 +9,7 @@
   },
   "name": "format_release",
   "fingerprints": {
-    "text": "sha256:7a053b068077a8eb88e872c831b49d2bbb34e92275098740b388643346f6475b",
+    "text": "sha256:3b7ef6d540f5ea915c36bfcd48ae83eed5f5306cc6b4060b8d788afa6dd62d42",
     "values": "sha256:11b331049eca14888ba299ce80ade2b149884062cd3f5cb3ed8cc15397c6c4fd",
     "labels": "sha256:9f4f7c8b09e811c8155a7c917e90cf9134e05097d04190fea15ce752c4cf342a"
   },
@@ -100,8 +100,12 @@
         "kind": "let",
         "name": "message",
         "path": "message",
-        "expr": "CAST(CAST(COALESCE(CAST(:request_reason AS TEXT), CAST(:request_because AS TEXT), 'no rule covers this block') AS TEXT) AS TEXT)",
+        "expr": "CAST(CAST(CASE WHEN (CAST(:request_effect AS TEXT) = 'done_not_confirmed') THEN 'the release was sent and its result is not known; the block may be released already' ELSE CAST(COALESCE(CAST(:request_reason AS TEXT), CAST(:request_because AS TEXT), 'no rule covers this block') AS TEXT) END AS TEXT) AS TEXT)",
         "in": {
+          "request_effect": {
+            "ref": "request.effect",
+            "set": false
+          },
           "request_reason": {
             "ref": "request.reason",
             "set": false

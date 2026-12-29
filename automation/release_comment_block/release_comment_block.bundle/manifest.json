@@ -22,7 +22,7 @@
     {
       "kind": "llm_call",
       "name": "order_remark_type",
-      "fingerprint": "sha256:b9a5ac3d8443a591329be57848f15c605ca75077b53da4def588daa92b3d1c58"
+      "fingerprint": "sha256:43a9ecf950b41899b6d2002636df99c660eb78c4f62b0f81ba03d01563b9f715"
     },
     {
       "kind": "rule_set",
@@ -427,7 +427,7 @@
         "island": "types",
         "llmCall": {
           "name": "order_remark_type",
-          "fingerprint": "sha256:b9a5ac3d8443a591329be57848f15c605ca75077b53da4def588daa92b3d1c58"
+          "fingerprint": "sha256:43a9ecf950b41899b6d2002636df99c660eb78c4f62b0f81ba03d01563b9f715"
         },
         "schema": {
           "type": "object",

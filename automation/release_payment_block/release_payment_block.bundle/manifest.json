@@ -9,7 +9,7 @@
   },
   "name": "release_payment_block",
   "fingerprints": {
-    "text": "sha256:b93deb7b42970a59ed17a50adf6f27f7a5ac27554a46ef349a061b340093e7b9",
+    "text": "sha256:905c7ba90e5ebb012e3485313180f563dfa2de6f7e3e0813dfbe85f3b9cf4305",
     "values": "sha256:c8d7977002fdde4b24f745ea7ba6d085d9dbb0f7c8779246df1db98a044b1455",
     "labels": "sha256:0559ea8fa21f6e429550e1ea7683ea3d89f37a2ae6f87100462fe8432fa95e7e"
   },
@@ -22,17 +22,17 @@
     {
       "kind": "rule_set",
       "name": "overdue_invoice",
-      "fingerprint": "sha256:4ce2e6d9beb8a900caf5791110d88e0968c8d4a094c6ab1d3552d64c480515ed"
+      "fingerprint": "sha256:efa9d51c53309202d99bc5b81b4973d1b11d44d6b5db57512fae402c6dcca2e1"
     }
   ],
   "files": [
     {
       "path": "README.md",
-      "sha256": "sha256:1e283dbdbf63d82f55917c1c16c8d3f7a9219c788766f7cacc25094188f94a22"
+      "sha256": "sha256:60b6ae20c2038dc25d08a3b68da6567b6ab15666e267f8d40a93d0ad5f75446a"
     },
     {
       "path": "catalog/release_payment_block.ttrm",
-      "sha256": "sha256:ee0723a56b6c7ef3bd18fcca7e18f31e2cffbb140cb5c39b0470b0f239464c03"
+      "sha256": "sha256:6860b84248e96c2e680523aee87a678117a91a470833363f4335de1a9ee9d0cf"
     },
     {
       "path": "catalog/release_payment_block_verdict.ttrm",
@@ -40,23 +40,23 @@
     },
     {
       "path": "islands/blocks.blocks.sql",
-      "sha256": "sha256:a345724e88cd328c994e41672a67aac141013e095ccc4751128b900dcaecbef0"
+      "sha256": "sha256:ddc4b8e2ebd4e177e99b11263dedc0cdcfbe446aceba8d49161b2312dc48519b"
     },
     {
       "path": "islands/overdue.rows.sql",
-      "sha256": "sha256:c6a994f16c2b55d459bc2e97743d169f24388102bde212daf26e6ee27582c4ed"
+      "sha256": "sha256:c39baed2a88d25b5744edf7b33481900690b59c7d7f712ee7c62c4b019cd4a1e"
     },
     {
       "path": "islands/verdict.verdict.duckdb.sql",
-      "sha256": "sha256:80a50d048a421ed0e0276cf10cf5002514ad96042d7b6c11ad05730b32f32b3a"
+      "sha256": "sha256:fe674fdc38c1f2bd12c0d5e88d6d7be2dd8456cacbe443f217bcd3ea0770f5d9"
     },
     {
-      "path": "parts/p_0cd4519d.sql",
-      "sha256": "sha256:a345724e88cd328c994e41672a67aac141013e095ccc4751128b900dcaecbef0"
+      "path": "parts/p_243ce4d2.sql",
+      "sha256": "sha256:c39baed2a88d25b5744edf7b33481900690b59c7d7f712ee7c62c4b019cd4a1e"
     },
     {
-      "path": "parts/p_e27706ab.sql",
-      "sha256": "sha256:c6a994f16c2b55d459bc2e97743d169f24388102bde212daf26e6ee27582c4ed"
+      "path": "parts/p_b6b83123.sql",
+      "sha256": "sha256:ddc4b8e2ebd4e177e99b11263dedc0cdcfbe446aceba8d49161b2312dc48519b"
     }
   ],
   "tests": [],
@@ -68,7 +68,7 @@
       "executor": "native",
       "invocation": "sql-text",
       "file": "islands/blocks.blocks.sql",
-      "sha256": "sha256:a345724e88cd328c994e41672a67aac141013e095ccc4751128b900dcaecbef0",
+      "sha256": "sha256:ddc4b8e2ebd4e177e99b11263dedc0cdcfbe446aceba8d49161b2312dc48519b",
       "connections": [
         "TTR_CONN_ERP"
       ],
@@ -76,7 +76,7 @@
         {
           "port": "blocks",
           "file": "islands/blocks.blocks.sql",
-          "sha256": "sha256:a345724e88cd328c994e41672a67aac141013e095ccc4751128b900dcaecbef0",
+          "sha256": "sha256:ddc4b8e2ebd4e177e99b11263dedc0cdcfbe446aceba8d49161b2312dc48519b",
           "columns": [
             {
               "name": "id",
@@ -89,6 +89,10 @@
             {
               "name": "customer_id",
               "type": "bigint"
+            },
+            {
+              "name": "hold_reason",
+              "type": "text"
             },
             {
               "name": "data_day",
@@ -107,7 +111,7 @@
       "executor": "native",
       "invocation": "sql-text",
       "file": "islands/overdue.rows.sql",
-      "sha256": "sha256:c6a994f16c2b55d459bc2e97743d169f24388102bde212daf26e6ee27582c4ed",
+      "sha256": "sha256:c39baed2a88d25b5744edf7b33481900690b59c7d7f712ee7c62c4b019cd4a1e",
       "connections": [
         "TTR_CONN_ERP"
       ],
@@ -115,7 +119,7 @@
         {
           "port": "rows",
           "file": "islands/overdue.rows.sql",
-          "sha256": "sha256:c6a994f16c2b55d459bc2e97743d169f24388102bde212daf26e6ee27582c4ed",
+          "sha256": "sha256:c39baed2a88d25b5744edf7b33481900690b59c7d7f712ee7c62c4b019cd4a1e",
           "columns": [
             {
               "name": "id",
@@ -142,7 +146,7 @@
       "executor": "native",
       "invocation": "duckdb",
       "file": "islands/verdict.verdict.duckdb.sql",
-      "sha256": "sha256:80a50d048a421ed0e0276cf10cf5002514ad96042d7b6c11ad05730b32f32b3a",
+      "sha256": "sha256:fe674fdc38c1f2bd12c0d5e88d6d7be2dd8456cacbe443f217bcd3ea0770f5d9",
       "connections": [
         "TTR_CONN_ERP"
       ],
@@ -153,7 +157,7 @@
         {
           "port": "verdict",
           "file": "islands/verdict.verdict.duckdb.sql",
-          "sha256": "sha256:80a50d048a421ed0e0276cf10cf5002514ad96042d7b6c11ad05730b32f32b3a",
+          "sha256": "sha256:fe674fdc38c1f2bd12c0d5e88d6d7be2dd8456cacbe443f217bcd3ea0770f5d9",
           "columns": [
             {
               "name": "id",
@@ -194,10 +198,10 @@
           "keyed": true,
           "combine": {
             "file": "islands/verdict.verdict.duckdb.sql",
-            "sha256": "sha256:80a50d048a421ed0e0276cf10cf5002514ad96042d7b6c11ad05730b32f32b3a",
+            "sha256": "sha256:fe674fdc38c1f2bd12c0d5e88d6d7be2dd8456cacbe443f217bcd3ea0770f5d9",
             "parts": [
-              "p_0cd4519d",
-              "p_e27706ab"
+              "p_b6b83123",
+              "p_243ce4d2"
             ],
             "params": [
               "invoice_tolerance"
@@ -269,12 +273,12 @@
           "turnFed": false
         },
         {
-          "name": "release",
+          "name": "keep",
           "detail": [],
           "turnFed": false
         },
         {
-          "name": "keep",
+          "name": "release",
           "detail": [],
           "turnFed": false
         }
@@ -350,45 +354,18 @@
       "er.entity.stock_day"
     ],
     "fingerprints": {
-      "text": "sha256:b93deb7b42970a59ed17a50adf6f27f7a5ac27554a46ef349a061b340093e7b9",
+      "text": "sha256:905c7ba90e5ebb012e3485313180f563dfa2de6f7e3e0813dfbe85f3b9cf4305",
       "values": "sha256:c8d7977002fdde4b24f745ea7ba6d085d9dbb0f7c8779246df1db98a044b1455",
       "labels": "sha256:0559ea8fa21f6e429550e1ea7683ea3d89f37a2ae6f87100462fe8432fa95e7e"
     },
     "protocol": "always",
     "parts": [
       {
-        "name": "p_0cd4519d",
+        "name": "p_243ce4d2",
         "storage": "erp_db",
         "engine": "erp",
-        "file": "parts/p_0cd4519d.sql",
-        "sha256": "sha256:a345724e88cd328c994e41672a67aac141013e095ccc4751128b900dcaecbef0",
-        "columns": [
-          {
-            "name": "id",
-            "type": "int"
-          },
-          {
-            "name": "state",
-            "type": "text"
-          },
-          {
-            "name": "customer_id",
-            "type": "bigint"
-          },
-          {
-            "name": "data_day",
-            "type": "date"
-          }
-        ],
-        "params": [],
-        "keyed": true
-      },
-      {
-        "name": "p_e27706ab",
-        "storage": "erp_db",
-        "engine": "erp",
-        "file": "parts/p_e27706ab.sql",
-        "sha256": "sha256:c6a994f16c2b55d459bc2e97743d169f24388102bde212daf26e6ee27582c4ed",
+        "file": "parts/p_243ce4d2.sql",
+        "sha256": "sha256:c39baed2a88d25b5744edf7b33481900690b59c7d7f712ee7c62c4b019cd4a1e",
         "columns": [
           {
             "name": "id",
@@ -405,13 +382,44 @@
         ],
         "params": [],
         "keyed": true
+      },
+      {
+        "name": "p_b6b83123",
+        "storage": "erp_db",
+        "engine": "erp",
+        "file": "parts/p_b6b83123.sql",
+        "sha256": "sha256:ddc4b8e2ebd4e177e99b11263dedc0cdcfbe446aceba8d49161b2312dc48519b",
+        "columns": [
+          {
+            "name": "id",
+            "type": "int"
+          },
+          {
+            "name": "state",
+            "type": "text"
+          },
+          {
+            "name": "customer_id",
+            "type": "bigint"
+          },
+          {
+            "name": "hold_reason",
+            "type": "text"
+          },
+          {
+            "name": "data_day",
+            "type": "date"
+          }
+        ],
+        "params": [],
+        "keyed": true
       }
     ],
     "decision": {
       "ruleSets": [
         {
           "name": "overdue_invoice",
-          "fingerprint": "sha256:4ce2e6d9beb8a900caf5791110d88e0968c8d4a094c6ab1d3552d64c480515ed"
+          "fingerprint": "sha256:efa9d51c53309202d99bc5b81b4973d1b11d44d6b5db57512fae402c6dcca2e1"
         },
         {
           "name": "block_state",

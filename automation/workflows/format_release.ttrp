@@ -16,7 +16,10 @@ workflow format_release {
         when request.effect = "skipped"            then "dry run, nothing written"
         else "to be finished by a worker"
     end
-    let message := coalesce(request.reason, request.because, "no rule covers this block")
+    let message := case
+        when request.effect = "done_not_confirmed" then "the release was sent and its result is not known; the block may be released already"
+        else coalesce(request.reason, request.because, "no rule covers this block")
+    end
 
     return { outcome: outcome, message: message }
 }

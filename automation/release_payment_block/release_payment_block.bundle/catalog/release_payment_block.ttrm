@@ -8,8 +8,8 @@ def recipe release_payment_block {
     candidates: blocks,
     contexts: [overdue],
     decision: verdict,
-    routes: [not_active, hand_over, release, keep],
+    routes: [not_active, hand_over, keep, release],
     kinds: ["sql"],
     mode: "per-candidate",
-    fingerprints: { text: "sha256:b93deb7b42970a59ed17a50adf6f27f7a5ac27554a46ef349a061b340093e7b9", values: "sha256:c8d7977002fdde4b24f745ea7ba6d085d9dbb0f7c8779246df1db98a044b1455", labels: "sha256:0559ea8fa21f6e429550e1ea7683ea3d89f37a2ae6f87100462fe8432fa95e7e" }
+    fingerprints: { text: "sha256:905c7ba90e5ebb012e3485313180f563dfa2de6f7e3e0813dfbe85f3b9cf4305", values: "sha256:c8d7977002fdde4b24f745ea7ba6d085d9dbb0f7c8779246df1db98a044b1455", labels: "sha256:0559ea8fa21f6e429550e1ea7683ea3d89f37a2ae6f87100462fe8432fa95e7e" }
 }

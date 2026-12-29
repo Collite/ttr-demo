@@ -1,5 +1,6 @@
 // Release a block, by the procedure of `data/order-release/30-procedure.sql`. The same action_id with the same block
 // gives the first answer again and changes nothing, so the call may be sent again when its answer was lost.
+// An error of the database is not said to be a refusal: whether it came before or after the commit is not known here.
 package hartland.automation
 model automation
 

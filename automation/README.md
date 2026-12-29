@@ -2,7 +2,7 @@
 
 The automation service reads this folder beside `../model/` as one project.
 
-What it decides today: **may one blocked order go out?** A caller asks the workflow `release_blocked_order` with the number of an order and the key of one of its blocks. The recipe for the type of the block reads the facts, its rule set picks a route, and the block is released, kept or left to a person. The caller polls for one of six outcomes.
+What it decides today: **may one blocked order go out?** A caller asks the workflow `release_blocked_order` with the number of an order and the key of one of its blocks. The recipe for the type of the block reads the facts, its rule set picks a route, and the block is released, kept or left to a person. The caller polls for the end of the run: one of six outcomes, or `failed`.
 
 | Route | What happens | Outcome |
 |---|---|---|
@@ -11,7 +11,15 @@ What it decides today: **may one blocked order go out?** A caller asks the workf
 | `not_active` | nothing, the block holds the order no more | `not active` |
 | `hand_over` | nothing, a person decides | `to be finished by a worker` |
 
-Whatever is missing or not clear hands over; it never releases.
+A value that is missing or not clear hands over; it never releases.
+
+**A run can also end `failed`, without an outcome or a message:** when the database or the language model does not answer, when a policy refuses the write, or when the time is over. The caller then reads the effects of the run to see whether the release was sent.
+
+What is easy to miss:
+- **Stock** is what is on hand less what is reserved, and an order's need of an item is the sum of its lines.
+- **Payment:** an order that is held for the customer's credit limit goes to a person when nothing keeps it. No rule here weighs a credit limit.
+- **A release reserves nothing.** Two orders that are decided at the same moment can each count on the same goods.
+- **Two requests for one block at the same moment:** one releases it, the other ends `not resolved` with "the block is not active any more".
 
 ## Where to change what
 
@@ -37,7 +45,7 @@ A new type of remark needs its item in `order_remark_types.ttrm`, its line in th
 
 ```sh
 just verify-automation     # the texts, the golden cases, the package suite
-just build-automation      # after a change of a text, a parameter or the pin
+just build-automation      # after a change of a text, a parameter, the pin, or of a table or column in the model that a recipe reads
 just check-automation      # the committed bundles are those of the texts
 ```
 

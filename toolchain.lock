@@ -23,4 +23,4 @@ strict-load = true
 # Test runtime only: real loader/verifier/preview, independent of the deployed image.
 [automation-preview]
 server-ref = "6e81321d42a2d7471cfe911881209b07da4fffa8" # AU-server S3.1: ttr-server#397 merge (engine actions in the native preview, ⚑AU-D3-1)
-grammar = "0.22.3" # published Server runtime; recipe authoring uses the same 0.22.3 (the [ttrp] pin)
+grammar = "0.22.3" # published Server runtime; it moves without [ttrp]

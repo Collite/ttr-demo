@@ -46,10 +46,10 @@ s7 AS MATERIALIZED (
   SELECT p.*,
          CASE p.c15 WHEN 1 THEN CAST('active' AS TEXT) WHEN 2 THEN CAST('not_active' AS TEXT) WHEN 3 THEN CAST('hand_over' AS TEXT) WHEN 4 THEN CAST('hand_over' AS TEXT) END AS c16,
          CASE p.c15 WHEN 1 THEN CAST('the block is active' AS TEXT) WHEN 2 THEN CAST('the block is already ' || COALESCE(p.c8, '') AS TEXT) WHEN 3 THEN CAST('the block has no state' AS TEXT) WHEN 4 THEN CAST('the block is in the state ' || COALESCE(p.c8, '') || ', which no rule covers' AS TEXT) END AS c17,
-         (SELECT count(*) FROM "p_5ce1854e" r WHERE r."id" = p.k0) AS c18,
-         (SELECT CASE WHEN count(*) FILTER (WHERE m.t) > 0 THEN TRUE WHEN count(*) FILTER (WHERE m.t IS NULL) > 0 THEN NULL ELSE FALSE END FROM (SELECT CAST(((CAST(r."is_short" AS BIGINT) IS NULL) OR (CAST(r."short_cases" AS DECIMAL(13,3)) IS NULL)) AS BOOLEAN) AS t FROM "p_5ce1854e" r WHERE r."id" = p.k0) m) AS c19,
-         (SELECT CASE WHEN count(*) FILTER (WHERE CAST(r."is_short" AS BIGINT) IS NULL) > 0 THEN NULL ELSE CAST(COALESCE(sum(CAST(r."is_short" AS BIGINT)), 0) AS BIGINT) END FROM "p_5ce1854e" r WHERE r."id" = p.k0) AS c20,
-         (SELECT CASE WHEN count(*) FILTER (WHERE CAST(r."short_cases" AS DECIMAL(13,3)) IS NULL) > 0 THEN NULL ELSE CAST(COALESCE(sum(CAST(r."short_cases" AS DECIMAL(13,3))), 0) AS DECIMAL(38,3)) END FROM "p_5ce1854e" r WHERE r."id" = p.k0) AS c21
+         (SELECT count(*) FROM "p_3094530b" r WHERE r."id" = p.k0) AS c18,
+         (SELECT CASE WHEN count(*) FILTER (WHERE m.t) > 0 THEN TRUE WHEN count(*) FILTER (WHERE m.t IS NULL) > 0 THEN NULL ELSE FALSE END FROM (SELECT CAST(((CAST(r."is_short" AS BIGINT) IS NULL) OR (CAST(r."short_cases" AS DECIMAL(13,3)) IS NULL)) AS BOOLEAN) AS t FROM "p_3094530b" r WHERE r."id" = p.k0) m) AS c19,
+         (SELECT CASE WHEN count(*) FILTER (WHERE CAST(r."is_short" AS BIGINT) IS NULL) > 0 THEN NULL ELSE CAST(COALESCE(sum(CAST(r."is_short" AS BIGINT)), 0) AS BIGINT) END FROM "p_3094530b" r WHERE r."id" = p.k0) AS c20,
+         (SELECT CASE WHEN count(*) FILTER (WHERE CAST(r."short_cases" AS DECIMAL(13,3)) IS NULL) > 0 THEN NULL ELSE CAST(COALESCE(sum(CAST(r."short_cases" AS DECIMAL(13,3))), 0) AS DECIMAL(38,3)) END FROM "p_3094530b" r WHERE r."id" = p.k0) AS c21
   FROM s6 p
 ),
 s8 AS MATERIALIZED (
@@ -72,8 +72,8 @@ s9 AS MATERIALIZED (
 )
 SELECT p.k0 AS "id",
        CASE p.c31 WHEN 1 THEN CAST('not_active' AS TEXT) WHEN 2 THEN CAST('hand_over' AS TEXT) WHEN 3 THEN CAST('hand_over' AS TEXT) WHEN 4 THEN CAST('hand_over' AS TEXT) WHEN 5 THEN CAST('hand_over' AS TEXT) WHEN 6 THEN CAST('release' AS TEXT) WHEN 7 THEN CAST('hand_over' AS TEXT) END AS route,
-       CASE p.c31 WHEN 1 THEN CAST(COALESCE(p.c17, '') AS TEXT) WHEN 2 THEN CAST(COALESCE(p.c17, '') AS TEXT) WHEN 3 THEN CAST('the last day of the data is not known' AS TEXT) WHEN 4 THEN CAST('the order has no line' AS TEXT) WHEN 5 THEN CAST('the stock of at least one order line is not recorded' AS TEXT) WHEN 6 THEN CAST('every line is in stock' AS TEXT) WHEN 7 THEN CAST('order lines not in stock: ' || COALESCE(CAST(p.c20 AS TEXT), '') || ', ' || COALESCE(CAST(p.c21 AS TEXT), '') || ' cases short' AS TEXT) END AS because,
-       CASE p.c31 WHEN 7 THEN CAST(p.c20 AS BIGINT) END AS "lines_short",
+       CASE p.c31 WHEN 1 THEN CAST(COALESCE(p.c17, '') AS TEXT) WHEN 2 THEN CAST(COALESCE(p.c17, '') AS TEXT) WHEN 3 THEN CAST('the last day of the data is not known' AS TEXT) WHEN 4 THEN CAST('the order has no line' AS TEXT) WHEN 5 THEN CAST('the stock or the quantity of at least one ordered item is not recorded' AS TEXT) WHEN 6 THEN CAST('every ordered item is in stock' AS TEXT) WHEN 7 THEN CAST('items not in stock: ' || COALESCE(CAST(p.c20 AS TEXT), '') || ', ' || COALESCE(CAST(p.c21 AS TEXT), '') || ' cases short' AS TEXT) END AS because,
+       CASE p.c31 WHEN 7 THEN CAST(p.c20 AS BIGINT) END AS "items_short",
        CASE p.c31 WHEN 7 THEN CAST(p.c21 AS DECIMAL(38,3)) END AS "cases_short",
        p.c28 AS ttr_refused,
        p.c29 AS ttr_refused_names,

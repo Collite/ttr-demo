@@ -32,17 +32,17 @@
     {
       "kind": "recipe",
       "name": "release_payment_block",
-      "fingerprint": "sha256:b93deb7b42970a59ed17a50adf6f27f7a5ac27554a46ef349a061b340093e7b9"
+      "fingerprint": "sha256:905c7ba90e5ebb012e3485313180f563dfa2de6f7e3e0813dfbe85f3b9cf4305"
     },
     {
       "kind": "recipe",
       "name": "release_stock_block",
-      "fingerprint": "sha256:eda427588f78a93f07b608aadb24157693c8a129a9ea5fe9434d2d50371fcd7c"
+      "fingerprint": "sha256:70c9d1a8334a2c6db8ee8ea6a02b241282e0d3df64c2c0c03771d00c03cc4305"
     },
     {
       "kind": "workflow",
       "name": "format_release",
-      "fingerprint": "sha256:7a053b068077a8eb88e872c831b49d2bbb34e92275098740b388643346f6475b"
+      "fingerprint": "sha256:3b7ef6d540f5ea915c36bfcd48ae83eed5f5306cc6b4060b8d788afa6dd62d42"
     }
   ],
   "files": [
@@ -155,7 +155,7 @@
                 "path": "payment",
                 "recipe": {
                   "name": "release_payment_block",
-                  "fingerprint": "sha256:b93deb7b42970a59ed17a50adf6f27f7a5ac27554a46ef349a061b340093e7b9"
+                  "fingerprint": "sha256:905c7ba90e5ebb012e3485313180f563dfa2de6f7e3e0813dfbe85f3b9cf4305"
                 },
                 "key": {
                   "id": "request.block"
@@ -215,7 +215,7 @@
                 "path": "stock",
                 "recipe": {
                   "name": "release_stock_block",
-                  "fingerprint": "sha256:eda427588f78a93f07b608aadb24157693c8a129a9ea5fe9434d2d50371fcd7c"
+                  "fingerprint": "sha256:70c9d1a8334a2c6db8ee8ea6a02b241282e0d3df64c2c0c03771d00c03cc4305"
                 },
                 "key": {
                   "id": "request.block"
@@ -244,7 +244,7 @@
                           "null"
                         ]
                       },
-                      "lines_short": {
+                      "items_short": {
                         "type": [
                           "integer",
                           "null"
@@ -447,7 +447,7 @@
         "path": "answer",
         "workflow": {
           "name": "format_release",
-          "fingerprint": "sha256:7a053b068077a8eb88e872c831b49d2bbb34e92275098740b388643346f6475b",
+          "fingerprint": "sha256:3b7ef6d540f5ea915c36bfcd48ae83eed5f5306cc6b4060b8d788afa6dd62d42",
           "processKey": "wf_format_release_e13e620dd0d8"
         },
         "in": {

@@ -4,8 +4,8 @@
 
 - `not_active`
 - `hand_over`
-- `release`
 - `keep`
+- `release`
 
 ## What it reads
 
