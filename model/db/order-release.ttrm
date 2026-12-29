@@ -1,0 +1,39 @@
+package hartland
+
+model db schema hartland
+
+// What holds an order: data/order-release/10-tables.sql creates these two tables. The table of the calls that release a
+// block, hartland.order_block_call, is the procedure's own and is not modeled.
+
+// one record that holds an order; at most one of a type for an order
+def table order_block {
+    primaryKey: [block_id]
+    columns: [
+        def column block_id       { type: int, isKey: true },
+        def column sales_order_id { type: bigint },
+        def column block_type     { type: text },
+        def column state          { type: text },
+        def column raised_on      { type: date },
+        def column released_at    { type: datetime, optional: true }
+    ]
+}
+
+// one remark on an order
+def table order_remark {
+    primaryKey: [remark_id]
+    columns: [
+        def column remark_id      { type: int, isKey: true },
+        def column sales_order_id { type: bigint },
+        def column remark         { type: text },
+        def column written_on     { type: date }
+    ]
+}
+
+def fk order_block_sales_order_id_fkey {
+    from: [db.hartland.order_block.sales_order_id],
+    to: [db.hartland.sales_order.sales_order_id]
+}
+def fk order_remark_sales_order_id_fkey {
+    from: [db.hartland.order_remark.sales_order_id],
+    to: [db.hartland.sales_order.sales_order_id]
+}

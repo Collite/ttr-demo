@@ -300,6 +300,12 @@ labels-data world ctx=CTX:
 labels-test:
     bash data/labels/tests/test-labels.sh
 
+# ── what holds an order, and the procedure that releases it (data/order-release) ─────────────────
+# The suite on a throwaway local Postgres (pgserver via uv — no Docker, no cluster). Applying the files to a database is
+# the operator's, by hand: data/order-release/README.md.
+order-release-test:
+    bash data/order-release/tests/test-order-release.sh
+
 # ── the automation extension (AU-hartland P1, contracts §1, §5) ────────────────────────────────
 # Build the H-1/H-2 ERP tables of a world from its facts, for one demo day (data/automation/README.md).
 # Needs the extended year (`just extend-data` first). Guarded: the same day again is a no-op, another

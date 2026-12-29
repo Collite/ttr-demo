@@ -354,6 +354,16 @@
       "schema": "er"
     },
     {
+      "qname": "hartland.er.entity.order_block",
+      "package": "hartland",
+      "schema": "er"
+    },
+    {
+      "qname": "hartland.er.entity.order_remark",
+      "package": "hartland",
+      "schema": "er"
+    },
+    {
       "qname": "hartland.er.entity.org_unit",
       "package": "hartland",
       "schema": "er"

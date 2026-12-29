@@ -1,5 +1,5 @@
-# The data gate (AU-hartland P1): the automation extension's generator, its event timeline and the calendar
-# correction, on every push to master and every pull request that touches them.
+# The data gate (AU-hartland P1): the automation extension's generator, its event timeline, the calendar
+# correction and the order release, on every push to master and every pull request that touches them.
 #
 # The generator's suite needs a Postgres, not a world: data/automation/tests/run-all.sh starts a throwaway one
 # from pgserver's wheel (uv; the server binaries for linux and macOS are in the wheel — no Docker, no service
@@ -12,9 +12,9 @@ name: data-gate
 on:
   push:
     branches: [master]
-    paths: ['data/automation/**', 'data/calendar/**', 'data/labels/**', 'data/extend/lib.sh', 'data/views/**', 'data/localize-cz/fx.conf', 'scripts/automation-events.py', 'scripts/test_automation_events.py', '.github/workflows/data-gate.yml']
+    paths: ['data/automation/**', 'data/calendar/**', 'data/labels/**', 'data/order-release/**', 'data/extend/lib.sh', 'data/extend/tests/lib-test.sh', 'data/views/**', 'data/localize-cz/fx.conf', 'scripts/automation-events.py', 'scripts/test_automation_events.py', '.github/workflows/data-gate.yml']
   pull_request:
-    paths: ['data/automation/**', 'data/calendar/**', 'data/labels/**', 'data/extend/lib.sh', 'data/views/**', 'data/localize-cz/fx.conf', 'scripts/automation-events.py', 'scripts/test_automation_events.py', '.github/workflows/data-gate.yml']
+    paths: ['data/automation/**', 'data/calendar/**', 'data/labels/**', 'data/order-release/**', 'data/extend/lib.sh', 'data/extend/tests/lib-test.sh', 'data/views/**', 'data/localize-cz/fx.conf', 'scripts/automation-events.py', 'scripts/test_automation_events.py', '.github/workflows/data-gate.yml']
   workflow_dispatch:
 
 permissions:
@@ -38,6 +38,9 @@ jobs:
 
       - name: The label retype's suite (a throwaway Postgres, dsdgen's CHAR labels)
         run: just labels-test
+
+      - name: The order release's suite (a throwaway Postgres + its own fixture)
+        run: just order-release-test
 
       - name: The timeline check's specs
         run: just automation-events-test

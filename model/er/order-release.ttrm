@@ -1,0 +1,40 @@
+package hartland
+
+model er
+
+// Interní zdroje pro uvolnění objednávky. Bez displayLabel a bez valueLabels: agenti je nenabízejí a slovník z nich nemá
+// žádný výraz.
+def entity order_block {
+    description: "Jeden záznam, který drží objednávku, s druhem, stavem a dnem vzniku. Objednávka má od každého druhu nejvýše jeden."
+    attributes: [
+        def attribute id             { type: int, isKey: true },
+        def attribute sales_order_id { type: bigint },
+        def attribute block_type     { type: text, description: "Druh: comment (poznámka zákazníka), payment (platba) nebo stock (zásoba)." },
+        def attribute state          { type: text, description: "Stav: active (drží objednávku), released (uvolněný) nebo withdrawn (stažený)." },
+        def attribute raised_on      { type: date },
+        def attribute released_at    { type: datetime, optional: true }
+    ]
+}
+
+def entity order_remark {
+    description: "Jedna poznámka zákazníka k objednávce se dnem, kdy byla napsána."
+    attributes: [
+        def attribute id             { type: int, isKey: true },
+        def attribute sales_order_id { type: bigint },
+        def attribute remark         { type: text },
+        def attribute written_on     { type: date }
+    ]
+}
+
+def relation rel_order_block_sales_order {
+    from: er.entity.order_block
+    to: er.entity.sales_order
+    cardinality: { from: "0..*", to: "1..1" }
+    join: [{ from: er.entity.order_block.sales_order_id, to: er.entity.sales_order.id }]
+}
+def relation rel_order_remark_sales_order {
+    from: er.entity.order_remark
+    to: er.entity.sales_order
+    cardinality: { from: "0..*", to: "1..1" }
+    join: [{ from: er.entity.order_remark.sales_order_id, to: er.entity.sales_order.id }]
+}
