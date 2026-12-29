@@ -57,9 +57,25 @@
     {
       "path": "parts/p_b6b83123.sql",
       "sha256": "sha256:ddc4b8e2ebd4e177e99b11263dedc0cdcfbe446aceba8d49161b2312dc48519b"
+    },
+    {
+      "path": "tests/release_comment_block.yaml",
+      "sha256": "sha256:32f5452eaf3e5c5f6c6c9bb27d63e203326c42f637454e185ef6130e01b684bb"
+    },
+    {
+      "path": "tests/release_payment_block.yaml",
+      "sha256": "sha256:594bea8ade4bbe3c588e7012e2c383f07901b3d16e11a8e2784d4c962300acc1"
+    },
+    {
+      "path": "tests/release_stock_block.yaml",
+      "sha256": "sha256:e38f3528d58ec75a3c9d4790cd1154f44e13fe9cdfd4c4baaeedd8a547b2eb09"
     }
   ],
-  "tests": [],
+  "tests": [
+    "tests/release_comment_block.yaml",
+    "tests/release_payment_block.yaml",
+    "tests/release_stock_block.yaml"
+  ],
   "program": "release_payment_block.ttrp",
   "islands": [
     {
@@ -414,6 +430,11 @@
         "params": [],
         "keyed": true
       }
+    ],
+    "tests": [
+      "tests/release_comment_block.yaml",
+      "tests/release_payment_block.yaml",
+      "tests/release_stock_block.yaml"
     ],
     "decision": {
       "ruleSets": [

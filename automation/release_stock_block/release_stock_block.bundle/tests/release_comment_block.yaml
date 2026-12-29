@@ -1,0 +1,44 @@
+# The golden cases of the recipe `release_comment_block`: one blocked order each, in a small invented world, from the rows of
+# the tables to the route. `just verify-automation` runs them; `ttrp test` runs those of the rule sets.
+#   remarks: the type that the model gave each remark of the order, in their order; null: the remark has no type
+#   state: of the block; `active` when it is not named
+# No model is asked. What it should say to a text is in `automation/llm/tests/`.
+recipe: release_comment_block
+cases:
+  # every remark has to be harmless
+  - name: one remark that asks to send
+    remarks: [release_now]
+    route: release
+  - name: two remarks, none asks to wait or for a change
+    remarks: [no_request, release_now]
+    route: release
+  - name: the customer asks to wait
+    remarks: [hold]
+    route: keep
+  - name: a remark that asks to wait beside one that asks to send
+    remarks: [release_now, hold]
+    route: keep
+  # a person decides
+  - name: a remark that asks to wait beside one that asks for a change
+    remarks: [hold, change_order]
+    route: hand_over
+  - name: a remark that asks for a change beside one that asks to send
+    remarks: [release_now, change_order]
+    route: hand_over
+  - name: a remark that asks for two things
+    remarks: [more_than_one]
+    route: hand_over
+  - name: a remark that is not clear beside one that asks to send
+    remarks: [release_now, unknown]
+    route: hand_over
+  # what is missing never releases
+  - name: one of two remarks has no type
+    remarks: [release_now, null]
+    route: hand_over
+  - name: no remark at all
+    remarks: []
+    route: hand_over
+  - name: the block is already released
+    state: released
+    remarks: [release_now]
+    route: not_active

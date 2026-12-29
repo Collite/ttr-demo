@@ -15,6 +15,7 @@ verify-model:
 # automation/ — the texts, their golden cases and the package suite, on the toolchain that toolchain.lock's [ttrp] names.
 # It is not in `verify-model`: the model's toolchain is older and does not read an operation, an LLM call or a client.
 # A warning fails too: `ttrp check` prints one line, the count, when there is nothing to say.
+# `ttrp test` runs the cases of rule sets and workflows; those of the recipes run on a throwaway PostgreSQL, which needs `uv`.
 verify-automation ttrp="../ttrp":
     #!/usr/bin/env bash
     set -euo pipefail
@@ -26,12 +27,15 @@ verify-automation ttrp="../ttrp":
     "$cli" test .
     "$cli" build . --out "$out/bundles"
     AUTOMATION_BUNDLES="$out/bundles" TATRMAN_PACKAGES="$ttrp/packages" node --test $(find automation -name '*.test.mjs')
+    automation/tests/recipe-cases.sh "$out/bundles"
 
 # What the automation service reads: one bundle for each workflow and recipe, `automation/<name>/<name>.bundle/`,
 # committed beside the texts it is built from. Run after a change of a text, a parameter or the [ttrp] pin.
 build-automation ttrp="../ttrp": (_automation-bundles ttrp "build")
 
 # The committed bundles are the ones these texts make: none is missing, changed by hand, or left from a piece that is gone.
+# And every recipe has golden cases of its own in its bundle: without one the automation service lets nobody approve it, and
+# no workflow that uses it can start. The compiler puts the cases of all recipes into each bundle, so the name counts.
 check-automation ttrp="../ttrp": (_automation-bundles ttrp "check")
 
 _automation-bundles ttrp mode:
@@ -49,6 +53,11 @@ _automation-bundles ttrp mode:
     done < <(find automation -mindepth 2 -maxdepth 2 -type d -name '*.bundle')
     if [[ "{{mode}}" == check ]]; then
         diff -r "$out/have" "$out/want" || { echo "check-automation: the bundles are not those of the texts; run: just build-automation" >&2; exit 1; }
+        for manifest in "$out"/want/*/*.bundle/manifest.json; do
+            name="$(basename "$(dirname "$manifest")" .bundle)"
+            jq -e --arg own "tests/$name.yaml" '.kind != "recipe" or (.tests | index($own) != null)' "$manifest" > /dev/null \
+                || { echo "check-automation: the recipe $name has no golden cases; write automation/recipes/tests/$name.yaml" >&2; exit 1; }
+        done
         echo "check-automation: $(ls "$out/want" | wc -l | tr -d ' ') bundles, as the texts make them"
     else
         for name in $(ls "$out/have"); do

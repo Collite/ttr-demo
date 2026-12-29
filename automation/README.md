@@ -29,13 +29,15 @@ A piece stands in one file, and the file has its name.
 |---|---|
 | `automation.ttrm` | The parameters, `invoice_tolerance` among them, and the operator role `hartland-ops`. The `model automation` header is required for the toolchain's automation entities. |
 | `rules/` | One rule set for each type of block, and `block_state`, which all three ask first. Golden cases in `rules/tests/`. |
-| `recipes/` | What each decision reads. "Today" is the last day of `stock_day`: the data has its own calendar. |
+| `recipes/` | What each decision reads. "Today" is the last day of `stock_day`: the data has its own calendar. Golden cases from the rows to the route in `recipes/tests/<recipe>.yaml`. |
 | `llm/` | The types a customer's remark can have, and the call that gives each remark one. Golden remarks in `llm/tests/`. |
 | `workflows/` | `release_blocked_order`, and `format_release`, which words the outcome. Golden cases in `workflows/tests/`. |
 | `operations/`, `queries/` | The read of a block and the release, with the meaning of each code of the procedure. |
 | `worlds/demo.ttrm` | `hartland.worlds.demo`: engines, staging, identities, executors, the client, the grants and the deployment. The ERP storage has no writable targets: a write goes only through the procedure. |
 | `<name>/<name>.bundle/` | Generated and committed: what the automation service reads. Never edited by hand. |
-| `tests/` | The package suite and its project-loading helper. |
+| `tests/` | The package suite and its project-loading helper; `recipe-cases.sh`, which runs the golden cases of the recipes on a throwaway PostgreSQL. |
+
+**A recipe without golden cases cannot be approved in the automation service,** and no workflow that uses it can start. `just check-automation` fails when the file `recipes/tests/<recipe>.yaml` is missing. `ttrp test` does not run these cases; `just verify-automation` does, and it needs `uv`.
 
 A new type of remark needs its item in `order_remark_types.ttrm`, its line in the prompt of `order_remark_type.ttrm`, its row in `rules/comment_block.ttrp` and a golden remark; the package suite says which one is missing. The golden remarks ask no model by themselves.
 
@@ -46,7 +48,7 @@ A new type of remark needs its item in `order_remark_types.ttrm`, its line in th
 ```sh
 just verify-automation     # the texts, the golden cases, the package suite
 just build-automation      # after a change of a text, a parameter, the pin, or of a table or column in the model that a recipe reads
-just check-automation      # the committed bundles are those of the texts
+just check-automation      # the committed bundles are those of the texts, and every recipe has golden cases
 ```
 
 The world and the package stand here and not under `model/`, because the readers of the model alone do not load automation entities.
