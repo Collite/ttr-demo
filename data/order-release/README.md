@@ -40,6 +40,16 @@ CALL hartland.release_order_block(<block_id>, <action_id>, NULL);
 
 Every file is one transaction. `hartland_cz_writer` may call the procedure and gets no right on any table. Nobody gets a right to read the tables here.
 
+On the release's pilot data `verify.sql` counts, after the first run and after a reset:
+
+| Blocks | Active | Withdrawn |
+|---|---|---|
+| `payment` | 1,922 | 0 |
+| `stock` | 600 | 0 |
+| `comment` | 456 | 25 |
+
+146 orders have all three types active. There are 641 remarks, 321 in Czech and 320 in English.
+
 `reset.sql` is the way back for a demo: every order that has a block is held again, its released blocks are active and the calls are forgotten.
 
 ## Tests
