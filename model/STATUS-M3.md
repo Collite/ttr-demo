@@ -7,3 +7,7 @@ Pilotní členové v `members/pilot/` zůstávají beze změny. Simulované hist
 `members/pack.ttrm.wip` také neaktivovat: tři názvy a výrazy se kryjí s aktivním `members/pack.ttrm`, ale mají jiné cíle. Rozhodnout správné mapování a aktivovat jen jednu variantu. Po integračním sestavení ověřit loaderem i resolverem cíle, české tvary, víceznačnosti a dvanáct otázek. Bez toho není správnost odpovědí prokázána.
 
 Při sestavení se objevilo 58 upozornění na shodný název pro tentýž cíl a 437 hlášení o kolizích výrazů. Pět hlášení o kolizích se týká přidaných termínů včetně výrazu „plány návštěv“. Ostatní míří na stávající seznamy členů, některé v obou směrech. Při ukázkách je třeba rozlišit například obec Modřice od distribučního centra a ověřit, který objekt resolver vybral.
+
+## Pilotní ukázky
+
+Zvlášť ověřit, zda se ve scéně zásob rozliší centrum Modřice a město Modřice. Pro reklamace oddělit stížnost na kvalitu od řádku žádosti o vrácení. Zdrojové tvary jsou v `lexicon/cs/members/site.ttrm`, `lexicon/cs/members/pilot/mesta.ttrm` a `lexicon/cs/entities.ttrm`. Shoda textu ještě neověřuje výběr správné entity.

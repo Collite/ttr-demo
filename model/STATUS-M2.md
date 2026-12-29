@@ -20,3 +20,9 @@ Tento přírůstek je příprava migrace, nikoli formální schválení M2 ani c
 - Striktní loader 0.21.1 načetl 139 zdrojů bez hlášených problémů. Resolver vytvořil index pro tři balíčky a 139 entit. Tyto kontroly nejsou důkazem dostupných fyzických tabulek, dat, oprávnění, správných součtů, úplného lexikonového pokrytí ani průchodu dotazu.
 - Před vystavením je třeba ověřit zvolený pilotní či historický poskytovatel, skutečné pohledy a obnovu, sloupcová a řádková oprávnění, včetně nepřístupnosti D89 a scoreru, a soulad nulových hodnot. Výsledky nad oběma světy se nesmějí zaměnit. Míry, které vyžadují nedoložené vstupy nebo spojení, nesmějí být nahrazeny nulou ani odhadem.
 - Index balíčků, snímek modelu a český slovník byly vytvořeny společně. Formální přijetí M2, porovnání jedné hodnoty napříč čtečkami, výkonové testy a živé ověření zůstávají otevřené.
+
+## Devět ukázek — analytické vazby
+
+- Pozorovací cubelety pro FIFO, denní krytí, plnění promoce, média a vratky zachovávají zrno jednotlivých snímků. Neprokazují samy výsledky scén `chrudim`, `stock`, `targets`, `tv` a `refunds`: zbývají příslušná spojení, filtry, podmíněné či rozlišené počty a ověření překladu i viditelnosti zdroje.
+- `season` a `stores` používají objednané kartony z řádků objednávek; `visits` počítá návštěvy se skutečně navázanou objednávkou a `loans` jednotlivé zápůjčky a medián. Žádný z těchto výsledků nelze pokládat za ověřený jen z přítomnosti dimenzí nebo popisného ER dotazu. Obecné `sales` a `plan` zůstávají bez aktivní vazby; filtrované rozpočet a výhled mají oddělené vazby.
+- Jako první následné ověření po samostatném povolení porovnat syntetický souhrn `refunds` přes připnutou řízenou čtečku s referenčním SQL a ověřit NULL, rozlišené počty, zdroj i odmítnutí nepovoleného přístupu. Vratky nejsou důkazem fyzického příjmu; výsledky pilotu a historie se neslučují. D89, nákladové a maržové míry zůstávají odloženy. Zápis není přijetím M2 ani potvrzením průchodu dotazu.

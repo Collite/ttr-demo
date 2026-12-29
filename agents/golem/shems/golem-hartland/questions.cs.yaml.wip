@@ -13,6 +13,22 @@ otazky:
     text: Kolik stížností na kvalitu bylo přijato 27. listopadu 2025?
     zdroj_ukazky: run-set/hartland/sql/chrudim.sql
     omezeni: Stejný výběr jako předchozí otázka; žádný předpoklad vazby na zásilku.
+  - id: chrudim-prijemka
+    text: Kterou příjemku má oddělení kvality prověřit jako první a proč jedna zásilka vyžaduje kontrolu dvou příjemek?
+    zdroj_ukazky: run-set/hartland/sql/chrudim.sql
+    omezeni: >-
+      V pilotu vede všech 40 stížností s doloženou zásilkou a položkou k příjemce od Harsoup Chrudim
+      ze 6. listopadu 2025 v Modřicích; jedna z těchto zásilek čerpá také z příjemky z 9. října.
+      Sledování FIFO je simulované, nejde o důkaz fyzické šarže ani příčiny; u obou příjemek
+      je potřeba prověřit záznamy o šaržích a historii kontroly.
+  - id: chrudim-pocitat-jednou
+    text: Kolik různých stížností se podařilo dohledat k příjemkám a proč není součet vazeb jejich počtem?
+    zdroj_ukazky: run-set/hartland/sql/chrudim.sql
+    omezeni: >-
+      Počítat jedinečné stížnosti a jedinečné dvojice stížnost–příjemka zvlášť. Pilot má
+      40 dohledaných stížností a 41 dvojic, protože jedna stížnost vede ke dvěma příjemkám.
+      Dalších 11 z celkových 51 stížností za oba dny nemá úplnou vazbu na zásilku i položku
+      a do tohoto sledování nepatří; výsledek neprokazuje příčinu.
   - id: sezonnost
     text: Jak se lišily objednávky prémiových polévek mezi zimou a létem v pilotu?
     zdroj_ukazky: run-set/hartland/sql/season.sql

@@ -18,13 +18,23 @@ test('Czech vocabulary and the model snapshot describe the same active sources',
 
 test('each proposed pilot question points to an existing Hartland SQL scene', () => {
   const questions = readFileSync(join(repoRoot, 'agents/golem/shems/golem-hartland/questions.cs.yaml.wip'), 'utf8');
-  const ids = [...questions.matchAll(/^  - id: (.+)$/gm)].map(match => match[1]);
-  const paths = [...questions.matchAll(/^    zdroj_ukazky: (.+)$/gm)].map(match => match[1]);
-  assert.equal(new Set(ids).size, 10);
-  assert.equal(ids.length, paths.length);
-  for (const path of paths) {
-    assert.match(path, /^run-set\/hartland\/sql\/[\w-]+\.sql$/);
-    assert.ok(statSync(join(repoRoot, path)).isFile(), path);
+  const expected = new Map([
+    ['kvalita-26', 'chrudim'], ['kvalita-27', 'chrudim'],
+    ['chrudim-prijemka', 'chrudim'], ['chrudim-pocitat-jednou', 'chrudim'],
+    ['sezonnost', 'season'], ['tv-nabidky', 'tv'], ['navstevy', 'visits'],
+    ['prodejny', 'stores'], ['zapujcky', 'loans'], ['promo-cile', 'targets'],
+    ['zasoby', 'stock'], ['vratky', 'refunds'],
+  ]);
+  const entries = questions.split(/^  - id: /m).slice(1);
+  assert.equal(entries.length, expected.size);
+  for (const entry of entries) {
+    const id = entry.split(/\r?\n/, 1)[0];
+    assert.ok(expected.has(id), `Unknown or duplicate question: ${id}`);
+    const paths = [...entry.matchAll(/^    zdroj_ukazky: (.+)$/gm)].map(match => match[1]);
+    const source = `run-set/hartland/sql/${expected.get(id)}.sql`;
+    assert.deepEqual(paths, [source], id);
+    assert.ok(statSync(join(repoRoot, source)).isFile(), source);
+    expected.delete(id);
   }
 });
 
