@@ -14,12 +14,6 @@
       "declaredName": "hartland.automation",
       "nested": true,
       "directory": "automation"
-    },
-    {
-      "canonicalName": "hartland.worlds",
-      "declaredName": "hartland.worlds",
-      "nested": true,
-      "directory": "automation/worlds"
     }
   ],
   "entities": [

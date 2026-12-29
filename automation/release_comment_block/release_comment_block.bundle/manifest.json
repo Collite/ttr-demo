@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 5,
+  "kind": "recipe",
+  "ttrpVersion": 2,
+  "toolchain": "org.tatrman:ttrp:0.23.2",
+  "world": {
+    "qname": "hartland.worlds.demo",
+    "fingerprint": "sha256:2a70d93ad0c39cee7c14a7f731dcec37135268c69e5d16f315af7bdedd501f00"
+  },
+  "name": "release_comment_block",
+  "fingerprints": {
+    "text": "sha256:0653c71a4d5792bc3ea0cd87b08bc9495e929fa92f982d60303b0cfe7c045892",
+    "values": "sha256:cf4cebb35ea628b58234678c397e0b46b5222084bbc7d909320e7854c6222e9f",
+    "labels": "sha256:0559ea8fa21f6e429550e1ea7683ea3d89f37a2ae6f87100462fe8432fa95e7e"
+  },
+  "uses": [
+    {
+      "kind": "closed_list",
+      "name": "order_remark_types",
+      "fingerprint": "sha256:5dd10a8edd53e58453017d69c2b22245e5c4c33964204065e4b382c3e468afb9"
+    },
+    {
+      "kind": "llm_call",
+      "name": "order_remark_type",
+      "fingerprint": "sha256:b9a5ac3d8443a591329be57848f15c605ca75077b53da4def588daa92b3d1c58"
+    },
+    {
+      "kind": "rule_set",
+      "name": "block_state",
+      "fingerprint": "sha256:b892683ce0ba5a3103ef910e5af92b4343be6015111c6438814fd6dbc14782c8"
+    },
+    {
+      "kind": "rule_set",
+      "name": "comment_block",
+      "fingerprint": "sha256:f080de02f88cc8cb193d9d8ac82bb355e1f7927066ddbd7fe06fcf921137f7ae"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "sha256:58fc502f36ddbc772eb6c2335eceaa8c4ec6a2e36efa61bc21178853eaad1159"
+    },
+    {
+      "path": "catalog/release_comment_block.ttrm",
+      "sha256": "sha256:73ae396e28ec9f42a275f95f1022573db41f30a0285db4a5c1dd74ae9035f9fb"
+    },
+    {
+      "path": "catalog/release_comment_block_verdict.ttrm",
+      "sha256": "sha256:121c7696876d5dd637a6a2c964f675b6f7d65c5d187d6ae601db8808d0ee1886"
+    },
+    {
+      "path": "islands/blocks.blocks.sql",
+      "sha256": "sha256:23215bdfd34b65a343247a2a264bed4cb894078181ec5f44f7072fdac4f51582"
+    },
+    {
+      "path": "islands/remarks.rows.sql",
+      "sha256": "sha256:d8b1554e53df60a52a6cd051d2dcb52e0004c0135f70e0854f534f4d333abd55"
+    },
+    {
+      "path": "islands/verdict.verdict.duckdb.sql",
+      "sha256": "sha256:8d58c461dcd6dc5d8078414cb31b6ead34ecd46cbf5fcf186dd5a8863838aa62"
+    },
+    {
+      "path": "parts/p_05a41670.sql",
+      "sha256": "sha256:23215bdfd34b65a343247a2a264bed4cb894078181ec5f44f7072fdac4f51582"
+    },
+    {
+      "path": "parts/p_cffe2482.sql",
+      "sha256": "sha256:d8b1554e53df60a52a6cd051d2dcb52e0004c0135f70e0854f534f4d333abd55"
+    }
+  ],
+  "tests": [],
+  "program": "release_comment_block.ttrp",
+  "islands": [
+    {
+      "name": "blocks",
+      "engine": "erp",
+      "executor": "native",
+      "invocation": "sql-text",
+      "file": "islands/blocks.blocks.sql",
+      "sha256": "sha256:23215bdfd34b65a343247a2a264bed4cb894078181ec5f44f7072fdac4f51582",
+      "connections": [
+        "TTR_CONN_ERP"
+      ],
+      "outputs": [
+        {
+          "port": "blocks",
+          "file": "islands/blocks.blocks.sql",
+          "sha256": "sha256:23215bdfd34b65a343247a2a264bed4cb894078181ec5f44f7072fdac4f51582",
+          "columns": [
+            {
+              "name": "id",
+              "type": "int"
+            },
+            {
+              "name": "sales_order_id",
+              "type": "bigint"
+            },
+            {
+              "name": "state",
+              "type": "text"
+            }
+          ],
+          "keyed": true,
+          "storage": "erp_db"
+        }
+      ],
+      "schema": "er"
+    },
+    {
+      "name": "remarks",
+      "engine": "erp",
+      "executor": "native",
+      "invocation": "sql-text",
+      "file": "islands/remarks.rows.sql",
+      "sha256": "sha256:d8b1554e53df60a52a6cd051d2dcb52e0004c0135f70e0854f534f4d333abd55",
+      "connections": [
+        "TTR_CONN_ERP"
+      ],
+      "outputs": [
+        {
+          "port": "rows",
+          "file": "islands/remarks.rows.sql",
+          "sha256": "sha256:d8b1554e53df60a52a6cd051d2dcb52e0004c0135f70e0854f534f4d333abd55",
+          "columns": [
+            {
+              "name": "id",
+              "type": "int"
+            },
+            {
+              "name": "remark_id",
+              "type": "int"
+            },
+            {
+              "name": "remark",
+              "type": "text"
+            }
+          ],
+          "keyed": true,
+          "storage": "erp_db"
+        }
+      ],
+      "schema": "er"
+    },
+    {
+      "name": "verdict",
+      "engine": "duckdb",
+      "executor": "native",
+      "invocation": "duckdb",
+      "file": "islands/verdict.verdict.duckdb.sql",
+      "sha256": "sha256:8d58c461dcd6dc5d8078414cb31b6ead34ecd46cbf5fcf186dd5a8863838aa62",
+      "connections": [
+        "TTR_CONN_ERP"
+      ],
+      "outputs": [
+        {
+          "port": "verdict",
+          "file": "islands/verdict.verdict.duckdb.sql",
+          "sha256": "sha256:8d58c461dcd6dc5d8078414cb31b6ead34ecd46cbf5fcf186dd5a8863838aa62",
+          "columns": [
+            {
+              "name": "id",
+              "type": "int"
+            },
+            {
+              "name": "route",
+              "type": "text"
+            },
+            {
+              "name": "because",
+              "type": "text"
+            },
+            {
+              "name": "remarks_read",
+              "type": "int"
+            },
+            {
+              "name": "remarks_typed",
+              "type": "int"
+            },
+            {
+              "name": "ttr_refused",
+              "type": "text"
+            },
+            {
+              "name": "ttr_refused_names",
+              "type": "text"
+            },
+            {
+              "name": "ttr_explain",
+              "type": "text"
+            }
+          ],
+          "keyed": true,
+          "combine": {
+            "file": "islands/verdict.verdict.duckdb.sql",
+            "sha256": "sha256:8d58c461dcd6dc5d8078414cb31b6ead34ecd46cbf5fcf186dd5a8863838aa62",
+            "parts": [
+              "p_05a41670",
+              "p_cffe2482"
+            ],
+            "params": [],
+            "engine": "duckdb",
+            "dialect": "duckdb",
+            "contexts": [
+              "types"
+            ]
+          }
+        }
+      ],
+      "schema": "db"
+    }
+  ],
+  "transfers": [],
+  "waves": [
+    [
+      "blocks"
+    ],
+    [
+      "remarks"
+    ],
+    [
+      "types"
+    ],
+    [
+      "verdict"
+    ]
+  ],
+  "connections": [
+    "TTR_CONN_ERP"
+  ],
+  "displays": [],
+  "rejectSites": [],
+  "recipe": {
+    "name": "release_comment_block",
+    "key": [
+      "order_block.id"
+    ],
+    "asOf": "now",
+    "parameters": [],
+    "bindings": [
+      {
+        "name": "as_of",
+        "type": "datetime",
+        "source": "run"
+      }
+    ],
+    "roles": {
+      "candidates": "blocks",
+      "contexts": [
+        {
+          "name": "remarks",
+          "class": "per-candidate",
+          "kind": "sql"
+        },
+        {
+          "name": "types",
+          "class": "per-candidate",
+          "kind": "llm"
+        }
+      ],
+      "decision": "verdict",
+      "routes": [
+        {
+          "name": "not_active",
+          "detail": [],
+          "turnFed": false
+        },
+        {
+          "name": "hand_over",
+          "detail": [],
+          "turnFed": false
+        },
+        {
+          "name": "keep",
+          "detail": [],
+          "turnFed": false
+        },
+        {
+          "name": "release",
+          "detail": [],
+          "turnFed": false
+        }
+      ]
+    },
+    "kinds": [
+      "llm",
+      "sql"
+    ],
+    "mode": "per-candidate",
+    "windows": [],
+    "verdictSchema": {
+      "entity": "release_comment_block_verdict",
+      "columns": [
+        {
+          "name": "run",
+          "type": "text"
+        },
+        {
+          "name": "step",
+          "type": "text"
+        },
+        {
+          "name": "id",
+          "type": "int"
+        },
+        {
+          "name": "ordinal",
+          "type": "int"
+        },
+        {
+          "name": "route",
+          "type": "text"
+        },
+        {
+          "name": "refused",
+          "type": "text"
+        },
+        {
+          "name": "as_of",
+          "type": "timestamp"
+        },
+        {
+          "name": "verdict_reason",
+          "type": "text"
+        },
+        {
+          "name": "remarks_read",
+          "type": "int"
+        },
+        {
+          "name": "remarks_typed",
+          "type": "int"
+        },
+        {
+          "name": "parameters_fp",
+          "type": "text"
+        },
+        {
+          "name": "run_as",
+          "type": "text"
+        },
+        {
+          "name": "written_at",
+          "type": "timestamp"
+        }
+      ]
+    },
+    "objectsRead": [
+      "er.entity.order_block",
+      "er.entity.order_remark"
+    ],
+    "fingerprints": {
+      "text": "sha256:0653c71a4d5792bc3ea0cd87b08bc9495e929fa92f982d60303b0cfe7c045892",
+      "values": "sha256:cf4cebb35ea628b58234678c397e0b46b5222084bbc7d909320e7854c6222e9f",
+      "labels": "sha256:0559ea8fa21f6e429550e1ea7683ea3d89f37a2ae6f87100462fe8432fa95e7e"
+    },
+    "protocol": "always",
+    "parts": [
+      {
+        "name": "p_05a41670",
+        "storage": "erp_db",
+        "engine": "erp",
+        "file": "parts/p_05a41670.sql",
+        "sha256": "sha256:23215bdfd34b65a343247a2a264bed4cb894078181ec5f44f7072fdac4f51582",
+        "columns": [
+          {
+            "name": "id",
+            "type": "int"
+          },
+          {
+            "name": "sales_order_id",
+            "type": "bigint"
+          },
+          {
+            "name": "state",
+            "type": "text"
+          }
+        ],
+        "params": [],
+        "keyed": true
+      },
+      {
+        "name": "p_cffe2482",
+        "storage": "erp_db",
+        "engine": "erp",
+        "file": "parts/p_cffe2482.sql",
+        "sha256": "sha256:d8b1554e53df60a52a6cd051d2dcb52e0004c0135f70e0854f534f4d333abd55",
+        "columns": [
+          {
+            "name": "id",
+            "type": "int"
+          },
+          {
+            "name": "remark_id",
+            "type": "int"
+          },
+          {
+            "name": "remark",
+            "type": "text"
+          }
+        ],
+        "params": [],
+        "keyed": true
+      }
+    ],
+    "decision": {
+      "ruleSets": [
+        {
+          "name": "comment_block",
+          "fingerprint": "sha256:f080de02f88cc8cb193d9d8ac82bb355e1f7927066ddbd7fe06fcf921137f7ae"
+        },
+        {
+          "name": "block_state",
+          "fingerprint": "sha256:b892683ce0ba5a3103ef910e5af92b4343be6015111c6438814fd6dbc14782c8"
+        }
+      ],
+      "engine": "duckdb",
+      "explain": true,
+      "mode": {
+        "comment_block": "first",
+        "block_state": "exclusive"
+      }
+    },
+    "llmCalls": [
+      {
+        "island": "types",
+        "llmCall": {
+          "name": "order_remark_type",
+          "fingerprint": "sha256:b9a5ac3d8443a591329be57848f15c605ca75077b53da4def588daa92b3d1c58"
+        },
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "remark_type"
+          ],
+          "properties": {
+            "remark_type": {
+              "type": "string",
+              "enum": [
+                "release_now",
+                "hold",
+                "change_order",
+                "no_request",
+                "more_than_one",
+                "unknown"
+              ]
+            }
+          }
+        },
+        "in": {
+          "island": "remarks",
+          "params": [
+            {
+              "name": "remark",
+              "column": "remark",
+              "type": "text"
+            }
+          ]
+        },
+        "out": {
+          "rows": false,
+          "columns": [
+            {
+              "name": "id",
+              "type": "int",
+              "class": "key"
+            },
+            {
+              "name": "remark_type",
+              "type": "text",
+              "class": "closed"
+            }
+          ]
+        }
+      }
+    ],
+    "writeMayFollowTyping": true
+  }
+}
