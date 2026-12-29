@@ -11,7 +11,8 @@
 -- `action_id` is the caller's key for this one release. The same key with the same block gets the first answer again and
 -- changes nothing, also when the two calls come at the same moment: the second waits for the first. Code 4 changes nothing
 -- and is not recorded; the first record stays.
--- The caller's transaction decides: there is no COMMIT or ROLLBACK in here. Run it at READ COMMITTED, the default.
+-- The caller's transaction decides: there is no COMMIT or ROLLBACK in here. Every level but READ COMMITTED, the default, is
+-- refused: at REPEATABLE READ a call that waited for another one of the same order would not see what that one did.
 -- This file may run again; it replaces the procedure and keeps its rights.
 \set ON_ERROR_STOP on
 BEGIN;
@@ -28,6 +29,9 @@ DECLARE
     order_status hartland.sales_order.status%TYPE;
     block_state hartland.order_block.state%TYPE;
 BEGIN
+    IF current_setting('transaction_isolation') <> 'read committed' THEN
+        RAISE EXCEPTION 'a block is released only at READ COMMITTED' USING ERRCODE = 'invalid_transaction_state';
+    END IF;
     IF release_order_block.block_id IS NULL THEN
         RAISE EXCEPTION 'block_id is missing' USING ERRCODE = 'null_value_not_allowed';
     END IF;

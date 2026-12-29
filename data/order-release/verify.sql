@@ -37,6 +37,11 @@ BEGIN
         RAISE EXCEPTION 'order-release: only % orders have all three types active', n;
     END IF;
 
+    IF NOT EXISTS (SELECT FROM pg_constraint c WHERE c.conrelid = 'hartland.order_block_call'::regclass
+                   AND pg_get_constraintdef(c.oid) = 'PRIMARY KEY (action_id)') THEN
+        RAISE EXCEPTION 'order-release: the calls have lost their key';
+    END IF;
+
     IF procedure_oid IS NULL THEN RAISE EXCEPTION 'order-release: the procedure is not there'; END IF;
     IF NOT (SELECT p.prosecdef AND pg_get_userbyid(p.proowner) = 'hartland'
                    AND p.proconfig IS NOT DISTINCT FROM ARRAY['search_path=pg_catalog, pg_temp'] FROM pg_proc p WHERE p.oid = procedure_oid) THEN
@@ -49,6 +54,21 @@ BEGIN
     IF NOT (has_schema_privilege('hartland_cz_writer', 'hartland', 'USAGE')
             AND has_function_privilege('hartland_cz_writer', procedure_oid, 'EXECUTE')) THEN
         RAISE EXCEPTION 'order-release: hartland_cz_writer cannot call the procedure';
+    END IF;
+    -- Also one whose rights the writer has only after SET ROLE.
+    IF EXISTS (SELECT FROM pg_auth_members m WHERE m.member = to_regrole('hartland_cz_writer')) THEN
+        RAISE EXCEPTION 'order-release: hartland_cz_writer is a member of another role';
+    END IF;
+    IF has_schema_privilege('hartland_cz_writer', 'hartland', 'CREATE') THEN
+        RAISE EXCEPTION 'order-release: hartland_cz_writer may create in the schema';
+    END IF;
+    IF EXISTS (SELECT FROM pg_proc p WHERE p.pronamespace = 'hartland'::regnamespace AND p.oid <> procedure_oid
+               AND has_function_privilege('hartland_cz_writer', p.oid, 'EXECUTE')) THEN
+        RAISE EXCEPTION 'order-release: hartland_cz_writer may call something else in the schema';
+    END IF;
+    IF has_function_privilege('hartland_cz_writer', procedure_oid, 'EXECUTE WITH GRANT OPTION')
+       OR has_schema_privilege('hartland_cz_writer', 'hartland', 'USAGE WITH GRANT OPTION') THEN
+        RAISE EXCEPTION 'order-release: hartland_cz_writer may pass its right on';
     END IF;
     IF EXISTS (SELECT FROM pg_class c
                WHERE c.relnamespace = 'hartland'::regnamespace AND c.relkind IN ('r', 'p', 'v', 'm', 'f')

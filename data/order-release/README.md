@@ -24,7 +24,7 @@ CALL hartland.release_order_block(<block_id>, <action_id>, NULL);
 | 3 | The order is not held. |
 | 4 | The key was used for another block. Nothing changes. |
 
-`action_id` is the caller's key for one release. A call that comes again with the same key and the same block gets the first answer and changes nothing. That also holds for two calls at the same moment. The procedure neither commits nor rolls back; its caller does. Call it at `READ COMMITTED`, the default.
+`action_id` is the caller's key for one release. A call that comes again with the same key and the same block gets the first answer and changes nothing. That also holds for two calls at the same moment. The procedure neither commits nor rolls back; its caller does. It works only at `READ COMMITTED`, the default; a call at any other isolation level is refused with an error and changes nothing.
 
 ## Applying the files
 

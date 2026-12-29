@@ -196,6 +196,17 @@ copy base back
 expect "the call answers 0" "$(PGUSER=hartland_cz_writer pgq back "BEGIN; CALL hartland.release_order_block($(block back T-0002 payment), 'b-1', NULL); ROLLBACK")" = 0
 expect "nothing stays" "$(state back)" = "$FIRST_STATE"
 
+echo "== only at READ COMMITTED"
+copy base level
+A="$(block level T-0002 payment)"
+for l in "READ UNCOMMITTED" "REPEATABLE READ" "SERIALIZABLE"; do
+  case "$(PGUSER=hartland_cz_writer pgq level "BEGIN ISOLATION LEVEL $l; CALL hartland.release_order_block($A, 'i-1', NULL); COMMIT" 2>&1)" in
+    *'only at READ COMMITTED'*) ok "refused at $l" ;; *) bad "not refused at $l" ;; esac
+done
+expect "a refusal changes nothing and records nothing" "$(state level)" = "$FIRST_STATE"
+expect "a default of the role is refused too" "$(pg level -q -c "ALTER ROLE hartland_cz_writer SET default_transaction_isolation = 'repeatable read'"; call level "$A" i-1 | grep -c 'only at READ COMMITTED'; pg level -q -c "ALTER ROLE hartland_cz_writer RESET default_transaction_isolation")" = 1
+expect "the same key works at READ COMMITTED" "$(call level "$A" i-1)" = 0
+
 echo "== the rights"
 copy base rights
 for t in order_block order_remark order_block_call sales_order; do
@@ -215,6 +226,28 @@ refused "verify.sql sees a procedure that everybody may call" 'may call the proc
 
 pg rights -q -c "REVOKE EXECUTE ON PROCEDURE hartland.release_order_block(integer, text) FROM PUBLIC; ALTER PROCEDURE hartland.release_order_block(integer, text) RESET ALL"
 refused "verify.sql sees a procedure without a search_path of its own" 'another search_path' rights verify.sql -v min_all_three=1
+apply rights 30-procedure.sql
+fault() { # fault <what> <words of the refusal> <sql that breaks it> <sql that repairs it> — in the database `rights`
+  pg rights -q -c "$3" || bad "$1: the fault itself failed"
+  refused "verify.sql sees $1" "$2" rights verify.sql -v min_all_three=1
+  pg rights -q -c "$4" || bad "$1: the repair failed"
+}
+ONE='PROCEDURE hartland.release_order_block(integer, text)'
+fault "a writer that may become the owner" 'is a member of another role' \
+  "GRANT hartland TO hartland_cz_writer WITH INHERIT FALSE, SET TRUE" "REVOKE hartland FROM hartland_cz_writer"
+fault "a writer that may create in the schema" 'may create in the schema' \
+  "GRANT CREATE ON SCHEMA hartland TO hartland_cz_writer" "REVOKE CREATE ON SCHEMA hartland FROM hartland_cz_writer"
+fault "a second procedure of the same name" 'may call something else' \
+  "CREATE PROCEDURE hartland.release_order_block(integer) LANGUAGE sql AS 'SELECT 1'" "DROP PROCEDURE hartland.release_order_block(integer)"
+fault "a function that everybody may call" 'may call something else' \
+  "CREATE FUNCTION hartland.other() RETURNS integer LANGUAGE sql AS 'SELECT 1'" "DROP FUNCTION hartland.other()"
+fault "a writer that may pass its right on" 'may pass its right on' \
+  "GRANT EXECUTE ON $ONE TO hartland_cz_writer WITH GRANT OPTION" "REVOKE GRANT OPTION FOR EXECUTE ON $ONE FROM hartland_cz_writer"
+fault "a writer that may pass the schema on" 'may pass its right on' \
+  "GRANT USAGE ON SCHEMA hartland TO hartland_cz_writer WITH GRANT OPTION" "REVOKE GRANT OPTION FOR USAGE ON SCHEMA hartland FROM hartland_cz_writer"
+fault "calls without their key" 'have lost their key' \
+  "ALTER TABLE hartland.order_block_call DROP CONSTRAINT order_block_call_pkey" "ALTER TABLE hartland.order_block_call ADD CONSTRAINT order_block_call_pkey PRIMARY KEY (action_id)"
+applies "verify.sql when all of it is repaired" rights verify.sql -v min_all_three=1
 
 echo "== the way back"
 applies "reset.sql after calls" last reset.sql
