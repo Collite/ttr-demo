@@ -1,0 +1,17 @@
+package hartland
+
+model binding
+
+def er2db_entity order_block_map { entity: er.entity.order_block, target: { table: db.hartland.order_block } }
+def er2db_attribute order_block_id_map { attribute: er.entity.order_block.id, target: { column: db.hartland.order_block.block_id } }
+def er2db_attribute order_block_sales_order_id_map { attribute: er.entity.order_block.sales_order_id, target: { column: db.hartland.order_block.sales_order_id } }
+def er2db_attribute order_block_block_type_map { attribute: er.entity.order_block.block_type, target: { column: db.hartland.order_block.block_type } }
+def er2db_attribute order_block_state_map { attribute: er.entity.order_block.state, target: { column: db.hartland.order_block.state } }
+def er2db_attribute order_block_raised_on_map { attribute: er.entity.order_block.raised_on, target: { column: db.hartland.order_block.raised_on } }
+def er2db_attribute order_block_released_at_map { attribute: er.entity.order_block.released_at, target: { column: db.hartland.order_block.released_at } }
+
+def er2db_entity order_remark_map { entity: er.entity.order_remark, target: { table: db.hartland.order_remark } }
+def er2db_attribute order_remark_id_map { attribute: er.entity.order_remark.id, target: { column: db.hartland.order_remark.remark_id } }
+def er2db_attribute order_remark_sales_order_id_map { attribute: er.entity.order_remark.sales_order_id, target: { column: db.hartland.order_remark.sales_order_id } }
+def er2db_attribute order_remark_remark_map { attribute: er.entity.order_remark.remark, target: { column: db.hartland.order_remark.remark } }
+def er2db_attribute order_remark_written_on_map { attribute: er.entity.order_remark.written_on, target: { column: db.hartland.order_remark.written_on } }
