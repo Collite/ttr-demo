@@ -6,6 +6,28 @@ CREATE ROLE hartland_cz_writer LOGIN;
 CREATE SCHEMA hartland AUTHORIZATION hartland;
 SET ROLE hartland;
 
+CREATE TABLE hartland.customer (
+    customer_id bigint PRIMARY KEY, code text NOT NULL UNIQUE, name text NOT NULL, channel text NOT NULL,
+    payment_terms_days integer NOT NULL, price_list_channel text NOT NULL, status text NOT NULL
+);
+CREATE TABLE hartland.site (site_id bigint PRIMARY KEY, town text NOT NULL, okres_id bigint NOT NULL);
+CREATE TABLE hartland.delivery_point (
+    delivery_point_id bigint PRIMARY KEY, customer_id bigint NOT NULL REFERENCES hartland.customer, name text NOT NULL,
+    town text NOT NULL, okres_id bigint NOT NULL, dc_site_id bigint NOT NULL REFERENCES hartland.site, unloading_minutes integer NOT NULL
+);
+CREATE TABLE hartland.product_line (product_line_id bigint PRIMARY KEY, code text NOT NULL, name text NOT NULL);
+CREATE TABLE hartland.product (product_id bigint PRIMARY KEY, product_line_id bigint NOT NULL REFERENCES hartland.product_line);
+CREATE TABLE hartland.sku (
+    sku_id bigint PRIMARY KEY, product_id bigint NOT NULL REFERENCES hartland.product, units_per_case integer NOT NULL, vat_rate numeric(5,2) NOT NULL
+);
+CREATE TABLE hartland.invoice (invoice_id bigint PRIMARY KEY, customer_id bigint REFERENCES hartland.customer);
+INSERT INTO hartland.customer VALUES (1, 'T-1', 'Test', 'small_retail', 14, 'small_retail', 'active');
+INSERT INTO hartland.site VALUES (1, 'Town 1', 11), (2, 'Town 2', 12);
+INSERT INTO hartland.delivery_point VALUES (1, 1, 'Test', 'Town 1', 11, 1, 15);
+INSERT INTO hartland.product_line VALUES (1, 'T', 'Test');
+INSERT INTO hartland.product VALUES (1, 1);
+INSERT INTO hartland.sku VALUES (1, 1, 6, 12), (2, 1, 12, 12);
+
 CREATE TABLE hartland.sales_order (
     sales_order_id bigint NOT NULL,
     order_no text NOT NULL,
@@ -13,6 +35,11 @@ CREATE TABLE hartland.sales_order (
     status text NOT NULL CHECK (status IN ('open', 'held', 'released', 'shipped', 'invoiced', 'cancelled')),
     hold_reason text CHECK (hold_reason IN ('credit_limit', 'overdue')),
     dc_site_id bigint NOT NULL,
+    customer_id bigint NOT NULL DEFAULT 1 REFERENCES hartland.customer,
+    delivery_point_id bigint NOT NULL DEFAULT 1 REFERENCES hartland.delivery_point,
+    channel text NOT NULL DEFAULT 'small_retail',
+    requested_on date NOT NULL DEFAULT DATE '2025-12-31',
+    source text NOT NULL DEFAULT 'phone',
     CONSTRAINT sales_order_pkey PRIMARY KEY (sales_order_id),
     CONSTRAINT sales_order_order_no_key UNIQUE (order_no)
 );
@@ -22,6 +49,15 @@ CREATE TABLE hartland.sales_order_line (
     line_no integer NOT NULL,
     sku_id bigint NOT NULL,
     qty_cases numeric(12,3) NOT NULL,
+    qty_pieces numeric(12,3) NOT NULL DEFAULT 1,
+    list_price_case numeric(14,2) NOT NULL DEFAULT 1,
+    discount_total_case numeric(14,2) NOT NULL DEFAULT 0,
+    discount_total numeric(14,2) NOT NULL DEFAULT 0,
+    invoice_price_case numeric(14,2) NOT NULL DEFAULT 1,
+    is_free_goods boolean NOT NULL DEFAULT false,
+    purchase_price_case numeric(14,2) NOT NULL DEFAULT 1,
+    inbound_cost_case numeric(14,2) NOT NULL DEFAULT 0,
+    vat_rate numeric(5,2) NOT NULL DEFAULT 12,
     CONSTRAINT sales_order_line_pkey PRIMARY KEY (sales_order_line_id),
     CONSTRAINT sales_order_line_sales_order_id_fkey FOREIGN KEY (sales_order_id)
         REFERENCES hartland.sales_order (sales_order_id) DEFERRABLE INITIALLY DEFERRED
@@ -31,6 +67,7 @@ CREATE TABLE hartland.stock_day (
     dc_site_id bigint NOT NULL,
     day date NOT NULL,
     on_hand_cases numeric(12,3) NOT NULL,
+    reserved_cases numeric(12,3) NOT NULL DEFAULT 0,
     CONSTRAINT stock_day_pkey PRIMARY KEY (sku_id, dc_site_id, day)
 );
 
