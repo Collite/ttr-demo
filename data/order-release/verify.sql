@@ -37,6 +37,24 @@ BEGIN
         RAISE EXCEPTION 'order-release: only % orders have all three types active', n;
     END IF;
 
+    -- The made-up order of 25-example-order.sql: there once, both its blocks active, and the rules can release both.
+    SELECT count(*) INTO n FROM hartland.sales_order WHERE order_no LIKE 'A3-%';
+    IF n <> 1 THEN RAISE EXCEPTION 'order-release: % orders with the prefix A3-, and not one', n; END IF;
+    IF (SELECT string_agg(b.block_type || ' ' || b.state, ', ' ORDER BY b.block_type) FROM hartland.order_block b
+        JOIN hartland.sales_order o USING (sales_order_id) WHERE o.order_no LIKE 'A3-%') IS DISTINCT FROM 'payment active, stock active' THEN
+        RAISE EXCEPTION 'order-release: the two blocks of the example order are not both active';
+    END IF;
+    IF EXISTS (SELECT FROM hartland.invoice i JOIN hartland.sales_order o USING (customer_id) WHERE o.order_no LIKE 'A3-%') THEN
+        RAISE EXCEPTION 'order-release: the customer of the example order has an invoice';
+    END IF;
+    IF (SELECT bool_and(coalesce(x.cases <= s.on_hand_cases - s.reserved_cases, false))
+        FROM (SELECT o.dc_site_id, l.sku_id, sum(l.qty_cases) AS cases FROM hartland.sales_order o
+              JOIN hartland.sales_order_line l USING (sales_order_id) WHERE o.order_no LIKE 'A3-%' GROUP BY o.dc_site_id, l.sku_id) x
+        LEFT JOIN hartland.stock_day s ON s.sku_id = x.sku_id AND s.dc_site_id = x.dc_site_id
+             AND s.day = (SELECT max(day) FROM hartland.stock_day)) IS NOT TRUE THEN
+        RAISE EXCEPTION 'order-release: the goods of the example order are not all in stock';
+    END IF;
+
     IF NOT EXISTS (SELECT FROM pg_constraint c WHERE c.conrelid = 'hartland.order_block_call'::regclass
                    AND pg_get_constraintdef(c.oid) = 'PRIMARY KEY (action_id)') THEN
         RAISE EXCEPTION 'order-release: the calls have lost their key';
@@ -78,7 +96,8 @@ BEGIN
     END IF;
 END $$;
 
-SELECT block_type, state, count(*) FROM hartland.order_block GROUP BY block_type, state ORDER BY block_type, state;
+SELECT block_type, state, count(*), count(*) FILTER (WHERE o.order_no NOT LIKE 'A3-%') AS without_the_example
+FROM hartland.order_block JOIN hartland.sales_order o USING (sales_order_id) GROUP BY block_type, state ORDER BY block_type, state;
 SELECT count(*) AS orders_with_all_three_active
 FROM (SELECT FROM hartland.order_block WHERE state = 'active' GROUP BY sales_order_id HAVING count(*) = 3) x;
 -- Every Czech remark has a letter that English does not.
