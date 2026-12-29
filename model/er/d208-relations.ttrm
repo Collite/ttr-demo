@@ -1,0 +1,160 @@
+package hartland
+
+model er
+
+// Vazby platí pouze uvnitř jedné historie. Nepoužívat snapshot_row_id jako cizí klíč.
+// Neznámý odkaz ponechá pozorování bez protějšku. Slevy a části výdeje se nepropojují napřímo.
+
+def relation rel_d207_price_candidate_sales_order_line {
+    from: er.entity.d207_price_candidate
+    to: er.entity.sales_order_line
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_price_candidate.sales_order_line_id, to: er.entity.sales_order_line.id }]
+}
+
+def relation rel_d207_price_candidate_sales_order {
+    from: er.entity.d207_price_candidate
+    to: er.entity.sales_order
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_price_candidate.sales_order_id, to: er.entity.sales_order.id }]
+}
+
+def relation rel_d207_price_candidate_customer {
+    from: er.entity.d207_price_candidate
+    to: er.entity.customer
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_price_candidate.customer_id, to: er.entity.customer.id }]
+}
+
+def relation rel_d207_price_candidate_sku {
+    from: er.entity.d207_price_candidate
+    to: er.entity.sku
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_price_candidate.sku_id, to: er.entity.sku.id }]
+}
+
+def relation rel_d207_price_candidate_product_line {
+    from: er.entity.d207_price_candidate
+    to: er.entity.product_line
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_price_candidate.product_line_id, to: er.entity.product_line.id }]
+}
+
+def relation rel_d207_price_candidate_ordered_on {
+    from: er.entity.d207_price_candidate
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_price_candidate.ordered_on, to: er.entity.calendar.day }]
+}
+
+def relation rel_d207_order_price_sales_order_line {
+    from: er.entity.d207_order_price
+    to: er.entity.sales_order_line
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_order_price.sales_order_line_id, to: er.entity.sales_order_line.id }]
+}
+
+def relation rel_d207_order_price_sales_order {
+    from: er.entity.d207_order_price
+    to: er.entity.sales_order
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_order_price.sales_order_id, to: er.entity.sales_order.id }]
+}
+
+def relation rel_d207_order_price_customer {
+    from: er.entity.d207_order_price
+    to: er.entity.customer
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_order_price.customer_id, to: er.entity.customer.id }]
+}
+
+def relation rel_d207_order_price_sku {
+    from: er.entity.d207_order_price
+    to: er.entity.sku
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_order_price.sku_id, to: er.entity.sku.id }]
+}
+
+def relation rel_d207_order_price_ordered_on {
+    from: er.entity.d207_order_price
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_order_price.ordered_on, to: er.entity.calendar.day }]
+}
+
+def relation rel_d207_order_discount_sales_order_line {
+    from: er.entity.d207_order_discount
+    to: er.entity.sales_order_line
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_order_discount.sales_order_line_id, to: er.entity.sales_order_line.id }]
+}
+
+def relation rel_d207_order_discount_sales_order {
+    from: er.entity.d207_order_discount
+    to: er.entity.sales_order
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_order_discount.sales_order_id, to: er.entity.sales_order.id }]
+}
+
+def relation rel_d207_order_discount_promotion {
+    from: er.entity.d207_order_discount
+    to: er.entity.promotion
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_order_discount.promotion_id, to: er.entity.promotion.id }]
+}
+
+def relation rel_d207_order_discount_price_agreement {
+    from: er.entity.d207_order_discount
+    to: er.entity.price_agreement
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_order_discount.price_agreement_id, to: er.entity.price_agreement.id }]
+}
+
+def relation rel_d207_invoice_balance_invoice {
+    from: er.entity.d207_invoice_balance
+    to: er.entity.invoice
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_invoice_balance.invoice_id, to: er.entity.invoice.id }]
+}
+
+def relation rel_d207_invoice_balance_customer {
+    from: er.entity.d207_invoice_balance
+    to: er.entity.customer
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_invoice_balance.customer_id, to: er.entity.customer.id }]
+}
+
+def relation rel_d207_invoice_balance_issued_on {
+    from: er.entity.d207_invoice_balance
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_invoice_balance.issued_on, to: er.entity.calendar.day }]
+}
+
+def relation rel_d207_invoice_balance_due_on {
+    from: er.entity.d207_invoice_balance
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_invoice_balance.due_on, to: er.entity.calendar.day }]
+}
+
+def relation rel_d207_invoice_balance_as_of {
+    from: er.entity.d207_invoice_balance
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_invoice_balance.as_of, to: er.entity.calendar.day }]
+}
+
+def relation rel_d207_customer_balance_customer {
+    from: er.entity.d207_customer_balance
+    to: er.entity.customer
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_customer_balance.customer_id, to: er.entity.customer.id }]
+}
+
+def relation rel_d207_customer_balance_as_of {
+    from: er.entity.d207_customer_balance
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d207_customer_balance.as_of, to: er.entity.calendar.day }]
+}

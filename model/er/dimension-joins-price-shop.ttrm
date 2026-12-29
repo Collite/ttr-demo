@@ -1,0 +1,82 @@
+package hartland
+
+model er
+
+// NH-D170. Samostatný návrh vazeb k price-list-item-shop-sales.ttrm
+// Páry vycházejí z projekce na ř. 9–28 a 81–90 a z klíčů v přímém ER modelu Hartlandu.
+// Podklady: model/er/relations.ttrm:111–119,216–221,
+// model/er/reference.ttrm:5–12,115–123, data/ddl/schema.sql:56–69,383–428,1372–1395.
+// Význam rolí dokládá business-model-price-shop-promotion-navigation-261221.md, ř. 5–17.
+// Ceníková položka zachovává klíč (list_kind, list_id, sku). ID hlavičky platí
+// uvnitř větve. Samotné list_id může zasáhnout hlavičku druhého druhu, proto zde
+// vazby na standard_price_list a channel_price_list chybí. Kanál je ve standardní
+// větvi NULL. Vydavatel a dokument patří k příslušné zdrojové hlavičce.
+// Oba krajní dny platnosti jsou včetně a mají každý nejvýše jednu shodu s kalendářem.
+// Holý JOIN na calendar je se dvěma rolemi nejednoznačný. Překryvy vydání zůstávají
+// samostatné. Shoda SKU a dne může rozšířit počet řádků a nedokládá použité vydání.
+
+def relation rel_price_list_item_sku {
+    description: "Prodejní položka standardního nebo kanálového vydání ceníku."
+    from: er.entity.price_list_item
+    to: er.entity.sku
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.price_list_item.sku, to: er.entity.sku.id }]
+}
+
+def relation rel_price_list_item_calendar_valid_from {
+    description: "Kalendářní den začátku platnosti vydání ceníku včetně."
+    from: er.entity.price_list_item
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.price_list_item.valid_from, to: er.entity.calendar.day }]
+}
+
+def relation rel_price_list_item_calendar_valid_to {
+    description: "Kalendářní den konce platnosti vydání ceníku včetně."
+    from: er.entity.price_list_item
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.price_list_item.valid_to, to: er.entity.calendar.day }]
+}
+
+// Pokladní řádek má vlastní klíč shop_receipt_line_id. Povinná hlavička se váže
+// přes shop_receipt_id a její provozovna se projektuje přímo jako site. V dotazu,
+// který připojí hlavičku i místo, je třeba odlišit přímou cestu od cesty přes účtenku.
+// Interní shop_receipt_line zůstává zdrojem. Vazbu na calendar návrh vynechává,
+// protože issued_at je okamžik vydání a projekce nemá místní kalendářní den.
+// Přímá SKU a položka nabídky jsou samostatně volitelné. DDL připouští oba odkazy
+// vyplněné i oba prázdné. Při rozvinutí obou rolí do jednoho seznamu může řádek
+// s oběma odkazy figurovat dvakrát. Surovina nabídky má vlastní nepřímou vazbu
+// přes menu_item.ingredient_sku_id a neposkytuje přímou prodanou SKU.
+
+def relation rel_shop_sales_shop_receipt {
+    description: "Hlavička účtenky, ke které patří pokladní řádek."
+    from: er.entity.shop_sales
+    to: er.entity.shop_receipt
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.shop_sales.shop_receipt_id, to: er.entity.shop_receipt.id }]
+}
+
+def relation rel_shop_sales_site_shop {
+    description: "Provozní místo v roli vlastní prodejny uvedené na účtence."
+    from: er.entity.shop_sales
+    to: er.entity.site
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.shop_sales.site, to: er.entity.site.id }]
+}
+
+def relation rel_shop_sales_sku {
+    description: "Přímo prodaná prodejní položka uvedená na pokladním řádku."
+    from: er.entity.shop_sales
+    to: er.entity.sku
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.shop_sales.sku, to: er.entity.sku.id }]
+}
+
+def relation rel_shop_sales_menu_item {
+    description: "Prodaná položka nabídky uvedená na pokladním řádku."
+    from: er.entity.shop_sales
+    to: er.entity.menu_item
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.shop_sales.menu_item, to: er.entity.menu_item.id }]
+}

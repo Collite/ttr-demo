@@ -1,0 +1,76 @@
+package hartland
+
+model md
+
+// Each adapter row ID is local to one feed file. Never combine history and
+// pilot files, or different files with reused IDs, as a single identity space.
+def dimension receivablesInvoiceRow {
+    description: { cs: "Řádek snímku dokladu" }, key: rowId,
+    attributes: [def attribute rowId { domain: md.Id, isKey: true, description: { cs: "Řádek snímku dokladu" } }]
+}
+def dimension receivablesCustomerRow {
+    description: { cs: "Řádek snímku zákazníka" }, key: rowId,
+    attributes: [def attribute rowId { domain: md.Id, isKey: true, description: { cs: "Řádek snímku zákazníka" } }]
+}
+def dimension receivablesInvoice {
+    description: { cs: "Doklad pohledávky" }, key: invoiceId,
+    attributes: [def attribute invoiceId { domain: md.Id, isKey: true, description: { cs: "Doklad pohledávky" } }]
+}
+def dimension receivablesCurrency {
+    description: { cs: "Měna pohledávky" }, key: currency,
+    attributes: [def attribute currency { domain: md.Text, isKey: true, description: { cs: "Měna pohledávky" } }]
+}
+def dimension receivablesBalanceStatus {
+    description: { cs: "Stav znalosti zůstatku" }, key: status,
+    attributes: [def attribute status { domain: md.Text, isKey: true, description: { cs: "Stav znalosti zůstatku" } }]
+}
+def dimension receivablesHeadroomStatus {
+    description: { cs: "Stav znalosti úvěrového prostoru" }, key: status,
+    attributes: [def attribute status { domain: md.Text, isKey: true, description: { cs: "Stav znalosti úvěrového prostoru" } }]
+}
+def dimension receivablesIssueDate {
+    description: { cs: "Datum vystavení dokladu" }, key: day,
+    attributes: [def attribute day { domain: md.Day, isKey: true, description: { cs: "Datum vystavení dokladu" } }]
+}
+def dimension receivablesDueDate {
+    description: { cs: "Datum splatnosti dokladu" }, key: day,
+    attributes: [def attribute day { domain: md.Day, isKey: true, description: { cs: "Datum splatnosti dokladu" } }]
+}
+
+// Values are observations of a snapshot, not flows. max is a non-additive
+// selector: totals across different dates or currencies must not be inferred.
+// A null input remains unknown; aggregates of a subset are not completeness.
+def measure receivablesInvoiceGross { domain: md.Decimal, description: { cs: "Hrubá částka dokladu" }, class: nonAdditive, aggregation: max }
+def measure receivablesInvoicePaid { domain: md.Decimal, description: { cs: "Přiřazené úhrady dokladu" }, class: nonAdditive, aggregation: max }
+def measure receivablesInvoiceOutstanding { domain: md.Decimal, description: { cs: "Zůstatek dokladu" }, class: nonAdditive, aggregation: max }
+def measure receivablesInvoiceOverdue { domain: md.Decimal, description: { cs: "Zůstatek dokladu po splatnosti" }, class: nonAdditive, aggregation: max }
+def measure receivablesInvoiceOverdueDays { domain: md.Decimal, description: { cs: "Dny prodlení dokladu" }, class: nonAdditive, aggregation: max }
+
+def measure receivablesCustomerObservedOutstanding { domain: md.Decimal, description: { cs: "Pozorovaný zůstatek zákazníka" }, class: nonAdditive, aggregation: max }
+def measure receivablesCustomerObservedOverdue { domain: md.Decimal, description: { cs: "Pozorovaný zůstatek zákazníka po splatnosti" }, class: nonAdditive, aggregation: max }
+def measure receivablesCustomerObservedCredit { domain: md.Decimal, description: { cs: "Pozorované dobropisy zákazníka" }, class: nonAdditive, aggregation: max }
+def measure receivablesCustomerObservedInvoices { domain: md.Decimal, description: { cs: "Pozorované doklady zákazníka" }, class: nonAdditive, aggregation: max }
+def measure receivablesCustomerUnknownInvoices { domain: md.Decimal, description: { cs: "Doklady zákazníka s neznámým zůstatkem" }, class: nonAdditive, aggregation: max }
+def measure receivablesCustomerCreditLimit { domain: md.Decimal, description: { cs: "Doložený úvěrový limit zákazníka" }, class: nonAdditive, aggregation: max }
+def measure receivablesCustomerHeadroom { domain: md.Decimal, description: { cs: "Doložený úvěrový prostor zákazníka" }, class: nonAdditive, aggregation: max }
+
+// Calendar.day is the requested as-of date, not issued_on or due_on. Invoice
+// and customer summaries overlap and must never be added together. The
+// producer uses receipt dates as a proxy for allocation dates; opening history
+// and dated credit terms remain unproved.
+def cubelet receivablesInvoiceSnapshot {
+    description: { cs: "Snímek zůstatku dokladu" },
+    grain: [receivablesInvoiceRow.rowId, receivablesInvoice.invoiceId, Customer.customerId,
+            Calendar.day, receivablesIssueDate.day, receivablesDueDate.day,
+            receivablesCurrency.currency, receivablesBalanceStatus.status],
+    measures: [receivablesInvoiceGross, receivablesInvoicePaid, receivablesInvoiceOutstanding,
+               receivablesInvoiceOverdue, receivablesInvoiceOverdueDays]
+}
+def cubelet receivablesCustomerSnapshot {
+    description: { cs: "Snímek pozorovaných pohledávek zákazníka" },
+    grain: [receivablesCustomerRow.rowId, Customer.customerId, Calendar.day,
+            receivablesCurrency.currency, receivablesBalanceStatus.status, receivablesHeadroomStatus.status],
+    measures: [receivablesCustomerObservedOutstanding, receivablesCustomerObservedOverdue,
+               receivablesCustomerObservedCredit, receivablesCustomerObservedInvoices,
+               receivablesCustomerUnknownInvoices, receivablesCustomerCreditLimit, receivablesCustomerHeadroom]
+}

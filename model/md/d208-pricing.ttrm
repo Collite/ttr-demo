@@ -1,0 +1,74 @@
+package hartland
+
+model md
+
+// NH-D208: identita snímku platí jen uvnitř jednoho souboru a jednoho běhu.
+// Historie a pilot se modelují odděleně; tato čísla nejsou společné klíče.
+// Před sestavováním pohledů se z nich nesmí vytvořit vzájemná vazba.
+def dimension pricingCandidateRow {
+    description: { cs: "Řádek návrhu ceny" }, key: rowId,
+    attributes: [
+        def attribute rowId { domain: md.Id, isKey: true, description: { cs: "Řádek návrhu ceny ve snímku" } },
+        def attribute orderLineId { domain: md.Id, description: { cs: "Identifikátor řádku objednávky" } },
+        def attribute status { domain: md.Text, description: { cs: "Stav návrhu ceny" } },
+        def attribute reasons { domain: md.Text, description: { cs: "Důvody vyhodnocení návrhu ceny (JSON)" } }
+    ]
+}
+def dimension pricingOrderRow {
+    description: { cs: "Řádek evidované ceny" }, key: rowId,
+    attributes: [def attribute rowId { domain: md.Id, isKey: true, description: { cs: "Řádek evidované ceny ve snímku" } }]
+}
+def dimension pricingDiscountRow {
+    description: { cs: "Řádek evidované slevy" }, key: rowId,
+    attributes: [def attribute rowId { domain: md.Id, isKey: true, description: { cs: "Řádek evidované slevy ve snímku" } }]
+}
+
+// Jednotkové ceny jsou neaditivní. Aritmetický průměr je průměrem dostupných
+// řádků, nikoli váženou cenou, výnosem ani tvrzením o uplatněném ceníku.
+// Neznámá hodnota zůstává prázdná a nesmí se měnit na nulu.
+def measure pricingCandidateCase {
+    domain: md.Decimal, description: { cs: "Navržená cena za karton bez DPH" }, class: nonAdditive, aggregation: avg
+}
+def measure pricingStandardCase {
+    domain: md.Decimal, description: { cs: "Standardní ceníková cena za karton bez DPH" }, class: nonAdditive, aggregation: avg
+}
+def measure pricingChannelCase {
+    domain: md.Decimal, description: { cs: "Kanálová ceníková cena za karton v původním základu DPH" }, class: nonAdditive, aggregation: avg
+}
+def measure pricingRecordedListCase {
+    domain: md.Decimal, description: { cs: "Evidovaná objednávková ceníková cena za karton bez DPH" }, class: nonAdditive, aggregation: avg
+}
+def measure pricingRecordedOrderCase {
+    domain: md.Decimal, description: { cs: "Evidovaná objednávková cena za karton bez DPH" }, class: nonAdditive, aggregation: avg
+}
+def measure pricingRecordedCases { domain: md.Decimal, description: { cs: "Objednané kartony" }, aggregation: sum }
+def measure pricingRecordedPieces { domain: md.Decimal, description: { cs: "Objednané kusy" }, aggregation: sum }
+def measure pricingDiscountLineAmount { domain: md.Decimal, description: { cs: "Evidovaná sleva na řádku" }, aggregation: sum }
+def measure pricingDiscountCaseAmount {
+    domain: md.Decimal, description: { cs: "Evidovaná sleva za karton" }, class: nonAdditive, aggregation: avg
+}
+def measure pricingDiscountPercent {
+    domain: md.Decimal, description: { cs: "Evidované procento slevy" }, class: nonAdditive, aggregation: avg
+}
+
+// Návrh ceny není uskutečněný prodej. Důvody zůstávají v jednom poli JSON,
+// aby více důvodů neznásobilo řádky. Klíčem zůstává řádek snímku.
+def cubelet pricingCandidate {
+    description: { cs: "Návrhy platné ceny" },
+    grain: [pricingCandidateRow.rowId, pricingCandidateRow.orderLineId, pricingCandidateRow.status,
+            pricingCandidateRow.reasons, Product.skuId, Customer.customerId, Calendar.day, Channel.channel],
+    measures: [pricingCandidateCase, pricingStandardCase, pricingChannelCase]
+}
+// Evidovaná objednávková cena není důkazem vystavené faktury.
+def cubelet pricingOrder {
+    description: { cs: "Evidované ceny objednávek" },
+    grain: [pricingOrderRow.rowId, Product.skuId, Customer.customerId, Calendar.day, Channel.channel],
+    measures: [pricingRecordedListCase, pricingRecordedOrderCase, pricingRecordedCases, pricingRecordedPieces]
+}
+// Každý zdrojový řádek je jedna evidovaná sleva v pořadí použití. Neopakovat
+// k ní cenu ani množství objednávky: více slev na řádku by je znásobilo.
+def cubelet pricingDiscount {
+    description: { cs: "Evidované objednávkové slevy" },
+    grain: [pricingDiscountRow.rowId, DiscountKind.kind],
+    measures: [pricingDiscountLineAmount, pricingDiscountCaseAmount, pricingDiscountPercent]
+}

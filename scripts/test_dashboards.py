@@ -75,12 +75,13 @@ class Tree:
 class ShippedBundlesSpec(unittest.TestCase):
     # The rules and the kustomization's currency over the shipped bundles are `just dashboards-check`, the same
     # model-gate step: not re-run here.
-    def test_two_dashboards_in_both_worlds_on_olymps_database_uuids(self):
-        m = dash.manifest()
-        self.assertEqual({w: v["database_uuid"] for w, v in m["worlds"].items()},
-                         {"cz": CZ, "us": "40b6f2ef-bce7-4e58-aedd-4057a8076b88"})
-        self.assertEqual({d["id"]: d["worlds"] for d in m["dashboards"]},
-                         {"dc-meltdown-stockouts": ["cz", "us"], "returns-by-category": ["cz", "us"]})
+    def test_no_bundles_are_shipped(self):
+        self.assertEqual(dash.manifest(), {"worlds": {}, "dashboards": []})
+        self.assertEqual(dash.bundle_files(), {})
+        self.assertEqual({p.name for p in dash.ROOT.iterdir()}, {"README.md", "import.yaml", "kustomization.yaml"})
+        self.assertEqual(dash.problems(), [])
+        self.assertTrue(dash.kustomization_current())
+        self.assertIn("world=hartland_cz", dash.kustomization())
 
 
 class RuleSpec(unittest.TestCase):

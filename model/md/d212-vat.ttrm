@@ -1,0 +1,42 @@
+package hartland
+
+model md
+
+// Snapshot identity is local to this feed and selected world. A missing invoice,
+// rate, issuer, customer, date or amount remains unknown, never an invented value.
+def domain vatObservationId { type: int }
+def dimension vatObservation {
+    description: { cs: "Pozorování DPH podle sazby" },
+    key: rowId,
+    attributes: [
+        def attribute rowId { domain: md.vatObservationId, isKey: true, description: { cs: "Řádek snímku" } },
+        def attribute invoiceId { domain: md.Id, description: { cs: "Doklad" } },
+        def attribute issuerId { domain: md.Id, description: { cs: "Vystavující právnická osoba" } },
+        def attribute kind { domain: md.Text, description: { cs: "Druh dokladu" } },
+        def attribute issuedOn { domain: md.Day, description: { cs: "Den vystavení" } },
+        def attribute issueMonth { domain: md.Day, description: { cs: "Měsíc vystavení" } },
+        def attribute rate { domain: md.Decimal, description: { cs: "Evidovaná sazba DPH" } },
+        def attribute status { domain: md.Text, description: { cs: "Stav zdrojových údajů" } }
+    ]
+}
+
+// Signed values are copied from source lines. The feed carries no currency;
+// totals across records therefore require an independently established currency
+// and complete inputs. Non-additive is a marker, not a rollup guard: max is an
+// identity only while retaining snapshot row ID. No rate or tax is derived.
+def measure vatSignedNetAmount {
+    domain: md.Decimal, description: { cs: "Podepsaný základ podle sazby" },
+    class: nonAdditive, aggregation: max
+}
+def measure vatSignedTaxAmount {
+    domain: md.Decimal, description: { cs: "Podepsaná DPH podle sazby" },
+    class: nonAdditive, aggregation: max
+}
+
+def cubelet vatInvoiceRate {
+    description: { cs: "Podepsaná DPH dokladu podle sazby" },
+    grain: [vatObservation.rowId, vatObservation.invoiceId, vatObservation.issuerId,
+            Customer.customerId, vatObservation.kind, vatObservation.issuedOn,
+            vatObservation.issueMonth, vatObservation.rate, vatObservation.status],
+    measures: [vatSignedNetAmount, vatSignedTaxAmount]
+}

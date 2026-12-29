@@ -1,0 +1,35 @@
+package hartland
+
+model er
+
+// NH-D209: vazby pouze v rámci téhož běhu historie nebo pilotu. Zdrojové
+// obchodní klíče i data mohou být NULL a protějšek nemusí existovat.
+// snapshot_row_id je lokální identita souboru, nikoli cizí klíč. Vazby nemění
+// dostupnost dat ani oprávnění a nepotvrzují úplnost kalendáře nebo výstupů.
+
+def relation rel_d206_promotion_volume_promotion {
+    description: "Volitelná promoce týdenního pozorování předcenové poptávky."
+    from: er.entity.d206_promotion_volume
+    to: er.entity.promotion
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d206_promotion_volume.promotion_id, to: er.entity.promotion.id }]
+}
+
+// Začátek a konec týdne jsou samostatné kalendářní role. Spotřebitel musí
+// výslovně určit požadovanou roli, pokud naviguje na kalendář.
+
+def relation rel_d206_promotion_volume_calendar_week_start {
+    description: "Kalendářní den začátku týdne pozorování."
+    from: er.entity.d206_promotion_volume
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d206_promotion_volume.week, to: er.entity.calendar.day }]
+}
+
+def relation rel_d206_promotion_volume_calendar_week_end {
+    description: "Kalendářní den konce týdne pozorování."
+    from: er.entity.d206_promotion_volume
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d206_promotion_volume.week_end, to: er.entity.calendar.day }]
+}

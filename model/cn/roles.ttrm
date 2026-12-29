@@ -1,0 +1,18 @@
+package hartland
+model cn
+
+def role Customer { of: Party, event: OrderPlaced, label: { cs: "Zákazník" }, grounds: er.entity.customer }
+def role Supplier { of: Party, event: GoodsReceipt, label: { cs: "Dodavatel" }, grounds: er.entity.supplier }
+// Podmínka je vázána na skutečnou epizodu pověření a požadovaný den.
+// Nevybírá vítěze ani historickou oblast při překrývajících se pověřeních.
+// Neaktivní podmínka role (zatím pouze záměr): exists Assignment involving this as employee where assignment_type = 'rep_area' and assignment_from <= :as_of and assignment_to >= :as_of
+def role Rep { of: Employee, event: Visit, label: { cs: "Obchodní zástupce" } }
+// Neaktivní podmínka role (zatím pouze záměr): exists Assignment involving this as employee where assignment_type = 'kam_customer' and assignment_from <= :as_of and assignment_to >= :as_of
+def role KeyAccountManager { of: Employee, event: AssignmentStarted, label: { cs: "Manažer klíčových zákazníků" } }
+// Neaktivní podmínka role (zatím pouze záměr): exists Assignment involving this as employee where assignment_type = 'area_manager_region' and assignment_from <= :as_of and assignment_to >= :as_of
+def role AreaManager { of: Employee, event: Placement, label: { cs: "Oblastní manažer" } }
+// Neaktivní podmínka role (zatím pouze záměr): exists Assignment involving this as employee where assignment_type = 'pm_line' and assignment_from <= :as_of and assignment_to >= :as_of
+def role ProductManager { of: Employee, event: AssignmentStarted, label: { cs: "Produktový manažer" } }
+// Neaktivní podmínka role (zatím pouze záměr): exists Assignment involving this as employee where assignment_type = 'dispatcher_dc' and assignment_from <= :as_of and assignment_to >= :as_of
+def role Dispatcher { of: Employee, event: DispatchCaseOpened, label: { cs: "Dispečer" } }
+// Debtor čeká na schválenou definici a historické čtení otevřené pohledávky.

@@ -1,0 +1,42 @@
+package hartland
+
+model cn
+
+// Identita řádku platí pouze v jednom souboru a jednom světě. Chybějící
+// hodnoty zůstávají neznámé; neexistující událost není nulovou částkou.
+def kind D214ReturnSettlement {
+    label: { cs: "Pozorování vyřízení žádosti o vrácení" },
+    description: "Řádek žádosti s doloženým propojením na existující doklad a případně úhradu; požadované řešení není důkazem fyzického převzetí ani náhradní zásilky."
+}
+def quality d214_returns_snapshot_row_id { of: D214ReturnSettlement, label: { cs: "Klíč řádku v rámci souboru" } }
+def quality d214_returns_request_line_id { of: D214ReturnSettlement, label: { cs: "Klíč řádku žádosti" } }
+def quality d214_returns_request_number { of: D214ReturnSettlement, label: { cs: "Číslo žádosti" } }
+def quality d214_returns_requested_resolution { of: D214ReturnSettlement, label: { cs: "Požadované řešení žádosti" } }
+def quality d214_returns_sales_order_line_id { of: D214ReturnSettlement, label: { cs: "Klíč řádku objednávky" } }
+def quality d214_returns_return_id { of: D214ReturnSettlement, label: { cs: "Klíč záznamu vrácení" } }
+def quality d214_returns_credit_invoice_id { of: D214ReturnSettlement, label: { cs: "Klíč zdrojové opravné faktury" } }
+def quality d214_returns_credit_note_id { of: D214ReturnSettlement, label: { cs: "Klíč promítnutého dobropisu" } }
+def quality d214_returns_issued_on { of: D214ReturnSettlement, label: { cs: "Datum vystavení opravné faktury" } }
+def quality d214_returns_signed_gross { of: D214ReturnSettlement, label: { cs: "Podepsaná hrubá částka dokladu" } }
+def quality d214_returns_refund_payment_id { of: D214ReturnSettlement, label: { cs: "Klíč promítnutého vrácení platby" } }
+def quality d214_returns_source_payment_id { of: D214ReturnSettlement, label: { cs: "Klíč zdrojové platby" } }
+def quality d214_returns_paid_on { of: D214ReturnSettlement, label: { cs: "Datum doložené úhrady" } }
+def quality d214_returns_signed_refund { of: D214ReturnSettlement, label: { cs: "Podepsaná částka doložené úhrady" } }
+def quality d214_returns_status { of: D214ReturnSettlement, label: { cs: "Stav doloženého vyrovnání" } }
+
+def kind D214MediaPurchase {
+    label: { cs: "Pozorování simulovaného nákupu médií" },
+    description: "Samostatný simulovaný nákup médií pro kampaň s doloženými jednotkami a sazbou; není rozpočtem ani důkazem přijaté faktury."
+}
+def quality d214_media_snapshot_row_id { of: D214MediaPurchase, label: { cs: "Klíč řádku v rámci souboru" } }
+def quality d214_media_campaign_cost_id { of: D214MediaPurchase, label: { cs: "Klíč simulovaného nákladu kampaně" } }
+def quality d214_media_campaign_id { of: D214MediaPurchase, label: { cs: "Klíč kampaně" } }
+def quality d214_media_purchased_on { of: D214MediaPurchase, label: { cs: "Datum simulovaného nákupu" } }
+def quality d214_media_month { of: D214MediaPurchase, label: { cs: "Měsíc nákupu" } }
+def quality d214_media_media { of: D214MediaPurchase, label: { cs: "Druh média" } }
+def quality d214_media_quantity { of: D214MediaPurchase, label: { cs: "Počet simulovaných jednotek" } }
+def quality d214_media_unit { of: D214MediaPurchase, label: { cs: "Jednotka nákupu" } }
+def quality d214_media_unit_rate { of: D214MediaPurchase, label: { cs: "Simulovaná sazba za jednotku" } }
+def quality d214_media_amount { of: D214MediaPurchase, label: { cs: "Simulovaná částka nákupu" }, description: "Zdrojový údaj o nákupu; měřítko výdajů kampaně zůstává samostatně v D212." }
+def quality d214_media_currency { of: D214MediaPurchase, label: { cs: "Měna nákupu" } }
+def quality d214_media_source { of: D214MediaPurchase, label: { cs: "Zdroj simulovaného údaje" } }

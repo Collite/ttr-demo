@@ -1,0 +1,61 @@
+package hartland
+
+model er
+
+def query customer_month_condition_input {
+    description: "Evidovaná podmínka zákazníka pro cílový měsíc."
+    sourceText: """sql
+SELECT c.customer_id, c.month, c.volume_tier, c.cross_sell_tier,
+       c.prev_month_lines_bought
+FROM er.entity.customer_condition c
+"""
+}
+
+def query customer_month_sales_order_day_input {
+    description: "Prodejní řádky s kandidátním dnem objednání."
+    sourceText: """sql
+SELECT s.line_id, s.order_id, s.customer_id, s.product_line_id,
+       s.ordered_on, s.channel, s.sub_channel
+FROM er.entity.sales s
+"""
+}
+
+def query customer_month_sales_delivery_day_input {
+    description: "Prodejní řádky s volitelným evidovaným dnem doručení objednávky."
+    sourceText: """sql
+SELECT s.line_id, s.order_id, s.customer_id, s.product_line_id,
+       s.delivered_on, s.channel, s.sub_channel
+FROM er.entity.sales s
+"""
+}
+
+def query customer_month_relationship_input {
+    description: "Zdrojové údaje o vztahu zákazníka a jeho evidovaném stavu."
+    sourceText: """sql
+SELECT c.id, c.relationship_from, c.relationship_to,
+       c.status, c.channel, c.sub_channel
+FROM er.entity.customer c
+"""
+}
+
+def query customer_month_phase_input {
+    description: "Jednotlivé evidované epizody životního cyklu zákazníka."
+    sourceText: """sql
+SELECT p.id, p.customer_id, p.phase, p.valid_from, p.valid_to
+FROM er.entity.lifecycle_phase p
+"""
+}
+
+def query customer_month_sales_eligibility_input {
+    description: "Volitelné podklady pro posouzení prodejního řádku a hlavičky."
+    sourceText: """sql
+SELECT s.line_id, s.order_id, s.customer_id,
+       l.id AS matched_line_id, o.id AS matched_order_id,
+       l.is_free_goods, o.status AS order_status
+FROM er.entity.sales s
+LEFT JOIN er.entity.sales_order_line l
+  ON l.id = s.line_id AND l.sales_order_id = s.order_id
+LEFT JOIN er.entity.sales_order o
+  ON o.id = s.order_id AND o.customer_id = s.customer_id
+"""
+}

@@ -1,0 +1,85 @@
+package hartland
+
+model md
+
+// File-local row IDs are not business keys and must not be shared across
+// history, pilot or multiple extracts. Budget and spend are separate feeds.
+def dimension campaignInputBudgetRow {
+    description: { cs: "Řádek rozpočtu kampaně" }, key: rowId,
+    attributes: [def attribute rowId { domain: md.Id, isKey: true, description: { cs: "Řádek rozpočtu kampaně" } }]
+}
+def dimension campaignInputSpendRow {
+    description: { cs: "Řádek evidovaných výdajů kampaně" }, key: rowId,
+    attributes: [def attribute rowId { domain: md.Id, isKey: true, description: { cs: "Řádek evidovaných výdajů kampaně" } }]
+}
+def dimension campaignInputCampaign {
+    description: { cs: "Kampaň" }, key: campaignId,
+    attributes: [def attribute campaignId { domain: md.CampaignId, isKey: true, description: { cs: "Kampaň" } }]
+}
+def dimension campaignInputCost {
+    description: { cs: "Záznam výdaje kampaně" }, key: costId,
+    attributes: [def attribute costId { domain: md.Id, isKey: true, description: { cs: "Záznam výdaje kampaně" } }]
+}
+def dimension campaignInputMedia {
+    description: { cs: "Druh média" }, key: media,
+    attributes: [def attribute media { domain: md.Text, isKey: true, description: { cs: "Druh média" } }]
+}
+def dimension campaignInputSpendStatus {
+    description: { cs: "Stav evidence výdaje" }, key: status,
+    attributes: [def attribute status { domain: md.Text, isKey: true, description: { cs: "Stav evidence výdaje" } }]
+}
+def dimension campaignInputBudgetFrom {
+    description: { cs: "Začátek platnosti rozpočtu kampaně" }, key: day,
+    attributes: [def attribute day { domain: md.Day, isKey: true, description: { cs: "Začátek platnosti rozpočtu kampaně" } }]
+}
+def dimension campaignInputBudgetTo {
+    description: { cs: "Konec platnosti rozpočtu kampaně" }, key: day,
+    attributes: [def attribute day { domain: md.Day, isKey: true, description: { cs: "Konec platnosti rozpočtu kampaně" } }]
+}
+def dimension campaignInputTv {
+    description: { cs: "Televizní podpora kampaně" }, key: flag,
+    attributes: [def attribute flag { domain: md.Flag, isKey: true, description: { cs: "Televizní podpora kampaně" } }]
+}
+def dimension campaignInputOutdoor {
+    description: { cs: "Venkovní podpora kampaně" }, key: flag,
+    attributes: [def attribute flag { domain: md.Flag, isKey: true, description: { cs: "Venkovní podpora kampaně" } }]
+}
+def dimension campaignInputDigital {
+    description: { cs: "Digitální podpora kampaně" }, key: flag,
+    attributes: [def attribute flag { domain: md.Flag, isKey: true, description: { cs: "Digitální podpora kampaně" } }]
+}
+def dimension campaignInputInstore {
+    description: { cs: "Podpora kampaně v prodejnách" }, key: flag,
+    attributes: [def attribute flag { domain: md.Flag, isKey: true, description: { cs: "Podpora kampaně v prodejnách" } }]
+}
+def dimension campaignInputPayable {
+    description: { cs: "Dodavatelský doklad výdaje" }, key: invoiceId,
+    attributes: [def attribute invoiceId { domain: md.Id, isKey: true, description: { cs: "Dodavatelský doklad výdaje" } }]
+}
+
+// A budget is an envelope, not expenditure. max is a non-additive selector;
+// it does not allocate budgets across days, media or product lines.
+def measure campaignInputBudgetAmount {
+    domain: md.Decimal, description: { cs: "Rozpočet kampaně" }, class: nonAdditive, aggregation: max
+}
+// A missing expenditure record is unknown, not zero. max is a non-additive
+// selector, not a complete spend total; status and nullable amount must survive.
+def measure campaignInputRecordedSpend {
+    domain: md.Decimal, description: { cs: "Evidovaný výdaj kampaně" }, class: nonAdditive, aggregation: max
+}
+
+def cubelet campaignInputBudgets {
+    description: { cs: "Rozpočty kampaní" },
+    grain: [campaignInputBudgetRow.rowId, campaignInputCampaign.campaignId, Product.productLineId,
+            campaignInputBudgetFrom.day, campaignInputBudgetTo.day, campaignInputTv.flag,
+            campaignInputOutdoor.flag, campaignInputDigital.flag, campaignInputInstore.flag],
+    measures: [campaignInputBudgetAmount]
+}
+// Calendar.day is the recorded spending month, not an invoice date or the
+// campaign's validity boundary. A status-only row has no amount or medium.
+def cubelet campaignInputExpenditure {
+    description: { cs: "Evidované výdaje kampaní" },
+    grain: [campaignInputSpendRow.rowId, campaignInputCampaign.campaignId, campaignInputCost.costId,
+            Calendar.day, campaignInputMedia.media, campaignInputPayable.invoiceId, campaignInputSpendStatus.status],
+    measures: [campaignInputRecordedSpend]
+}

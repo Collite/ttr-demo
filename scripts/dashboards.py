@@ -221,7 +221,8 @@ generatorOptions:
 
 def kustomization(root: pathlib.Path = ROOT) -> str:
     lines = [f"      - {key}={path.relative_to(root).as_posix()}" for key, path in bundle_files(root).items()]
-    return HEADER + ("\n".join(lines) + "\n" if lines else "      []\n") + FOOTER
+    return (HEADER + "\n".join(lines) + "\n" + FOOTER if lines else
+            HEADER.replace("    files:\n", "    literals:\n      - world=hartland_cz\n") + FOOTER)
 
 
 def kustomization_current(root: pathlib.Path = ROOT) -> bool:

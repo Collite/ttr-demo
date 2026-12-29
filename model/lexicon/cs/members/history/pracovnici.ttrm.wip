@@ -1,0 +1,846 @@
+package hartland
+
+model lexicon locale cs
+
+// Simulovaný historický svět D214; cílem je atribut, nikoli identita člena.
+// Kandidátní tvary vyžadují kontrolu víceznačnosti a nesmějí se slučovat s pilotem.
+
+def term member_pracovnici_84680bc5d9f96b2cd1b3_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Adam Růžička"]
+}
+
+def term member_pracovnici_c5a9ad48be4b10693ef5_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Adam Vávra"]
+}
+
+def term member_pracovnici_d7c935af662793869f51_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Adama Růžičky"]
+}
+
+def term member_pracovnici_fa1ee79336b11fe48f90_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Adama Vávry"]
+}
+
+def term member_pracovnici_23a78d83d0d8965e8bd3_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Adéla Růžičková"]
+}
+
+def term member_pracovnici_f676e5666108d8b7eb56_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Adély Růžičkové"]
+}
+
+def term member_pracovnici_3fccbf9b752007427705_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Andrea Dvořáková"]
+}
+
+def term member_pracovnici_3488e27e0e658a5471f8_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Andrey Dvořákové"]
+}
+
+def term member_pracovnici_40c4add3cfe10c1d9938_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Antonín Kučera"]
+}
+
+def term member_pracovnici_e3f9ac20f5a9ac698ce7_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Antonína Kučery"]
+}
+
+def term member_pracovnici_a40d0b9c518b45f59b7f_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Barbora Kolářová"]
+}
+
+def term member_pracovnici_7ba440481488e7fc12fb_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Barbory Kolářové"]
+}
+
+def term member_pracovnici_57044cd515dc30d081e0_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Blanka Kolářová"]
+}
+
+def term member_pracovnici_f49e941a5289d55053da_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Blanky Kolářové"]
+}
+
+def term member_pracovnici_093e44574229c71225a9_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Bohumil Mareš"]
+}
+
+def term member_pracovnici_1ee36680a29762593ab7_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Bohumila Mareše"]
+}
+
+def term member_pracovnici_807e08f3ee2e267bec47_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Božena Dostálová"]
+}
+
+def term member_pracovnici_19ba2c9ec1c6df654948_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Boženy Dostálové"]
+}
+
+def term member_pracovnici_743215dcd132a2f93002_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Dagmar Skálová"]
+}
+
+def term member_pracovnici_4272f5f814d74c4dfb6e_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Dagmar Skálové"]
+}
+
+def term member_pracovnici_899c524f2703fb19995c_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Dagmar Svobodová"]
+}
+
+def term member_pracovnici_b86a7b020a43e5d10c9f_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Dagmar Svobodové"]
+}
+
+def term member_pracovnici_cc5a6649eacdb19d091f_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["David Hruška"]
+}
+
+def term member_pracovnici_de43a6b3df84db4dd0ae_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["David Pokorný"]
+}
+
+def term member_pracovnici_7d7631ff99a514daca97_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Davida Hrušky"]
+}
+
+def term member_pracovnici_24bf5eba950017f11e6d_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Davida Pokorného"]
+}
+
+def term member_pracovnici_878928ed3e9557a99f7f_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Dominik Kubíček"]
+}
+
+def term member_pracovnici_6b9ba300318e749f8f1b_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Dominik Čermák"]
+}
+
+def term member_pracovnici_3f5baccbaa79921cb3a7_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Dominika Kubíčka"]
+}
+
+def term member_pracovnici_8064fd11579cc716a452_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Dominika Čermáka"]
+}
+
+def term member_pracovnici_fad5897b4e7c11d67b1e_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Dušan Beneš"]
+}
+
+def term member_pracovnici_ef04f5f56afee7d97108_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Dušan Šťastný"]
+}
+
+def term member_pracovnici_8c52d5c91d37494f38c5_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Dušana Beneše"]
+}
+
+def term member_pracovnici_4cca81485e6b82938a33_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Dušana Šťastného"]
+}
+
+def term member_pracovnici_c39c3675e374203993fc_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Eliška Tichá"]
+}
+
+def term member_pracovnici_3831b5b1c431defb3398_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Elišky Tiché"]
+}
+
+def term member_pracovnici_d53cda7f32165e9cf6d9_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Filip Sýkora"]
+}
+
+def term member_pracovnici_c1a1445acbbee465b051_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Filip Vacek"]
+}
+
+def term member_pracovnici_b2742ba9c76ecb20316d_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Filipa Sýkory"]
+}
+
+def term member_pracovnici_eb334306da14d77cbd79_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Filipa Vacka"]
+}
+
+def term member_pracovnici_22e09142a68e2afc0028_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["František Mašek"]
+}
+
+def term member_pracovnici_b5bc86b1e01df57e72e8_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Františka Maška"]
+}
+
+def term member_pracovnici_8f94da3422dc40037141_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Ilona Benešová"]
+}
+
+def term member_pracovnici_163b193d5bd18a44963d_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Ilona Musilová"]
+}
+
+def term member_pracovnici_f5a4f54e48db1b975abc_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Ilony Benešové"]
+}
+
+def term member_pracovnici_9f92b4b83cebd570c82b_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Ilony Musilové"]
+}
+
+def term member_pracovnici_d184926b35a8ff0b6cde_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Irena Doležalová"]
+}
+
+def term member_pracovnici_6ea6dfd830500d52340d_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Irena Kratochvílová"]
+}
+
+def term member_pracovnici_503a219d67eb6ab1c51b_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Irena Šťastná"]
+}
+
+def term member_pracovnici_49803cfe5683b8539d38_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Ireny Doležalové"]
+}
+
+def term member_pracovnici_9ffab57941465b6676e9_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Ireny Kratochvílové"]
+}
+
+def term member_pracovnici_f9537a6f9bd43a0c0a16_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Ireny Šťastné"]
+}
+
+def term member_pracovnici_8af319493dbac5593670_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Ivan Janda"]
+}
+
+def term member_pracovnici_411cd48f782764787a5c_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Ivana Hrubá"]
+}
+
+def term member_pracovnici_5af87878d5e5125d7564_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Ivana Jandy"]
+}
+
+def term member_pracovnici_308a6da76c839540f370_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Ivany Hrubé"]
+}
+
+def term member_pracovnici_7f78714fc66480472a56_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Jarmila Kučerová"]
+}
+
+def term member_pracovnici_63283549a152ada3a61d_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Jarmily Kučerové"]
+}
+
+def term member_pracovnici_ae299c125aca1f3afabf_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Jaromír Urban"]
+}
+
+def term member_pracovnici_75b7abfdbdd98bbbb1d0_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Jaromíra Urbana"]
+}
+
+def term member_pracovnici_9812fce97be7bf25e18b_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Jaroslav Kašpar"]
+}
+
+def term member_pracovnici_2eabae153ee5a864b715_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Jaroslav Kubíček"]
+}
+
+def term member_pracovnici_d9e49a6ce061403c8f8a_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Jaroslava Kašpara"]
+}
+
+def term member_pracovnici_0f1e2106af66d4d3a35a_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Jaroslava Kubíčka"]
+}
+
+def term member_pracovnici_fb65424586c3ab074e7e_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Jiří Blažek"]
+}
+
+def term member_pracovnici_5aca5f8b18a18a0fd24d_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Jiří Bureš"]
+}
+
+def term member_pracovnici_9f9d7525e88b8c63f486_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Jiří Kříž"]
+}
+
+def term member_pracovnici_b1064552f630cd78878d_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Jiří Mašek"]
+}
+
+def term member_pracovnici_57436624d6fb9fa36182_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Jiří Vlček"]
+}
+
+def term member_pracovnici_8d0abc36f33863a5a696_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Jiřího Blažka"]
+}
+
+def term member_pracovnici_6c7a54dab5dcc8eaa810_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Jiřího Bureše"]
+}
+
+def term member_pracovnici_ba6fca72889f81ce48c8_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Jiřího Kříže"]
+}
+
+def term member_pracovnici_1c2ab7c669beb51fb3af_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Jiřího Maška"]
+}
+
+def term member_pracovnici_465c6db5454ffe7d5fc7_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Jiřího Vlčka"]
+}
+
+def term member_pracovnici_30fb81c5a2d8183e5243_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Kamila Konečná"]
+}
+
+def term member_pracovnici_b64bb16cc0289d3bb8ab_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Kamily Konečné"]
+}
+
+def term member_pracovnici_7cb05ae7471f00abbb4b_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Karel Jelínek"]
+}
+
+def term member_pracovnici_04d8a5c8b4b5433e51cc_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Karel Vaněk"]
+}
+
+def term member_pracovnici_7f2d5d4ed8f9b724aa80_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Karla Jelínka"]
+}
+
+def term member_pracovnici_db08624791590ce5b353_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Karla Vaňka"]
+}
+
+def term member_pracovnici_a85a35349ff7256d414f_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Klára Vaňková"]
+}
+
+def term member_pracovnici_1d61cde2f6f6b16ddd1c_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Kláry Vaňkové"]
+}
+
+def term member_pracovnici_f65e7e46de1db6408df0_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Kryštof Dostál"]
+}
+
+def term member_pracovnici_7270fec9e795338f6dda_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Kryštofa Dostála"]
+}
+
+def term member_pracovnici_4a1283006581237ebbf0_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Libuše Valentová"]
+}
+
+def term member_pracovnici_a3ac98bfdd8a8bc27050_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Libuše Valentové"]
+}
+
+def term member_pracovnici_aba8f1357048cf112b63_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Luboš Kučera"]
+}
+
+def term member_pracovnici_cb9bd1fad84093940ee4_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Luboše Kučery"]
+}
+
+def term member_pracovnici_3d35781e4202bbb8900c_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Lucie Kopecká"]
+}
+
+def term member_pracovnici_24ea6913861cd323569f_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Lucie Kopecké"]
+}
+
+def term member_pracovnici_88b0313abc3e09e72ab8_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Lucie Navrátilová"]
+}
+
+def term member_pracovnici_1cf3550cba5fe90ab0e6_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Lucie Navrátilové"]
+}
+
+def term member_pracovnici_118869bef46d569524e0_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Lucie Urbanová"]
+}
+
+def term member_pracovnici_1271b95c3ac5514a26e9_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Lucie Urbanové"]
+}
+
+def term member_pracovnici_04e30af138945421df7b_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Lucie Veselá"]
+}
+
+def term member_pracovnici_b2e6728fa2908bedbaff_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Lucie Veselé"]
+}
+
+def term member_pracovnici_1509df0e0de64c0c5867_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Magdaléna Valentová"]
+}
+
+def term member_pracovnici_d68a05942e85e2be84c2_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Magdalény Valentové"]
+}
+
+def term member_pracovnici_6da1e3d64f03bcb95f8d_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Marcela Hájková"]
+}
+
+def term member_pracovnici_993154f71e6a9cdb3320_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Marcely Hájkové"]
+}
+
+def term member_pracovnici_b729d7786189f80eb56c_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Marek Novák"]
+}
+
+def term member_pracovnici_f87c63532c61d5ac7dec_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Marka Nováka"]
+}
+
+def term member_pracovnici_d572bd718673923ad078_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Martin Novák"]
+}
+
+def term member_pracovnici_7611599cfba700a0b66b_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Martina Kovářová"]
+}
+
+def term member_pracovnici_d1ea6833665686bfe9fd_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Martina Nováka"]
+}
+
+def term member_pracovnici_dddb2d23bd9f58010a79_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Martiny Kovářové"]
+}
+
+def term member_pracovnici_b8c9d8525a224b9363fd_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Matěj Kadlec"]
+}
+
+def term member_pracovnici_60a47497cc0e12f7b302_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Matěj Vávra"]
+}
+
+def term member_pracovnici_57738870ccbb0f47f73a_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Matěje Kadlece"]
+}
+
+def term member_pracovnici_b228dfc8ac16d96b982f_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Matěje Vávry"]
+}
+
+def term member_pracovnici_69b2a035b9862a7acc91_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Monika Moravcová"]
+}
+
+def term member_pracovnici_b9379cf70f90ac12d4b1_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Moniky Moravcové"]
+}
+
+def term member_pracovnici_118fcd9ce55c2ab70986_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Olga Šťastná"]
+}
+
+def term member_pracovnici_fa3807ffe0406fcdf4ad_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Olgy Šťastné"]
+}
+
+def term member_pracovnici_5a54630e48e718ef72c2_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Ondřej Sedláček"]
+}
+
+def term member_pracovnici_19ef595a5465d4939ab9_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Ondřeje Sedláčka"]
+}
+
+def term member_pracovnici_dccebb788318a98b159b_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Patrik Král"]
+}
+
+def term member_pracovnici_f987e0c1ebc4d96caf0a_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Patrik Pokorný"]
+}
+
+def term member_pracovnici_94a33156867e330798ef_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Patrika Krále"]
+}
+
+def term member_pracovnici_e3850f9199361cecd474_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Patrika Pokorného"]
+}
+
+def term member_pracovnici_86f63072c9ed88a92c3a_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Pavel Pokorný"]
+}
+
+def term member_pracovnici_c1344925042994f50eda_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Pavla Pokorného"]
+}
+
+def term member_pracovnici_6ba7f644970e37488c86_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Petr Kříž"]
+}
+
+def term member_pracovnici_4b8f5744448f982fdd1f_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Petra Kříže"]
+}
+
+def term member_pracovnici_cb404b592d42236be919_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Petra Novotná"]
+}
+
+def term member_pracovnici_e3262c89989b0f0203cb_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Petry Novotné"]
+}
+
+def term member_pracovnici_92e6991c8c0d2f58b2c0_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Renata Urbanová"]
+}
+
+def term member_pracovnici_67e1f33b8275a7c27dfb_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Renaty Urbanové"]
+}
+
+def term member_pracovnici_3d914ae19fbbe51a218f_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Richard Hájek"]
+}
+
+def term member_pracovnici_902913a7351364182fac_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Richard Říha"]
+}
+
+def term member_pracovnici_f822409dc7d7433eafbd_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Richarda Hájka"]
+}
+
+def term member_pracovnici_4eb190697b75f00570a5_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Richarda Říhy"]
+}
+
+def term member_pracovnici_b6232f3d61304ca11695_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Stanislav Urban"]
+}
+
+def term member_pracovnici_119345a2df24b89a7620_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Stanislava Urbana"]
+}
+
+def term member_pracovnici_f5d99ad6c458e763cacc_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Tereza Sýkorová"]
+}
+
+def term member_pracovnici_35d16a202cce7247b9d1_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Terezy Sýkorové"]
+}
+
+def term member_pracovnici_f618146d5219f83c2200_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Veronika Kučerová"]
+}
+
+def term member_pracovnici_dde0ac89b8ef54e7d322_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Veronika Valentová"]
+}
+
+def term member_pracovnici_c87c1cb6e67c0fd90365_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Veroniky Kučerové"]
+}
+
+def term member_pracovnici_74c57f3b9ea828c913ad_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Veroniky Valentové"]
+}
+
+def term member_pracovnici_a0d32503d31b1e8e5157_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Viktor Marek"]
+}
+
+def term member_pracovnici_3da162e6d5000a0b2973_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Viktora Marka"]
+}
+
+def term member_pracovnici_2ea0909fae9172184cd4_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Vlasta Tichá"]
+}
+
+def term member_pracovnici_36f17ee9ce0925f66bd2_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Vlastimil Kratochvíl"]
+}
+
+def term member_pracovnici_74fddb0102c379ac58e0_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Vlastimil Lukáš"]
+}
+
+def term member_pracovnici_1def399fe869c27b964c_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Vlastimil Svoboda"]
+}
+
+def term member_pracovnici_be3e9ac9655c813a8fff_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Vlastimila Kratochvíla"]
+}
+
+def term member_pracovnici_ec193bf23e6f751a86a0_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Vlastimila Lukáše"]
+}
+
+def term member_pracovnici_61225299b8a534001188_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Vlastimila Svobody"]
+}
+
+def term member_pracovnici_d7868f2e95a8b25a506f_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Vlasty Tiché"]
+}
+
+def term member_pracovnici_16e032fa51b716af8f3c_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Vojtěch Zeman"]
+}
+
+def term member_pracovnici_b355903941556e6d0893_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Vojtěcha Zemana"]
+}
+
+def term member_pracovnici_43a8d5396c015db73aac_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Václav Blažek"]
+}
+
+def term member_pracovnici_e1959be11f7104b2a65d_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Václav Tichý"]
+}
+
+def term member_pracovnici_8b8a97c6da31b9dbaa93_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Václava Blažka"]
+}
+
+def term member_pracovnici_aeff7f73d3e24f99717e_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Václava Tichého"]
+}
+
+def term member_pracovnici_cc4742302aa457d538be_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Věra Králová"]
+}
+
+def term member_pracovnici_2c1913a6d630987450d2_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Věra Čermáková"]
+}
+
+def term member_pracovnici_a138e6ad89b149dd3db2_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Věry Králové"]
+}
+
+def term member_pracovnici_abba4783f2f90cc9761c_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Věry Čermákové"]
+}
+
+def term member_pracovnici_e91912eb89755723d887_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Zdeněk Moravec"]
+}
+
+def term member_pracovnici_6f643b194e550b6a133f_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Zdeňka Fialová"]
+}
+
+def term member_pracovnici_c731155cfef447011ad1_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Zdeňka Moravce"]
+}
+
+def term member_pracovnici_56da4891b7963d632b90_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Zdeňky Fialové"]
+}
+
+def term member_pracovnici_72f70ffa2eefa541304e_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Štěpán Jelínek"]
+}
+
+def term member_pracovnici_bfa9e5976e968c8d85a2_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Štěpána Jelínka"]
+}
+
+def term member_pracovnici_b311af6e4463afc476a0_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Šárka Ševčíková"]
+}
+
+def term member_pracovnici_9cef78905b709d0bb1ce_cs {
+    for: er.entity.employee_name.full_name
+    forms: ["Šárky Ševčíkové"]
+}

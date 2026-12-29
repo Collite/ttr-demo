@@ -1,0 +1,23 @@
+package hartland
+
+model binding
+
+// Zdroje jsou oddělené lokální pohledy jednoho běhu. Prázdné ceny a klíče
+// zůstávají NULL. Mapování samo nepovoluje přístup ani nespojuje běhy.
+def md2db_cubelet pricingCandidateBinding {
+    cubelet: md.pricingCandidate, target: db.hartland.d207_price_candidate, shape: wide,
+    attributes: { pricingCandidateRow.rowId: snapshot_row_id, pricingCandidateRow.orderLineId: sales_order_line_id,
+                  pricingCandidateRow.status: status, pricingCandidateRow.reasons: reasons,
+                  Product.skuId: sku_id, Customer.customerId: customer_id, Calendar.day: ordered_on, Channel.channel: channel },
+    measures: { pricingCandidateCase: candidate_price_case, pricingStandardCase: standard_price_case, pricingChannelCase: channel_price_case }
+}
+def md2db_cubelet pricingOrderBinding {
+    cubelet: md.pricingOrder, target: db.hartland.d207_order_price, shape: wide,
+    attributes: { pricingOrderRow.rowId: snapshot_row_id, Product.skuId: sku_id, Customer.customerId: customer_id, Calendar.day: ordered_on, Channel.channel: channel },
+    measures: { pricingRecordedListCase: list_price_case, pricingRecordedOrderCase: invoice_price_case, pricingRecordedCases: qty_cases, pricingRecordedPieces: qty_pieces }
+}
+def md2db_cubelet pricingDiscountBinding {
+    cubelet: md.pricingDiscount, target: db.hartland.d207_order_discount, shape: wide,
+    attributes: { pricingDiscountRow.rowId: snapshot_row_id, DiscountKind.kind: kind },
+    measures: { pricingDiscountLineAmount: amount_line, pricingDiscountCaseAmount: amount_case, pricingDiscountPercent: pct }
+}

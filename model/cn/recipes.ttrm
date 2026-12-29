@@ -1,0 +1,18 @@
+package hartland
+model cn
+
+// Uložený příznak zásob používá jen výslovně zvolený den. Ostatní abstraktní
+// fáze nemají schválená pravidla a nejsou podkladem pro vykonání receptu.
+def phase MandatoryPromotionDue { of: Customer, label: { cs: "Povinná promoce k nabídnutí" }, abstract: true }
+def phase UnsuppliedItem { of: Customer, label: { cs: "Neodebíraná položka" }, abstract: true }
+def phase RejectedItem { of: Customer, label: { cs: "Odmítnutá položka" }, abstract: true }
+def phase DebtorCustomer { of: Customer, label: { cs: "Zákazník s pohledávkou po splatnosti" }, abstract: true, description: "Zákazník s doloženým neuhrazeným dokladem po splatnosti k požadovanému dni; bez potřebných historických podkladů zůstává výsledek neznámý." }
+// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
+def phase StockBelowMin { of: StockSnapshot, label: { cs: "Snímek pod minimální zásobou" }, definition: """snapshot_day = :as_of and snapshot_below_min = true""" }
+def phase DisplayNotEarning { of: PosAsset, label: { cs: "Nevýkonné vystavení" }, abstract: true }
+def phase LapsedCustomer { of: Customer, label: { cs: "Zákazník bez nedávného odběru" }, abstract: true }
+def phase UnreportedVisit { of: Visit, label: { cs: "Nezaznamenaná návštěva" }, abstract: true }
+def phase TargetMissedPromotion { of: Promotion, label: { cs: "Promoce bez splnění cíle" }, abstract: true, description: "Nárůst vážený kartony za celé plánované období je pod cílem; při chybějících týdnech nebo nulovém základu není výsledek znám." }
+// HeldOrder, OverdueInvoice a LateRoute jsou společné fáze v phases.ttrm.
+// Parametry lookback_days a tolerance nemají výchozí hodnotu; jejich použití a
+// další volby vlastníka čekají na doložené zdrojové vazby.

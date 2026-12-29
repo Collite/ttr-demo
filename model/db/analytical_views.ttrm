@@ -1,0 +1,132 @@
+package hartland
+
+model db schema hartland
+
+// Local analytical source declarations; inventory and generated DDL integration
+// are owned separately. The source views retain line or event identities.
+
+def view purchases {
+    columns: [
+        def column purchase_order_line_id { type: bigint },
+        def column purchase_order_id      { type: bigint },
+        def column sku_id                 { type: bigint },
+        def column supplier_entity_id     { type: bigint },
+        def column dc_site_id             { type: bigint },
+        def column ordered_on             { type: date },
+        def column requested_on           { type: date },
+        def column qty_cases              { type: { type: decimal, length: 12, precision: 3 } },
+        def column purchase_price_case    { type: { type: decimal, length: 14, precision: 2 } },
+        def column purchase_value         { type: decimal }
+    ]
+    definitionSql: """
+        -- One row per purchase-order line. Supplier is the legal entity on the order;
+        -- it is not the separately keyed supplier table. No receipt or transport costs
+        -- are attributed to an order line.
+        SELECT
+            l.purchase_order_line_id,
+            l.purchase_order_id,
+            l.sku_id,
+            h.supplier_entity_id,
+            h.dc_site_id,
+            h.ordered_on,
+            h.requested_on,
+            l.qty_cases,
+            l.purchase_price_case,
+            l.qty_cases * l.purchase_price_case AS purchase_value
+        FROM purchase_order_line l
+        JOIN purchase_order h ON h.purchase_order_id = l.purchase_order_id
+    """
+}
+
+def view visits {
+    columns: [
+        def column row_kind      { type: text },
+        def column visit_plan_id { type: bigint, optional: true },
+        def column visit_id      { type: bigint, optional: true },
+        def column store_id      { type: bigint },
+        def column employee_id   { type: bigint },
+        def column day           { type: date },
+        def column planned_day   { type: date, optional: true },
+        def column visited_on    { type: date, optional: true },
+        def column planned       { type: int },
+        def column visits        { type: int },
+        def column with_order    { type: int, optional: true },
+        def column recorded      { type: int, optional: true },
+        def column minutes       { type: decimal, optional: true }
+    ]
+    definitionSql: """
+        -- Planned and actual visits have different identities and date roles. Keep
+        -- both populations, including unfulfilled plans and unplanned visits, without
+        -- multiplying a plan when several actual visits reference it. with_order is
+        -- the recorded outcome, not a count of linked sales orders.
+        SELECT
+            'planned'::text AS row_kind,
+            p.visit_plan_id,
+            NULL::bigint AS visit_id,
+            p.store_id,
+            p.employee_id,
+            p.planned_day AS day,
+            p.planned_day,
+            NULL::date AS visited_on,
+            1::integer AS planned,
+            0::integer AS visits,
+            NULL::integer AS with_order,
+            NULL::integer AS recorded,
+            NULL::numeric AS minutes
+        FROM visit_plan p
+        UNION ALL
+        SELECT
+            'actual'::text AS row_kind,
+            v.visit_plan_id,
+            v.visit_id,
+            v.store_id,
+            v.employee_id,
+            v.day,
+            NULL::date AS planned_day,
+            v.day AS visited_on,
+            0::integer AS planned,
+            1::integer AS visits,
+            CASE WHEN v.outcome = 'order' THEN 1 ELSE 0 END AS with_order,
+            CASE WHEN v.recorded THEN 1 ELSE 0 END AS recorded,
+            CASE WHEN v.time_in IS NOT NULL AND v.time_out IS NOT NULL AND v.time_out >= v.time_in
+                 THEN (EXTRACT(EPOCH FROM (v.time_out - v.time_in)) / 60)::numeric
+                 ELSE NULL::numeric END AS minutes
+        FROM visit v
+    """
+}
+
+def view shop_sales {
+    columns: [
+        def column shop_receipt_line_id { type: bigint },
+        def column shop_receipt_id      { type: bigint },
+        def column site_id              { type: bigint },
+        def column issued_at           { type: datetime },
+        def column day                 { type: date },
+        def column sku_id              { type: bigint, optional: true },
+        def column menu_item_id        { type: bigint, optional: true },
+        def column qty                 { type: { type: decimal, length: 12, precision: 3 } },
+        def column unit_price_gross    { type: { type: decimal, length: 14, precision: 2 } },
+        def column vat_rate            { type: { type: decimal, length: 5, precision: 2 } },
+        def column gross               { type: decimal }
+    ]
+    definitionSql: """
+        -- One row per receipt line. SKU and menu item are independent optional roles;
+        -- do not split a line when both or neither are present. Receipt counts must be
+        -- distinct across lines. Gross is the line quantity times its gross unit price,
+        -- not the receipt header's amount repeated on every line.
+        SELECT
+            l.shop_receipt_line_id,
+            l.shop_receipt_id,
+            h.site_id,
+            h.at AS issued_at,
+            (h.at AT TIME ZONE 'Europe/Prague')::date AS day,
+            l.sku_id,
+            l.menu_item_id,
+            l.qty,
+            l.unit_price_gross,
+            l.vat_rate,
+            l.qty * l.unit_price_gross AS gross
+        FROM shop_receipt_line l
+        JOIN shop_receipt h ON h.shop_receipt_id = l.shop_receipt_id
+    """
+}

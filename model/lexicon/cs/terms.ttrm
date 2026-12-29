@@ -1,0 +1,15 @@
+package hartland
+
+model lexicon locale cs
+
+def term pos_asset_cs {
+    description: "Označení jednotlivého kusu vybavení prodejny."
+    for: er.entity.pos_asset
+    forms: ["PoS materiál", "PoS materiály", "PoS materiálů", "stojan", "stojany", "stojanů"]
+}
+
+def term promotion_cs {
+    description: "Další označení prodejní promoce."
+    for: er.entity.promotion
+    forms: ["akce", "akcí", "promoce", "promocí"]
+}

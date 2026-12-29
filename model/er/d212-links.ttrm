@@ -1,0 +1,198 @@
+package hartland
+
+model er
+
+// NH-D212: vazby přímo podle obchodního klíče, pouze uvnitř jednoho světa.
+// Zdrojové klíče i data mohou chybět; neznámý protějšek zůstává nepřítomný.
+// snapshot_row_id je lokální identita souboru, nikoli vazba mezi zdroji.
+// Cesty nedokládají úplnost, přístup, zaúčtování ani existenci faktury.
+// U více kalendářních rolí musí spotřebitel určit, které datum zamýšlí.
+
+def relation rel_d212_billing_shipment {
+    from: er.entity.d212_billing
+    to: er.entity.shipment
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_billing.shipment_id, to: er.entity.shipment.id }]
+}
+
+def relation rel_d212_billing_sales_order {
+    from: er.entity.d212_billing
+    to: er.entity.sales_order
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_billing.sales_order_id, to: er.entity.sales_order.id }]
+}
+
+def relation rel_d212_billing_customer {
+    from: er.entity.d212_billing
+    to: er.entity.customer
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_billing.customer_id, to: er.entity.customer.id }]
+}
+
+def relation rel_d212_billing_calendar_delivered_on {
+    from: er.entity.d212_billing
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_billing.delivered_on, to: er.entity.calendar.day }]
+}
+
+def relation rel_d212_billing_calendar_billing_month {
+    from: er.entity.d212_billing
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_billing.billing_month, to: er.entity.calendar.day }]
+}
+
+def relation rel_d212_billing_calendar_scheduled_issue_on {
+    from: er.entity.d212_billing
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_billing.scheduled_issue_on, to: er.entity.calendar.day }]
+}
+
+def relation rel_d212_vat_invoice {
+    from: er.entity.d212_vat
+    to: er.entity.invoice
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_vat.invoice_id, to: er.entity.invoice.id }]
+}
+
+def relation rel_d212_vat_legal_entity {
+    from: er.entity.d212_vat
+    to: er.entity.legal_entity
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_vat.legal_entity_id, to: er.entity.legal_entity.id }]
+}
+
+def relation rel_d212_vat_customer {
+    from: er.entity.d212_vat
+    to: er.entity.customer
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_vat.customer_id, to: er.entity.customer.id }]
+}
+
+def relation rel_d212_vat_calendar_issued_on {
+    from: er.entity.d212_vat
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_vat.issued_on, to: er.entity.calendar.day }]
+}
+
+def relation rel_d212_vat_calendar_issue_month {
+    from: er.entity.d212_vat
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_vat.issue_month, to: er.entity.calendar.day }]
+}
+
+def relation rel_d212_terms_customer {
+    from: er.entity.d212_terms
+    to: er.entity.customer
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_terms.customer_id, to: er.entity.customer.id }]
+}
+
+def relation rel_d212_terms_chain {
+    from: er.entity.d212_terms
+    to: er.entity.chain
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_terms.chain_id, to: er.entity.chain.id }]
+}
+
+def relation rel_d212_terms_price_agreement {
+    from: er.entity.d212_terms
+    to: er.entity.price_agreement
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_terms.price_agreement_id, to: er.entity.price_agreement.id }]
+}
+
+def relation rel_d212_terms_sku {
+    from: er.entity.d212_terms
+    to: er.entity.sku
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_terms.sku_id, to: er.entity.sku.id }]
+}
+
+def relation rel_d212_terms_product_line {
+    from: er.entity.d212_terms
+    to: er.entity.product_line
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_terms.product_line_id, to: er.entity.product_line.id }]
+}
+
+def relation rel_d212_terms_calendar_valid_from {
+    from: er.entity.d212_terms
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_terms.valid_from, to: er.entity.calendar.day }]
+}
+
+def relation rel_d212_terms_calendar_valid_to {
+    from: er.entity.d212_terms
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_terms.valid_to, to: er.entity.calendar.day }]
+}
+
+def relation rel_d212_budget_campaign {
+    from: er.entity.d212_budget
+    to: er.entity.campaign
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_budget.campaign_id, to: er.entity.campaign.id }]
+}
+
+def relation rel_d212_budget_product_line {
+    from: er.entity.d212_budget
+    to: er.entity.product_line
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_budget.product_line_id, to: er.entity.product_line.id }]
+}
+
+def relation rel_d212_budget_calendar_valid_from {
+    from: er.entity.d212_budget
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_budget.valid_from, to: er.entity.calendar.day }]
+}
+
+def relation rel_d212_budget_calendar_valid_to {
+    from: er.entity.d212_budget
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_budget.valid_to, to: er.entity.calendar.day }]
+}
+
+def relation rel_d212_spend_campaign {
+    from: er.entity.d212_spend
+    to: er.entity.campaign
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_spend.campaign_id, to: er.entity.campaign.id }]
+}
+
+def relation rel_d212_spend_ap_invoice {
+    from: er.entity.d212_spend
+    to: er.entity.ap_invoice
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_spend.ap_invoice_id, to: er.entity.ap_invoice.id }]
+}
+
+def relation rel_d212_spend_calendar_month {
+    from: er.entity.d212_spend
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_spend.month, to: er.entity.calendar.day }]
+}
+
+def relation rel_d212_inputs_cost_centre {
+    from: er.entity.d212_inputs
+    to: er.entity.cost_centre
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_inputs.cost_centre_id, to: er.entity.cost_centre.id }]
+}
+
+def relation rel_d212_inputs_calendar_month {
+    from: er.entity.d212_inputs
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.d212_inputs.month, to: er.entity.calendar.day }]
+}

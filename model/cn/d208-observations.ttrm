@@ -1,0 +1,161 @@
+package hartland
+
+model cn
+
+// NH-D208: oddělená pozorování; klíč snapshot_row_id platí pouze v jednom souboru.
+// Datum, původ, stav a prázdné hodnoty se přebírají beze změny. Bez tvrzení o dostupnosti či oprávnění.
+
+def kind D208PriceCandidate {
+    label: { cs: "Kandidát platné ceny" },
+    description: "Kandidát pro konkrétní objednávkový řádek a den; nejednoznačnost a původ hodnot zůstávají ve zdroji."
+}
+def quality d207_price_candidate_snapshot_row_id { of: D208PriceCandidate, label: { cs: "Klíč řádku v rámci souboru" } }
+def quality d207_price_candidate_sales_order_line_id { of: D208PriceCandidate, label: { cs: "Klíč řádku objednávky" } }
+def quality d207_price_candidate_sales_order_id { of: D208PriceCandidate, label: { cs: "Klíč objednávky" } }
+def quality d207_price_candidate_customer_id { of: D208PriceCandidate, label: { cs: "Klíč zákazníka" } }
+def quality d207_price_candidate_sku_id { of: D208PriceCandidate, label: { cs: "Klíč položky" } }
+def quality d207_price_candidate_product_line_id { of: D208PriceCandidate, label: { cs: "Klíč produktové řady" } }
+def quality d207_price_candidate_ordered_on { of: D208PriceCandidate, label: { cs: "Den objednání" } }
+def quality d207_price_candidate_channel { of: D208PriceCandidate, label: { cs: "Kanál" } }
+def quality d207_price_candidate_standard_list_ids { of: D208PriceCandidate, label: { cs: "Vydání standardních ceníků" } }
+def quality d207_price_candidate_standard_price_case { of: D208PriceCandidate, label: { cs: "Standardní cena za karton" } }
+def quality d207_price_candidate_standard_price_piece { of: D208PriceCandidate, label: { cs: "Standardní cena za kus" } }
+def quality d207_price_candidate_standard_basis { of: D208PriceCandidate, label: { cs: "Základ standardní ceny" } }
+def quality d207_price_candidate_channel_list_ids { of: D208PriceCandidate, label: { cs: "Vydání kanálových ceníků" } }
+def quality d207_price_candidate_channel_price_case { of: D208PriceCandidate, label: { cs: "Kanálová cena za karton" } }
+def quality d207_price_candidate_channel_price_piece { of: D208PriceCandidate, label: { cs: "Kanálová cena za kus" } }
+def quality d207_price_candidate_channel_basis { of: D208PriceCandidate, label: { cs: "Základ kanálové ceny" } }
+def quality d207_price_candidate_agreement_ids { of: D208PriceCandidate, label: { cs: "Cenové dohody" } }
+def quality d207_price_candidate_promotion_ids { of: D208PriceCandidate, label: { cs: "Promoce" } }
+def quality d207_price_candidate_candidate_price_case { of: D208PriceCandidate, label: { cs: "Kandidátní cena za karton" } }
+def quality d207_price_candidate_candidate_basis { of: D208PriceCandidate, label: { cs: "Základ kandidátní ceny" } }
+def quality d207_price_candidate_status { of: D208PriceCandidate, label: { cs: "Stav výběru" } }
+def quality d207_price_candidate_reasons { of: D208PriceCandidate, label: { cs: "Důvody výběru" } }
+
+def kind D208RecordedOrderPrice {
+    label: { cs: "Evidovaná cena objednávkového řádku" },
+    description: "Uložená cena řádku objednávky; nejde o doklad fakturace ani o výsledek výběru kandidátní ceny."
+}
+def quality d207_order_price_snapshot_row_id { of: D208RecordedOrderPrice, label: { cs: "Klíč řádku v rámci souboru" } }
+def quality d207_order_price_sales_order_line_id { of: D208RecordedOrderPrice, label: { cs: "Klíč řádku objednávky" } }
+def quality d207_order_price_sales_order_id { of: D208RecordedOrderPrice, label: { cs: "Klíč objednávky" } }
+def quality d207_order_price_line_no { of: D208RecordedOrderPrice, label: { cs: "Číslo řádku" } }
+def quality d207_order_price_customer_id { of: D208RecordedOrderPrice, label: { cs: "Klíč zákazníka" } }
+def quality d207_order_price_channel { of: D208RecordedOrderPrice, label: { cs: "Kanál" } }
+def quality d207_order_price_ordered_on { of: D208RecordedOrderPrice, label: { cs: "Den objednání" } }
+def quality d207_order_price_sku_id { of: D208RecordedOrderPrice, label: { cs: "Klíč položky" } }
+def quality d207_order_price_qty_cases { of: D208RecordedOrderPrice, label: { cs: "Množství v kartonech" } }
+def quality d207_order_price_qty_pieces { of: D208RecordedOrderPrice, label: { cs: "Množství v kusech" } }
+def quality d207_order_price_list_price_case { of: D208RecordedOrderPrice, label: { cs: "Ceníková cena za karton" } }
+def quality d207_order_price_discount_total_case { of: D208RecordedOrderPrice, label: { cs: "Sleva za karton" } }
+def quality d207_order_price_discount_total { of: D208RecordedOrderPrice, label: { cs: "Celková sleva" } }
+def quality d207_order_price_invoice_price_case { of: D208RecordedOrderPrice, label: { cs: "Evidovaná cena za karton" } }
+def quality d207_order_price_is_free_goods { of: D208RecordedOrderPrice, label: { cs: "Příznak bezplatného zboží" } }
+def quality d207_order_price_vat_rate { of: D208RecordedOrderPrice, label: { cs: "Sazba daně" } }
+def quality d207_order_price_price_basis { of: D208RecordedOrderPrice, label: { cs: "Základ ceny" } }
+def quality d207_order_price_context_status { of: D208RecordedOrderPrice, label: { cs: "Stav kontextu objednávky" } }
+
+def kind D208RecordedOrderDiscount {
+    label: { cs: "Evidovaná sleva objednávkového řádku" },
+    description: "Jedna uložená složka slevy v pořadí zdrojového řádku; původ a případné odkazy zůstávají zachovány."
+}
+def quality d207_order_discount_snapshot_row_id { of: D208RecordedOrderDiscount, label: { cs: "Klíč řádku v rámci souboru" } }
+def quality d207_order_discount_sales_order_line_id { of: D208RecordedOrderDiscount, label: { cs: "Klíč řádku objednávky" } }
+def quality d207_order_discount_sales_order_id { of: D208RecordedOrderDiscount, label: { cs: "Klíč objednávky" } }
+def quality d207_order_discount_line_no { of: D208RecordedOrderDiscount, label: { cs: "Číslo řádku" } }
+def quality d207_order_discount_seq { of: D208RecordedOrderDiscount, label: { cs: "Pořadí slevy" } }
+def quality d207_order_discount_kind { of: D208RecordedOrderDiscount, label: { cs: "Druh slevy" } }
+def quality d207_order_discount_code { of: D208RecordedOrderDiscount, label: { cs: "Kód slevy" } }
+def quality d207_order_discount_promotion_id { of: D208RecordedOrderDiscount, label: { cs: "Klíč promoce" } }
+def quality d207_order_discount_price_agreement_id { of: D208RecordedOrderDiscount, label: { cs: "Klíč cenové dohody" } }
+def quality d207_order_discount_pct { of: D208RecordedOrderDiscount, label: { cs: "Procento slevy" } }
+def quality d207_order_discount_amount_case { of: D208RecordedOrderDiscount, label: { cs: "Sleva za karton" } }
+def quality d207_order_discount_amount_line { of: D208RecordedOrderDiscount, label: { cs: "Sleva za řádek" } }
+def quality d207_order_discount_budget { of: D208RecordedOrderDiscount, label: { cs: "Rozpočet slevy" } }
+
+def kind D208PromotionAttainment {
+    label: { cs: "Vyhodnocení promoce za období" },
+    description: "Výsledek nad simulovanou poptávkou před oceněním; chybějící týdny a nulový základ nezakládají známý výsledek."
+}
+def quality d207_attainment_snapshot_row_id { of: D208PromotionAttainment, label: { cs: "Klíč řádku v rámci souboru" } }
+def quality d207_attainment_promotion_id { of: D208PromotionAttainment, label: { cs: "Klíč promoce" } }
+def quality d207_attainment_promotion_code { of: D208PromotionAttainment, label: { cs: "Kód promoce" } }
+def quality d207_attainment_valid_from { of: D208PromotionAttainment, label: { cs: "Začátek plánovaného období" } }
+def quality d207_attainment_valid_to { of: D208PromotionAttainment, label: { cs: "Konec plánovaného období" } }
+def quality d207_attainment_target_period_weeks { of: D208PromotionAttainment, label: { cs: "Cílová délka v týdnech" } }
+def quality d207_attainment_planned_weeks { of: D208PromotionAttainment, label: { cs: "Plánované týdny" } }
+def quality d207_attainment_observed_weeks { of: D208PromotionAttainment, label: { cs: "Zjištěné týdny" } }
+def quality d207_attainment_complete_weeks { of: D208PromotionAttainment, label: { cs: "Úplné týdny" } }
+def quality d207_attainment_missing_weeks { of: D208PromotionAttainment, label: { cs: "Chybějící týdny" } }
+def quality d207_attainment_duplicate_weeks { of: D208PromotionAttainment, label: { cs: "Opakované týdny" } }
+def quality d207_attainment_baseline_cases { of: D208PromotionAttainment, label: { cs: "Výchozí kartony" } }
+def quality d207_attainment_actual_cases { of: D208PromotionAttainment, label: { cs: "Skutečné kartony" } }
+def quality d207_attainment_uplift_pct { of: D208PromotionAttainment, label: { cs: "Nárůst za období" } }
+def quality d207_attainment_target_uplift_pct { of: D208PromotionAttainment, label: { cs: "Cílový nárůst" } }
+def quality d207_attainment_attained { of: D208PromotionAttainment, label: { cs: "Splnění cíle" } }
+def quality d207_attainment_status { of: D208PromotionAttainment, label: { cs: "Stav vyhodnocení" } }
+def quality d207_attainment_reason { of: D208PromotionAttainment, label: { cs: "Důvod stavu" } }
+def quality d207_attainment_basis { of: D208PromotionAttainment, label: { cs: "Základ vyhodnocení" } }
+
+def kind D208FifoObservation {
+    label: { cs: "Simulované přiřazení šarže zásilce" },
+    description: "Model FIFO zachovává množství a původ; neznámý počáteční stav ani simulace nejsou dokladem fyzického sledování šarže."
+}
+def quality d207_fifo_snapshot_row_id { of: D208FifoObservation, label: { cs: "Klíč řádku v rámci souboru" } }
+def quality d207_fifo_stock_movement_id { of: D208FifoObservation, label: { cs: "Klíč pohybu zásob" } }
+def quality d207_fifo_day { of: D208FifoObservation, label: { cs: "Den pohybu" } }
+def quality d207_fifo_dc_site_id { of: D208FifoObservation, label: { cs: "Klíč distribučního centra" } }
+def quality d207_fifo_sku_id { of: D208FifoObservation, label: { cs: "Klíč položky" } }
+def quality d207_fifo_sales_order_line_id { of: D208FifoObservation, label: { cs: "Klíč řádku objednávky" } }
+def quality d207_fifo_sales_order_id { of: D208FifoObservation, label: { cs: "Klíč objednávky" } }
+def quality d207_fifo_shipment_id { of: D208FifoObservation, label: { cs: "Klíč zásilky" } }
+def quality d207_fifo_goods_receipt_line_id { of: D208FifoObservation, label: { cs: "Klíč položky příjemky" } }
+def quality d207_fifo_batch { of: D208FifoObservation, label: { cs: "Kód šarže" } }
+def quality d207_fifo_qty_cases { of: D208FifoObservation, label: { cs: "Přiřazené kartony" } }
+def quality d207_fifo_provenance { of: D208FifoObservation, label: { cs: "Původ přiřazení" } }
+
+def kind D208InvoiceBalance {
+    label: { cs: "Zůstatek dokladu ke dni" },
+    description: "Stav ke zvolenému dni; datum přijetí platby zastupuje chybějící datum jejího přiřazení."
+}
+def quality d207_invoice_balance_snapshot_row_id { of: D208InvoiceBalance, label: { cs: "Klíč řádku v rámci souboru" } }
+def quality d207_invoice_balance_as_of { of: D208InvoiceBalance, label: { cs: "Den zůstatku" } }
+def quality d207_invoice_balance_invoice_id { of: D208InvoiceBalance, label: { cs: "Klíč dokladu" } }
+def quality d207_invoice_balance_invoice_no { of: D208InvoiceBalance, label: { cs: "Číslo dokladu" } }
+def quality d207_invoice_balance_kind { of: D208InvoiceBalance, label: { cs: "Druh dokladu" } }
+def quality d207_invoice_balance_customer_id { of: D208InvoiceBalance, label: { cs: "Klíč zákazníka" } }
+def quality d207_invoice_balance_channel { of: D208InvoiceBalance, label: { cs: "Kanál" } }
+def quality d207_invoice_balance_currency { of: D208InvoiceBalance, label: { cs: "Měna" } }
+def quality d207_invoice_balance_issued_on { of: D208InvoiceBalance, label: { cs: "Den vystavení" } }
+def quality d207_invoice_balance_due_on { of: D208InvoiceBalance, label: { cs: "Den splatnosti" } }
+def quality d207_invoice_balance_gross_amount { of: D208InvoiceBalance, label: { cs: "Hrubá částka" } }
+def quality d207_invoice_balance_paid_amount { of: D208InvoiceBalance, label: { cs: "Uhrazená částka" } }
+def quality d207_invoice_balance_outstanding_amount { of: D208InvoiceBalance, label: { cs: "Neuhrazený zůstatek" } }
+def quality d207_invoice_balance_overdue_days { of: D208InvoiceBalance, label: { cs: "Dny po splatnosti" } }
+def quality d207_invoice_balance_overdue_amount { of: D208InvoiceBalance, label: { cs: "Částka po splatnosti" } }
+def quality d207_invoice_balance_ageing_bucket { of: D208InvoiceBalance, label: { cs: "Pásmo pohledávky" } }
+def quality d207_invoice_balance_balance_status { of: D208InvoiceBalance, label: { cs: "Stav zůstatku" } }
+def quality d207_invoice_balance_allocation_date_basis { of: D208InvoiceBalance, label: { cs: "Podklad data přiřazení platby" } }
+
+def kind D208CustomerBalance {
+    label: { cs: "Zůstatek zákazníka ke dni" },
+    description: "Souhrn doložených dokladů ke dni; při neznámých položkách nebo chybějícím historickém limitu zůstává odpovídající hodnota neznámá."
+}
+def quality d207_customer_balance_snapshot_row_id { of: D208CustomerBalance, label: { cs: "Klíč řádku v rámci souboru" } }
+def quality d207_customer_balance_as_of { of: D208CustomerBalance, label: { cs: "Den zůstatku" } }
+def quality d207_customer_balance_customer_id { of: D208CustomerBalance, label: { cs: "Klíč zákazníka" } }
+def quality d207_customer_balance_channel { of: D208CustomerBalance, label: { cs: "Kanál" } }
+def quality d207_customer_balance_currency { of: D208CustomerBalance, label: { cs: "Měna" } }
+def quality d207_customer_balance_observed_invoice_count { of: D208CustomerBalance, label: { cs: "Počet zjištěných dokladů" } }
+def quality d207_customer_balance_unknown_invoice_count { of: D208CustomerBalance, label: { cs: "Počet dokladů s neznámým zůstatkem" } }
+def quality d207_customer_balance_observed_outstanding_amount { of: D208CustomerBalance, label: { cs: "Zjištěný neuhrazený zůstatek" } }
+def quality d207_customer_balance_observed_overdue_amount { of: D208CustomerBalance, label: { cs: "Zjištěná částka po splatnosti" } }
+def quality d207_customer_balance_observed_credit_amount { of: D208CustomerBalance, label: { cs: "Zjištěná výše dobropisů" } }
+def quality d207_customer_balance_balance_status { of: D208CustomerBalance, label: { cs: "Stav zůstatku" } }
+def quality d207_customer_balance_credit_limit { of: D208CustomerBalance, label: { cs: "Úvěrový limit" } }
+def quality d207_customer_balance_credit_headroom { of: D208CustomerBalance, label: { cs: "Volná část úvěrového limitu" } }
+def quality d207_customer_balance_headroom_status { of: D208CustomerBalance, label: { cs: "Stav úvěrového limitu" } }
+
+// Stávající pojmy applicable_price, promotion_period_uplift, hit_target, outstanding_at
+// a fifo_batch_shipment se touto projekcí automaticky nepřepisují ani nevyhodnocují.
+// Kandidát není faktura, simulovaný výsledek není účetní výnos a FIFO není fyzický důkaz šarže.

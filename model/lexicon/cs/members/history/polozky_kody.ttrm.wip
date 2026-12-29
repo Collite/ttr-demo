@@ -1,0 +1,621 @@
+package hartland
+
+model lexicon locale cs
+
+// Simulovaný historický svět D214; cílem je atribut, nikoli identita člena.
+// Kandidátní tvary vyžadují kontrolu víceznačnosti a nesmějí se slučovat s pilotem.
+
+def term member_polozky_kody_d4ff2b85f41ce344b18e_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000012"]
+}
+
+def term member_polozky_kody_2ea648a03394bea9246a_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000029"]
+}
+
+def term member_polozky_kody_5688f1750cd81a1ac393_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000036"]
+}
+
+def term member_polozky_kody_532e711f7dca30ef0637_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000043"]
+}
+
+def term member_polozky_kody_5cda6d8f7f9a5f199766_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000050"]
+}
+
+def term member_polozky_kody_7ee644e0595dd22f178a_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000067"]
+}
+
+def term member_polozky_kody_e93bc09123d67de137a8_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000074"]
+}
+
+def term member_polozky_kody_e902d98dc7ebf47a9531_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000081"]
+}
+
+def term member_polozky_kody_708f1a0ea9b5a438cffa_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000098"]
+}
+
+def term member_polozky_kody_77eb49e29366a95bfea8_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000104"]
+}
+
+def term member_polozky_kody_9fc63d875f614afe185d_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000111"]
+}
+
+def term member_polozky_kody_725488662d835ec72b7a_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000128"]
+}
+
+def term member_polozky_kody_4aa5a63b1b14a8c0fbd2_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000135"]
+}
+
+def term member_polozky_kody_8e82030751c270382f42_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000142"]
+}
+
+def term member_polozky_kody_38e57eec920a815b88a1_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000159"]
+}
+
+def term member_polozky_kody_4aaeb788ddbeb73f8cb5_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000166"]
+}
+
+def term member_polozky_kody_ed419104afd47e14689e_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000173"]
+}
+
+def term member_polozky_kody_3bac41d06774a763bc5a_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000180"]
+}
+
+def term member_polozky_kody_e1bc96a5e11f58070806_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000197"]
+}
+
+def term member_polozky_kody_bf3c219502360baee4fd_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000203"]
+}
+
+def term member_polozky_kody_233ec9b2362f16f78149_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000210"]
+}
+
+def term member_polozky_kody_3ad3c64fa41ad0310287_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000227"]
+}
+
+def term member_polozky_kody_b2475ca73cbb8fc6ad93_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000234"]
+}
+
+def term member_polozky_kody_a72cbde17a7210b58157_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000241"]
+}
+
+def term member_polozky_kody_66cb761d5e9b56a5fe5e_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000258"]
+}
+
+def term member_polozky_kody_fd41be1eb7bb86dcda8e_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000265"]
+}
+
+def term member_polozky_kody_a2f00ff7105c5f6d25d1_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000272"]
+}
+
+def term member_polozky_kody_28fbdbb8107335ddf024_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000289"]
+}
+
+def term member_polozky_kody_279676409c5b7ccea66d_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000296"]
+}
+
+def term member_polozky_kody_d8e272d43a93bb34190b_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000302"]
+}
+
+def term member_polozky_kody_9880406cafdd5713b356_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000319"]
+}
+
+def term member_polozky_kody_9bb435d467138a603032_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000326"]
+}
+
+def term member_polozky_kody_47069dd86ffedeb4fc19_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000333"]
+}
+
+def term member_polozky_kody_cc8518f0b1762ad76186_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000340"]
+}
+
+def term member_polozky_kody_18e61983741a15ba9f1e_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000357"]
+}
+
+def term member_polozky_kody_f3c922c153813dc222c1_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000364"]
+}
+
+def term member_polozky_kody_9655730dfe97b90a5b8c_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000371"]
+}
+
+def term member_polozky_kody_e85b3d741ad240af72ff_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000388"]
+}
+
+def term member_polozky_kody_da26466bdcd87311b5c8_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000395"]
+}
+
+def term member_polozky_kody_3c9649fa21eaab7571ef_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000401"]
+}
+
+def term member_polozky_kody_8389b46d395b949a0f7d_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000418"]
+}
+
+def term member_polozky_kody_d80afd53ad088c261b71_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000425"]
+}
+
+def term member_polozky_kody_9c679e97cca1191941c1_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000432"]
+}
+
+def term member_polozky_kody_0afebd66809d05f80c67_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000449"]
+}
+
+def term member_polozky_kody_36e3f37702d36c8ace34_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000456"]
+}
+
+def term member_polozky_kody_370fc6ae2fbfe73efc29_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000463"]
+}
+
+def term member_polozky_kody_243f12609409d3be4ea4_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000470"]
+}
+
+def term member_polozky_kody_dd592c37d870f7bc7e51_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000487"]
+}
+
+def term member_polozky_kody_a70be1748efd3ca98e68_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000494"]
+}
+
+def term member_polozky_kody_5ea7fda994748370fe99_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000500"]
+}
+
+def term member_polozky_kody_644affe2c55ca0132605_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000517"]
+}
+
+def term member_polozky_kody_8badd6251b75088f3431_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000524"]
+}
+
+def term member_polozky_kody_bd48a0a29c45843ca60c_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000531"]
+}
+
+def term member_polozky_kody_673b85958de4f51b31c5_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000548"]
+}
+
+def term member_polozky_kody_eb41a747d2aafa8de3db_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000555"]
+}
+
+def term member_polozky_kody_0685c23691c3fe37fa4c_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000562"]
+}
+
+def term member_polozky_kody_8601c6e66cbaabbe196a_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000579"]
+}
+
+def term member_polozky_kody_7321f79f35ea5a674b4a_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000586"]
+}
+
+def term member_polozky_kody_dd9793332cbc254f909e_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000593"]
+}
+
+def term member_polozky_kody_05426e36465a00650503_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000609"]
+}
+
+def term member_polozky_kody_d8e7043e1bf49309ceb6_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000616"]
+}
+
+def term member_polozky_kody_c13b6721c60fa44ac440_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000623"]
+}
+
+def term member_polozky_kody_0c6ca3a0e90eab095069_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000630"]
+}
+
+def term member_polozky_kody_3849f70ac5c3a0f00a24_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000647"]
+}
+
+def term member_polozky_kody_b1daace65243bf4db12b_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000654"]
+}
+
+def term member_polozky_kody_8df9605d15fde4185b5f_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000661"]
+}
+
+def term member_polozky_kody_43bad3bd269b7cade1a2_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000678"]
+}
+
+def term member_polozky_kody_5d1b1f2b89dd457318db_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000685"]
+}
+
+def term member_polozky_kody_8352bddbb63506f5fed4_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000692"]
+}
+
+def term member_polozky_kody_9f7f9c53f695ce499284_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000708"]
+}
+
+def term member_polozky_kody_1b24266d9213aa0c7cb3_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000715"]
+}
+
+def term member_polozky_kody_2cdcdb8764ea7b92fbd2_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000722"]
+}
+
+def term member_polozky_kody_87872fac0f46f61793dc_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000739"]
+}
+
+def term member_polozky_kody_2ec4ba6be25a7636e9b7_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000746"]
+}
+
+def term member_polozky_kody_1ad27dcf9953bf932fca_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000753"]
+}
+
+def term member_polozky_kody_a6e178393076f6cbd063_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000760"]
+}
+
+def term member_polozky_kody_e93486548403614a4101_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000777"]
+}
+
+def term member_polozky_kody_1de48d049d8d2be0e747_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000784"]
+}
+
+def term member_polozky_kody_175709f065a7bbacdb27_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000791"]
+}
+
+def term member_polozky_kody_3ca860297af11e72a4d1_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000807"]
+}
+
+def term member_polozky_kody_fa112d1ddbf94d814827_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000814"]
+}
+
+def term member_polozky_kody_eb403074bee745fe83d1_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000821"]
+}
+
+def term member_polozky_kody_61d90ca405b01ee5eefb_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000838"]
+}
+
+def term member_polozky_kody_38230cb5c84b29cfd9ec_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000845"]
+}
+
+def term member_polozky_kody_c742df779f2b46eb4a17_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000852"]
+}
+
+def term member_polozky_kody_1df88dde3f8a31f2da83_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000869"]
+}
+
+def term member_polozky_kody_c821eaeb795049773502_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000876"]
+}
+
+def term member_polozky_kody_3dcd3a536303e89458c3_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000883"]
+}
+
+def term member_polozky_kody_a3d9d6df88021e1a0cdb_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000890"]
+}
+
+def term member_polozky_kody_1960708490a03bbda552_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000906"]
+}
+
+def term member_polozky_kody_b275075fe429f8f6c34e_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000913"]
+}
+
+def term member_polozky_kody_c1ce3823b99d6121e8f1_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000920"]
+}
+
+def term member_polozky_kody_53f2fb26e2f5ed9e9429_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000937"]
+}
+
+def term member_polozky_kody_e2ebb71fdec857e737cf_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000944"]
+}
+
+def term member_polozky_kody_f0e24f6e7112636e3974_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000951"]
+}
+
+def term member_polozky_kody_a8f80fe8fca048cecf76_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000968"]
+}
+
+def term member_polozky_kody_1b0c6d33ca5ce8c61237_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000975"]
+}
+
+def term member_polozky_kody_7bb6756d701c56a539ef_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000982"]
+}
+
+def term member_polozky_kody_95e5cbdc4024be1f80e1_cs {
+    for: er.entity.sku.code
+    forms: ["2931000000999"]
+}
+
+def term member_polozky_kody_8787fcd955e6cb948425_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001002"]
+}
+
+def term member_polozky_kody_c119e86d5251494b9da7_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001019"]
+}
+
+def term member_polozky_kody_126eaa5ca2ecdcfd97c2_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001026"]
+}
+
+def term member_polozky_kody_9d7775654121d42ab372_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001033"]
+}
+
+def term member_polozky_kody_4caac8e3a4a2b213f09c_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001040"]
+}
+
+def term member_polozky_kody_25a5ccda10fdb300312c_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001057"]
+}
+
+def term member_polozky_kody_2e8225dbbc5428169d81_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001064"]
+}
+
+def term member_polozky_kody_6c04e17af306e5e85282_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001071"]
+}
+
+def term member_polozky_kody_cacecc8d09553008e67e_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001088"]
+}
+
+def term member_polozky_kody_d84e2ef18332c34d1851_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001095"]
+}
+
+def term member_polozky_kody_b6eb71e03336c02e8a68_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001101"]
+}
+
+def term member_polozky_kody_64520e02decc0838b450_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001118"]
+}
+
+def term member_polozky_kody_9aedf86b942792d6c148_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001125"]
+}
+
+def term member_polozky_kody_6eb0ab3f1e61ba45fe36_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001132"]
+}
+
+def term member_polozky_kody_a213940fbe7e94b13274_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001149"]
+}
+
+def term member_polozky_kody_fac579522a091b3bfc44_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001156"]
+}
+
+def term member_polozky_kody_ccc2c2cddce132cb0f33_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001163"]
+}
+
+def term member_polozky_kody_2ea52636646ce6f671fc_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001170"]
+}
+
+def term member_polozky_kody_24dce0781365d6da35a8_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001187"]
+}
+
+def term member_polozky_kody_c1691747b1646c9b7c33_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001194"]
+}
+
+def term member_polozky_kody_3828ce078bfec55fb9a7_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001200"]
+}
+
+def term member_polozky_kody_1fe99f6ffdb42e8cbc2b_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001217"]
+}
+
+def term member_polozky_kody_a202df5237ccffea8cc2_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001224"]
+}
+
+def term member_polozky_kody_48f80be7885ce837bb35_cs {
+    for: er.entity.sku.code
+    forms: ["2931000001231"]
+}

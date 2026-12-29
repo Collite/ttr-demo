@@ -1,0 +1,23 @@
+package hartland
+
+model er
+
+def query trade_spend_applied_input_q {
+    description: "Uložená použitá sleva v pořadí na objednávkovém řádku."
+    sourceText: """sql
+SELECT d.sales_order_line_id,
+       d.sequence,
+       d.discount_type,
+       d.code,
+       d.promotion_id,
+       d.price_agreement_id,
+       d.budget,
+       l.sku_id,
+       o.customer_id,
+       o.ordered_on,
+       o.channel
+FROM sales_order_line_discount d
+JOIN sales_order_line l ON d.sales_order_line_id = l.id
+JOIN sales_order o ON l.sales_order_id = o.id
+"""
+}

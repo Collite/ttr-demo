@@ -1,0 +1,97 @@
+package hartland
+
+model cn
+
+// Identita řádku platí jen uvnitř souboru a jednoho světa.
+// Prázdné zdrojové hodnoty zůstávají neznámé; chybějící řádek není nula.
+
+def kind D212BillingSchedule {
+    label: { cs: "Plán fakturace dodávky" },
+    description: "Plánovaný termín vystavení není skutečným datem vystavení faktury; datum dodání se přenosem nemění."
+}
+def quality d212_billing_snapshot_row_id { of: D212BillingSchedule, label: { cs: "Klíč řádku v rámci souboru" } }
+def quality d212_billing_shipment_id { of: D212BillingSchedule, label: { cs: "Klíč zásilky" } }
+def quality d212_billing_sales_order_id { of: D212BillingSchedule, label: { cs: "Klíč objednávky" } }
+def quality d212_billing_customer_id { of: D212BillingSchedule, label: { cs: "Klíč zákazníka" } }
+def quality d212_billing_channel { of: D212BillingSchedule, label: { cs: "Prodejní kanál" } }
+def quality d212_billing_delivered_on { of: D212BillingSchedule, label: { cs: "Datum dodání" } }
+def quality d212_billing_billing_month { of: D212BillingSchedule, label: { cs: "Fakturační měsíc" } }
+def quality d212_billing_scheduled_issue_on { of: D212BillingSchedule, label: { cs: "Plánované datum vystavení" } }
+def quality d212_billing_carried { of: D212BillingSchedule, label: { cs: "Přenos do dalšího fakturačního cyklu" } }
+def quality d212_billing_status { of: D212BillingSchedule, label: { cs: "Stav plánování fakturace" } }
+
+def kind D212VatObservation {
+    label: { cs: "Pozorování daně podle sazby" },
+    description: "Podepsané částky se vztahují ke zdrojové sazbě a faktuře; záporné hodnoty ani neznámé údaje se nenahrazují nulou."
+}
+def quality d212_vat_snapshot_row_id { of: D212VatObservation, label: { cs: "Klíč řádku v rámci souboru" } }
+def quality d212_vat_invoice_id { of: D212VatObservation, label: { cs: "Klíč faktury" } }
+def quality d212_vat_legal_entity_id { of: D212VatObservation, label: { cs: "Klíč právního subjektu" } }
+def quality d212_vat_customer_id { of: D212VatObservation, label: { cs: "Klíč zákazníka" } }
+def quality d212_vat_kind { of: D212VatObservation, label: { cs: "Druh faktury" } }
+def quality d212_vat_issued_on { of: D212VatObservation, label: { cs: "Skutečné datum vystavení" } }
+def quality d212_vat_issue_month { of: D212VatObservation, label: { cs: "Měsíc vystavení" } }
+def quality d212_vat_vat_rate { of: D212VatObservation, label: { cs: "Zdrojová sazba daně" } }
+def quality d212_vat_net_amount { of: D212VatObservation, label: { cs: "Podepsaný základ daně" } }
+def quality d212_vat_vat_amount { of: D212VatObservation, label: { cs: "Podepsaná částka daně" } }
+def quality d212_vat_status { of: D212VatObservation, label: { cs: "Stav daňového údaje" } }
+
+def kind D212BusinessTerms {
+    label: { cs: "Pozorování obchodních podmínek" },
+    description: "Doložená podmínka se vztahuje pouze ke svému uvedenému rozsahu a období; neznámé hodnoty zůstávají neznámé."
+}
+def quality d212_terms_snapshot_row_id { of: D212BusinessTerms, label: { cs: "Klíč řádku v rámci souboru" } }
+def quality d212_terms_customer_id { of: D212BusinessTerms, label: { cs: "Klíč zákazníka" } }
+def quality d212_terms_chain_id { of: D212BusinessTerms, label: { cs: "Klíč řetězce" } }
+def quality d212_terms_price_agreement_id { of: D212BusinessTerms, label: { cs: "Klíč cenové dohody" } }
+def quality d212_terms_sku_id { of: D212BusinessTerms, label: { cs: "Klíč položky" } }
+def quality d212_terms_product_line_id { of: D212BusinessTerms, label: { cs: "Klíč produktové řady" } }
+def quality d212_terms_kind { of: D212BusinessTerms, label: { cs: "Druh podmínky" } }
+def quality d212_terms_valid_from { of: D212BusinessTerms, label: { cs: "Začátek platnosti" } }
+def quality d212_terms_valid_to { of: D212BusinessTerms, label: { cs: "Konec platnosti" } }
+def quality d212_terms_discount_pct { of: D212BusinessTerms, label: { cs: "Sleva v procentech" } }
+def quality d212_terms_price_case { of: D212BusinessTerms, label: { cs: "Cena za karton" } }
+def quality d212_terms_source { of: D212BusinessTerms, label: { cs: "Zdroj podmínky" } }
+def quality d212_terms_status { of: D212BusinessTerms, label: { cs: "Stav podmínky" } }
+
+def kind D212CampaignBudget {
+    label: { cs: "Rozpočet kampaně" },
+    description: "Rozpočet je plánovaný údaj; nepředstavuje zaznamenaný výdaj ani skutečné čerpání."
+}
+def quality d212_budget_snapshot_row_id { of: D212CampaignBudget, label: { cs: "Klíč řádku v rámci souboru" } }
+def quality d212_budget_campaign_id { of: D212CampaignBudget, label: { cs: "Klíč kampaně" } }
+def quality d212_budget_product_line_id { of: D212CampaignBudget, label: { cs: "Klíč produktové řady" } }
+def quality d212_budget_valid_from { of: D212CampaignBudget, label: { cs: "Začátek platnosti rozpočtu" } }
+def quality d212_budget_valid_to { of: D212CampaignBudget, label: { cs: "Konec platnosti rozpočtu" } }
+def quality d212_budget_budget { of: D212CampaignBudget, label: { cs: "Rozpočet kampaně" } }
+def quality d212_budget_has_tv { of: D212CampaignBudget, label: { cs: "Příznak televizního média" } }
+def quality d212_budget_has_outdoor { of: D212CampaignBudget, label: { cs: "Příznak venkovní reklamy" } }
+def quality d212_budget_has_digital { of: D212CampaignBudget, label: { cs: "Příznak digitální reklamy" } }
+def quality d212_budget_has_instore { of: D212CampaignBudget, label: { cs: "Příznak reklamy v prodejně" } }
+
+def kind D212CampaignSpend {
+    label: { cs: "Zaznamenaný výdaj kampaně" },
+    description: "Zaznamenaný výdaj je oddělený od rozpočtu kampaně a sám nedokazuje výnos ani rozdělení nákladů."
+}
+def quality d212_spend_snapshot_row_id { of: D212CampaignSpend, label: { cs: "Klíč řádku v rámci souboru" } }
+def quality d212_spend_campaign_id { of: D212CampaignSpend, label: { cs: "Klíč kampaně" } }
+def quality d212_spend_campaign_cost_id { of: D212CampaignSpend, label: { cs: "Klíč nákladu kampaně" } }
+def quality d212_spend_month { of: D212CampaignSpend, label: { cs: "Měsíc výdaje" } }
+def quality d212_spend_media { of: D212CampaignSpend, label: { cs: "Druh média" } }
+def quality d212_spend_amount { of: D212CampaignSpend, label: { cs: "Zaznamenaná částka výdaje" } }
+def quality d212_spend_ap_invoice_id { of: D212CampaignSpend, label: { cs: "Klíč přijaté faktury" } }
+def quality d212_spend_status { of: D212CampaignSpend, label: { cs: "Stav údaje o výdaji" } }
+
+def kind D212BusinessInput {
+    label: { cs: "Doložený provozní nebo finanční vstup" },
+    description: "Doložené částky a sazby pro uvedené období; nepodložené hodnoty zůstávají neznámé, bez alokace a účetních zápisů."
+}
+def quality d212_inputs_snapshot_row_id { of: D212BusinessInput, label: { cs: "Klíč řádku v rámci souboru" } }
+def quality d212_inputs_month { of: D212BusinessInput, label: { cs: "Měsíc vstupu" } }
+def quality d212_inputs_category { of: D212BusinessInput, label: { cs: "Kategorie vstupu" } }
+def quality d212_inputs_cost_centre_id { of: D212BusinessInput, label: { cs: "Klíč nákladového střediska" } }
+def quality d212_inputs_gl_account_id { of: D212BusinessInput, label: { cs: "Klíč účtu hlavní knihy" } }
+def quality d212_inputs_amount { of: D212BusinessInput, label: { cs: "Doložená částka" } }
+def quality d212_inputs_annual_rate_pct { of: D212BusinessInput, label: { cs: "Roční sazba v procentech" } }
+def quality d212_inputs_source { of: D212BusinessInput, label: { cs: "Zdroj vstupu" } }
+def quality d212_inputs_status { of: D212BusinessInput, label: { cs: "Stav vstupu" } }

@@ -1,0 +1,167 @@
+package hartland
+
+model lexicon locale cs
+
+// Označení popisují lokální pozorování; dostupnost závisí na modelu a oprávnění.
+def term d208_price_candidate_cs {
+    description: "Kandidátní cena k datu objednávky; nejednoznačné překryvy zůstávají nevyřešené."
+    for: er.entity.d207_price_candidate
+    forms: ["kandidátní cena", "kandidátní ceny", "kandidátních cen"]
+}
+def term d208_candidate_price_case_cs {
+    for: er.entity.d207_price_candidate.candidate_price_case
+    forms: ["kandidátní cena za karton", "kandidátní ceny za karton"]
+}
+def term d208_candidate_status_cs {
+    for: er.entity.d207_price_candidate.status
+    forms: ["stav určení kandidátní ceny", "stavy určení kandidátní ceny"]
+}
+def term d208_candidate_reasons_cs {
+    for: er.entity.d207_price_candidate.reasons
+    forms: ["důvody neurčitosti ceny", "důvod neurčitosti ceny"]
+}
+def term d208_candidate_date_cs {
+    for: er.entity.d207_price_candidate.ordered_on
+    forms: ["den objednání kandidátní ceny", "datum objednání kandidátní ceny"]
+}
+
+def term d208_order_price_cs {
+    description: "Zaznamenaná cena řádku objednávky a její cenový kontext."
+    for: er.entity.d207_order_price
+    forms: ["cenový záznam řádku objednávky", "cenové záznamy řádků objednávek", "cenových záznamů řádků objednávek"]
+}
+def term d208_order_list_price_cs {
+    for: er.entity.d207_order_price.list_price_case
+    forms: ["ceníková cena řádku za karton", "ceníkové ceny řádků za karton"]
+}
+def term d208_order_invoice_price_cs {
+    for: er.entity.d207_order_price.invoice_price_case
+    forms: ["fakturační cena řádku za karton", "fakturační ceny řádků za karton"]
+}
+def term d208_order_price_context_cs {
+    for: er.entity.d207_order_price.context_status
+    forms: ["stav cenového kontextu objednávky", "stavy cenového kontextu objednávek"]
+}
+
+def term d208_order_discount_cs {
+    description: "Zaznamenaná slevová položka řádku objednávky."
+    for: er.entity.d207_order_discount
+    forms: ["slevová položka objednávky", "slevové položky objednávek", "slevových položek objednávek"]
+}
+def term d208_order_discount_kind_cs {
+    for: er.entity.d207_order_discount.kind
+    forms: ["druh slevy řádku", "druhy slev řádků"]
+}
+def term d208_order_discount_pct_cs {
+    for: er.entity.d207_order_discount.pct
+    forms: ["procento slevy řádku", "procenta slev řádků"]
+}
+def term d208_order_discount_amount_cs {
+    for: er.entity.d207_order_discount.amount_line
+    forms: ["částka slevové položky řádku", "částky slevových položek řádků"]
+}
+
+def term d208_attainment_cs {
+    description: "Splnění cíle podle simulované poptávky za celé plánované období; nejde o fakturovaný prodej."
+    for: er.entity.d207_attainment
+    forms: ["splnění cíle promoce podle poptávky", "splnění cílů promocí podle poptávky"]
+}
+def term d208_attainment_baseline_cs {
+    for: er.entity.d207_attainment.baseline_cases
+    forms: ["základní kartony hodnocené promoce", "základních kartonů hodnocené promoce"]
+}
+def term d208_attainment_actual_cs {
+    description: "Simulovaná poptávka před tvorbou ceny a zaokrouhlením, nikoli fakturovaný prodej."
+    for: er.entity.d207_attainment.actual_cases
+    forms: ["poptávkové kartony hodnocené promoce", "poptávkových kartonů hodnocené promoce"]
+}
+def term d208_attainment_uplift_cs {
+    description: "Nárůst za celé období vážený objemem; nulový nebo chybějící základ nedává známý výsledek."
+    for: er.entity.d207_attainment.uplift_pct
+    forms: ["vážený nárůst poptávky promoce", "vážené nárůsty poptávky promocí"]
+}
+def term d208_attainment_target_cs {
+    for: er.entity.d207_attainment.target_uplift_pct
+    forms: ["cílový nárůst hodnocené promoce", "cílové nárůsty hodnocených promocí"]
+}
+def term d208_attained_cs {
+    for: er.entity.d207_attainment.attained
+    forms: ["dosažení cíle hodnocené promoce", "dosažení cílů hodnocených promocí"]
+}
+def term d208_attainment_missing_cs {
+    for: er.entity.d207_attainment.missing_weeks
+    forms: ["chybějící týdny hodnocené promoce", "chybějících týdnů hodnocené promoce"]
+}
+
+def term d208_fifo_cs {
+    description: "Syntetická FIFO vazba příjemky a zásilky zachovává množství; nedokazuje skutečný původ šarže."
+    for: er.entity.d207_fifo
+    forms: ["syntetické přiřazení příjemky k zásilce", "syntetická přiřazení příjemek k zásilkám", "syntetických přiřazení příjemek k zásilkám"]
+}
+def term d208_fifo_receipt_cs {
+    for: er.entity.d207_fifo.goods_receipt_line_id
+    forms: ["položka příjemky v syntetické vazbě", "položky příjemek v syntetických vazbách"]
+}
+def term d208_fifo_shipment_cs {
+    for: er.entity.d207_fifo.shipment_id
+    forms: ["zásilka v syntetické vazbě", "zásilky v syntetických vazbách"]
+}
+def term d208_fifo_qty_cs {
+    for: er.entity.d207_fifo.qty_cases
+    forms: ["přiřazené kartony FIFO", "přiřazených kartonů FIFO"]
+}
+def term d208_fifo_origin_cs {
+    description: "Zaznamenaný původ přiřazení; původ počátečních zásob může být neznámý."
+    for: er.entity.d207_fifo.provenance
+    forms: ["původ syntetického přiřazení", "původy syntetických přiřazení"]
+}
+
+def term d208_invoice_balance_cs {
+    description: "Pozorovaný stav faktury k datu; datum přijetí platby zastupuje chybějící datum jejího přiřazení."
+    for: er.entity.d207_invoice_balance
+    forms: ["stav pohledávky faktury k datu", "stavy pohledávek faktur k datu", "stavů pohledávek faktur k datu"]
+}
+def term d208_invoice_as_of_cs {
+    for: er.entity.d207_invoice_balance.as_of
+    forms: ["datum stavu faktury", "data stavu faktur"]
+}
+def term d208_invoice_due_cs {
+    for: er.entity.d207_invoice_balance.due_on
+    forms: ["datum splatnosti pozorované faktury", "data splatnosti pozorovaných faktur"]
+}
+def term d208_invoice_outstanding_cs {
+    for: er.entity.d207_invoice_balance.outstanding_amount
+    forms: ["neuhrazený zůstatek faktury k datu", "neuhrazené zůstatky faktur k datu"]
+}
+def term d208_invoice_overdue_cs {
+    description: "Po splatnosti od dne následujícího po dni splatnosti."
+    for: er.entity.d207_invoice_balance.overdue_amount
+    forms: ["částka faktury po splatnosti k datu", "částky faktur po splatnosti k datu"]
+}
+def term d208_invoice_allocation_date_basis_cs {
+    for: er.entity.d207_invoice_balance.allocation_date_basis
+    forms: ["podklad data přiřazení platby", "podklady data přiřazení plateb"]
+}
+
+def term d208_customer_balance_cs {
+    description: "Pozorovaný souhrn pohledávek zákazníka k datu; historická úvěrová rezerva může být neznámá."
+    for: er.entity.d207_customer_balance
+    forms: ["stav pohledávek zákazníka k datu", "stavy pohledávek zákazníků k datu", "stavů pohledávek zákazníků k datu"]
+}
+def term d208_customer_outstanding_cs {
+    for: er.entity.d207_customer_balance.observed_outstanding_amount
+    forms: ["pozorovaný neuhrazený zůstatek zákazníka", "pozorované neuhrazené zůstatky zákazníků"]
+}
+def term d208_customer_overdue_cs {
+    for: er.entity.d207_customer_balance.observed_overdue_amount
+    forms: ["pozorovaná částka zákazníka po splatnosti", "pozorované částky zákazníků po splatnosti"]
+}
+def term d208_customer_unknown_count_cs {
+    for: er.entity.d207_customer_balance.unknown_invoice_count
+    forms: ["počet faktur zákazníka s neznámým stavem"]
+}
+def term d208_customer_headroom_cs {
+    description: "Historická rezerva vůči limitu není známa bez doloženého limitu k danému dni."
+    for: er.entity.d207_customer_balance.credit_headroom
+    forms: ["úvěrová rezerva zákazníka k datu", "úvěrové rezervy zákazníků k datu"]
+}

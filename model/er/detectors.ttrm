@@ -1,0 +1,227 @@
+package hartland
+
+model er
+
+// NH-D205: popisné dotazy; překlad, viditelnost a shoda zdrojů čekají na závěrečnou fázi.
+// S3 historický hodnotitelský klíč není součástí modelu. S5 skupinové hodnocení
+// vyžaduje parametr, ověření původu a oddělené neatributované ekonomické zveřejnění;
+// nejde o kauzální návratnost. S6 hlavní výpočet zůstává pod NH-D89.
+
+def query story_s1 {
+    description: "Objednané kartony podle řady a začátku týdne. Poslední týden roku 2025 je neúplný."
+    sourceText: """sql
+SELECT pl.product_line_id, pl.code, pl.name,
+       date_trunc('week', o.ordered_on::timestamp)::date AS week_start,
+       sum(l.qty_cases) AS ordered_cases
+FROM sales_order_line l
+JOIN sales_order o ON o.sales_order_id = l.sales_order_id
+JOIN sku s ON s.sku_id = l.sku_id
+JOIN product p ON p.product_id = s.product_id
+JOIN product_line pl ON pl.product_line_id = p.product_line_id
+WHERE o.ordered_on >= DATE '2024-01-01'
+  AND o.ordered_on < DATE '2026-01-01'
+GROUP BY pl.product_line_id, pl.code, pl.name,
+         date_trunc('week', o.ordered_on::timestamp)::date
+"""
+}
+
+def entity story_s1 {
+    description: "Objednané kartony podle řady a začátku týdne. Poslední týden roku 2025 je neúplný."
+    displayLabel: { cs: "Týdenní objednávky" }
+    binding: { target: { query: er.query.story_s1 } }
+    attributes: [
+        def attribute product_line_id { type: bigint },
+        def attribute code { type: text },
+        def attribute name { type: text },
+        def attribute week_start { type: date },
+        def attribute ordered_cases { type: { type: decimal, length: 38, precision: 12 } }
+    ]
+}
+
+def query story_s2 {
+    description: "Průměrný simulovaný nárůst poptávky před oceněním pro úplné TV promoce podle typu řady. Počet neznámých TV a všech období je společný oběma skupinám."
+    sourceText: """sql
+WITH matched AS (
+    SELECT
+        p.promotion_id,
+        l.is_premium,
+        a.uplift_pct,
+        count(*) OVER (PARTITION BY p.promotion_id) AS joined_rows
+    FROM d207_attainment a
+    JOIN promotion p ON p.promotion_id = a.promotion_id
+    JOIN campaign c ON c.campaign_id = p.campaign_id
+    JOIN product_line l ON l.product_line_id = p.target_product_line_id
+    WHERE a.status = 'known'
+      AND a.basis = 'simulated_pre_pricing_demand'
+      AND a.uplift_pct IS NOT NULL
+      AND c.has_tv IS TRUE
+      AND l.is_premium IS NOT NULL
+)
+SELECT
+    is_premium,
+    count(*) AS promotion_count,
+    (SELECT count(*) FROM d207_attainment a
+     JOIN promotion p ON p.promotion_id = a.promotion_id
+     JOIN campaign c ON c.campaign_id = p.campaign_id
+     WHERE c.has_tv AND a.status = 'unknown') AS unknown_tv,
+    (SELECT count(*) FROM d207_attainment WHERE status = 'unknown') AS unknown_periods,
+    (SELECT count(*) FROM d207_attainment) AS calendar_entries,
+    avg(uplift_pct) AS average_simulated_uplift_pct
+FROM matched
+WHERE joined_rows = 1
+GROUP BY is_premium
+ORDER BY is_premium DESC
+"""
+}
+
+def entity story_s2 {
+    description: "Průměrný simulovaný nárůst poptávky před oceněním pro úplné TV promoce podle typu řady. Počet neznámých TV a všech období je společný oběma skupinám."
+    displayLabel: { cs: "TV promoce" }
+    binding: { target: { query: er.query.story_s2 } }
+    attributes: [
+        def attribute is_premium { type: bool },
+        def attribute promotion_count { type: bigint },
+        def attribute unknown_tv { type: bigint },
+        def attribute unknown_periods { type: bigint },
+        def attribute calendar_entries { type: bigint },
+        def attribute average_simulated_uplift_pct { type: { type: decimal, length: 38, precision: 16 } }
+    ]
+}
+
+def query story_s3_acquisition {
+    description: "Popis získání zákazníků na pracovníka a počet způsobilých dnů; nejde o hodnocení skrytých dovedností."
+    sourceText: """sql
+-- NH-D41: per-rep acquisition wins and eligible store-days over the S3 window.
+-- The first win day is at risk before the draw. A loss never restores eligibility.
+WITH as_of AS (
+    SELECT MAX(ordered_on) AS day FROM sales_order
+),
+duty AS (
+    SELECT
+        a.employee_id,
+        a.area_id,
+        GREATEST(a.valid_from, DATE '2024-01-01') AS from_day,
+        LEAST(a.valid_to, as_of.day) AS to_day
+    FROM assignment a
+    CROSS JOIN as_of
+    WHERE a.kind = 'rep_area' AND a.valid_to >= DATE '2024-01-01' AND a.valid_from <= as_of.day
+),
+eligible AS (
+    SELECT c.customer_id, s.area_id, s.opened_on, s.closed_on, c.since
+    FROM customer c
+    JOIN store s ON s.store_id = c.store_id
+    LEFT JOIN chain ch ON ch.chain_id = s.chain_id
+    WHERE c.channel = 'small_retail' AND s.store_class <> 'horeca' AND NOT COALESCE(ch.is_key_account, false)
+),
+counts AS (
+    SELECT
+        d.employee_id,
+        COUNT(*) FILTER (WHERE e.since BETWEEN d.from_day AND d.to_day) AS wins,
+        COALESCE(SUM(GREATEST(
+            LEAST(d.to_day, e.closed_on, e.since) - GREATEST(d.from_day, e.opened_on) + 1, 0
+        )) FILTER (WHERE e.customer_id IS NOT NULL), 0) AS potential_days
+    FROM duty d
+    LEFT JOIN eligible e ON e.area_id = d.area_id
+    GROUP BY d.employee_id
+)
+SELECT employee_id, wins, potential_days, wins::numeric / NULLIF(potential_days, 0) AS acquisition
+FROM counts
+ORDER BY employee_id;
+"""
+}
+
+def entity story_s3_acquisition {
+    description: "Popis získání zákazníků na pracovníka a počet způsobilých dnů; nejde o hodnocení skrytých dovedností."
+    displayLabel: { cs: "Popis akvizice obchodních zástupců" }
+    binding: { target: { query: er.query.story_s3_acquisition } }
+    attributes: [
+        def attribute employee_id { type: bigint },
+        def attribute wins { type: bigint },
+        def attribute potential_days { type: bigint },
+        def attribute acquisition { type: { type: decimal, length: 38, precision: 12 }, optional: true }
+    ]
+}
+
+def query story_s4 {
+    description: "Počet prodejen s kladným objemem v roce 2025 podle typu ulice a vedoucí řady. Při shodě chybí jediný vítěz."
+    sourceText: """sql
+-- D216 S4: one vote per positive-volume store, ties retained in denominators.
+WITH customer_per_store AS (
+    SELECT store_id, min(customer_id) AS customer_id
+    FROM customer
+    WHERE store_id IS NOT NULL
+    GROUP BY store_id
+    HAVING count(*) = 1
+), eligible_customer AS (
+    SELECT s.store_id, s.street_type, c.customer_id
+    FROM customer_per_store u
+    JOIN customer c ON c.customer_id = u.customer_id AND c.store_id = u.store_id
+    JOIN store s ON s.store_id = u.store_id
+    WHERE c.channel = 'small_retail'
+      AND s.street_type IN ('transport_hub', 'village', 'high_street')
+), store_line AS (
+    SELECT e.store_id, e.street_type, pl.product_line_id, pl.name,
+           sum(l.qty_cases) AS ordered_cases
+    FROM eligible_customer e
+    JOIN sales_order o ON o.customer_id = e.customer_id
+    JOIN sales_order_line l ON l.sales_order_id = o.sales_order_id
+    JOIN sku s ON s.sku_id = l.sku_id
+    JOIN product p ON p.product_id = s.product_id
+    JOIN product_line pl ON pl.product_line_id = p.product_line_id
+    WHERE o.ordered_on >= DATE '2025-01-01'
+      AND o.ordered_on < DATE '2026-01-01'
+    GROUP BY e.store_id, e.street_type, pl.product_line_id, pl.name
+), ranked AS (
+    SELECT *, sum(ordered_cases) OVER (PARTITION BY store_id) AS store_total_cases,
+           rank() OVER (PARTITION BY store_id ORDER BY ordered_cases DESC) AS position
+    FROM store_line
+), leaders AS (
+    SELECT store_id, street_type, count(*) AS first_place_count,
+           max(name) AS sole_leader
+    FROM ranked
+    WHERE store_total_cases > 0 AND position = 1
+    GROUP BY store_id, street_type
+)
+SELECT street_type,
+       CASE WHEN first_place_count = 1 THEN sole_leader END AS leading_line,
+       first_place_count > 1 AS tied,
+       count(*) AS store_count
+FROM leaders
+GROUP BY street_type, CASE WHEN first_place_count = 1 THEN sole_leader END, first_place_count > 1
+"""
+}
+
+def entity story_s4 {
+    description: "Počet prodejen s kladným objemem v roce 2025 podle typu ulice a vedoucí řady. Při shodě chybí jediný vítěz."
+    displayLabel: { cs: "Prodejny podle nejsilnější řady" }
+    binding: { target: { query: er.query.story_s4 } }
+    attributes: [
+        def attribute street_type { type: text },
+        def attribute leading_line { type: text, optional: true },
+        def attribute tied { type: bool },
+        def attribute store_count { type: bigint }
+    ]
+}
+
+def query story_s6_targets {
+    description: "Pozorování simulované poptávky před oceněním. Neznámé plnění zůstává bez výsledku."
+    sourceText: """sql
+SELECT snapshot_row_id, promotion_id, status, uplift_pct, target_uplift_pct, attained
+FROM d207_attainment
+WHERE basis = 'simulated_pre_pricing_demand'
+"""
+}
+
+def entity story_s6_targets {
+    description: "Pozorování simulované poptávky před oceněním. Neznámé plnění zůstává bez výsledku."
+    displayLabel: { cs: "Plnění cílů promocí" }
+    binding: { target: { query: er.query.story_s6_targets } }
+    attributes: [
+        def attribute snapshot_row_id { type: bigint },
+        def attribute promotion_id { type: bigint, optional: true },
+        def attribute status { type: text, optional: true },
+        def attribute uplift_pct { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute target_uplift_pct { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute attained { type: bool, optional: true }
+    ]
+}

@@ -1,45 +1,18 @@
-# agents — the Hartland agent def + both Golem Shems (D-7, BM-9)
+# Hartland agents
 
-`hartland.yaml` is the ai-models-analog agent definition (Ariadne's Git source, per BM-9's
-"model repo -> Ariadne -> assembled Shem" onboarding path). `golem/shems/` holds the two
-assembled-Shem overlays (kantheon canon: identity+model from the agent def, area terminology
-from the model, the per-agent residue in `shem.yaml`, template constants at boot).
+`hartland.yaml` points the analytics Shem at area `hartland`. The serving model must
+provide that area and its correct Czech complaint entities and relationships; the
+agent definition does not create them. The two example questions concern all recorded
+quality complaints on their respective dates, not only complaints linked to shipments.
+They are examples, not evidence that the current model or data can answer them.
 
-## Persona -> `visibility_roles` mapping (Q-BM-4a, Stage 2.6 T5)
+The `kantheon-area-hartland` visibility role remains unchanged. It does not enforce
+row scope: `kantheon-scope-dc-5` callers must be denied replacement Hartland data at
+every entry point until equivalent Czech scope exists. An agent prompt or Shem is not
+an access control.
 
-As the hartland realm overlay wires them (olymp `platform/auth/keycloak/overlays/hartland/realm/kantheon.json`):
-
-| Persona | User | World | Realm roles | Shem(s) it grants | Row scope |
-|---|---|---|---|---|---|
-| Maya Chen (Senior Category Manager) | `maya` | US | `kantheon-area-hartland` | golem-hartland ("Hartland Analytics") | — |
-| Markéta Nováková (Senior Category Manager) | `marketa` | CZ | `kantheon-area-hartland` | golem-hartland | — |
-| Sam Reyes (Memphis DC Manager) | `sam` | US | `kantheon-area-hartland`, `kantheon-scope-dc-5` | golem-hartland | distribution centre 5 (Memphis DC) |
-| Petr Svoboda (Vedoucí distribučního centra Brno) | `petr` | CZ | `kantheon-area-hartland`, `kantheon-scope-dc-5` | golem-hartland | distribution centre 5 (Brno DC) |
-| Dan Whitaker (CFO) | `dan` | US | `kantheon-area-hartland`, `kantheon-role-finance` | golem-hartland, golem-hartland-finance ("Hartland Finance") | — |
-| Tomáš Horák (Finanční ředitel) | `tomas` | CZ | `kantheon-area-hartland`, `kantheon-role-finance` | golem-hartland, golem-hartland-finance | — |
-
-**Row scope (LR C-5·4, ⚑LR-13).** `kantheon-scope-dc-5` grants no Shem. It is a row rule: for its
-holders, validate narrows `inventory`, `warehouse`, `catalog_sales` and `web_sales` to warehouse 5 —
-Memphis DC in the US world, Brno DC in the Czech one (olymp `apps/validate` `configFragment`). Store
-sales, items, customers and the calendar stay open. The all-channel `sales` reads the three facts
-through its union query (md/hop HP-H), so the rule reaches it there: a DC-scoped caller asking by
-channel sees its DC's web and marketplace lines and the whole store channel, as it does asking the
-store channel itself. (Until HP-H the all-channel object was the view-backed `channel_sales`, whose
-store lines carried no DC, so the same caller saw no store lines — Bora, 2026-10-24: the store channel
-stays open.) The Golem ends such an answer with the rights sentence (contracts C-6·1/2).
-
-**The governance-cameo contrast (F-1, verify in Stage 2.6 T6 / live in Phase 3 H3.2):**
-`golem-hartland`'s `visibility_roles` = `[kantheon-area-hartland]` only;
-`golem-hartland-finance`'s = `[kantheon-role-finance]` only — the two role sets are
-disjoint, so the finance Shem is structurally unroutable for Maya/Markéta (B-2α). As wired
-(table above), both CFOs also hold `kantheon-area-hartland`, so they see both Shems; the contrast
-is the analysts', who never see the finance Shem in Discover **or** in Golem routing.
-
-## Prompts
-
-`golem/shems/<shem>/prompts/{en,cs}/system.yaml` — per-Shem system prompts (BM-6: cs is in
-scope, not "unused per FI-4" as in the pre-delta ai-models precedent). Adapted from
-ai-models' generic golem intent-classifier prompt (`prompts/golem/{en,cs}/intent.yaml`) with
-the domain framing swapped to Hartland retail analytics; the classifier role and JSON output
-contract are unchanged. Per the golem-ucetnictvi precedent, prompts belong to the Shem, not
-the model.
+Finance has no replacement approved query set. Its Shem retains its existing visibility
+role but has no suggestions or preferred queries. An empty subset is not a proven
+route-denial mechanism: the deployment and router owners must keep Finance unavailable
+until a separately reviewed replacement exists. The remaining bilingual prompt files
+retain their runtime template contracts; Czech is the only supported demo locale.

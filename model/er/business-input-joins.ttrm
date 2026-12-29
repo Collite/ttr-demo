@@ -1,0 +1,96 @@
+package hartland
+
+model er
+
+// Vazby zachovávají zdrojové role a nezaručují dostupnost ani oprávnění.
+
+def relation rel_trade_spend_applied_input_customer {
+    from: er.entity.trade_spend_applied_input
+    to: er.entity.customer
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.trade_spend_applied_input.customer_id, to: er.entity.customer.id }]
+}
+
+def relation rel_trade_spend_applied_input_sku {
+    from: er.entity.trade_spend_applied_input
+    to: er.entity.sku
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.trade_spend_applied_input.sku_id, to: er.entity.sku.id }]
+}
+
+def relation rel_trade_spend_applied_input_promotion {
+    from: er.entity.trade_spend_applied_input
+    to: er.entity.promotion
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.trade_spend_applied_input.promotion_id, to: er.entity.promotion.id }]
+}
+
+def relation rel_trade_spend_applied_input_ordered_day {
+    from: er.entity.trade_spend_applied_input
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.trade_spend_applied_input.ordered_on, to: er.entity.calendar.day }]
+}
+
+def relation rel_customer_month_condition_source_customer {
+    from: er.entity.customer_month_condition_source
+    to: er.entity.customer
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.customer_month_condition_source.customer_id, to: er.entity.customer.id }]
+}
+
+def relation rel_customer_month_condition_source_calendar {
+    from: er.entity.customer_month_condition_source
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.customer_month_condition_source.month, to: er.entity.calendar.day }]
+}
+
+def relation rel_rep_month_planned_visit_source_employee {
+    from: er.entity.rep_month_planned_visit_source
+    to: er.entity.employee
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.rep_month_planned_visit_source.planned_employee_id, to: er.entity.employee.id }]
+}
+
+def relation rel_rep_month_visit_source_employee {
+    from: er.entity.rep_month_visit_source
+    to: er.entity.employee
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.rep_month_visit_source.visitor_employee_id, to: er.entity.employee.id }]
+}
+
+def relation rel_pos_loan_context_customer {
+    from: er.entity.pos_loan_context
+    to: er.entity.customer
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.pos_loan_context.loan_customer_id, to: er.entity.customer.id }]
+}
+
+def relation rel_pos_loan_context_approved_by {
+    from: er.entity.pos_loan_context
+    to: er.entity.employee
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.pos_loan_context.approved_by_id, to: er.entity.employee.id }]
+}
+
+def relation rel_pos_sales_line_input_sku {
+    from: er.entity.pos_sales_line_input
+    to: er.entity.sku
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.pos_sales_line_input.sku_id, to: er.entity.sku.id }]
+}
+
+def relation rel_marketing_campaign_cost_context_product_line {
+    from: er.entity.marketing_campaign_cost_context
+    to: er.entity.product_line
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.marketing_campaign_cost_context.product_line_id, to: er.entity.product_line.id }]
+}
+
+def relation rel_marketing_campaign_cost_context_campaign {
+    from: er.entity.marketing_campaign_cost_context
+    to: er.entity.campaign
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.marketing_campaign_cost_context.campaign_id, to: er.entity.campaign.id }]
+}

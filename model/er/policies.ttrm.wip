@@ -1,0 +1,101 @@
+package hartland
+
+model er
+
+// NH-D205: podklady řádkových pravidel, nikoli udělení přístupu.
+// Přihlášený subjekt musí být ověřen a jednoznačně spojen s employee.code;
+// chybějící, rozporná nebo odvolaná identita a chybějící pravidlo znamenají
+// odmítnutí. Rozhodný den pověření a oprávnění pro každý zdroj nejsou určeny.
+// Neodvozovat oprávnění ze souhrnu, názvu skupiny ani z dostupnosti tabulky.
+// Ochrana se vztahuje i na zdroje, plánovací katalog, přímé DB čtení a cache.
+// Překryvy pověření, NULL a nenalezené vazby nesmějí rozšířit viditelnost.
+// Samotná role validate není pro neznámou roli pravidlem zákazu.
+//
+// Každá dvojice má otevřené rozhodnutí. Žádné skutečné pravidlo ani grant zde
+// nejsou; renderer může vydat jen výslovně neinstalovatelný soukromý návrh.
+// POLICY hartland-rep sales UNRESOLVED
+// POLICY hartland-rep customer UNRESOLVED
+// POLICY hartland-rep visit UNRESOLVED
+// POLICY hartland-rep rep_prompt UNRESOLVED
+// POLICY hartland-rep receivable UNRESOLVED
+// POLICY hartland-rep promotion UNRESOLVED
+// POLICY hartland-rep route UNRESOLVED
+// Záměr: rep_area a oblast příslušného zdroje; u zákazníka nelze automaticky
+// zvolit prodejnu nebo okres, u návštěvy jde o navštívenou prodejnu.
+// POLICY hartland-area-manager sales UNRESOLVED
+// POLICY hartland-area-manager customer UNRESOLVED
+// POLICY hartland-area-manager visit UNRESOLVED
+// POLICY hartland-area-manager rep_prompt UNRESOLVED
+// POLICY hartland-area-manager receivable UNRESOLVED
+// POLICY hartland-area-manager promotion UNRESOLVED
+// POLICY hartland-area-manager route UNRESOLVED
+// Záměr: area_manager_region a oblasti regionu; platnost a cesta zdroje chybí.
+// POLICY hartland-kam sales UNRESOLVED
+// POLICY hartland-kam customer UNRESOLVED
+// POLICY hartland-kam visit UNRESOLVED
+// POLICY hartland-kam rep_prompt UNRESOLVED
+// POLICY hartland-kam receivable UNRESOLVED
+// POLICY hartland-kam promotion UNRESOLVED
+// POLICY hartland-kam route UNRESOLVED
+// Záměr: kam_customer; zákazník faktury může chybět, návštěva a trasa mají
+// odlišné zákaznické cesty. Chybějící zákazník nepovoluje přístup.
+// POLICY hartland-product-manager sales UNRESOLVED
+// POLICY hartland-product-manager customer UNRESOLVED
+// POLICY hartland-product-manager visit UNRESOLVED
+// POLICY hartland-product-manager rep_prompt UNRESOLVED
+// POLICY hartland-product-manager receivable UNRESOLVED
+// POLICY hartland-product-manager promotion UNRESOLVED
+// POLICY hartland-product-manager route UNRESOLVED
+// Záměr: pm_line přes všechny kanály; vícenásobné či chybějící řady faktury
+// ani SKU neumožňují zvolit pravidlo pro celý doklad bez dalšího rozhodnutí.
+// POLICY hartland-finance sales UNRESOLVED
+// POLICY hartland-finance customer UNRESOLVED
+// POLICY hartland-finance visit UNRESOLVED
+// POLICY hartland-finance rep_prompt UNRESOLVED
+// POLICY hartland-finance receivable UNRESOLVED
+// POLICY hartland-finance promotion UNRESOLVED
+// POLICY hartland-finance route UNRESOLVED
+// POLICY hartland-ops sales UNRESOLVED
+// POLICY hartland-ops customer UNRESOLVED
+// POLICY hartland-ops visit UNRESOLVED
+// POLICY hartland-ops rep_prompt UNRESOLVED
+// POLICY hartland-ops receivable UNRESOLVED
+// POLICY hartland-ops promotion UNRESOLVED
+// POLICY hartland-ops route UNRESOLVED
+// Finance a provoz mají v §2.3 zamýšlený nefiltrovaný rozsah; entitlements,
+// povolená pole a skutečné vynucení se musí určit zvlášť pro každý zdroj.
+// POLICY hartland-marketing sales UNRESOLVED
+// POLICY hartland-marketing customer UNRESOLVED
+// POLICY hartland-marketing visit UNRESOLVED
+// POLICY hartland-marketing rep_prompt UNRESOLVED
+// POLICY hartland-marketing receivable UNRESOLVED
+// POLICY hartland-marketing promotion UNRESOLVED
+// POLICY hartland-marketing route UNRESOLVED
+// POLICY hartland-dispatch sales UNRESOLVED
+// POLICY hartland-dispatch customer UNRESOLVED
+// POLICY hartland-dispatch visit UNRESOLVED
+// POLICY hartland-dispatch rep_prompt UNRESOLVED
+// POLICY hartland-dispatch receivable UNRESOLVED
+// POLICY hartland-dispatch promotion UNRESOLVED
+// POLICY hartland-dispatch route UNRESOLVED
+// Marketing a dispečink: rozsah po entitách dosud není schválen. Případ
+// dispečera není vlastnictvím každé trasy a role sama neurčuje přístup.
+
+// Strojově čitelné podklady: nejde o predikáty ani oprávnění.
+// ROLE {"role":"hartland-rep","assignment":"rep_area","target":"assignment.area_id","scope":"oblast zástupce","unresolved":["rozhodný den pověření","výběr cesty oblasti"]}
+// ROLE {"role":"hartland-area-manager","assignment":"area_manager_region","target":"assignment.region_id","scope":"oblasti regionu manažera","unresolved":["rozhodný den pověření","výběr cesty oblasti"]}
+// ROLE {"role":"hartland-kam","assignment":"kam_customer","target":"assignment.customer_id","scope":"pověření ke konkrétnímu zákazníkovi","unresolved":["rozhodný den pověření","cesta k zákazníkovi"]}
+// ROLE {"role":"hartland-product-manager","assignment":"pm_line","target":"assignment.product_line_id","scope":"pověřené produktové řady ve všech kanálech","unresolved":["rozhodný den pověření","více řad na dokladu"]}
+// ROLE {"role":"hartland-finance","assignment":null,"target":null,"scope":"zamýšlený nefiltrovaný rozsah","unresolved":["oprávnění podle zdroje","povolená pole"]}
+// ROLE {"role":"hartland-ops","assignment":null,"target":null,"scope":"zamýšlený nefiltrovaný rozsah","unresolved":["oprávnění podle zdroje","povolená pole"]}
+// ROLE {"role":"hartland-marketing","assignment":null,"target":null,"scope":"rozsah marketingu","unresolved":["rozsah podle entity","oprávnění podle zdroje"]}
+// ROLE {"role":"hartland-dispatch","assignment":"dispatcher_dc","target":"assignment.site_id","scope":"dispečerské pověření k centru","unresolved":["rozsah podle entity","rozhodný den pověření"]}
+// SUBJECT {"subject":"sales","paths":["sales.customer_id -> customer.id","sales.area_id -> area.id","sales.product_line_id -> product_line.id"],"dates":["sales.ordered_on","sales.delivered_on"],"unresolved":["autorizační den","oblast odvozená ve snímku"]}
+// SUBJECT {"subject":"customer","paths":["customer.id","customer.store_id -> store.area_id -> area.region_id","customer.okres_id -> area_okres.area_id"],"dates":["customer.relationship_from","customer.relationship_to"],"unresolved":["cesta prodejna nebo okres","historie oblasti"]}
+// SUBJECT {"subject":"visit","paths":["visit.store_id -> store.area_id -> area.region_id","visit.customer_id -> customer.id","visit.employee_id -> employee.id"],"dates":["visit.day"],"unresolved":["role navštívené prodejny a zákazníka","autorizační den"]}
+// SUBJECT {"subject":"rep_prompt","paths":["rep_prompt.employee_id -> employee.id","rep_prompt.customer_id -> customer.id","rep_prompt.visit_id -> visit.id"],"dates":["rep_prompt.generated_on","rep_prompt.classified_on","visit.day"],"unresolved":["oblast přes zákazníka nebo návštěvu","autorizační den"]}
+// SUBJECT {"subject":"receivable","paths":["receivable.invoice_id -> invoice.id","receivable.customer_id -> customer.id","invoice_line -> sales_order_line -> sku -> product -> product_line"],"dates":["receivable.issued_on","receivable.due_on","receivable.as_of"],"unresolved":["nepřítomný zákazník","chybějící či více řad","autorizační den"]}
+// SUBJECT {"subject":"promotion","paths":["promotion.target_product_line_id -> product_line.id","promotion.campaign_id -> campaign.id","promotion_eligibility.promotion_id -> promotion.id"],"dates":["promotion.valid_from","promotion.valid_to"],"unresolved":["rozsah promoce podle území či zákazníka","autorizační den"]}
+// SUBJECT {"subject":"route","paths":["route.dc_id -> site.id","route_stop -> delivery_point -> customer.id","route_stop -> shipment -> sales_order -> customer.id"],"dates":["route.day","shipment.planned_day"],"unresolved":["zákazník místa nebo objednávky","příslušnost trasy dispečerovi","autorizační den"]}
+// IDENTITY {"parameter":"verified_subject_username","mapping":"employee.code = verified_subject_username","unresolved":["ověřený issuer a audience","aktuální oprávnění","jednoznačnost a odvolání"]}
+// CONSTRAINT {"requirements":["odmítnout chybějící či odvolanou identitu a oprávnění","povolit pouze schválené zdroje, řádky a pole","řešit NULL a chybějící spojení bez rozšíření","oddělit katalog i cache podle subjektu a revize","vynutit ochranu před spojením a agregací","ověřit účinná oprávnění a přímé databázové cesty"],"parameters":["verified_subject_username","authorization_date","policy_revision","model_revision"]}

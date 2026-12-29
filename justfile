@@ -85,16 +85,10 @@ check-lexicon cli="../tatrman/packages/kotlin/ttr-lexicon-cli/build/install/ttr-
     {{cli}} build "$(pwd)" --check --out generated/lexicon.tar.zst
     node scripts/cn-model-snapshot.mjs --check
 
-# ── the conceptual model (CN-P6 S6.1) ─────────────────────────────────────────
-# `ttr cn hygiene` (ttr-concept, Kotlin) over model/ PLUS the automation package: the parametric phases read its
-# `def parameter`s (`:tolerance`, …), which live in automation/automation.ttrm — outside model/, by AU's rule — so a
-# report over model/ alone calls each `cn/definition-unknown-name`. The report is the golden model/cn/tests/hygiene.md
-# (`check-cn-hygiene` fails when it is stale; model/cn/tests/cn.test.mjs reads it). The tree is copied, not linked:
-# the loader walks no symlink. The loader's `ttr/package-declaration-mismatch` on every file is hartland's layout (one
-# flat `package hartland` in a kind-directory tree, BM-9) and changes nothing in the report; any other load error fails.
-#
-#     just cn-hygiene                     # print the report
-#     just cn-hygiene > model/cn/tests/hygiene.md   # refresh the golden, then read the diff
+# Check the Czech model against the reviewed concept report. The CLI loads
+# model/ plus Automation's parameters and must report any future change.
+# Store the report outside the serving root to keep it out of the model snapshot.
+# Refresh with just cn-hygiene > scripts/cn-hygiene.expected.md and review the diff.
 cn-hygiene cli="../tatrman/packages/kotlin/ttr-concept/build/install/ttr/bin/ttr":
     #!/usr/bin/env bash
     set -euo pipefail
@@ -108,14 +102,14 @@ cn-hygiene cli="../tatrman/packages/kotlin/ttr-concept/build/install/ttr/bin/ttr
       exit 1
     fi
 
-# Drift check: fail if model/cn/tests/hygiene.md is not what `cn-hygiene` prints now.
+# Drift check: fail if scripts/cn-hygiene.expected.md is not what `cn-hygiene` prints now.
 check-cn-hygiene cli="../tatrman/packages/kotlin/ttr-concept/build/install/ttr/bin/ttr":
     #!/usr/bin/env bash
     set -euo pipefail
     now="$(mktemp)"; trap 'rm -f "$now"' EXIT
     just cn-hygiene "{{cli}}" > "$now"
-    if ! diff -u model/cn/tests/hygiene.md "$now"; then
-      echo "check-cn-hygiene: model/cn/tests/hygiene.md is stale — just cn-hygiene > model/cn/tests/hygiene.md, and read the diff" >&2
+    if ! diff -u scripts/cn-hygiene.expected.md "$now"; then
+      echo "check-cn-hygiene: scripts/cn-hygiene.expected.md is stale — just cn-hygiene > scripts/cn-hygiene.expected.md, and read the diff" >&2
       exit 3
     fi
 
@@ -365,13 +359,12 @@ automation-test:
 automation-events-test:
     python3 -B -m unittest scripts/test_automation_events.py
 
-# ── the routing corpus (LR P6, contracts C-9·3) ─────────────────────────────────────────────────
-# run-set/routing/README.md. `check` needs no cluster; `run` asks every case of the DELIVERED world
-# through the public iris-bff as the case's persona (HARTLAND_DEMO_PASSWORD, or the olymp realm file
-# beside this checkout) and validates against the world DB as hartland_<world>_readonly.
-#
-#     just routing-run cz                          # the Czech world (the cluster must be on it)
-#     just routing-run us --shadow --out /tmp/r    # + every FAST answer re-asked on the LLM lane
+# The Czech release ships the offline presenter pack only. An approved
+# routing corpus must restore the production schema gate before it ships.
+hartland-run-set-test:
+    python3 -B -m unittest scripts/test_hartland_run_set.py
+
+# Explicit corpus validation remains unavailable until a corpus is installed.
 routing-check:
     uv run scripts/routing-run.py check
 
@@ -382,12 +375,7 @@ routing-test:
 routing-run world *FLAGS:
     uv run scripts/routing-run.py run --world {{world}} {{FLAGS}}
 
-# ── the one number (BI-4, contracts C-25) ────────────────────────────────────────────────────────
-# run-set/bi-one-number/README.md. DC 5's stock-out weeks in 2025 through the Flight edge, the saved
-# query and Iris, against the world DB; the Superset tile joins with S4.2. Personas as for routing-run.
-#
-#     just bi-one-number cz                        # the world the cluster serves (the Iris legs need it)
-#     just bi-one-number cz --out /tmp/one         # + one-number-cz.json
+# No cross-service BI case is supplied by the offline release.
 bi-one-number world *FLAGS:
     uv run scripts/bi-one-number.py run --world {{world}} {{FLAGS}}
 

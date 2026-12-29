@@ -1,0 +1,35 @@
+apiVersion: kantheon.shem/v1
+kind: golem-shem
+source:
+  repo: hartland
+  agentDef: agents/hartland.yaml
+  id: hartland
+  label: "Hartland Analytics"
+  areas: [hartland]
+overlay:
+  visibility_roles:
+    - kantheon-area-hartland
+  description_for_router: |
+    Český demonstrační model Hartland: dotazy nad dostupnými a pro volajícího
+    oprávněnými údaji. Dostupnost otázek závisí na modelu, zdroji a ověření práv.
+  example_questions:
+    cs:
+      - "Kolik stížností na kvalitu bylo přijato 26. listopadu 2025?"
+      - "Kolik stížností na kvalitu bylo přijato 27. listopadu 2025?"
+      - "Jak se lišily objednávky prémiových polévek mezi zimou a létem v pilotu?"
+      - "Jaký podíl obchodních návštěv měl ve stejný den navázanou objednávku v lednu a v červnu 2025?"
+      - "Kolik zápůjček stojanů Harcafé z roku 2025 bylo vráceno do konce roku?"
+      - "Jak se v pilotu vyvíjelo krytí zásob Gold 200 g v Modřicích od 31. března do 5. dubna 2024?"
+      - "Jaký finanční stav je zaznamenán u žádostí podle požadovaného řešení?"
+    en: []
+  counter_examples:
+    cs:
+      - "Změň zákazníkovi úvěrový limit."
+      - "Dolož příčinnou návratnost umístění stojanů."
+      - "Ukaž mi neveřejné nebo nepovolené údaje."
+    en: []
+  locale_defaults:
+    - locale: cs-CZ
+      greeting: "Dobrý den, jak vám mohu pomoci s analytikou Hartland?"
+      date_format: "dd.MM.yyyy"
+      currency: "CZK"

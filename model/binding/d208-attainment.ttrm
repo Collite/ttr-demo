@@ -1,0 +1,34 @@
+package hartland
+
+model binding
+
+// One row per CSV observation. Dates are the complete planned period; the
+// week-list fields retain observed/missing/duplicate evidence independently.
+// The nullable values remain unknown; no revenue or booked sales is implied.
+def md2db_cubelet attainmentPromotionFact {
+    cubelet: md.attainmentPromotion,
+    target: db.hartland.d207_attainment,
+    shape: wide,
+    attributes: {
+        attainmentObservation.rowId: snapshot_row_id,
+        Promotion.promotionId: promotion_id,
+        attainmentObservation.periodStart: valid_from,
+        attainmentObservation.periodEnd: valid_to,
+        attainmentObservation.targetWeeks: target_period_weeks,
+        attainmentObservation.plannedWeeks: planned_weeks,
+        attainmentObservation.observedWeeks: observed_weeks,
+        attainmentObservation.completeWeeks: complete_weeks,
+        attainmentObservation.missingWeeks: missing_weeks,
+        attainmentObservation.duplicateWeeks: duplicate_weeks,
+        attainmentObservation.status: status,
+        attainmentObservation.reason: reason,
+        attainmentObservation.basis: basis,
+        attainmentObservation.attained: attained
+    },
+    measures: {
+        attainmentBaselineCases: baseline_cases,
+        attainmentActualCases: actual_cases,
+        attainmentUpliftPct: uplift_pct,
+        attainmentTargetPct: target_uplift_pct
+    }
+}

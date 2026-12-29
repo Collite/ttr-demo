@@ -1,0 +1,64 @@
+package hartland
+
+model md
+
+// IDs distinguish rows only within one input file. Keep history and pilot in
+// separate adapters, and never identify rows across files by this ID.
+def dimension dailyCoverSnapshotRow {
+    description: { cs: "Řádek denního snímku zásoby" }, key: rowId,
+    attributes: [def attribute rowId { domain: md.Id, isKey: true, description: { cs: "Řádek denního snímku zásoby" } }]
+}
+def dimension dailyCoverForecastStatus {
+    description: { cs: "Dostupnost čtrnáctidenního výhledu" }, key: status,
+    attributes: [def attribute status { domain: md.Text, isKey: true, description: { cs: "Dostupnost čtrnáctidenního výhledu" } }]
+}
+def dimension dailyCoverBelowMinimum {
+    description: { cs: "Pod minimální zásobou" }, key: flag,
+    attributes: [def attribute flag { domain: md.Flag, isKey: true, description: { cs: "Pod minimální zásobou" } }]
+}
+def dimension dailyCoverAboveMaximum {
+    description: { cs: "Nad maximální zásobou" }, key: flag,
+    attributes: [def attribute flag { domain: md.Flag, isKey: true, description: { cs: "Nad maximální zásobou" } }]
+}
+
+// Stock is a state, not a flow. latestValid avoids summing daily snapshots;
+// it does not prove that the latest expected day or every SKU/DC is present.
+def measure dailyCoverOnHand {
+    domain: md.Decimal, description: { cs: "Zásoba na skladě" }, class: semiAdditive,
+    aggregation: { default: sum, time: latestValid }, validBy: day
+}
+def measure dailyCoverReserved {
+    domain: md.Decimal, description: { cs: "Rezervovaná zásoba" }, class: semiAdditive,
+    aggregation: { default: sum, time: latestValid }, validBy: day
+}
+def measure dailyCoverInTransit {
+    domain: md.Decimal, description: { cs: "Zásoba na cestě" }, class: semiAdditive,
+    aggregation: { default: sum, time: latestValid }, validBy: day
+}
+
+// The 14-day windows overlap. A zero forecast is distinct from a missing
+// forecast; neither yields a numeric days-cover value. Bounds and ratios are
+// observations, and max is only a non-additive selector, not a policy total.
+def measure dailyCoverForecastCases14d {
+    domain: md.Decimal, description: { cs: "Výhled objemu na čtrnáct dní" }, class: nonAdditive, aggregation: max
+}
+def measure dailyCoverDays {
+    domain: md.Decimal, description: { cs: "Počet dnů pokrytí zásobou" }, class: nonAdditive, aggregation: max
+}
+def measure dailyCoverMinimumDays {
+    domain: md.Decimal, description: { cs: "Minimální počet dnů zásoby" }, class: nonAdditive, aggregation: max
+}
+def measure dailyCoverMaximumDays {
+    domain: md.Decimal, description: { cs: "Maximální počet dnů zásoby" }, class: nonAdditive, aggregation: max
+}
+
+// One observed SKU/DC/day in the selected file. day is the stock snapshot day;
+// forecast_cases_14d refers to the following 14-day window. Unknown flags and
+// measures remain nullable; status must be retained when interpreting them.
+def cubelet dailyCoverSnapshot {
+    description: { cs: "Denní pokrytí zásobou" },
+    grain: [dailyCoverSnapshotRow.rowId, Product.skuId, DistributionCentre.siteId, Calendar.day,
+            dailyCoverForecastStatus.status, dailyCoverBelowMinimum.flag, dailyCoverAboveMaximum.flag],
+    measures: [dailyCoverOnHand, dailyCoverReserved, dailyCoverInTransit, dailyCoverForecastCases14d,
+               dailyCoverDays, dailyCoverMinimumDays, dailyCoverMaximumDays]
+}

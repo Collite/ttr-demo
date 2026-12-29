@@ -1,0 +1,45 @@
+package hartland
+
+model md
+
+// The row identity is local to this feed and one world. History and pilot
+// remain separate; no relationship is implied by matching row numbers.
+def domain weeklyDemandRowId { type: int }
+def dimension weeklyDemandObservation {
+    description: { cs: "Týdenní pozorování modelové poptávky" },
+    key: rowId,
+    attributes: [
+        def attribute rowId { domain: md.weeklyDemandRowId, isKey: true, description: { cs: "Řádek snímku" } },
+        def attribute weekStart { domain: md.Day, description: { cs: "Pondělí týdne" } },
+        def attribute weekEnd { domain: md.Day, description: { cs: "Neděle týdne" } },
+        def attribute observedDays { domain: md.Year, description: { cs: "Počet pozorovaných dnů" } }
+    ]
+}
+
+// Expected pre-pricing demand, not orders, revenue, or attainment. The baseline
+// removes only the focal promotion while retaining other demand terms. The
+// producer's observed_days counts days with an eligible, active, carried and
+// listed point; an absent row or NULL is not a zero observation.
+// Non-additive is a marker, not a rollup guard: max returns the stored value
+// only with the snapshot row retained. Do not sum across overlapping promotions
+// or derive period attainment by averaging these weekly percentages.
+def measure weeklyDemandBaselineCases {
+    domain: md.Decimal, description: { cs: "Týdenní základní modelová poptávka v kartonech" },
+    class: nonAdditive, aggregation: max
+}
+def measure weeklyDemandActualCases {
+    domain: md.Decimal, description: { cs: "Týdenní modelová poptávka při promoci v kartonech" },
+    class: nonAdditive, aggregation: max
+}
+def measure weeklyDemandUpliftPct {
+    domain: md.Decimal, description: { cs: "Týdenní nárůst modelové poptávky v procentech" },
+    class: nonAdditive, aggregation: max
+}
+
+def cubelet weeklyDemandPromotion {
+    description: { cs: "Týdenní modelová poptávka při promoci" },
+    grain: [weeklyDemandObservation.rowId, Promotion.promotionId,
+            weeklyDemandObservation.weekStart, weeklyDemandObservation.weekEnd,
+            weeklyDemandObservation.observedDays],
+    measures: [weeklyDemandBaselineCases, weeklyDemandActualCases, weeklyDemandUpliftPct]
+}

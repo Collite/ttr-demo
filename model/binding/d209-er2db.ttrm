@@ -1,0 +1,21 @@
+package hartland
+
+model binding
+
+def er2db_entity d206_promotion_volume_map { entity: er.entity.d206_promotion_volume, target: { view: db.hartland.d206_promotion_volume } }
+
+def er2db_attribute d206_promotion_volume_snapshot_row_id_map { attribute: er.entity.d206_promotion_volume.snapshot_row_id, target: { column: db.hartland.d206_promotion_volume.snapshot_row_id } }
+
+def er2db_attribute d206_promotion_volume_promotion_id_map { attribute: er.entity.d206_promotion_volume.promotion_id, target: { column: db.hartland.d206_promotion_volume.promotion_id } }
+
+def er2db_attribute d206_promotion_volume_week_map { attribute: er.entity.d206_promotion_volume.week, target: { column: db.hartland.d206_promotion_volume.week } }
+
+def er2db_attribute d206_promotion_volume_week_end_map { attribute: er.entity.d206_promotion_volume.week_end, target: { column: db.hartland.d206_promotion_volume.week_end } }
+
+def er2db_attribute d206_promotion_volume_baseline_cases_map { attribute: er.entity.d206_promotion_volume.baseline_cases, target: { column: db.hartland.d206_promotion_volume.baseline_cases } }
+
+def er2db_attribute d206_promotion_volume_actual_cases_map { attribute: er.entity.d206_promotion_volume.actual_cases, target: { column: db.hartland.d206_promotion_volume.actual_cases } }
+
+def er2db_attribute d206_promotion_volume_uplift_pct_map { attribute: er.entity.d206_promotion_volume.uplift_pct, target: { column: db.hartland.d206_promotion_volume.uplift_pct } }
+
+def er2db_attribute d206_promotion_volume_observed_days_map { attribute: er.entity.d206_promotion_volume.observed_days, target: { column: db.hartland.d206_promotion_volume.observed_days } }

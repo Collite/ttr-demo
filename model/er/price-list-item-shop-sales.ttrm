@@ -1,0 +1,114 @@
+package hartland
+
+model er
+
+def query price_list_item_q {
+    description: "Položky vydání standardního a kanálového ceníku s cenou za karton; u e-shopu je kanálová cena včetně DPH, u ostatních kanálů a standardního ceníku bez DPH."
+    sourceText: """sql
+SELECT
+    CAST('standard' AS VARCHAR(16)) AS list_kind,
+    sp.standard_price_list_id AS list_id,
+    CAST(NULL AS VARCHAR(16)) AS channel,
+    sp.sku_id AS sku,
+    sp.price_case_czk AS price_case,
+    sl.valid_from AS valid_from,
+    sl.valid_to AS valid_to
+FROM standard_price AS sp
+JOIN standard_price_list AS sl ON sp.standard_price_list_id = sl.id
+UNION ALL
+SELECT
+    CAST('channel' AS VARCHAR(16)) AS list_kind,
+    cp.channel_price_list_id AS list_id,
+    cl.channel AS channel,
+    cp.sku_id AS sku,
+    cp.price_case_czk AS price_case,
+    cl.valid_from AS valid_from,
+    cl.valid_to AS valid_to
+FROM channel_price AS cp
+JOIN channel_price_list AS cl ON cp.channel_price_list_id = cl.id
+"""
+}
+
+def entity price_list_item {
+    description: "Jeden řádek představuje ceníkovou položku pro jednu prodejní položku v jednom vydání standardního nebo kanálového ceníku."
+    displayLabel: { cs: "Položka ceníku" }
+    labelPlural: "položky ceníku"
+    binding: { target: { query: er.query.price_list_item_q } }
+    // Klíč tvoří druh ceníku, identifikátor vydání v jeho větvi a identifikátor prodejní položky.
+    // Překrývající se vydání zůstávají samostatná.
+    attributes: [
+        def attribute list_kind {
+            type: text,
+            isKey: true,
+            displayLabel: { cs: "Druh ceníku" },
+            valueLabels: {
+                "standard": { cs: "Standardní" },
+                "channel": { cs: "Kanálový" }
+            }
+        },
+        def attribute list_id { type: bigint, isKey: true, description: "Technický identifikátor vydání v příslušné větvi." },
+        def attribute channel {
+            type: text,
+            optional: true,
+            displayLabel: { cs: "Obchodní kanál" },
+            description: "Standardní ceník ponechává kanál prázdný, kanálový přebírá kód z hlavičky.",
+            valueLabels: {
+                "big_retail": { cs: "Velké řetězce" },
+                "small_retail": { cs: "Tradiční trh" },
+                "gas_ka": { cs: "Čerpací stanice – klíčoví zákazníci" },
+                "own_shops": { cs: "Vlastní prodejny" },
+                "web": { cs: "E-shop" },
+                "vending": { cs: "Automaty" },
+                "horeca": { cs: "Gastro" }
+            }
+        },
+        def attribute sku { type: bigint, isKey: true, displayLabel: { cs: "Prodejní položka" } },
+        def attribute price_case {
+            type: { type: decimal, length: 14, precision: 2 },
+            displayLabel: { cs: "Ceníková cena za karton" },
+            description: "Uložená cena za karton v Kč. E-shop ji eviduje včetně DPH, ostatní kanály a standardní ceník bez DPH. Ceny se mezi vydáními nesčítají."
+        },
+        def attribute valid_from { type: date, displayLabel: { cs: "Platnost od" }, description: "První den platnosti včetně." },
+        def attribute valid_to { type: date, displayLabel: { cs: "Platnost do" }, description: "Poslední den platnosti včetně." }
+    ]
+}
+
+// Místní den vyžaduje ověřený převod do Europe/Prague na připnuté čtečce.
+// Návrh proto přebírá okamžik vydání a sloupec místního dne zatím nedeklaruje.
+
+def query shop_sales_q {
+    description: "Pokladní řádky s identitou účtenky a provozovny, okamžikem vydání, původními odkazy na prodanou položku a uloženým množstvím."
+    sourceText: """sql
+SELECT
+    rl.id AS shop_receipt_line_id,
+    rl.shop_receipt_id AS shop_receipt_id,
+    sr.site_id AS site,
+    sr.issued_at AS issued_at,
+    rl.sku_id AS sku,
+    rl.menu_item_id AS menu_item,
+    rl.quantity AS qty
+FROM shop_receipt_line AS rl
+JOIN shop_receipt AS sr ON rl.shop_receipt_id = sr.id
+"""
+}
+
+def entity shop_sales {
+    description: "Jeden řádek představuje položku účtenky vlastní prodejny s uloženým množstvím."
+    displayLabel: { cs: "Prodej ve vlastní prodejně" }
+    labelPlural: "prodeje ve vlastních prodejnách"
+    binding: { target: { query: er.query.shop_sales_q } }
+    // Oba odkazy se přebírají samostatně a zachovávají NULL. Surovina nabídky není prodaná položka.
+    attributes: [
+        def attribute shop_receipt_line_id { type: bigint, isKey: true, description: "Stabilní identifikátor řádku účtenky." },
+        def attribute shop_receipt_id { type: bigint, description: "Identifikátor společné účtenky pro její řádky." },
+        def attribute site { type: bigint, displayLabel: { cs: "Provozovna" } },
+        def attribute issued_at { type: datetime, displayLabel: { cs: "Okamžik vydání" }, description: "Okamžik převzatý z hlavičky účtenky." },
+        def attribute sku { type: bigint, optional: true, displayLabel: { cs: "Přímo prodaná položka" } },
+        def attribute menu_item { type: bigint, optional: true, displayLabel: { cs: "Položka nabídky" } },
+        def attribute qty {
+            type: { type: decimal, length: 12, precision: 3 },
+            displayLabel: { cs: "Množství" },
+            description: "Uložené množství v kusech přímo prodané položky nebo v porcích položky nabídky."
+        }
+    ]
+}

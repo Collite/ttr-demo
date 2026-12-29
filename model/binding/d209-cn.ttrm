@@ -1,0 +1,31 @@
+package hartland
+
+model binding
+
+// Zdrojové atributy jsou volitelné kromě snapshot_row_id. Vazba sama nevytváří
+// výstup, oprávnění ani společnou totožnost mezi historií a pilotním během.
+def cn2er_kind d209_stock_kind { kind: cn.D209StockCover, target: er.entity.d206_stock_cover }
+def cn2er_quality d206_stock_cover_snapshot_row_id_binding { quality: cn.d206_stock_cover_snapshot_row_id, target: er.entity.d206_stock_cover.snapshot_row_id }
+def cn2er_quality d206_stock_cover_day_binding { quality: cn.d206_stock_cover_day, target: er.entity.d206_stock_cover.day }
+def cn2er_quality d206_stock_cover_sku_id_binding { quality: cn.d206_stock_cover_sku_id, target: er.entity.d206_stock_cover.sku_id }
+def cn2er_quality d206_stock_cover_dc_site_id_binding { quality: cn.d206_stock_cover_dc_site_id, target: er.entity.d206_stock_cover.dc_site_id }
+def cn2er_quality d206_stock_cover_on_hand_cases_binding { quality: cn.d206_stock_cover_on_hand_cases, target: er.entity.d206_stock_cover.on_hand_cases }
+def cn2er_quality d206_stock_cover_reserved_cases_binding { quality: cn.d206_stock_cover_reserved_cases, target: er.entity.d206_stock_cover.reserved_cases }
+def cn2er_quality d206_stock_cover_in_transit_cases_binding { quality: cn.d206_stock_cover_in_transit_cases, target: er.entity.d206_stock_cover.in_transit_cases }
+def cn2er_quality d206_stock_cover_forecast_cases_14d_binding { quality: cn.d206_stock_cover_forecast_cases_14d, target: er.entity.d206_stock_cover.forecast_cases_14d }
+def cn2er_quality d206_stock_cover_forecast_status_binding { quality: cn.d206_stock_cover_forecast_status, target: er.entity.d206_stock_cover.forecast_status }
+def cn2er_quality d206_stock_cover_days_cover_binding { quality: cn.d206_stock_cover_days_cover, target: er.entity.d206_stock_cover.days_cover }
+def cn2er_quality d206_stock_cover_min_days_binding { quality: cn.d206_stock_cover_min_days, target: er.entity.d206_stock_cover.min_days }
+def cn2er_quality d206_stock_cover_max_days_binding { quality: cn.d206_stock_cover_max_days, target: er.entity.d206_stock_cover.max_days }
+def cn2er_quality d206_stock_cover_below_min_binding { quality: cn.d206_stock_cover_below_min, target: er.entity.d206_stock_cover.below_min }
+def cn2er_quality d206_stock_cover_above_max_binding { quality: cn.d206_stock_cover_above_max, target: er.entity.d206_stock_cover.above_max }
+
+def cn2er_kind d209_promotion_volume_kind { kind: cn.D209PromotionVolume, target: er.entity.d206_promotion_volume }
+def cn2er_quality d206_promotion_volume_snapshot_row_id_binding { quality: cn.d206_promotion_volume_snapshot_row_id, target: er.entity.d206_promotion_volume.snapshot_row_id }
+def cn2er_quality d206_promotion_volume_promotion_id_binding { quality: cn.d206_promotion_volume_promotion_id, target: er.entity.d206_promotion_volume.promotion_id }
+def cn2er_quality d206_promotion_volume_week_binding { quality: cn.d206_promotion_volume_week, target: er.entity.d206_promotion_volume.week }
+def cn2er_quality d206_promotion_volume_week_end_binding { quality: cn.d206_promotion_volume_week_end, target: er.entity.d206_promotion_volume.week_end }
+def cn2er_quality d206_promotion_volume_baseline_cases_binding { quality: cn.d206_promotion_volume_baseline_cases, target: er.entity.d206_promotion_volume.baseline_cases }
+def cn2er_quality d206_promotion_volume_actual_cases_binding { quality: cn.d206_promotion_volume_actual_cases, target: er.entity.d206_promotion_volume.actual_cases }
+def cn2er_quality d206_promotion_volume_uplift_pct_binding { quality: cn.d206_promotion_volume_uplift_pct, target: er.entity.d206_promotion_volume.uplift_pct }
+def cn2er_quality d206_promotion_volume_observed_days_binding { quality: cn.d206_promotion_volume_observed_days, target: er.entity.d206_promotion_volume.observed_days }

@@ -2,127 +2,246 @@ package hartland
 
 model md
 
-// Customer, Store, Distribution Centre, Promotion, Return Reason (Stage 2.3 T2/T3) —
-// single-level conformed dimensions, no drill hierarchy. Each dimension's descriptive
-// attributes bind through a table-backed `def map` (key -> attribute) + an `md2db_map`
-// (model/binding/md2db.ttrm) — the same mechanism the Product hierarchy uses, since
-// md2db has no `md2db_dimension` construct and the wide cubelet binds only grain KEYS.
-//
-// Customer.state is the customer's HOME state (c_current_addr_sk -> customer_address.ca_state),
-// reached via a two-hop CustomerCode -> AddressCode -> State chain because an md2db_map
-// targets a single table and those two columns live on customer / customer_address. This is
-// distinct from query #11 (revenue_by_customer_state), which slices by the BILLING address
-// at sale time (each fact's own addr_sk) — a fact-level view kept in raw SQL, not a Customer
-// dimension attribute. Customer.birthYear binds c_birth_year directly; age is derived at
-// query time (:year - birth_year, #12).
+// IDs here are physical keys, not business codes. Optional and temporal relationships are not inferred.
+
+def dimension Calendar {
+    description: { cs: "Kalendář" },
+    key: day,
+    attributes: [
+        def attribute day { domain: md.Day, isKey: true, description: { cs: "Kalendář" } },
+        def attribute year { domain: md.Year, description: { cs: "Rok" } },
+        def attribute quarter { domain: md.Quarter, description: { cs: "Čtvrtletí" } },
+        def attribute month { domain: md.Month, description: { cs: "Měsíc" } },
+        def attribute week { domain: md.Week, description: { cs: "Týden" } },
+        def attribute season { domain: md.Text, description: { cs: "Sezóna" } },
+        def attribute isWorkingDay { domain: md.Flag, description: { cs: "Pracovní den" } },
+        def attribute holiday { domain: md.Text, description: { cs: "Svátek" } }
+    ]
+}
+
+def dimension Product {
+    hierarchies: [productDrill],
+    description: { cs: "Výrobek" },
+    key: skuId,
+    attributes: [
+        def attribute skuId { domain: md.Id, isKey: true, description: { cs: "Výrobek" } },
+        def attribute productId { domain: md.ProductId, description: { cs: "Výrobek" } },
+        def attribute productLineId { domain: md.ProductLineId, description: { cs: "Výrobková řada" } },
+        def attribute brandId { domain: md.BrandId, description: { cs: "Značka" } },
+        def attribute businessId { domain: md.BusinessId, description: { cs: "Obchodní divize" } },
+        def attribute packFormat { domain: md.Text, description: { cs: "Formát balení" } },
+        def attribute netWeight { domain: md.Decimal, description: { cs: "Čistá hmotnost" } },
+        def attribute importance { domain: md.Year, description: { cs: "Význam" } }
+    ]
+}
 
 def dimension Customer {
-    key: customerCode,
+    description: { cs: "Zákazník" },
+    key: customerId,
     attributes: [
-        def attribute customerCode { domain: md.CustomerCode, isKey: true },
-        def attribute state        { domain: md.State },
-        def attribute birthYear    { domain: md.BirthYear }
+        def attribute customerId { domain: md.Id, isKey: true, description: { cs: "Zákazník" } },
+        def attribute channel { domain: md.Text, description: { cs: "Kanál" } },
+        def attribute subChannel { domain: md.Text, description: { cs: "Podkanál" } },
+        def attribute chainId { domain: md.Id, description: { cs: "Řetězec" } },
+        def attribute paymentTerms { domain: md.Decimal, description: { cs: "Platební podmínky" } },
+        def attribute creditLimit { domain: md.Decimal, description: { cs: "Úvěrový limit" } },
+        def attribute since { domain: md.Day, description: { cs: "Zákazníkem od" } }
     ]
 }
-
-// Customer descriptive/geographic attribute maps (table-backed, N:1; bound in md2db.ttrm).
-def map customer_to_birthyear { from: md.CustomerCode, to: md.BirthYear,   cardinality: { from: "N", to: "1" } }
-def map customer_to_addr      { from: md.CustomerCode, to: md.AddressCode, cardinality: { from: "N", to: "1" } }
-def map addr_to_state         { from: md.AddressCode,  to: md.State,       cardinality: { from: "N", to: "1" } }
 
 def dimension Store {
-    key: storeCode,
+    description: { cs: "Prodejna" },
+    key: storeId,
     attributes: [
-        def attribute storeCode { domain: md.StoreCode, isKey: true },
-        def attribute storeName { domain: md.StoreName }
+        def attribute storeId { domain: md.Id, isKey: true, description: { cs: "Prodejna" } },
+        def attribute storeClass { domain: md.Text, description: { cs: "Třída prodejny" } },
+        def attribute streetType { domain: md.Text, description: { cs: "Typ ulice" } },
+        def attribute sizeClass { domain: md.Text, description: { cs: "Velikostní třída" } },
+        def attribute weeklyHours { domain: md.Decimal, description: { cs: "Týdenní otevírací doba" } },
+        def attribute sundayOpen { domain: md.Flag, description: { cs: "Otevřeno v neděli" } },
+        def attribute chainId { domain: md.Id, description: { cs: "Řetězec" } }
     ]
 }
 
-def map store_to_name { from: md.StoreCode, to: md.StoreName, cardinality: { from: "N", to: "1" } }
-
-// dcCode's physical value is the warehouse_sk (see md2db.ttrm: DistributionCentre.dcCode
-// binds to *_warehouse_sk) — valueLabels keyed on the sk, per Phase 1's
-// data/catalog/value-labels.json "dc" group (Stage 2.5 T3).
-def dimension DistributionCentre {
-    key: dcCode,
+def dimension Geography {
+    hierarchies: [geographyKraj],
+    description: { cs: "Území" },
+    key: okresCode,
     attributes: [
-        def attribute dcCode {
-            domain: md.DcCode,
-            isKey: true,
-            valueLabels: {
-                "5": { en: "Memphis DC", cs: "Brno DC" },
-                "1": { en: "Columbus DC", cs: "Praha DC" },
-                "2": { en: "Dallas DC", cs: "Ostrava DC" },
-                "3": { en: "Reno DC", cs: "Plzeň DC" },
-                "4": { en: "Allentown DC", cs: "Hradec Králové DC" }
-            }
-        },
-        def attribute dcName { domain: md.DcName }
+        def attribute okresCode { domain: md.Text, isKey: true, description: { cs: "Území" } },
+        def attribute krajId { domain: md.KrajId, description: { cs: "Kraj" } },
+        def attribute regionId { domain: md.Id, description: { cs: "Obchodní region" } },
+        def attribute areaId { domain: md.Id, description: { cs: "Oblast" } },
+        def attribute affluenceIndex { domain: md.Decimal, description: { cs: "Index kupní síly" } }
     ]
 }
 
-def map dc_to_name { from: md.DcCode, to: md.DcName, cardinality: { from: "N", to: "1" } }
+def dimension Salesforce {
+    description: { cs: "Obchodní tým" },
+    key: employeeId,
+    attributes: [
+        def attribute employeeId { domain: md.Id, isKey: true, description: { cs: "Obchodní tým" } },
+        def attribute role { domain: md.Text, description: { cs: "Role" } }
+    ]
+}
+
+def dimension Channel {
+    description: { cs: "Kanál" },
+    key: channel,
+    attributes: [
+        def attribute channel { domain: md.Text, isKey: true, description: { cs: "Kanál" } },
+        def attribute subChannel { domain: md.Text, description: { cs: "Podkanál" } }
+    ]
+}
 
 def dimension Promotion {
-    key: promoCode,
+    hierarchies: [promotionCampaign],
+    description: { cs: "Promoce" },
+    key: promotionId,
     attributes: [
-        def attribute promoCode { domain: md.PromoCode, isKey: true },
-        def attribute promoName { domain: md.PromoName }
+        def attribute promotionId { domain: md.Id, isKey: true, description: { cs: "Promoce" } },
+        def attribute campaignId { domain: md.CampaignId, description: { cs: "Kampaň" } },
+        def attribute mechanic { domain: md.Text, description: { cs: "Mechanika" } },
+        def attribute isMandatory { domain: md.Flag, description: { cs: "Povinná" } },
+        def attribute targetUplift { domain: md.Decimal, description: { cs: "Cílový nárůst" } }
     ]
 }
 
-def map promo_to_name { from: md.PromoCode, to: md.PromoName, cardinality: { from: "N", to: "1" } }
-
-// reasonCode's physical value is r_reason_sk (see md2db.ttrm) — valueLabels keyed on the
-// sk, all 35 (data/catalog/value-labels.json "reason" group). sk 3 is the isolated
-// "Nedorazilo včas" / "Did not get it on time" late-delivery signal (S3/S-9).
-def dimension ReturnReason {
-    key: reasonCode,
+def dimension DiscountKind {
+    description: { cs: "Druh slevy" },
+    key: kind,
     attributes: [
-        def attribute reasonCode {
-            domain: md.ReasonCode,
-            isKey: true,
-            valueLabels: {
-                "1": { en: "Package was damaged", cs: "Balík byl poškozen" },
-                "2": { en: "Stopped working", cs: "Přestalo fungovat" },
-                "3": { en: "Did not get it on time", cs: "Nedorazilo včas" },
-                "4": { en: "Not the product that was ordred", cs: "Nebyl to objednaný produkt" },
-                "5": { en: "Parts missing", cs: "Chybí díly" },
-                "6": { en: "Does not work with a product that I have", cs: "Nefunguje s produktem, který mám" },
-                "7": { en: "Gift exchange", cs: "Výměna dárku" },
-                "8": { en: "Did not like the color", cs: "Nelíbila se mi barva" },
-                "9": { en: "Did not like the model", cs: "Nelíbil se mi model" },
-                "10": { en: "Did not like the make", cs: "Nelíbila se mi značka" },
-                "11": { en: "Did not like the warranty", cs: "Nelíbila se mi záruka" },
-                "12": { en: "No service location in my area", cs: "V mém okolí není servis" },
-                "13": { en: "Found a better price in a store", cs: "Našel/našla jsem lepší cenu v obchodě" },
-                "14": { en: "Found a better extended warranty in a store", cs: "Lepší prodloužená záruka v obchodě" },
-                "15": { en: "Not working any more", cs: "Přestalo fungovat úplně" },
-                "16": { en: "Did not fit", cs: "Nesedělo to" },
-                "17": { en: "Wrong size", cs: "Špatná velikost" },
-                "18": { en: "Lost my job", cs: "Přišel/přišla jsem o práci" },
-                "19": { en: "unauthoized purchase", cs: "Neautorizovaný nákup" },
-                "20": { en: "duplicate purchase", cs: "Duplicitní nákup" },
-                "21": { en: "its is a boy", cs: "Je to kluk" },
-                "22": { en: "it is a girl", cs: "Je to holka" },
-                "23": { en: "Changed my mind", cs: "Změnil/a jsem názor" },
-                "24": { en: "Found a better price", cs: "Našel/našla jsem lepší cenu" },
-                "25": { en: "Not as pictured", cs: "Neodpovídá popisu" },
-                "26": { en: "Unwanted gift", cs: "Nechtěný dárek" },
-                "27": { en: "Ordered by mistake", cs: "Objednáno omylem" },
-                "28": { en: "No longer needed", cs: "Již nepotřebuji" },
-                "29": { en: "Incompatible with my device", cs: "Nekompatibilní se zařízením" },
-                "30": { en: "Quality not as expected", cs: "Kvalita neodpovídá" },
-                "31": { en: "Duplicate order", cs: "Duplicitní objednávka" },
-                "32": { en: "Missing accessory", cs: "Chybějící příslušenství" },
-                "33": { en: "Damaged packaging", cs: "Poškozený obal" },
-                "34": { en: "Other reason", cs: "Jiný důvod" },
-                "35": { en: "Manufacturer claim", cs: "Reklamace u výrobce" }
-
-            }
-        },
-        def attribute reasonDesc { domain: md.ReasonDesc }
+        def attribute kind { domain: md.Text, isKey: true, description: { cs: "Druh slevy" } }
     ]
 }
 
-def map reason_to_desc { from: md.ReasonCode, to: md.ReasonDesc, cardinality: { from: "N", to: "1" } }
+def dimension DistributionCentre {
+    description: { cs: "Distribuční centrum" },
+    key: siteId,
+    attributes: [
+        def attribute siteId { domain: md.Id, isKey: true, description: { cs: "Distribuční centrum" } }
+    ]
+}
+
+def dimension Carrier {
+    description: { cs: "Dopravce" },
+    key: carrierId,
+    attributes: [
+        def attribute carrierId { domain: md.Id, isKey: true, description: { cs: "Dopravce" } }
+    ]
+}
+
+def dimension Supplier {
+    description: { cs: "Dodavatel" },
+    key: supplierId,
+    attributes: [
+        def attribute supplierId { domain: md.Id, isKey: true, description: { cs: "Dodavatel" } }
+    ]
+}
+
+def dimension LifecyclePhase {
+    description: { cs: "Fáze životního cyklu" },
+    key: phase,
+    attributes: [
+        def attribute phase { domain: md.Text, isKey: true, description: { cs: "Fáze životního cyklu" } }
+    ]
+}
+
+def dimension DocumentFamily {
+    description: { cs: "Rodina dokumentů" },
+    key: family,
+    attributes: [
+        def attribute family { domain: md.Text, isKey: true, description: { cs: "Rodina dokumentů" } }
+    ]
+}
+
+def dimension Account {
+    description: { cs: "Účet" },
+    key: accountId,
+    attributes: [
+        def attribute accountId { domain: md.Id, isKey: true, description: { cs: "Účet" } },
+        def attribute plLine { domain: md.Text, description: { cs: "Řádek výsledovky" } }
+    ]
+}
+
+def dimension CostCentre {
+    description: { cs: "Nákladové středisko" },
+    key: costCentreId,
+    attributes: [
+        def attribute costCentreId { domain: md.Id, isKey: true, description: { cs: "Nákladové středisko" } }
+    ]
+}
+
+// The product foreign-key chain is single-valued; no historical validity is asserted.
+def map sku_to_product { from: md.Id, to: md.ProductId, cardinality: { from: "N", to: "1" } }
+def map product_to_line { from: md.ProductId, to: md.ProductLineId, cardinality: { from: "N", to: "1" } }
+def map line_to_brand { from: md.ProductLineId, to: md.BrandId, cardinality: { from: "N", to: "1" } }
+def map brand_to_business { from: md.BrandId, to: md.BusinessId, cardinality: { from: "N", to: "1" } }
+
+// Source-level identities retain roles where the analytical join is not declared.
+def dimension PlanVersion {
+    description: { cs: "Verze plánu" }, key: version,
+    attributes: [def attribute version { domain: md.Year, isKey: true, description: { cs: "Verze plánu" } }]
+}
+def dimension PromptKind {
+    description: { cs: "Druh podnětu" }, key: kind,
+    attributes: [def attribute kind { domain: md.Text, isKey: true, description: { cs: "Druh podnětu" } }]
+}
+def dimension ComplaintKind {
+    description: { cs: "Druh stížnosti" }, key: kind,
+    attributes: [def attribute kind { domain: md.Text, isKey: true, description: { cs: "Druh stížnosti" } }]
+}
+def dimension PurchaseOrder {
+    description: { cs: "Nákupní objednávka" }, key: orderId,
+    attributes: [def attribute orderId { domain: md.Id, isKey: true, description: { cs: "Nákupní objednávka" } }]
+}
+def dimension ShopReceipt {
+    description: { cs: "Účtenka" }, key: receiptId,
+    attributes: [def attribute receiptId { domain: md.Id, isKey: true, description: { cs: "Účtenka" } }]
+}
+def dimension ShopMenuItem {
+    description: { cs: "Položka nabídky" }, key: menuItemId,
+    attributes: [def attribute menuItemId { domain: md.Id, isKey: true, description: { cs: "Položka nabídky" } }]
+}
+def dimension VisitIdentity {
+    description: { cs: "Návštěva" }, key: visitId,
+    attributes: [def attribute visitId { domain: md.Id, isKey: true, description: { cs: "Návštěva" } }]
+}
+def dimension Site {
+    description: { cs: "Provozní místo" }, key: siteId,
+    attributes: [def attribute siteId { domain: md.Id, isKey: true, description: { cs: "Provozní místo" } }]
+}
+def dimension SupplierEntity {
+    description: { cs: "Právnická osoba dodavatele" }, key: entityId,
+    attributes: [def attribute entityId { domain: md.Id, isKey: true, description: { cs: "Právnická osoba dodavatele" } }]
+}
+
+def hierarchy productDrill {
+    dimension: md.Product,
+    levels: [skuId, productId via md.sku_to_product, productLineId via md.product_to_line, brandId via md.line_to_brand, businessId via md.brand_to_business]
+}
+
+// These lookups preserve optional campaign membership and independent geographic paths.
+def map promotion_to_campaign { from: md.Id, to: md.CampaignId, cardinality: { from: "N", to: "1" } }
+def map okres_to_kraj { from: md.Text, to: md.KrajId, cardinality: { from: "N", to: "1" } }
+def hierarchy promotionCampaign { dimension: md.Promotion, levels: [promotionId, campaignId via md.promotion_to_campaign] }
+def hierarchy geographyKraj { dimension: md.Geography, levels: [okresCode, krajId via md.okres_to_kraj] }
+
+def dimension PosAsset {
+    description: { cs: "Inventární kus" }, key: assetId,
+    attributes: [def attribute assetId { domain: md.Id, isKey: true, description: { cs: "Inventární kus" } }]
+}
+
+// Physical source identities distinguish repeated products within one order or receipt.
+def dimension PurchaseOrderLine {
+    description: { cs: "Řádek nákupní objednávky" }, key: lineId,
+    attributes: [def attribute lineId { domain: md.Id, isKey: true, description: { cs: "Řádek nákupní objednávky" } }]
+}
+def dimension ShopReceiptLine {
+    description: { cs: "Řádek účtenky" }, key: lineId,
+    attributes: [def attribute lineId { domain: md.Id, isKey: true, description: { cs: "Řádek účtenky" } }]
+}
+def dimension VisitObservationKind {
+    description: { cs: "Druh záznamu návštěvy" }, key: kind,
+    attributes: [def attribute kind { domain: md.Text, isKey: true, description: { cs: "Druh záznamu návštěvy" } }]
+}

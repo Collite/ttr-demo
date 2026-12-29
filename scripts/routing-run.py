@@ -3,13 +3,13 @@
 # requires-python = ">=3.11"
 # dependencies = ["httpx>=0.27", "pyyaml>=6"]
 # ///
-"""LR P6 — the routing corpus runner (contracts C-9·3). Corpus: run-set/routing/ (README there).
+"""Routing corpus runner. No approved Czech corpus is currently shipped; the retired corpus is unavailable.
 
-    uv run scripts/routing-run.py check                       # corpus schema; no cluster (CI)
+    uv run scripts/routing-run.py check                       # fails clearly until a corpus is approved
     uv run scripts/routing-run.py run --world cz [--shadow] [--only id,id] [--out DIR]
-    uv run scripts/routing-run.py report results-cz.json [results-us.json] > report.md
+    uv run scripts/routing-run.py report results-cz.json > report.md
 
-`run` asks every case of the DELIVERED world (cz ⇒ the cs question, us ⇒ the en one) as the case's
+With an explicitly supplied approved Czech corpus, `run` asks the Czech questions as the case's
 persona, through the public iris-bff exactly as Iris does (sessions, so follow-ups and asks resume),
 reads the turn's protocol (route, fall-through reason, LLM calls, executed SQL), then runs the case's
 validation: its `core` SQL once against the world DB (psql) and the assertions over the answer rows.
@@ -99,6 +99,8 @@ class Case:
 def load_corpus(root: pathlib.Path) -> tuple[list[Case], dict, list[str]]:
     """(cases sorted by id, personas, schema problems). Problems never raise: `check` lists them all."""
     problems: list[str] = []
+    if not (root / "personas.yaml").is_file() or not (root / "cases").is_dir() or not (root / "validation").is_dir():
+        return [], {}, ["routing corpus unavailable: no approved Czech corpus is installed"]
     personas = load_yaml(root / "personas.yaml") or {}
     cases: list[Case] = []
     seen: set[str] = set()
@@ -158,6 +160,8 @@ def load_corpus(root: pathlib.Path) -> tuple[list[Case], dict, list[str]]:
                 if needs_core and not doc.get("core"):
                     problems.append(f"validation/{v}: {sorted(needs_core)} need `core` SQL")
         cases.append(Case(cid or stem, raw, p))
+    if not cases:
+        problems.append("routing corpus unavailable: no approved cases")
     # a session's cases run in id order; the first must ask (a resume needs something to answer)
     sessions: dict[str, list[Case]] = {}
     for c in cases:
@@ -621,15 +625,20 @@ class Cluster:
     # ·· the world DB (validation `core`) ··
 
     def core(self, sql: str, world: str) -> list[dict]:
-        db, role = f"hartland_{world}", f"hartland_{world}_readonly"
+        if world != "cz":
+            raise ValueError("only the Czech Hartland world is available")
+        db, role = "hartland", "hartland_cz_readonly"
         script = f"SET ROLE {role};\n{sql.rstrip().rstrip(';')};\n" if self.args.pg == "kubectl" else f"{sql.rstrip().rstrip(';')};\n"
         if self.args.pg == "kubectl":
             cmd = ["kubectl", "--context", self.args.ctx, "-n", "data", "exec", "-i", self.args.pg_pod, "-c", "postgres", "--",
-                   "psql", "-q", "--csv", "-v", "ON_ERROR_STOP=1", "-d", db, "-f", "-"]
+                   "psql", "-X", "-q", "--csv", "-v", "ON_ERROR_STOP=1", "-d", db, "-f", "-"]
             env = None
-        else:  # env: libpq PG* variables (the in-cluster job); PGDATABASE follows the world unless set
-            cmd = ["psql", "-q", "--csv", "-v", "ON_ERROR_STOP=1", "-f", "-"]
-            env = {**os.environ, "PGDATABASE": os.environ.get("PGDATABASE") or db}
+        else:  # An inherited database must not redirect a Czech reference to a retired world.
+            configured = os.environ.get("PGDATABASE")
+            if configured and configured != db:
+                raise ValueError("PGDATABASE must name the Czech Hartland database")
+            cmd = ["psql", "-X", "-q", "--csv", "-v", "ON_ERROR_STOP=1", "-f", "-"]
+            env = {**os.environ, "PGDATABASE": db}
         r = subprocess.run(cmd, input=script, capture_output=True, text=True, env=env, timeout=300)
         if r.returncode != 0:
             raise RuntimeError(r.stderr.strip()[:400])
@@ -640,6 +649,9 @@ class Cluster:
 
 
 def run(args) -> int:
+    if args.world != "cz":
+        print("✗ only the Czech Hartland world is available", file=sys.stderr)
+        return 2
     root = pathlib.Path(args.cases)
     cases, personas, problems = load_corpus(root)
     if problems:
@@ -898,6 +910,11 @@ def check(args) -> int:
         by_route[c.raw.get("expected_route")] = by_route.get(c.raw.get("expected_route"), 0) + 1
     print(f"{'✗' if problems else '✓'} {len(cases)} cases ({', '.join(f'{k} {v}' for k, v in sorted(by_route.items(), key=str))}), "
           f"{len({v for c in cases for v in c.validations()})} validations, {len(problems)} problems")
+    if problems:
+        return 1
+    if any(world != "cz" for world in args.core):
+        print("✗ only the Czech Hartland world is available", file=sys.stderr)
+        return 1
     bad_core = 0
     for world in args.core:
         # --core <world>: run every validation's `core` against that world DB — the SQL half of the

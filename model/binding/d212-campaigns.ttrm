@@ -1,0 +1,34 @@
+package hartland
+
+model binding
+
+// Separate adapters prevent treating an envelope as recorded expenditure.
+// The principal supplies nullable private relations for each selected world.
+def md2db_cubelet campaignInputBudgetFact {
+    cubelet: md.campaignInputBudgets, target: db.hartland.d212_budget, shape: wide,
+    attributes: {
+        campaignInputBudgetRow.rowId: snapshot_row_id,
+        campaignInputCampaign.campaignId: campaign_id,
+        Product.productLineId: product_line_id,
+        campaignInputBudgetFrom.day: valid_from,
+        campaignInputBudgetTo.day: valid_to,
+        campaignInputTv.flag: has_tv,
+        campaignInputOutdoor.flag: has_outdoor,
+        campaignInputDigital.flag: has_digital,
+        campaignInputInstore.flag: has_instore
+    },
+    measures: { campaignInputBudgetAmount: budget }
+}
+def md2db_cubelet campaignInputExpenditureFact {
+    cubelet: md.campaignInputExpenditure, target: db.hartland.d212_spend, shape: wide,
+    attributes: {
+        campaignInputSpendRow.rowId: snapshot_row_id,
+        campaignInputCampaign.campaignId: campaign_id,
+        campaignInputCost.costId: campaign_cost_id,
+        Calendar.day: month,
+        campaignInputMedia.media: media,
+        campaignInputPayable.invoiceId: ap_invoice_id,
+        campaignInputSpendStatus.status: status
+    },
+    measures: { campaignInputRecordedSpend: amount }
+}

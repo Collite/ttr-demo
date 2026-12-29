@@ -1,0 +1,51 @@
+package hartland
+
+model md
+
+// Native customer-condition rows have customer × month grain. They are not
+// the outer-joined observed customer-month variant and do not imply a sale.
+def measure customersWithCondition {
+    domain: md.Decimal, description: { cs: "Zákazníci s evidovanou podmínkou" }, aggregation: countDistinct
+}
+def measure previousMonthLinesBought {
+    domain: md.Decimal, description: { cs: "Počet řad v předchozím měsíci" }, class: nonAdditive, aggregation: avg
+}
+def measure volumeDiscountPct {
+    domain: md.Decimal, description: { cs: "Objemová sleva v procentech" }, class: nonAdditive, aggregation: avg
+}
+def measure crossSellDiscountPct {
+    domain: md.Decimal, description: { cs: "Sortimentní sleva v procentech" }, class: nonAdditive, aggregation: avg
+}
+def cubelet customerConditions {
+    description: { cs: "Měsíční podmínky zákazníků" },
+    grain: [Customer.customerId, Calendar.day],
+    measures: [customersWithCondition, previousMonthLinesBought, volumeDiscountPct, crossSellDiscountPct]
+}
+
+// Native stored trade-spend groups count applied discount entries; the source
+// does not retain an individual order line and these are not distinct orders.
+def measure appliedDiscountEntries {
+    domain: md.Decimal, description: { cs: "Použité slevové podmínky" }, aggregation: sum
+}
+
+// The four names below describe the approved version roles, not a CASE-free
+// binding to sales_plan. Binding the same unfiltered columns to these names
+// would silently mix budget and forecast. Separate filtered physical sources
+// (or a supported conditional measure binding) are required before binding.
+def measure budgetCases { domain: md.Decimal, description: { cs: "Rozpočtované kartony" }, aggregation: sum }
+def measure budgetNetRevenue { domain: md.Decimal, description: { cs: "Rozpočtované čisté tržby" }, aggregation: sum }
+def measure forecastCases { domain: md.Decimal, description: { cs: "Předpovídané kartony" }, aggregation: sum }
+def measure forecastNetRevenue { domain: md.Decimal, description: { cs: "Předpovídané čisté tržby" }, aggregation: sum }
+
+// Logical variants are deliberately separate from native plan (which retains
+// version). A missing version has no source row and is not an observed zero.
+def cubelet planBudget {
+    description: { cs: "Roční rozpočet, verze 0" },
+    grain: [Calendar.day, Channel.channel, Product.productLineId, Customer.customerId, Geography.areaId],
+    measures: [budgetCases, budgetNetRevenue]
+}
+def cubelet planForecast {
+    description: { cs: "Aktuální výhled, verze 3" },
+    grain: [Calendar.day, Channel.channel, Product.productLineId, Customer.customerId, Geography.areaId],
+    measures: [forecastCases, forecastNetRevenue]
+}

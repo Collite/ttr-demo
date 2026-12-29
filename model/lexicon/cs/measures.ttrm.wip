@@ -1,0 +1,8 @@
+package hartland
+
+model lexicon locale cs
+
+// NH-D89 — odloženo společně s příslušnými ukazateli.
+def term promotion_cost_cs { for: md.measure.promotionCost, forms: ["náklady promoce", "nákladů promoce", "náklady promocí"] }
+def term incremental_net_revenue_cs { for: md.measure.incrementalNetRevenue, forms: ["přírůstkové čisté tržby promoce", "přírůstkových čistých tržeb promoce"] }
+def term incremental_customer_margin_cs { for: md.measure.incrementalCustomerMargin, forms: ["přírůstková zákaznická marže promoce", "přírůstkové zákaznické marže promoce"] }

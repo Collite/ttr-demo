@@ -1,0 +1,161 @@
+package hartland
+
+model lexicon locale cs
+
+// Jednotlivé řádky jsou pozorování příslušného souboru; prázdná hodnota není nula.
+def term d212_billing_cs {
+    description: "Plán fakturačního cyklu pro zásilku; plánovaný den vystavení není skutečným vystavením faktury."
+    for: er.entity.d212_billing
+    forms: ["plán fakturace zásilky", "plány fakturace zásilek", "plánů fakturace zásilek"]
+}
+def term d212_billing_delivered_cs {
+    for: er.entity.d212_billing.delivered_on
+    forms: ["skutečný den doručení zásilky pro fakturaci", "skutečné dny doručení zásilek pro fakturaci"]
+}
+def term d212_billing_month_cs {
+    for: er.entity.d212_billing.billing_month
+    forms: ["měsíc fakturačního cyklu zásilky", "měsíce fakturačních cyklů zásilek"]
+}
+def term d212_billing_scheduled_cs {
+    for: er.entity.d212_billing.scheduled_issue_on
+    forms: ["plánovaný den vystavení faktury za zásilku", "plánované dny vystavení faktur za zásilky"]
+}
+def term d212_billing_carried_cs {
+    description: "Přesun do dalšího fakturačního cyklu nemění den doručení zásilky."
+    for: er.entity.d212_billing.carried
+    forms: ["přesun zásilky do dalšího fakturačního cyklu", "přesuny zásilek do dalších fakturačních cyklů"]
+}
+def term d212_billing_status_cs {
+    for: er.entity.d212_billing.status
+    forms: ["stav plánu fakturace zásilky", "stavy plánů fakturace zásilek"]
+}
+
+def term d212_vat_cs {
+    description: "Pozorování DPH dokladu podle původní sazby a znaménka zdroje."
+    for: er.entity.d212_vat
+    forms: ["daňové pozorování dokladu", "daňová pozorování dokladů", "daňových pozorování dokladů"]
+}
+def term d212_vat_issue_cs {
+    for: er.entity.d212_vat.issued_on
+    forms: ["skutečný den vystavení daňového dokladu", "skutečné dny vystavení daňových dokladů"]
+}
+def term d212_vat_rate_cs {
+    for: er.entity.d212_vat.vat_rate
+    forms: ["zdrojová sazba DPH dokladu", "zdrojové sazby DPH dokladů"]
+}
+def term d212_vat_net_cs {
+    description: "Základ daně zachovává znaménko zdrojového dokladu."
+    for: er.entity.d212_vat.net_amount
+    forms: ["podepsaný základ DPH dokladu", "podepsané základy DPH dokladů"]
+}
+def term d212_vat_amount_cs {
+    description: "Částka DPH zachovává znaménko zdrojového dokladu."
+    for: er.entity.d212_vat.vat_amount
+    forms: ["podepsaná částka DPH dokladu", "podepsané částky DPH dokladů"]
+}
+def term d212_vat_status_cs {
+    for: er.entity.d212_vat.status
+    forms: ["stav daňového pozorování dokladu", "stavy daňových pozorování dokladů"]
+}
+
+def term d212_terms_cs {
+    description: "Doložená obchodní podmínka v období její platnosti; neznámou podmínku nenahrazuj odhadem."
+    for: er.entity.d212_terms
+    forms: ["datovaná obchodní podmínka", "datované obchodní podmínky", "datovaných obchodních podmínek"]
+}
+def term d212_terms_from_cs {
+    for: er.entity.d212_terms.valid_from
+    forms: ["začátek platnosti doložené obchodní podmínky", "začátky platnosti doložených obchodních podmínek"]
+}
+def term d212_terms_to_cs {
+    for: er.entity.d212_terms.valid_to
+    forms: ["konec platnosti doložené obchodní podmínky", "konce platnosti doložených obchodních podmínek"]
+}
+def term d212_terms_discount_cs {
+    for: er.entity.d212_terms.discount_pct
+    forms: ["procento doložené datované slevy", "procenta doložených datovaných slev"]
+}
+def term d212_terms_price_cs {
+    for: er.entity.d212_terms.price_case
+    forms: ["doložená datovaná cena za karton", "doložené datované ceny za karton"]
+}
+def term d212_terms_source_cs {
+    for: er.entity.d212_terms.source
+    forms: ["zdroj datované obchodní podmínky", "zdroje datovaných obchodních podmínek"]
+}
+def term d212_terms_status_cs {
+    for: er.entity.d212_terms.status
+    forms: ["stav doložení obchodní podmínky", "stavy doložení obchodních podmínek"]
+}
+
+def term d212_budget_cs {
+    description: "Rozpočtový vstup kampaně; není evidovaným výdajem."
+    for: er.entity.d212_budget
+    forms: ["rozpočtový záznam kampaně", "rozpočtové záznamy kampaní", "rozpočtových záznamů kampaní"]
+}
+def term d212_budget_amount_cs {
+    for: er.entity.d212_budget.budget
+    forms: ["plánovaný rozpočet kampaně", "plánované rozpočty kampaní"]
+}
+def term d212_budget_from_cs {
+    for: er.entity.d212_budget.valid_from
+    forms: ["začátek období rozpočtu kampaně", "začátky období rozpočtů kampaní"]
+}
+def term d212_budget_to_cs {
+    for: er.entity.d212_budget.valid_to
+    forms: ["konec období rozpočtu kampaně", "konce období rozpočtů kampaní"]
+}
+
+def term d212_spend_cs {
+    description: "Evidovaný výdaj kampaně podle měsíce a média; není plánovaným rozpočtem."
+    for: er.entity.d212_spend
+    forms: ["záznam evidovaného výdaje kampaně", "záznamy evidovaných výdajů kampaní", "záznamů evidovaných výdajů kampaní"]
+}
+def term d212_spend_amount_cs {
+    for: er.entity.d212_spend.amount
+    forms: ["evidovaný výdaj kampaně", "evidované výdaje kampaní", "evidovaných výdajů kampaní"]
+}
+def term d212_spend_month_cs {
+    for: er.entity.d212_spend.month
+    forms: ["měsíc evidovaného výdaje kampaně", "měsíce evidovaných výdajů kampaní"]
+}
+def term d212_spend_media_cs {
+    for: er.entity.d212_spend.media
+    forms: ["médium evidovaného výdaje kampaně", "média evidovaných výdajů kampaní"]
+}
+def term d212_spend_status_cs {
+    for: er.entity.d212_spend.status
+    forms: ["stav evidence výdaje kampaně", "stavy evidence výdajů kampaní"]
+}
+
+def term d212_inputs_cs {
+    description: "Doložený měsíční vstup správy nebo financování; nejde o účetní zápis ani rozdělení nákladů."
+    for: er.entity.d212_inputs
+    forms: ["měsíční podklad správy a financování", "měsíční podklady správy a financování", "měsíčních podkladů správy a financování"]
+}
+def term d212_inputs_month_cs {
+    for: er.entity.d212_inputs.month
+    forms: ["měsíc podkladu správy nebo financování", "měsíce podkladů správy nebo financování"]
+}
+def term d212_inputs_category_cs {
+    for: er.entity.d212_inputs.category
+    forms: ["druh podkladu správy nebo financování", "druhy podkladů správy nebo financování"]
+}
+def term d212_inputs_amount_cs {
+    description: "Pouze doložená částka; chybějící částka zůstává neznámá."
+    for: er.entity.d212_inputs.amount
+    forms: ["doložená částka správy nebo financování", "doložené částky správy nebo financování"]
+}
+def term d212_inputs_rate_cs {
+    description: "Pouze doložená roční procentní sazba; chybějící sazba zůstává neznámá."
+    for: er.entity.d212_inputs.annual_rate_pct
+    forms: ["doložená roční sazba financování v procentech", "doložené roční sazby financování v procentech"]
+}
+def term d212_inputs_source_cs {
+    for: er.entity.d212_inputs.source
+    forms: ["zdroj podkladu správy nebo financování", "zdroje podkladů správy nebo financování"]
+}
+def term d212_inputs_status_cs {
+    for: er.entity.d212_inputs.status
+    forms: ["stav podkladu správy nebo financování", "stavy podkladů správy nebo financování"]
+}

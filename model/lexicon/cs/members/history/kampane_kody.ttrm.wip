@@ -1,0 +1,386 @@
+package hartland
+
+model lexicon locale cs
+
+// Simulovaný historický svět D214; cílem je atribut, nikoli identita člena.
+// Kandidátní tvary vyžadují kontrolu víceznačnosti a nesmějí se slučovat s pilotem.
+
+def term member_kampane_kody_3cd3346d89bdb6251cfb_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2023-12-PREMIUM-VANOCE"]
+}
+
+def term member_kampane_kody_61cb8fd9475b840cbd61_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-01-POLEVKY-ZIMA"]
+}
+
+def term member_kampane_kody_0e4994d8cf1ef61f44c7_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-01-PROFIKAVA-GASTRO"]
+}
+
+def term member_kampane_kody_ceb98e92f455ca1ae4b1_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-02-GOLD-VALENTYN"]
+}
+
+def term member_kampane_kody_fd264e26e339a3645349_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-02-KELIMKY-ZIMA"]
+}
+
+def term member_kampane_kody_791d85ef0a1d598326cc_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-03-CLASSIC-TV"]
+}
+
+def term member_kampane_kody_0de7ad8153b129c67ba1_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-03-GOLD-TV"]
+}
+
+def term member_kampane_kody_f8efb8f1e775bd1d4ee3_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-03-PROFIGASTRO-GASTRO"]
+}
+
+def term member_kampane_kody_c7c41d6598e209bbe5c9_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-04-NUDLE-JARO"]
+}
+
+def term member_kampane_kody_d65ac132b8a076bf2ba4_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-04-SMESI-KA"]
+}
+
+def term member_kampane_kody_0522cfc3682dd13b65ae_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-05-BEZKOFEIN-JARO"]
+}
+
+def term member_kampane_kody_810dc4ada5e579cd140d_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-05-ESPRESSO-TV"]
+}
+
+def term member_kampane_kody_b63885f74c014b9d45ef_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-06-CLASSIC-KA"]
+}
+
+def term member_kampane_kody_d6c66c9696019dec9526_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-06-SMESI-LETO"]
+}
+
+def term member_kampane_kody_d48925a0ebc88a0a2f57_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-08-GOLD-KA"]
+}
+
+def term member_kampane_kody_62c8eede4a9912755b46_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-08-KELIMKY-SKOLA"]
+}
+
+def term member_kampane_kody_163ac75e90bed7fc3b47_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-08-NUDLE-LETO"]
+}
+
+def term member_kampane_kody_2f46390be2434f715e70_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-09-GOLD-11"]
+}
+
+def term member_kampane_kody_043dc5928817be1c1204_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-09-SMESI-11"]
+}
+
+def term member_kampane_kody_0a948f4f0813aecf98d0_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-10-CLASSIC-200"]
+}
+
+def term member_kampane_kody_fa26146836c8efe3bd5e_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-10-POLEVKY-PODZIM"]
+}
+
+def term member_kampane_kody_f05dadb43e353d9e36bc_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-10-PREMIUM-11"]
+}
+
+def term member_kampane_kody_5b57fd4e9499888b02f6_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-11-GOLD-VANOCE"]
+}
+
+def term member_kampane_kody_57efd8c04ea2d007ac90_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-11-POLEVKY-TV"]
+}
+
+def term member_kampane_kody_5709b681dcb9419153c1_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-11-SMESI-VANOCE"]
+}
+
+def term member_kampane_kody_90600d7bfd4bc0a617a6_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2024-12-PREMIUM-VANOCE"]
+}
+
+def term member_kampane_kody_8ff5cea02d55a1488d54_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-01-POLEVKY-ZIMA"]
+}
+
+def term member_kampane_kody_16bc049135ed8126e9dc_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-01-PROFIKAVA-GASTRO"]
+}
+
+def term member_kampane_kody_37d5cba37eec17df564f_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-02-GOLD-VALENTYN"]
+}
+
+def term member_kampane_kody_cb413ce2e94389506634_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-02-KELIMKY-ZIMA"]
+}
+
+def term member_kampane_kody_e11b40dbd42db8069010_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-03-CLASSIC-TV"]
+}
+
+def term member_kampane_kody_443be14b798e24d03229_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-03-GOLD-TV"]
+}
+
+def term member_kampane_kody_71da656644c1e48aff2e_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-03-PROFIGASTRO-GASTRO"]
+}
+
+def term member_kampane_kody_a2b6c20df064848ff3b5_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-04-NUDLE-JARO"]
+}
+
+def term member_kampane_kody_253baaee1af6b22bcdd1_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-04-SMESI-KA"]
+}
+
+def term member_kampane_kody_497c8b5aee3a60d5bc3e_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-05-BEZKOFEIN-JARO"]
+}
+
+def term member_kampane_kody_e6a4f888c3bc31ac5577_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-05-ESPRESSO-TV"]
+}
+
+def term member_kampane_kody_9979795f58e3b7637809_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-06-CLASSIC-KA"]
+}
+
+def term member_kampane_kody_e2a3f1240c79d060d456_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-06-SMESI-LETO"]
+}
+
+def term member_kampane_kody_4b99a8a4b721c6b146f7_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-08-GOLD-KA"]
+}
+
+def term member_kampane_kody_c437a048d6353244bbc6_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-08-KELIMKY-SKOLA"]
+}
+
+def term member_kampane_kody_ea9a45784fff79361c4d_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-08-NUDLE-LETO"]
+}
+
+def term member_kampane_kody_c94b3bf62cd54236f8ce_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-09-GOLD-11"]
+}
+
+def term member_kampane_kody_5dcfa055708f7b4410c2_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-09-SMESI-11"]
+}
+
+def term member_kampane_kody_5fc9ff90eae591e4b689_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-10-CLASSIC-200"]
+}
+
+def term member_kampane_kody_41c1b32ff84b3d13c597_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-10-POLEVKY-PODZIM"]
+}
+
+def term member_kampane_kody_78ed19cd1f7658880e5f_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-10-PREMIUM-11"]
+}
+
+def term member_kampane_kody_48d1ee566373fd13a9e9_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-11-GOLD-VANOCE"]
+}
+
+def term member_kampane_kody_ec69753968547afc1bc0_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-11-POLEVKY-TV"]
+}
+
+def term member_kampane_kody_c86e272a48247fd6e6b3_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-11-SMESI-VANOCE"]
+}
+
+def term member_kampane_kody_5f7fe254d819443e1949_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2025-12-PREMIUM-VANOCE"]
+}
+
+def term member_kampane_kody_8fe5506a0e0a4677b293_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-01-POLEVKY-ZIMA"]
+}
+
+def term member_kampane_kody_8d315f7b3889309f4e91_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-01-PROFIKAVA-GASTRO"]
+}
+
+def term member_kampane_kody_cd99b8aa6b326cce7e17_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-02-GOLD-VALENTYN"]
+}
+
+def term member_kampane_kody_736c812047c035b9b78a_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-02-KELIMKY-ZIMA"]
+}
+
+def term member_kampane_kody_9a1d7cc8491d00793b85_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-03-CLASSIC-TV"]
+}
+
+def term member_kampane_kody_29d9d8c51d211ccf2e89_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-03-GOLD-TV"]
+}
+
+def term member_kampane_kody_ebb1c965a5cd56bc72c9_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-03-PROFIGASTRO-GASTRO"]
+}
+
+def term member_kampane_kody_85af2bd079166d26d187_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-04-NUDLE-JARO"]
+}
+
+def term member_kampane_kody_2437c9ba2c0649148002_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-04-SMESI-KA"]
+}
+
+def term member_kampane_kody_079f12bd8cad5ab09813_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-05-BEZKOFEIN-JARO"]
+}
+
+def term member_kampane_kody_5d7730e5eff53b4fecec_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-05-ESPRESSO-TV"]
+}
+
+def term member_kampane_kody_61a16cb4f1fcf2b00062_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-06-CLASSIC-KA"]
+}
+
+def term member_kampane_kody_888aa53d1a65e2f0613b_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-06-SMESI-LETO"]
+}
+
+def term member_kampane_kody_dff3d226f5b0e855162b_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-08-GOLD-KA"]
+}
+
+def term member_kampane_kody_70cf2c5150ba223b52e4_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-08-KELIMKY-SKOLA"]
+}
+
+def term member_kampane_kody_8c888c4d32be2fba8795_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-08-NUDLE-LETO"]
+}
+
+def term member_kampane_kody_556eb60ffb726d4cac5a_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-09-GOLD-11"]
+}
+
+def term member_kampane_kody_fa967d88cb150a438839_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-09-SMESI-11"]
+}
+
+def term member_kampane_kody_d7c120ad6924f9a87f79_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-10-CLASSIC-200"]
+}
+
+def term member_kampane_kody_b7b314f296ba0e70bbe6_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-10-POLEVKY-PODZIM"]
+}
+
+def term member_kampane_kody_e464c7c2d67adb17a283_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-10-PREMIUM-11"]
+}
+
+def term member_kampane_kody_c672311665ef70a48415_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-11-GOLD-VANOCE"]
+}
+
+def term member_kampane_kody_2079283a756e67ceeaa5_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-11-POLEVKY-TV"]
+}
+
+def term member_kampane_kody_df5fb759c5fd07a56173_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-11-SMESI-VANOCE"]
+}
+
+def term member_kampane_kody_373e4ccf371c0da77c4c_cs {
+    for: er.entity.campaign.code
+    forms: ["KP-2026-12-PREMIUM-VANOCE"]
+}

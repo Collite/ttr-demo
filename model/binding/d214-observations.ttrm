@@ -1,0 +1,39 @@
+package hartland
+
+model binding
+
+// These views retain input-local row identity and nullable relationships.
+def md2db_cubelet returnCreditObservationFact {
+    cubelet: md.returnCreditObservation, target: db.hartland.d214_returns, shape: wide,
+    attributes: {
+        returnObservation.rowId: snapshot_row_id,
+        returnObservation.requestLineId: request_line_id,
+        returnObservation.requestNumber: request_number,
+        returnObservation.resolution: requested_resolution,
+        returnObservation.orderLineId: sales_order_line_id,
+        returnObservation.returnId: return_id,
+        returnObservation.creditInvoiceId: credit_invoice_id,
+        returnObservation.creditNoteId: credit_note_id,
+        returnObservation.issuedOn: issued_on,
+        returnObservation.refundPaymentId: refund_payment_id,
+        returnObservation.sourcePaymentId: source_payment_id,
+        returnObservation.paidOn: paid_on,
+        returnObservation.status: status
+    },
+    measures: { returnSignedGross: signed_gross, returnSignedRefund: signed_refund }
+}
+def md2db_cubelet mediaPurchaseObservationFact {
+    cubelet: md.mediaPurchaseObservation, target: db.hartland.d214_media, shape: wide,
+    attributes: {
+        mediaObservation.rowId: snapshot_row_id,
+        mediaObservation.campaignCostId: campaign_cost_id,
+        mediaObservation.campaignId: campaign_id,
+        mediaObservation.purchasedOn: purchased_on,
+        mediaObservation.month: month,
+        mediaObservation.media: media,
+        mediaObservation.unit: unit,
+        mediaObservation.currency: currency,
+        mediaObservation.source: source
+    },
+    measures: { mediaQuantity: quantity, mediaUnitRate: unit_rate, mediaAmount: amount }
+}

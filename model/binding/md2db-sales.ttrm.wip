@@ -1,0 +1,10 @@
+package hartland
+
+model binding
+
+// Aktivace až po ověření dostupnosti a oprávnění zdroje sales_pl a jeho návazností NH-D89.
+def md2db_cubelet sales_fact {
+    cubelet: md.sales, target: db.hartland.sales_pl, shape: wide,
+    attributes: { Product.skuId: sku_id, Customer.customerId: customer_id, Calendar.day: ordered_on, Salesforce.employeeId: rep_employee_id, DistributionCentre.siteId: dc_site_id },
+    measures: { grossRevenue: gross_revenue, discountVolume: discount_volume, discountCrossSell: discount_cross_sell, discountAgreed: discount_agreed, discountIndividual: discount_individual, discountPromotion: discount_promotion, freeGoodsValue: free_goods_value, netRevenue: net_revenue, cases: cases, pieces: pieces, orders: order_id, lines: line_id }
+}

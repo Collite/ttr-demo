@@ -65,9 +65,12 @@ dash = _load("dashboards", "dashboards.py")
 
 
 def load_cases(root: pathlib.Path) -> tuple[list[dict], list[str]]:
+    paths = sorted(root.glob("*.yaml"))
+    if not paths:
+        return [], [f"{root}: no cases — no approved BI one-number case is available"]
     personas = rr.load_yaml(ROUTING / "personas.yaml") or {}
     cases, problems = [], []
-    for path in sorted(root.glob("*.yaml")):
+    for path in paths:
         c = rr.load_yaml(path) or {}
         where = path.name
         problems += [f"{where}: unknown key {k!r}" for k in sorted(set(c) - CASE_KEYS)]

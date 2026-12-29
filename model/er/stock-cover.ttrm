@@ -1,0 +1,70 @@
+package hartland
+
+model er
+
+// NH-D161 · Izolovaný návrh nad aafbd209, gramatika 0.21.1.
+// Zdroj: model/er/supply.ttrm:78–95, model/binding/er2db.ttrm:562–571,
+// model/db/supply.ttrm:92–105 a data/ddl/schema.sql:1062–1075.
+// Jeden výstup na uložený klíč stock_day(sku_id, dc_id, day), s day jako as_of.
+// Převzaté days_cover a příznaky dokládá data/sim/hartland_sim/loop/supply.py:463–485.
+// Chybějící den nemá řádek. Uložené NULL a nula v days_cover zůstávají rozlišitelné.
+//
+// Odloženo: min a max ze stock_policy. DDL připouští žádnou i více platných shod
+// a snímek neukládá ID použitého pravidla. Překryv nedává podklad k volbě vítěze.
+// supply_plan.month a planned_cases zůstávají v plánu. Export neuchovává revizi
+// interního výhledu použitého při zápisu snímku. Přepočet krytí je mimo návrh.
+// on_hand_cases, reserved_cases a in_transit_cases zůstávají atributy stock_day.
+// Návrhy navigace na sku, site v roli centra a calendar jsou v samostatných
+// relacích a jejich překlad musí být ověřen.
+// Shoda na calendar.day má nanejvýš jeden cíl a fyzický FK pro den chybí.
+// Volba posledního dostupného snímku k vyžádanému dni zůstává otevřená.
+//
+// Tělo čte přímo ER entitu stock_day. Překlad přes er2db na hartland.stock_day,
+// zachování typů date a decimal(7,1) a viditelnost ve spotřebiteli čekají na ověření.
+// Platí překážka jmenného prostoru připnuté čtecí cesty podle NH-D93 a NH-D96–97.
+
+def query stock_cover_q {
+    description: "Výběr uloženého krytí a příznaků z denního snímku zásob podle položky, centra a dne."
+    sourceText: """sql
+SELECT d.sku_id,
+       d.dc_id,
+       d."day" AS as_of,
+       d.days_cover,
+       d.below_min,
+       d.above_max
+FROM stock_day d
+"""
+}
+
+def entity stock_cover {
+    description: "Jeden denní snímek evidovaného krytí zásob jedné položky v jednom distribučním centru."
+    displayLabel: { cs: "Krytí zásob" }
+    labelPlural: "Krytí zásob"
+    binding: { target: { query: er.query.stock_cover_q } }
+    attributes: [
+        def attribute sku_id {
+            type: bigint, isKey: true, displayLabel: { cs: "Klíč položky" },
+            description: "Položka, pro kterou byl snímek uložen."
+        },
+        def attribute dc_id {
+            type: bigint, isKey: true, displayLabel: { cs: "Klíč distribučního centra" },
+            description: "Distribuční centrum snímku, fyzicky stock_day.dc_site_id."
+        },
+        def attribute as_of {
+            type: date, isKey: true, displayLabel: { cs: "Den snímku" },
+            description: "Skutečný den uloženého snímku zásob, převzatý z atributu day."
+        },
+        def attribute days_cover {
+            type: { type: decimal, length: 7, precision: 1 }, optional: true,
+            displayLabel: { cs: "Dny krytí" }, description: "Uložená hodnota krytí ve dnech. Chybějící hodnota zůstává prázdná."
+        },
+        def attribute below_min {
+            type: bool, displayLabel: { cs: "Pod minimem" },
+            description: "Uložený příznak krytí pod minimem ze dne snímku."
+        },
+        def attribute above_max {
+            type: bool, displayLabel: { cs: "Nad maximem" },
+            description: "Uložený příznak krytí nad maximem ze dne snímku."
+        }
+    ]
+}

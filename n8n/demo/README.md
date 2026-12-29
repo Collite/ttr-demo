@@ -1,40 +1,7 @@
-# Hartland's first n8n demo
+# Hartland n8n content
 
-Run [the Czech rehearsal](../../design/n8n-demo/runbook.md) after the reviewed content seed has been merged.
+The only shipped workflow is `webhook-echo.json`: `POST /webhook/echo`, authenticated by `X-Demo-Key`, returns the JSON body without the headers or key. Its reviewed node shapes target n8n 2.44.6. The importer binds the symbolic credential to the owner's personal project, keeps the original private key on repeat imports and verifies that a request without the key is denied.
 
-- `cz-denni-prehled.json`: every day at 07:00 Europe/Prague, read the 2025 channel totals from `hartland_cz`,
-  format one Czech table and send it to Markéta through Mailpit. This is a fixed reference dataset, **not today's
-  sales**. SQL is the exact `core` of `run-set/routing/validation/channel-2025.yaml`, exercised by case
-  `a1-2-revenue-by-channel`; its id is in `meta.ttrDemo.runSet`. Three aggregate rows, read-only database role.
-- `webhook-echo.json`: `POST /webhook/echo`, authenticated by `X-Demo-Key`, returns only the incoming JSON body.
-  It never returns the request headers or the key. The key is generated once by the importer and preserved.
+The legacy scheduled sales digest and its old routing oracle are retired. No scheduled replacement or Czech sales claim is provided. Removing a file does not deactivate a previously imported workflow: the seeder and verifier refuse while the retired workflow remains in the owner's unarchived roster. An operator must separately identify and close the old workflow before using the seed; the seed does not delete or alter it or unrelated workflows. Existing imported credentials and shared identities are not automatically removed.
 
-The node shapes were loaded into the n8n 2.44.6 editor and exported on 2026-10-25. Source tag `n8n@2.44.6`:
-Schedule 1.4, Postgres 2.7, Code 2, Send Email 2.1, Webhook 2.2, Respond to Webhook 1.5.
-Draft authoring does not publish or execute them. Portable files deliberately restore `active: true`, the
-Europe/Prague timezone and symbolic credential **names**: editor export strips unresolved credentials.
-The importer replaces those names with destination IDs. No instance/workflow/credential id or secret is portable;
-node ids and the Webhook node's routing id are retained to keep the graph stable. Keep only the traceable
-`meta.ttrDemo` metadata, never the instance metadata, pin data, execution data or exported credentials.
-
-To re-export: open the draft in the pinned editor, edit the nodes, **More actions → Export JSON**, then strip
-root `id`, `versionId`, `meta.instanceId`, tags and pin data. Restore the symbolic credential references,
-`settings.timezone`, publication intent and run-set metadata above. On the echo file also restore
-`meta.ttrDemo.probe: "webhook-echo"`: this portable-only marker requires the keyed echo node even if a
-re-export dropped its credential reference. Other Webhook → Respond to Webhook workflows need no demo key.
-Never publish a credential-less authoring copy. Review the diff before replacing these files.
-
-```sh
-just n8n-seed-content
-just n8n-seed-content --verify
-just n8n-verify --phase 3
-```
-
-The first command restores the reviewed content and publishes its exact draft version; it can replace edits to
-these two named workflows. It leaves other workflows alone. `--dir n8n` can import future AU workflows from that
-directory; only immediate `*.json` children are selected, so it does not also import `n8n/demo/` recursively.
-See the runbook for passwords, the private webhook-key file and reset/rehearsal steps. Never commit credential exports.
-
-Reset is scoped to the signed-in owner’s personal project. Close the demo editors first; reset clears pinned
-data and resettable settings, preserves runtime history/state, and verify rejects unsupported setting drift.
-See the runbook’s reset section for exact limits.
+`just n8n-seed-content` seeds only the reviewed files in this directory; `--verify` checks content and the keyed echo without writes. Other explicitly supplied directories are separate inputs and require their own review. The optional `hartland-pg-readonly` credential targets the Czech `hartland` database using the existing read-only role; no shipped workflow currently requests it. Database grants, physical schema and any future scheduled workflow require independent approval and verification. The former `hartland-cz-pg` reference is not accepted. Never commit credential exports or secret values.

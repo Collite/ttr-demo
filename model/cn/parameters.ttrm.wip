@@ -1,0 +1,6 @@
+package hartland
+model automation
+
+// Hodnoty předává volající po schválení; nepřiřazují se smyšlené výchozí hodnoty.
+// Neschváleno, bez výchozí hodnoty: def parameter lookback_days { type: days, label: { cs: "Délka zpětného období" } }
+// Neschváleno, bez výchozí hodnoty: def parameter tolerance { type: decimal, label: { cs: "Tolerance vyhodnocení" } }

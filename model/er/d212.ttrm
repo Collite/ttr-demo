@@ -1,0 +1,106 @@
+package hartland
+
+model er
+
+def entity d212_billing {
+    description: "Plánovaný termín fakturace zásilky podle data dodání v Praze."
+    displayLabel: { cs: "Plán souhrnné fakturace" }
+    attributes: [
+        def attribute snapshot_row_id { type: bigint, isKey: true },
+        def attribute shipment_id { type: bigint, optional: true },
+        def attribute sales_order_id { type: bigint, optional: true },
+        def attribute customer_id { type: bigint, optional: true },
+        def attribute channel { type: text, optional: true },
+        def attribute delivered_on { type: date, optional: true },
+        def attribute billing_month { type: date, optional: true },
+        def attribute scheduled_issue_on { type: date, optional: true },
+        def attribute carried { type: bool, optional: true },
+        def attribute status { type: text, optional: true }
+    ]
+}
+
+def entity d212_vat {
+    description: "Základ a daň se znaménkem podle dokladu a uvedené sazby."
+    displayLabel: { cs: "DPH podle sazby na dokladu" }
+    attributes: [
+        def attribute snapshot_row_id { type: bigint, isKey: true },
+        def attribute invoice_id { type: bigint, optional: true },
+        def attribute legal_entity_id { type: bigint, optional: true },
+        def attribute customer_id { type: bigint, optional: true },
+        def attribute kind { type: text, optional: true },
+        def attribute issued_on { type: date, optional: true },
+        def attribute issue_month { type: date, optional: true },
+        def attribute vat_rate { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute net_amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute vat_amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute status { type: text, optional: true }
+    ]
+}
+
+def entity d212_terms {
+    description: "Rozsah a období platnosti dohody nebo výjimky pro Tesco."
+    displayLabel: { cs: "Platnost obchodních podmínek" }
+    attributes: [
+        def attribute snapshot_row_id { type: bigint, isKey: true },
+        def attribute customer_id { type: bigint, optional: true },
+        def attribute chain_id { type: bigint, optional: true },
+        def attribute price_agreement_id { type: bigint, optional: true },
+        def attribute sku_id { type: bigint, optional: true },
+        def attribute product_line_id { type: bigint, optional: true },
+        def attribute kind { type: text, optional: true },
+        def attribute valid_from { type: date, optional: true },
+        def attribute valid_to { type: date, optional: true },
+        def attribute discount_pct { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute price_case { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute source { type: text, optional: true },
+        def attribute status { type: text, optional: true }
+    ]
+}
+
+def entity d212_budget {
+    description: "Plánovaný rozpočet kampaně bez rozdělení mezi média."
+    displayLabel: { cs: "Rozpočet kampaně" }
+    attributes: [
+        def attribute snapshot_row_id { type: bigint, isKey: true },
+        def attribute campaign_id { type: bigint, optional: true },
+        def attribute product_line_id { type: bigint, optional: true },
+        def attribute valid_from { type: date, optional: true },
+        def attribute valid_to { type: date, optional: true },
+        def attribute budget { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute has_tv { type: bool, optional: true },
+        def attribute has_outdoor { type: bool, optional: true },
+        def attribute has_digital { type: bool, optional: true },
+        def attribute has_instore { type: bool, optional: true }
+    ]
+}
+
+def entity d212_spend {
+    description: "Výdaj podle měsíce a média nebo údaj o chybějícím podkladu."
+    displayLabel: { cs: "Evidované náklady kampaně" }
+    attributes: [
+        def attribute snapshot_row_id { type: bigint, isKey: true },
+        def attribute campaign_id { type: bigint, optional: true },
+        def attribute campaign_cost_id { type: bigint, optional: true },
+        def attribute month { type: date, optional: true },
+        def attribute media { type: text, optional: true },
+        def attribute amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute ap_invoice_id { type: bigint, optional: true },
+        def attribute status { type: text, optional: true }
+    ]
+}
+
+def entity d212_inputs {
+    description: "Doložené měsíční částky a sazby. Chybějící údaje zůstávají neznámé."
+    displayLabel: { cs: "Podklady pro správu a financování" }
+    attributes: [
+        def attribute snapshot_row_id { type: bigint, isKey: true },
+        def attribute month { type: date, optional: true },
+        def attribute category { type: text, optional: true },
+        def attribute cost_centre_id { type: bigint, optional: true },
+        def attribute gl_account_id { type: bigint, optional: true },
+        def attribute amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute annual_rate_pct { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def attribute source { type: text, optional: true },
+        def attribute status { type: text, optional: true }
+    ]
+}

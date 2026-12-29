@@ -1,132 +1,111 @@
 package hartland
-
 model cn
 
-// CN-P6 S6.1 T3 — the qualities. Grounded ones by the `grounds:` sugar, one line each; defined ones in the 0.5
-// spellings (A-CN-25…31: `:as_of`, `:<parameter>`, `days(n)`, `within(x, last: …)`, `period contains …`).
-//
-// The md-grounded measures reach er through their BEARER (L16-6, AM-29): `revenue` is a measure of three cubelets, and
-// the hop restricted to `Sale`'s entity lands on `sales.ext_sales_price` — the stacked entity's column whose lineage
-// is the three facts' (md/hop R7). `return_amount` likewise on `channel_returns.return_amt`.
+// Uložené hodnoty jsou popsány v jejich původním zrnu; žádná nepředstavuje oprávnění.
+def quality sale_ordered_on { of: Sale, label: { cs: "Den objednání prodeje" }, grounds: er.entity.sales.ordered_on }
+def quality sale_cases { of: Sale, label: { cs: "Objednané kartony" }, grounds: er.entity.sales.cases }
+def quality order_placed_on { of: Order, label: { cs: "Den objednání" }, grounds: er.entity.sales_order.ordered_on }
+def quality invoice_issued_on { of: Invoice, label: { cs: "Den vystavení" }, grounds: er.entity.invoice.issued_on }
+def quality price_valid_from { of: PriceList, label: { cs: "Platnost ceníku od" }, grounds: er.entity.price_list_item.valid_from }
+def quality price_valid_to { of: PriceList, label: { cs: "Platnost ceníku do" }, grounds: er.entity.price_list_item.valid_to }
+def quality price_case { of: PriceList, label: { cs: "Cena za karton" }, grounds: er.entity.price_list_item.price_case }
+def quality agreement_valid_from { of: PriceAgreement, label: { cs: "Platnost dohody od" }, grounds: er.entity.price_agreement.valid_from }
+def quality agreement_valid_to { of: PriceAgreement, label: { cs: "Platnost dohody do" }, grounds: er.entity.price_agreement.valid_to }
+def quality promotion_valid_from { of: Promotion, label: { cs: "Platnost promoce od" }, grounds: er.entity.promotion.valid_from }
+def quality promotion_valid_to { of: Promotion, label: { cs: "Platnost promoce do" }, grounds: er.entity.promotion.valid_to }
+def quality campaign_valid_from { of: Campaign, label: { cs: "Platnost kampaně od" }, grounds: er.entity.campaign.valid_from }
+def quality campaign_valid_to { of: Campaign, label: { cs: "Platnost kampaně do" }, grounds: er.entity.campaign.valid_to }
+def quality route_departure { of: Route, label: { cs: "Plánovaný odjezd" }, grounds: er.entity.route.planned_departure }
+def quality loan_start { of: PosLoan, label: { cs: "Začátek zápůjčky" }, grounds: er.entity.pos_loan.lent_on }
+def quality loan_return { of: PosLoan, label: { cs: "Vrácení zápůjčky" }, grounds: er.entity.pos_loan.returned_on }
+def quality tourplan_from { of: Tourplan, label: { cs: "Platnost plánu návštěv od" }, grounds: er.entity.tourplan.valid_from }
+def quality tourplan_to { of: Tourplan, label: { cs: "Platnost plánu návštěv do" }, grounds: er.entity.tourplan.valid_to }
+def quality assignment_from { of: Assignment, label: { cs: "Začátek pověření" }, grounds: er.entity.assignment.valid_from }
+def quality assignment_to { of: Assignment, label: { cs: "Konec pověření" }, grounds: er.entity.assignment.valid_to }
+def quality stockout_start { of: StockoutEpisode, label: { cs: "Začátek výpadku" }, grounds: er.entity.stockout.started_on }
+def quality stockout_end { of: StockoutEpisode, label: { cs: "Konec výpadku" }, grounds: er.entity.stockout.ended_on }
+def quality days_cover { of: StockSnapshot, label: { cs: "Krytí zásob ve dnech" }, grounds: er.entity.stock_cover.days_cover }
+def quality delivery_at { of: Delivery, label: { cs: "Okamžik doručení" }, grounds: er.entity.shipment.delivered_at }
+def quality delivery_event_at { of: DeliveryEvent, label: { cs: "Okamžik události na trase" }, grounds: er.entity.delivery_event.occurred_at }
+def quality visit_arrived_at { of: Visit, label: { cs: "Čas příchodu" }, grounds: er.entity.visit.arrived_at }
+def quality payment_received_on { of: Payment, label: { cs: "Den přijetí platby" }, grounds: er.entity.payment.received_on }
+def quality goods_received_on { of: GoodsReceipt, label: { cs: "Den příjmu zboží" }, grounds: er.entity.goods_receipt.received_on }
+def quality complaint_received_on { of: ComplaintReceived, label: { cs: "Den přijetí stížnosti" }, grounds: er.entity.complaint.received_on }
+def quality prompt_generated_on { of: PromptGenerated, label: { cs: "Den vzniku podnětu" }, grounds: er.entity.rep_prompt.generated_on }
 
-// ---- Sale ----
-def quality revenue   { of: Sale, label: { en: "Revenue", cs: "Tržby" },        grounds: md.revenue }
-def quality quantity  { of: Sale, label: { en: "Units sold", cs: "Prodané kusy" }, grounds: md.quantity }
-def quality sold_date { of: Sale,                                                grounds: er.entity.sales.sold_date }
+// Chybí schválený výběr účinné ceny a překryvů, časové úrovně podmínek zákazníka,
+// obratové vyhodnocení, podíl regálu a úplné podklady uložených promočních výsledků.
+// Finanční ukazatele závislé na rozvrhu nákladů se podle NH-D89 nezavádějí.
 
-// ---- Return ----
-def quality return_amount     { of: Return, label: { en: "Returned amount", cs: "Hodnota vratek" }, grounds: md.returnAmount }
-def quality returned_quantity { of: Return, label: { en: "Units returned", cs: "Vrácené kusy" },   grounds: md.quantity }
-def quality returned_date     { of: Return,                                                         grounds: er.entity.channel_returns.returned_date }
+def quality placed_event_on { of: OrderPlaced, label: { cs: "Den zadání objednávky" }, grounds: er.entity.sales_order.ordered_on }
+def quality placement_on { of: Placement, label: { cs: "Den umístění" }, grounds: er.entity.pos_loan.lent_on }
+def quality withdrawal_on { of: Withdrawal, label: { cs: "Den vrácení" }, grounds: er.entity.pos_loan.returned_on }
+def quality assignment_started_on { of: AssignmentStarted, label: { cs: "Den začátku pověření" }, grounds: er.entity.assignment.valid_from }
+def quality dispatch_opened_at { of: DispatchCaseOpened, label: { cs: "Otevření případu" }, grounds: er.entity.dispatch_case.opened_at }
 
-// ---- Inventory ----
-def quality quantity_on_hand { of: Inventory, grounds: er.entity.inventory.quantity_on_hand }
-def quality as_of_date       { of: Inventory, grounds: er.entity.inventory.as_of_date }
+// Rozlišovací vlastnosti variant a časové hranice jednotlivých epizod.
+def quality site_type { of: Site, label: { cs: "Druh provozního místa" }, grounds: er.entity.site.site_type }
+def quality list_kind { of: PriceList, label: { cs: "Druh ceníku" }, grounds: er.entity.price_list_item.list_kind }
+def quality agreement_type { of: PriceAgreement, label: { cs: "Druh cenové dohody" }, grounds: er.entity.price_agreement.agreement_type }
+def quality mechanic { of: Promotion, label: { cs: "Mechanika promoce" }, grounds: er.entity.promotion.mechanic }
+def quality event_type { of: DeliveryEvent, label: { cs: "Druh události na trase" }, grounds: er.entity.delivery_event.event_type }
+def quality loan_episode_start { of: OnLoan, label: { cs: "Začátek epizody zápůjčky" }, grounds: er.entity.pos_loan.lent_on }
+def quality loan_episode_end { of: OnLoan, label: { cs: "Konec epizody zápůjčky" }, grounds: er.entity.pos_loan.returned_on }
+def quality outage_episode_start { of: InStockout, label: { cs: "Začátek epizody výpadku" }, grounds: er.entity.stockout.started_on }
+def quality outage_episode_end { of: InStockout, label: { cs: "Konec epizody výpadku" }, grounds: er.entity.stockout.ended_on }
 
-// ---- Order ----
-def quality order_value    { of: Order, label: { en: "Order value", cs: "Hodnota objednávky" }, grounds: er.entity.order.value }
-def quality state          { of: Order, grounds: er.entity.order.state }          // placed · held · released · cancelled
-def quality held_for       { of: Order, grounds: er.entity.order.held_for }       // Sales · AR · both
-def quality channel        { of: Order, grounds: er.entity.order.channel }        // web · marketplace
-def quality placed_date    { of: Order, grounds: er.entity.order.placed_date }
-def quality delivered_date { of: Order, grounds: er.entity.order.delivered_date }
+def quality lifecycle_code { of: LifecycleEpisode, label: { cs: "Druh životní fáze" }, grounds: er.entity.lifecycle_phase.phase }
+def quality lifecycle_from { of: LifecycleEpisode, label: { cs: "Začátek životní fáze" }, grounds: er.entity.lifecycle_phase.valid_from }
+def quality lifecycle_to { of: LifecycleEpisode, label: { cs: "Poslední den životní fáze" }, grounds: er.entity.lifecycle_phase.valid_to }
+def quality assignment_type { of: Assignment, label: { cs: "Druh pověření" }, grounds: er.entity.assignment.assignment_type }
+def quality order_status { of: Order, label: { cs: "Evidovaný stav objednávky" }, grounds: er.entity.sales_order.status }
+def quality complaint_status { of: Complaint, label: { cs: "Evidovaný stav stížnosti" }, grounds: er.entity.complaint.status }
+def quality promotion_status { of: Promotion, label: { cs: "Evidovaný stav promoce" }, grounds: er.entity.promotion.status }
+def quality snapshot_day { of: StockSnapshot, label: { cs: "Den snímku zásob" }, grounds: er.entity.stock_cover.as_of }
+def quality snapshot_below_min { of: StockSnapshot, label: { cs: "Uložený příznak pod minimem" }, grounds: er.entity.stock_cover.below_min }
+def quality snapshot_above_max { of: StockSnapshot, label: { cs: "Uložený příznak nad maximem" }, grounds: er.entity.stock_cover.above_max }
+def quality list_id { of: PriceList, label: { cs: "Vydání ceníku" }, grounds: er.entity.price_list_item.list_id }
+def quality list_channel { of: PriceList, label: { cs: "Kanál vydání ceníku" }, grounds: er.entity.price_list_item.channel }
+def quality sku_launch_on { of: Launch, label: { cs: "Den uvedení položky" }, grounds: er.entity.sku.launched_on }
+def quality sku_delist_on { of: Delisting, label: { cs: "Den vyřazení položky" }, grounds: er.entity.sku.delisted_on }
+def quality prompt_classified_on { of: PromptClassified, label: { cs: "Den vyhodnocení podnětu" }, grounds: er.entity.rep_prompt.classified_on }
 
-// ---- OrderLine ----
-def quality line_quantity { of: OrderLine, grounds: er.entity.sales_line.quantity }
-def quality unit_price    { of: OrderLine, grounds: er.entity.sales_line.unit_price }
-def quality line_value    { of: OrderLine, grounds: er.entity.sales_line.ext_sales_price }
-def quality line_date     { of: OrderLine, grounds: er.entity.sales_line.sold_date }
+def quality lifecycle_episode_from { of: CustomerLifecycle, label: { cs: "Začátek epizody zákazníka" }, grounds: er.entity.lifecycle_phase.valid_from }
+def quality lifecycle_episode_to { of: CustomerLifecycle, label: { cs: "Poslední den epizody zákazníka" }, grounds: er.entity.lifecycle_phase.valid_to }
+def quality list_sku { of: PriceList, label: { cs: "Prodejní položka ceníku" }, grounds: er.entity.price_list_item.sku }
 
-// ---- Invoice ----
-def quality amount         { of: Invoice, grounds: er.entity.invoice.amount }
-def quality paid           { of: Invoice, grounds: er.entity.invoice.paid }
-def quality invoice_status { of: Invoice, grounds: er.entity.invoice.status }  // open · paid
-def quality issued         { of: Invoice, grounds: er.entity.invoice.issued }
-def quality due            { of: Invoice, grounds: er.entity.invoice.due }
-
-// ---- OutOfService (the episode's own qualities), ListPrice, PriceAgreement ----
-// The `pl_` / `cp_` prefixes stay: one cn name space, and one grounding per quality (CN-D12), so the two relators
-// cannot share a `price`.
-def quality outage_from   { of: OutOfService,   grounds: er.entity.warehouse_outage.from_date }
-def quality outage_to     { of: OutOfService,   grounds: er.entity.warehouse_outage.to_date }
-def quality outage_reason { of: OutOfService,   grounds: er.entity.warehouse_outage.reason }
-def quality pl_price      { of: ListPrice,      grounds: er.entity.price_list.price }
-def quality pl_channel    { of: ListPrice,      value_space: Channel, grounds: er.entity.price_list.channel }   // the row's Channel (AM-27)
-def quality pl_from       { of: ListPrice,      grounds: er.entity.price_list.valid_from }
-def quality pl_to         { of: ListPrice,      grounds: er.entity.price_list.valid_to }
-def quality cp_price      { of: PriceAgreement, grounds: er.entity.customer_price.price }
-def quality cp_from       { of: PriceAgreement, grounds: er.entity.customer_price.valid_from }
-def quality cp_to         { of: PriceAgreement, grounds: er.entity.customer_price.valid_to }
-
-// B, the valued state of the bearer (`14` §3, AM-49) — a projection of the relator's rows: the price of an item in a
-// channel, of an item for a customer, as of an instant. They ground THROUGH the relator; nothing is written for them
-// in model/binding/cn.ttrm.
-// `channel_price`, not `list_price`: the TPC-DS cost column's name stays out of the model (phase2-done DONE 6).
-def quality channel_price { of: Item,     label: { en: "List price", cs: "Ceníková cena" },       valued_state: true, per: Channel, from: ListPrice.pl_price }
-def quality agreed_price  { of: Customer, label: { en: "Individual price", cs: "Individuální cena" }, valued_state: true, per: Item,    from: PriceAgreement.cp_price }
-
-// ---- ReturnRequest, ReturnLine ----
-def quality request_state        { of: ReturnRequest, grounds: er.entity.return_request.state }   // received · decided · closed
-def quality requested_date       { of: ReturnRequest, grounds: er.entity.return_request.requested_date }
-def quality return_quantity      { of: ReturnLine,    grounds: er.entity.return_request_line.quantity }
-def quality return_unit_price    { of: ReturnLine,    grounds: er.entity.return_request_line.unit_price }
-def quality return_reason        { of: ReturnLine,    grounds: er.entity.return_request_line.reason }
-def quality requested_resolution { of: ReturnLine,    grounds: er.entity.return_request_line.requested_resolution }
-def quality line_state           { of: ReturnLine,    grounds: er.entity.return_request_line.state }
-def quality way                  { of: ReturnLine,    grounds: er.entity.return_request_line.way }
-
-// ---- Customer ----
-// D-83: the distribution center that ships most of the customer's orders — a quality valued in a kind (AM-17), so a
-// definition can name it as a participant (`InStockAtCenter`). NULL for a customer with no web or marketplace order.
-def quality center { of: Customer, label: { en: "Customer's distribution center", cs: "Distribuční centrum zákazníka" }, value_space: Warehouse, grounds: er.entity.customer.center }
-
-// ---- defined ----
-def quality open_amount {
-    of: Invoice,
-    label: { en: "Open amount", cs: "Neuhrazená částka" },
-    definition: """amount - paid"""
-}
-// DC-9: the latest stock reading of the line's item at the line's center; no reading is nothing on hand.
-def quality on_hand {
-    of: OrderLine,
-    label: { en: "On hand", cs: "Skladem" },
-    definition: """coalesce(latest(Inventory involving this.item, this.warehouse, by: as_of_date).quantity_on_hand, 0)"""
-}
-def quality short {
-    of: OrderLine,
-    label: { en: "Short", cs: "Chybí" },
-    definition: """line_quantity - on_hand"""
-}
-// A boolean: the line's center is out on the evaluation day.
-def quality outage {
-    of: OrderLine,
-    label: { en: "Center out", cs: "Výpadek centra" },
-    definition: """exists OutOfService involving this.warehouse where period contains :as_of"""
-}
-// DC-2 as a lookup: the customer's individual price beats the channel's list price, each valid on the day the order
-// was placed (AU H-1's `applicable`). The override is this definition, never a metamodel construct (`14` §3). Read
-// through the two valued states (DC-13, ⚑CN-P12); the A-form over the relators renders the same rows:
-//     coalesce(
-//         max(PriceAgreement involving this.item, this.order.customer where period contains this.order.placed_date).cp_price,
-//         max(ListPrice involving this.item where pl_channel = this.order.channel and period contains this.order.placed_date).pl_price)
+// NH-D207: ceny se určují pro zadaného zákazníka, položku a den v pořadí
+// standardní ceník, kanálový ceník, dohoda a promoce. Překryvy bez jednoznačné
+// volby zůstávají nerozhodnuté; absence podkladů není cenou nula.
 def quality applicable_price {
-    of: OrderLine,
-    label: { en: "Applicable price", cs: "Platná cena" },
-    definition: """coalesce(
-        this.order.customer.agreed_price(item: this.item, at: this.order.placed_date),
-        this.item.channel_price(channel: this.order.channel, at: this.order.placed_date))"""
+    of: Customer, label: { cs: "Platná cena zákazníka za položku" }, valued_state: true, abstract: true,
+    description: "Cena pro zadanou položku a den po zohlednění standardního a kanálového ceníku, dohody a promoce; při nejednoznačném překryvu se hodnota neurčí."
 }
-// A return line's value as AU H-2 counts it: quantity × the unit price the customer paid.
-def quality line_amount {
-    of: ReturnLine,
-    label: { en: "Line value", cs: "Hodnota řádku" },
-    definition: """return_quantity * return_unit_price"""
+def quality agreement_price_case { of: PriceAgreement, label: { cs: "Cena za karton v dohodě" }, grounds: er.entity.price_agreement.price_case_czk }
+def quality agreement_discount_pct { of: PriceAgreement, label: { cs: "Sleva v dohodě" }, grounds: er.entity.price_agreement.discount_pct }
+def quality promotion_discount_pct { of: Promotion, label: { cs: "Sleva v promoci" }, grounds: er.entity.promotion.discount_pct }
+
+// Při vyhodnocení celého plánovaného období se sčítají objemy, nikoli průměrují
+// týdenní procenta. Chybějící týdny a nulový základ neznamenají nulový nárůst.
+def quality promotion_week { of: PromotionWeek, label: { cs: "Týden promoce" }, grounds: er.entity.promotion_result.week }
+def quality promotion_week_baseline { of: PromotionWeek, label: { cs: "Výchozí množství týdne v kartonech" }, grounds: er.entity.promotion_result.baseline_cases }
+def quality promotion_week_actual { of: PromotionWeek, label: { cs: "Skutečné množství týdne v kartonech" }, grounds: er.entity.promotion_result.actual_cases }
+def quality promotion_target { of: Promotion, label: { cs: "Cílový nárůst promoce" }, grounds: er.entity.promotion.target_uplift_pct }
+def quality promotion_period_uplift {
+    of: Promotion, label: { cs: "Nárůst za celé období promoce" }, valued_state: true, abstract: true,
+    description: "Nárůst vážený kartony za úplné plánované období; stejné darované zboží se počítá jednou a dodatečné dary jiného výrobku se do objemu nezahrnují. Při chybějících týdnech nebo nulovém základu není znám."
 }
-// DC-4, AU H-2's `return_share`: what the customer asked to return in the last 365 days (rejected lines left out) over
-// what they ordered in the same window — the recipe world's two sums, not the analytical Return / Sale.
-def quality return_share {
-    of: Customer,
-    label: { en: "Return share", cs: "Podíl vratek" },
-    definition: """sum(ReturnLine involving this where within(request.requested_date, last: days(365)) and line_state <> 'rejected').line_amount
-        / sum(OrderLine involving this where within(line_date, last: days(365))).line_value"""
+def quality hit_target {
+    of: Promotion, label: { cs: "Splnění cíle promoce" }, valued_state: true, abstract: true,
+    description: "Porovnání nárůstu za úplné plánované období s cílem; při neznámém nárůstu zůstává výsledek neznámý."
+}
+
+def quality receipt_batch_code { of: ReceiptBatch, label: { cs: "Kód přijaté šarže" }, grounds: er.entity.goods_receipt_line.batch_code }
+def quality receipt_batch_cases { of: ReceiptBatch, label: { cs: "Přijaté kartony šarže" }, grounds: er.entity.goods_receipt_line.qty_cases }
+def quality shipment_cases { of: Shipment, label: { cs: "Kartony zásilky" }, grounds: er.entity.shipment.qty_cases }
+def quality application_amount { of: PaymentApplication, label: { cs: "Částka přiřazená dokladu" }, grounds: er.entity.payment_allocation.amount_czk }
+def quality invoice_due_on { of: Invoice, label: { cs: "Den splatnosti dokladu" }, grounds: er.entity.invoice.due_on }
+def quality outstanding_at {
+    of: Invoice, label: { cs: "Neuhrazený zůstatek dokladu ke dni" }, valued_state: true, abstract: true,
+    description: "Zůstatek k požadovanému dni po zohlednění doložených přiřazených plateb; aktuální snímek není historický zůstatek."
 }

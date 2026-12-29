@@ -1,0 +1,44 @@
+package hartland
+
+model db schema hartland
+
+// Version projections preserve source row identity and independent optional
+// customer/area references. They do not assert uniqueness at the reporting grain.
+
+def view plan_budget {
+    columns: [
+        def column sales_plan_id { type: bigint },
+        def column month { type: date },
+        def column channel { type: text },
+        def column product_line_id { type: bigint },
+        def column customer_id { type: bigint, optional: true },
+        def column area_id { type: bigint, optional: true },
+        def column budget_cases { type: { type: decimal, length: 12, precision: 3 } },
+        def column budget_net_revenue { type: { type: decimal, length: 14, precision: 2 } }
+    ]
+    definitionSql: """
+        SELECT sales_plan_id, month, channel, product_line_id, customer_id, area_id,
+               planned_cases AS budget_cases, planned_net_revenue AS budget_net_revenue
+        FROM sales_plan
+        WHERE version = 0
+    """
+}
+
+def view plan_forecast {
+    columns: [
+        def column sales_plan_id { type: bigint },
+        def column month { type: date },
+        def column channel { type: text },
+        def column product_line_id { type: bigint },
+        def column customer_id { type: bigint, optional: true },
+        def column area_id { type: bigint, optional: true },
+        def column forecast_cases { type: { type: decimal, length: 12, precision: 3 } },
+        def column forecast_net_revenue { type: { type: decimal, length: 14, precision: 2 } }
+    ]
+    definitionSql: """
+        SELECT sales_plan_id, month, channel, product_line_id, customer_id, area_id,
+               planned_cases AS forecast_cases, planned_net_revenue AS forecast_net_revenue
+        FROM sales_plan
+        WHERE version = 3
+    """
+}

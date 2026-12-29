@@ -42,7 +42,7 @@ if [ -z "$N8N_CONTENT_OWNER" ]; then
   vault_read n8n-owner-password "$N8N_SEED_TMP/owner"
   N8N_CONTENT_ARGS+=(--owner-password-file "$N8N_SEED_TMP/owner")
 fi
-if ! "$N8N_CONTENT_VERIFY" && [ -z "$N8N_CONTENT_PG" ] && [[ $'\n'"$N8N_CONTENT_REQUIRED"$'\n' == *$'\n'hartland-cz-pg$'\n'* ]]; then
+if ! "$N8N_CONTENT_VERIFY" && [ -z "$N8N_CONTENT_PG" ] && [[ $'\n'"$N8N_CONTENT_REQUIRED"$'\n' == *$'\n'hartland-pg-readonly$'\n'* ]]; then
   vault_read pg-hartland-cz-ro "$N8N_SEED_TMP/pg"
   N8N_CONTENT_ARGS+=(--pg-ro-password-file "$N8N_SEED_TMP/pg")
 fi

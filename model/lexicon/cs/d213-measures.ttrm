@@ -1,0 +1,24 @@
+package hartland
+
+model lexicon locale cs
+
+def term d213_campaign_budget_measure_cs {
+    description: "Částka plánovaná na jednu kampaň. Skutečné čerpání se eviduje samostatně."
+    for: md.measure.campaignInputBudgetAmount
+    forms: ["rozpočtovaná částka kampaně", "rozpočtované částky kampaní", "rozpočtovaných částek kampaní"]
+}
+def term d213_campaign_spend_measure_cs {
+    description: "Výdaj doložený pro jednu kampaň, měsíc a médium. Bez dokladu zůstává částka neznámá."
+    for: md.measure.campaignInputRecordedSpend
+    forms: ["doložený výdaj kampaně podle média", "doložené výdaje kampaní podle médií", "doložených výdajů kampaní podle médií"]
+}
+def term d213_vat_signed_net_measure_cs {
+    description: "Základ daně pro jednu zaznamenanou sazbu na jednom dokladu. Znaménko zdrojové částky zůstává zachováno."
+    for: md.measure.vatSignedNetAmount
+    forms: ["základ daně podle sazby DPH", "základy daně podle sazeb DPH", "základů daně podle sazeb DPH"]
+}
+def term d213_vat_signed_tax_measure_cs {
+    description: "Částka DPH se znaménkem pro jednu zaznamenanou sazbu na jednom dokladu. Doklad může obsahovat více sazeb."
+    for: md.measure.vatSignedTaxAmount
+    forms: ["částka daně podle sazby DPH", "částky daně podle sazeb DPH", "částek daně podle sazeb DPH"]
+}

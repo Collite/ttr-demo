@@ -1,0 +1,135 @@
+package hartland
+
+model binding
+
+// NH-D208: vazby jen na jmenované privátní ER projekce. Nezakládají zdroj ani oprávnění.
+
+def cn2er_kind d208_price_candidate_kind { kind: cn.D208PriceCandidate, target: er.entity.d207_price_candidate }
+def cn2er_quality d207_price_candidate_snapshot_row_id_binding { quality: cn.d207_price_candidate_snapshot_row_id, target: er.entity.d207_price_candidate.snapshot_row_id }
+def cn2er_quality d207_price_candidate_sales_order_line_id_binding { quality: cn.d207_price_candidate_sales_order_line_id, target: er.entity.d207_price_candidate.sales_order_line_id }
+def cn2er_quality d207_price_candidate_sales_order_id_binding { quality: cn.d207_price_candidate_sales_order_id, target: er.entity.d207_price_candidate.sales_order_id }
+def cn2er_quality d207_price_candidate_customer_id_binding { quality: cn.d207_price_candidate_customer_id, target: er.entity.d207_price_candidate.customer_id }
+def cn2er_quality d207_price_candidate_sku_id_binding { quality: cn.d207_price_candidate_sku_id, target: er.entity.d207_price_candidate.sku_id }
+def cn2er_quality d207_price_candidate_product_line_id_binding { quality: cn.d207_price_candidate_product_line_id, target: er.entity.d207_price_candidate.product_line_id }
+def cn2er_quality d207_price_candidate_ordered_on_binding { quality: cn.d207_price_candidate_ordered_on, target: er.entity.d207_price_candidate.ordered_on }
+def cn2er_quality d207_price_candidate_channel_binding { quality: cn.d207_price_candidate_channel, target: er.entity.d207_price_candidate.channel }
+def cn2er_quality d207_price_candidate_standard_list_ids_binding { quality: cn.d207_price_candidate_standard_list_ids, target: er.entity.d207_price_candidate.standard_list_ids }
+def cn2er_quality d207_price_candidate_standard_price_case_binding { quality: cn.d207_price_candidate_standard_price_case, target: er.entity.d207_price_candidate.standard_price_case }
+def cn2er_quality d207_price_candidate_standard_price_piece_binding { quality: cn.d207_price_candidate_standard_price_piece, target: er.entity.d207_price_candidate.standard_price_piece }
+def cn2er_quality d207_price_candidate_standard_basis_binding { quality: cn.d207_price_candidate_standard_basis, target: er.entity.d207_price_candidate.standard_basis }
+def cn2er_quality d207_price_candidate_channel_list_ids_binding { quality: cn.d207_price_candidate_channel_list_ids, target: er.entity.d207_price_candidate.channel_list_ids }
+def cn2er_quality d207_price_candidate_channel_price_case_binding { quality: cn.d207_price_candidate_channel_price_case, target: er.entity.d207_price_candidate.channel_price_case }
+def cn2er_quality d207_price_candidate_channel_price_piece_binding { quality: cn.d207_price_candidate_channel_price_piece, target: er.entity.d207_price_candidate.channel_price_piece }
+def cn2er_quality d207_price_candidate_channel_basis_binding { quality: cn.d207_price_candidate_channel_basis, target: er.entity.d207_price_candidate.channel_basis }
+def cn2er_quality d207_price_candidate_agreement_ids_binding { quality: cn.d207_price_candidate_agreement_ids, target: er.entity.d207_price_candidate.agreement_ids }
+def cn2er_quality d207_price_candidate_promotion_ids_binding { quality: cn.d207_price_candidate_promotion_ids, target: er.entity.d207_price_candidate.promotion_ids }
+def cn2er_quality d207_price_candidate_candidate_price_case_binding { quality: cn.d207_price_candidate_candidate_price_case, target: er.entity.d207_price_candidate.candidate_price_case }
+def cn2er_quality d207_price_candidate_candidate_basis_binding { quality: cn.d207_price_candidate_candidate_basis, target: er.entity.d207_price_candidate.candidate_basis }
+def cn2er_quality d207_price_candidate_status_binding { quality: cn.d207_price_candidate_status, target: er.entity.d207_price_candidate.status }
+def cn2er_quality d207_price_candidate_reasons_binding { quality: cn.d207_price_candidate_reasons, target: er.entity.d207_price_candidate.reasons }
+
+def cn2er_kind d208_order_price_kind { kind: cn.D208RecordedOrderPrice, target: er.entity.d207_order_price }
+def cn2er_quality d207_order_price_snapshot_row_id_binding { quality: cn.d207_order_price_snapshot_row_id, target: er.entity.d207_order_price.snapshot_row_id }
+def cn2er_quality d207_order_price_sales_order_line_id_binding { quality: cn.d207_order_price_sales_order_line_id, target: er.entity.d207_order_price.sales_order_line_id }
+def cn2er_quality d207_order_price_sales_order_id_binding { quality: cn.d207_order_price_sales_order_id, target: er.entity.d207_order_price.sales_order_id }
+def cn2er_quality d207_order_price_line_no_binding { quality: cn.d207_order_price_line_no, target: er.entity.d207_order_price.line_no }
+def cn2er_quality d207_order_price_customer_id_binding { quality: cn.d207_order_price_customer_id, target: er.entity.d207_order_price.customer_id }
+def cn2er_quality d207_order_price_channel_binding { quality: cn.d207_order_price_channel, target: er.entity.d207_order_price.channel }
+def cn2er_quality d207_order_price_ordered_on_binding { quality: cn.d207_order_price_ordered_on, target: er.entity.d207_order_price.ordered_on }
+def cn2er_quality d207_order_price_sku_id_binding { quality: cn.d207_order_price_sku_id, target: er.entity.d207_order_price.sku_id }
+def cn2er_quality d207_order_price_qty_cases_binding { quality: cn.d207_order_price_qty_cases, target: er.entity.d207_order_price.qty_cases }
+def cn2er_quality d207_order_price_qty_pieces_binding { quality: cn.d207_order_price_qty_pieces, target: er.entity.d207_order_price.qty_pieces }
+def cn2er_quality d207_order_price_list_price_case_binding { quality: cn.d207_order_price_list_price_case, target: er.entity.d207_order_price.list_price_case }
+def cn2er_quality d207_order_price_discount_total_case_binding { quality: cn.d207_order_price_discount_total_case, target: er.entity.d207_order_price.discount_total_case }
+def cn2er_quality d207_order_price_discount_total_binding { quality: cn.d207_order_price_discount_total, target: er.entity.d207_order_price.discount_total }
+def cn2er_quality d207_order_price_invoice_price_case_binding { quality: cn.d207_order_price_invoice_price_case, target: er.entity.d207_order_price.invoice_price_case }
+def cn2er_quality d207_order_price_is_free_goods_binding { quality: cn.d207_order_price_is_free_goods, target: er.entity.d207_order_price.is_free_goods }
+def cn2er_quality d207_order_price_vat_rate_binding { quality: cn.d207_order_price_vat_rate, target: er.entity.d207_order_price.vat_rate }
+def cn2er_quality d207_order_price_price_basis_binding { quality: cn.d207_order_price_price_basis, target: er.entity.d207_order_price.price_basis }
+def cn2er_quality d207_order_price_context_status_binding { quality: cn.d207_order_price_context_status, target: er.entity.d207_order_price.context_status }
+
+def cn2er_kind d208_order_discount_kind { kind: cn.D208RecordedOrderDiscount, target: er.entity.d207_order_discount }
+def cn2er_quality d207_order_discount_snapshot_row_id_binding { quality: cn.d207_order_discount_snapshot_row_id, target: er.entity.d207_order_discount.snapshot_row_id }
+def cn2er_quality d207_order_discount_sales_order_line_id_binding { quality: cn.d207_order_discount_sales_order_line_id, target: er.entity.d207_order_discount.sales_order_line_id }
+def cn2er_quality d207_order_discount_sales_order_id_binding { quality: cn.d207_order_discount_sales_order_id, target: er.entity.d207_order_discount.sales_order_id }
+def cn2er_quality d207_order_discount_line_no_binding { quality: cn.d207_order_discount_line_no, target: er.entity.d207_order_discount.line_no }
+def cn2er_quality d207_order_discount_seq_binding { quality: cn.d207_order_discount_seq, target: er.entity.d207_order_discount.seq }
+def cn2er_quality d207_order_discount_kind_binding { quality: cn.d207_order_discount_kind, target: er.entity.d207_order_discount.kind }
+def cn2er_quality d207_order_discount_code_binding { quality: cn.d207_order_discount_code, target: er.entity.d207_order_discount.code }
+def cn2er_quality d207_order_discount_promotion_id_binding { quality: cn.d207_order_discount_promotion_id, target: er.entity.d207_order_discount.promotion_id }
+def cn2er_quality d207_order_discount_price_agreement_id_binding { quality: cn.d207_order_discount_price_agreement_id, target: er.entity.d207_order_discount.price_agreement_id }
+def cn2er_quality d207_order_discount_pct_binding { quality: cn.d207_order_discount_pct, target: er.entity.d207_order_discount.pct }
+def cn2er_quality d207_order_discount_amount_case_binding { quality: cn.d207_order_discount_amount_case, target: er.entity.d207_order_discount.amount_case }
+def cn2er_quality d207_order_discount_amount_line_binding { quality: cn.d207_order_discount_amount_line, target: er.entity.d207_order_discount.amount_line }
+def cn2er_quality d207_order_discount_budget_binding { quality: cn.d207_order_discount_budget, target: er.entity.d207_order_discount.budget }
+
+def cn2er_kind d208_attainment_kind { kind: cn.D208PromotionAttainment, target: er.entity.d207_attainment }
+def cn2er_quality d207_attainment_snapshot_row_id_binding { quality: cn.d207_attainment_snapshot_row_id, target: er.entity.d207_attainment.snapshot_row_id }
+def cn2er_quality d207_attainment_promotion_id_binding { quality: cn.d207_attainment_promotion_id, target: er.entity.d207_attainment.promotion_id }
+def cn2er_quality d207_attainment_promotion_code_binding { quality: cn.d207_attainment_promotion_code, target: er.entity.d207_attainment.promotion_code }
+def cn2er_quality d207_attainment_valid_from_binding { quality: cn.d207_attainment_valid_from, target: er.entity.d207_attainment.valid_from }
+def cn2er_quality d207_attainment_valid_to_binding { quality: cn.d207_attainment_valid_to, target: er.entity.d207_attainment.valid_to }
+def cn2er_quality d207_attainment_target_period_weeks_binding { quality: cn.d207_attainment_target_period_weeks, target: er.entity.d207_attainment.target_period_weeks }
+def cn2er_quality d207_attainment_planned_weeks_binding { quality: cn.d207_attainment_planned_weeks, target: er.entity.d207_attainment.planned_weeks }
+def cn2er_quality d207_attainment_observed_weeks_binding { quality: cn.d207_attainment_observed_weeks, target: er.entity.d207_attainment.observed_weeks }
+def cn2er_quality d207_attainment_complete_weeks_binding { quality: cn.d207_attainment_complete_weeks, target: er.entity.d207_attainment.complete_weeks }
+def cn2er_quality d207_attainment_missing_weeks_binding { quality: cn.d207_attainment_missing_weeks, target: er.entity.d207_attainment.missing_weeks }
+def cn2er_quality d207_attainment_duplicate_weeks_binding { quality: cn.d207_attainment_duplicate_weeks, target: er.entity.d207_attainment.duplicate_weeks }
+def cn2er_quality d207_attainment_baseline_cases_binding { quality: cn.d207_attainment_baseline_cases, target: er.entity.d207_attainment.baseline_cases }
+def cn2er_quality d207_attainment_actual_cases_binding { quality: cn.d207_attainment_actual_cases, target: er.entity.d207_attainment.actual_cases }
+def cn2er_quality d207_attainment_uplift_pct_binding { quality: cn.d207_attainment_uplift_pct, target: er.entity.d207_attainment.uplift_pct }
+def cn2er_quality d207_attainment_target_uplift_pct_binding { quality: cn.d207_attainment_target_uplift_pct, target: er.entity.d207_attainment.target_uplift_pct }
+def cn2er_quality d207_attainment_attained_binding { quality: cn.d207_attainment_attained, target: er.entity.d207_attainment.attained }
+def cn2er_quality d207_attainment_status_binding { quality: cn.d207_attainment_status, target: er.entity.d207_attainment.status }
+def cn2er_quality d207_attainment_reason_binding { quality: cn.d207_attainment_reason, target: er.entity.d207_attainment.reason }
+def cn2er_quality d207_attainment_basis_binding { quality: cn.d207_attainment_basis, target: er.entity.d207_attainment.basis }
+
+def cn2er_kind d208_fifo_kind { kind: cn.D208FifoObservation, target: er.entity.d207_fifo }
+def cn2er_quality d207_fifo_snapshot_row_id_binding { quality: cn.d207_fifo_snapshot_row_id, target: er.entity.d207_fifo.snapshot_row_id }
+def cn2er_quality d207_fifo_stock_movement_id_binding { quality: cn.d207_fifo_stock_movement_id, target: er.entity.d207_fifo.stock_movement_id }
+def cn2er_quality d207_fifo_day_binding { quality: cn.d207_fifo_day, target: er.entity.d207_fifo.day }
+def cn2er_quality d207_fifo_dc_site_id_binding { quality: cn.d207_fifo_dc_site_id, target: er.entity.d207_fifo.dc_site_id }
+def cn2er_quality d207_fifo_sku_id_binding { quality: cn.d207_fifo_sku_id, target: er.entity.d207_fifo.sku_id }
+def cn2er_quality d207_fifo_sales_order_line_id_binding { quality: cn.d207_fifo_sales_order_line_id, target: er.entity.d207_fifo.sales_order_line_id }
+def cn2er_quality d207_fifo_sales_order_id_binding { quality: cn.d207_fifo_sales_order_id, target: er.entity.d207_fifo.sales_order_id }
+def cn2er_quality d207_fifo_shipment_id_binding { quality: cn.d207_fifo_shipment_id, target: er.entity.d207_fifo.shipment_id }
+def cn2er_quality d207_fifo_goods_receipt_line_id_binding { quality: cn.d207_fifo_goods_receipt_line_id, target: er.entity.d207_fifo.goods_receipt_line_id }
+def cn2er_quality d207_fifo_batch_binding { quality: cn.d207_fifo_batch, target: er.entity.d207_fifo.batch }
+def cn2er_quality d207_fifo_qty_cases_binding { quality: cn.d207_fifo_qty_cases, target: er.entity.d207_fifo.qty_cases }
+def cn2er_quality d207_fifo_provenance_binding { quality: cn.d207_fifo_provenance, target: er.entity.d207_fifo.provenance }
+
+def cn2er_kind d208_invoice_balance_kind { kind: cn.D208InvoiceBalance, target: er.entity.d207_invoice_balance }
+def cn2er_quality d207_invoice_balance_snapshot_row_id_binding { quality: cn.d207_invoice_balance_snapshot_row_id, target: er.entity.d207_invoice_balance.snapshot_row_id }
+def cn2er_quality d207_invoice_balance_as_of_binding { quality: cn.d207_invoice_balance_as_of, target: er.entity.d207_invoice_balance.as_of }
+def cn2er_quality d207_invoice_balance_invoice_id_binding { quality: cn.d207_invoice_balance_invoice_id, target: er.entity.d207_invoice_balance.invoice_id }
+def cn2er_quality d207_invoice_balance_invoice_no_binding { quality: cn.d207_invoice_balance_invoice_no, target: er.entity.d207_invoice_balance.invoice_no }
+def cn2er_quality d207_invoice_balance_kind_binding { quality: cn.d207_invoice_balance_kind, target: er.entity.d207_invoice_balance.kind }
+def cn2er_quality d207_invoice_balance_customer_id_binding { quality: cn.d207_invoice_balance_customer_id, target: er.entity.d207_invoice_balance.customer_id }
+def cn2er_quality d207_invoice_balance_channel_binding { quality: cn.d207_invoice_balance_channel, target: er.entity.d207_invoice_balance.channel }
+def cn2er_quality d207_invoice_balance_currency_binding { quality: cn.d207_invoice_balance_currency, target: er.entity.d207_invoice_balance.currency }
+def cn2er_quality d207_invoice_balance_issued_on_binding { quality: cn.d207_invoice_balance_issued_on, target: er.entity.d207_invoice_balance.issued_on }
+def cn2er_quality d207_invoice_balance_due_on_binding { quality: cn.d207_invoice_balance_due_on, target: er.entity.d207_invoice_balance.due_on }
+def cn2er_quality d207_invoice_balance_gross_amount_binding { quality: cn.d207_invoice_balance_gross_amount, target: er.entity.d207_invoice_balance.gross_amount }
+def cn2er_quality d207_invoice_balance_paid_amount_binding { quality: cn.d207_invoice_balance_paid_amount, target: er.entity.d207_invoice_balance.paid_amount }
+def cn2er_quality d207_invoice_balance_outstanding_amount_binding { quality: cn.d207_invoice_balance_outstanding_amount, target: er.entity.d207_invoice_balance.outstanding_amount }
+def cn2er_quality d207_invoice_balance_overdue_days_binding { quality: cn.d207_invoice_balance_overdue_days, target: er.entity.d207_invoice_balance.overdue_days }
+def cn2er_quality d207_invoice_balance_overdue_amount_binding { quality: cn.d207_invoice_balance_overdue_amount, target: er.entity.d207_invoice_balance.overdue_amount }
+def cn2er_quality d207_invoice_balance_ageing_bucket_binding { quality: cn.d207_invoice_balance_ageing_bucket, target: er.entity.d207_invoice_balance.ageing_bucket }
+def cn2er_quality d207_invoice_balance_balance_status_binding { quality: cn.d207_invoice_balance_balance_status, target: er.entity.d207_invoice_balance.balance_status }
+def cn2er_quality d207_invoice_balance_allocation_date_basis_binding { quality: cn.d207_invoice_balance_allocation_date_basis, target: er.entity.d207_invoice_balance.allocation_date_basis }
+
+def cn2er_kind d208_customer_balance_kind { kind: cn.D208CustomerBalance, target: er.entity.d207_customer_balance }
+def cn2er_quality d207_customer_balance_snapshot_row_id_binding { quality: cn.d207_customer_balance_snapshot_row_id, target: er.entity.d207_customer_balance.snapshot_row_id }
+def cn2er_quality d207_customer_balance_as_of_binding { quality: cn.d207_customer_balance_as_of, target: er.entity.d207_customer_balance.as_of }
+def cn2er_quality d207_customer_balance_customer_id_binding { quality: cn.d207_customer_balance_customer_id, target: er.entity.d207_customer_balance.customer_id }
+def cn2er_quality d207_customer_balance_channel_binding { quality: cn.d207_customer_balance_channel, target: er.entity.d207_customer_balance.channel }
+def cn2er_quality d207_customer_balance_currency_binding { quality: cn.d207_customer_balance_currency, target: er.entity.d207_customer_balance.currency }
+def cn2er_quality d207_customer_balance_observed_invoice_count_binding { quality: cn.d207_customer_balance_observed_invoice_count, target: er.entity.d207_customer_balance.observed_invoice_count }
+def cn2er_quality d207_customer_balance_unknown_invoice_count_binding { quality: cn.d207_customer_balance_unknown_invoice_count, target: er.entity.d207_customer_balance.unknown_invoice_count }
+def cn2er_quality d207_customer_balance_observed_outstanding_amount_binding { quality: cn.d207_customer_balance_observed_outstanding_amount, target: er.entity.d207_customer_balance.observed_outstanding_amount }
+def cn2er_quality d207_customer_balance_observed_overdue_amount_binding { quality: cn.d207_customer_balance_observed_overdue_amount, target: er.entity.d207_customer_balance.observed_overdue_amount }
+def cn2er_quality d207_customer_balance_observed_credit_amount_binding { quality: cn.d207_customer_balance_observed_credit_amount, target: er.entity.d207_customer_balance.observed_credit_amount }
+def cn2er_quality d207_customer_balance_balance_status_binding { quality: cn.d207_customer_balance_balance_status, target: er.entity.d207_customer_balance.balance_status }
+def cn2er_quality d207_customer_balance_credit_limit_binding { quality: cn.d207_customer_balance_credit_limit, target: er.entity.d207_customer_balance.credit_limit }
+def cn2er_quality d207_customer_balance_credit_headroom_binding { quality: cn.d207_customer_balance_credit_headroom, target: er.entity.d207_customer_balance.credit_headroom }
+def cn2er_quality d207_customer_balance_headroom_status_binding { quality: cn.d207_customer_balance_headroom_status, target: er.entity.d207_customer_balance.headroom_status }

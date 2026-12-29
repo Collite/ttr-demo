@@ -1,0 +1,218 @@
+package hartland
+
+model db schema hartland
+
+def view d207_price_candidate {
+    columns: [
+        def column snapshot_row_id { type: bigint },
+        def column sales_order_line_id { type: bigint, optional: true },
+        def column sales_order_id { type: bigint, optional: true },
+        def column customer_id { type: bigint, optional: true },
+        def column sku_id { type: bigint, optional: true },
+        def column product_line_id { type: bigint, optional: true },
+        def column ordered_on { type: date, optional: true },
+        def column channel { type: text, optional: true },
+        def column standard_list_ids { type: text, optional: true },
+        def column standard_price_case { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column standard_price_piece { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column standard_basis { type: text, optional: true },
+        def column channel_list_ids { type: text, optional: true },
+        def column channel_price_case { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column channel_price_piece { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column channel_basis { type: text, optional: true },
+        def column agreement_ids { type: text, optional: true },
+        def column promotion_ids { type: text, optional: true },
+        def column candidate_price_case { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column candidate_basis { type: text, optional: true },
+        def column status { type: text, optional: true },
+        def column reasons { type: text, optional: true }
+    ]
+    definitionSql: """
+        SELECT
+            "snapshot_row_id",
+            "sales_order_line_id",
+            "sales_order_id",
+            "customer_id",
+            "sku_id",
+            "product_line_id",
+            "ordered_on",
+            "channel",
+            "standard_list_ids",
+            "standard_price_case",
+            "standard_price_piece",
+            "standard_basis",
+            "channel_list_ids",
+            "channel_price_case",
+            "channel_price_piece",
+            "channel_basis",
+            "agreement_ids",
+            "promotion_ids",
+            "candidate_price_case",
+            "candidate_basis",
+            "status",
+            "reasons"
+        FROM nh_input.d207_price_candidate
+    """
+}
+
+def view d207_order_price {
+    columns: [
+        def column snapshot_row_id { type: bigint },
+        def column sales_order_line_id { type: bigint, optional: true },
+        def column sales_order_id { type: bigint, optional: true },
+        def column line_no { type: int, optional: true },
+        def column customer_id { type: bigint, optional: true },
+        def column channel { type: text, optional: true },
+        def column ordered_on { type: date, optional: true },
+        def column sku_id { type: bigint, optional: true },
+        def column qty_cases { type: { type: decimal, length: 18, precision: 3 }, optional: true },
+        def column qty_pieces { type: { type: decimal, length: 18, precision: 3 }, optional: true },
+        def column list_price_case { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column discount_total_case { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column discount_total { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column invoice_price_case { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column is_free_goods { type: bool, optional: true },
+        def column vat_rate { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column price_basis { type: text, optional: true },
+        def column context_status { type: text, optional: true }
+    ]
+    definitionSql: """
+        SELECT
+            "snapshot_row_id",
+            "sales_order_line_id",
+            "sales_order_id",
+            "line_no",
+            "customer_id",
+            "channel",
+            "ordered_on",
+            "sku_id",
+            "qty_cases",
+            "qty_pieces",
+            "list_price_case",
+            "discount_total_case",
+            "discount_total",
+            "invoice_price_case",
+            "is_free_goods",
+            "vat_rate",
+            "price_basis",
+            "context_status"
+        FROM nh_input.d207_order_price
+    """
+}
+
+def view d207_order_discount {
+    columns: [
+        def column snapshot_row_id { type: bigint },
+        def column sales_order_line_id { type: bigint, optional: true },
+        def column sales_order_id { type: bigint, optional: true },
+        def column line_no { type: int, optional: true },
+        def column seq { type: int, optional: true },
+        def column kind { type: text, optional: true },
+        def column code { type: text, optional: true },
+        def column promotion_id { type: bigint, optional: true },
+        def column price_agreement_id { type: bigint, optional: true },
+        def column pct { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column amount_case { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column amount_line { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column budget { type: text, optional: true }
+    ]
+    definitionSql: """
+        SELECT
+            "snapshot_row_id",
+            "sales_order_line_id",
+            "sales_order_id",
+            "line_no",
+            "seq",
+            "kind",
+            "code",
+            "promotion_id",
+            "price_agreement_id",
+            "pct",
+            "amount_case",
+            "amount_line",
+            "budget"
+        FROM nh_input.d207_order_discount
+    """
+}
+
+def view d207_invoice_balance {
+    columns: [
+        def column snapshot_row_id { type: bigint },
+        def column as_of { type: date, optional: true },
+        def column invoice_id { type: bigint, optional: true },
+        def column invoice_no { type: text, optional: true },
+        def column kind { type: text, optional: true },
+        def column customer_id { type: bigint, optional: true },
+        def column channel { type: text, optional: true },
+        def column currency { type: text, optional: true },
+        def column issued_on { type: date, optional: true },
+        def column due_on { type: date, optional: true },
+        def column gross_amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column paid_amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column outstanding_amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column overdue_days { type: int, optional: true },
+        def column overdue_amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column ageing_bucket { type: text, optional: true },
+        def column balance_status { type: text, optional: true },
+        def column allocation_date_basis { type: text, optional: true }
+    ]
+    definitionSql: """
+        SELECT
+            "snapshot_row_id",
+            "as_of",
+            "invoice_id",
+            "invoice_no",
+            "kind",
+            "customer_id",
+            "channel",
+            "currency",
+            "issued_on",
+            "due_on",
+            "gross_amount",
+            "paid_amount",
+            "outstanding_amount",
+            "overdue_days",
+            "overdue_amount",
+            "ageing_bucket",
+            "balance_status",
+            "allocation_date_basis"
+        FROM nh_input.d207_invoice_balance
+    """
+}
+
+def view d207_customer_balance {
+    columns: [
+        def column snapshot_row_id { type: bigint },
+        def column as_of { type: date, optional: true },
+        def column customer_id { type: bigint, optional: true },
+        def column channel { type: text, optional: true },
+        def column currency { type: text, optional: true },
+        def column observed_invoice_count { type: bigint, optional: true },
+        def column unknown_invoice_count { type: bigint, optional: true },
+        def column observed_outstanding_amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column observed_overdue_amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column observed_credit_amount { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column balance_status { type: text, optional: true },
+        def column credit_limit { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column credit_headroom { type: { type: decimal, length: 38, precision: 16 }, optional: true },
+        def column headroom_status { type: text, optional: true }
+    ]
+    definitionSql: """
+        SELECT
+            "snapshot_row_id",
+            "as_of",
+            "customer_id",
+            "channel",
+            "currency",
+            "observed_invoice_count",
+            "unknown_invoice_count",
+            "observed_outstanding_amount",
+            "observed_overdue_amount",
+            "observed_credit_amount",
+            "balance_status",
+            "credit_limit",
+            "credit_headroom",
+            "headroom_status"
+        FROM nh_input.d207_customer_balance
+    """
+}

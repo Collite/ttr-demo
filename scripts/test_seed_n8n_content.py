@@ -23,9 +23,9 @@ def templates():
     def node(name, kind, cred=None):
         return dict(id=name, name=name, type='n8n-nodes-base.' + kind, typeVersion=1,
                     position=[0, 0], parameters=({'authentication':'headerAuth','path':'echo','httpMethod':'POST'} if kind=='webhook' else {}), **({'credentials': {cred: {'name': {
-                    'postgres': 'hartland-cz-pg', 'smtp': 'mailpit-smtp', 'httpHeaderAuth': 'webhook-echo-key'}[cred],
+                    'postgres': 'hartland-pg-readonly', 'smtp': 'mailpit-smtp', 'httpHeaderAuth': 'webhook-echo-key'}[cred],
                     'id': 'old-instance-id'}}} if cred else {}))
-    return [dict(name='Denní přehled prodeje', active=True, settings={'timezone': 'Europe/Prague'},
+    return [dict(name='Synthetic schedule', active=True, settings={'timezone': 'Europe/Prague'},
                  nodes=[node('DB', 'postgres', 'postgres'), node('Mail', 'emailSend', 'smtp')], connections={}),
             dict(name='Webhook echo (test)', active=True, settings={}, meta={'ttrDemo':{'probe':'webhook-echo'}},
                  nodes=[node('Echo', 'webhook', 'httpHeaderAuth')], connections={})]
@@ -210,40 +210,33 @@ class ContentTest(unittest.TestCase):
         self.assertIn('✓ V10 ',output.getvalue());self.assertIn('10 pass · 0 fail · 1 not yet',output.getvalue())
         self.assertFalse(any(m!='GET' and p not in ['/rest/login','/webhook/echo'] for m,p,_ in self.state.calls))
 
-    def test_shipped_workflows_import_publish_and_verify_with_the_pinned_shapes(self):
+    def test_shipped_workflow_imports_and_verifies_only_the_keyed_echo(self):
         for p in self.workflows.glob('*.json'): p.unlink()
         for source in (ROOT/'n8n/demo').glob('*.json'):
             (self.workflows/source.name).write_text(source.read_text())
         self.seed(); r=self.run_seed('--verify'); self.assertEqual(r.returncode,0,r.stdout+r.stderr)
         posts=[payload for method,path,payload in self.state.calls if method=='POST' and path=='/rest/workflows']
-        self.assertEqual(len(posts),2)
-        for payload in posts:
-            self.assertNotIn('DEFAULT',payload['settings'].values())
-            self.assertNotIn('executionTimeout',payload['settings'])
-            self.assertEqual(payload['pinData'],{})
-            self.assertEqual(payload['projectId'],'personal-owner')
+        self.assertEqual(len(posts),1)
+        self.assertEqual(posts[0]['name'], 'Webhook echo (test)')
+        self.assertNotIn('DEFAULT',posts[0]['settings'].values())
+        self.assertNotIn('executionTimeout',posts[0]['settings'])
+        self.assertEqual(posts[0]['pinData'],{})
+        self.assertEqual(posts[0]['projectId'],'personal-owner')
         echo=json.loads((ROOT/'n8n/demo/webhook-echo.json').read_text())
         self.assertEqual(echo['meta']['ttrDemo']['probe'],'webhook-echo')
-        for flow in self.state.flows:
-            self.assertEqual(flow['settings']['timezone'],'Europe/Prague')
-        digest=next(w for w in self.state.flows if w['name']=='Denní přehled prodeje')
-        self.assertEqual(next(n for n in digest['nodes'] if n['type'].endswith('.scheduleTrigger'))['parameters']['rule']['interval'][0]['triggerAtHour'],7)
-        query=next(n for n in digest['nodes'] if n['type'].endswith('.postgres'))['parameters']['query']
-        oracle=(ROOT/'run-set/routing/validation/channel-2025.yaml').read_text().split('core: |\n',1)[1].split('assert:',1)[0]
-        self.assertEqual(query, oracle.strip().replace('  SELECT','SELECT').replace('\n  ','\n'))
-        code=next(n for n in digest['nodes'] if n['type'].endswith('.code'))['parameters']['jsCode']
-        fixture=[{'json':{'channel':'store','revenue':'1234.50'}},{'json':{'channel':'<unsafe>','revenue':'1'}}]
-        result=subprocess.run(['node','-e', "const [code,items]=JSON.parse(process.argv[1]);console.log(JSON.stringify(new Function('$input',code)({all:()=>items})));",json.dumps([code,fixture])],capture_output=True,text=True,check=True)
-        html=json.loads(result.stdout)[0]['json']['html']
-        self.assertIn('Kanál prodejen',html);self.assertIn('&lt;unsafe&gt;',html);self.assertIn('2025',html);self.assertIn('Hartland n8n',html)
-        import re, itertools
-        labels=dict(re.findall(r'^      (\w+): \[([^,\]]+)',(ROOT/'run-set/routing/validation/channel-2025.yaml').read_text(),re.M))
-        rows=[{'json':{'channel':c,'revenue':i*100}} for i,c in enumerate(['store','web','marketplace'],1)]
-        for order in itertools.permutations(rows):
-            r=subprocess.run(['node','-e', "const [code,items]=JSON.parse(process.argv[1]);console.log(JSON.stringify(new Function('$input',code)({all:()=>items})));",json.dumps([code,order])],capture_output=True,text=True,check=True)
-            text=json.loads(r.stdout)[0]['json']['html']
-            positions=[text.index(labels[c]) for c in ['marketplace','web','store']]
-            self.assertEqual(positions,sorted(positions))
+        self.assertEqual({c['type'] for c in self.state.creds}, {'httpHeaderAuth'})
+
+    def test_retired_schedule_refuses_before_mutation(self):
+        self.state.flows.append({'id':'retired', 'name':'Denní přehled prodeje', 'projectId':'personal-owner', 'active':True})
+        result=self.run_seed()
+        self.assertNotEqual(result.returncode,0)
+        self.assertIn('retired Hartland workflow',result.stderr)
+        self.assertFalse(any(m in ['PATCH','POST'] and p!='/rest/login' for m,p,_ in self.state.calls))
+
+    def test_retired_schedule_file_refused_before_login(self):
+        p=self.workflows/'0.json'; d=json.loads(p.read_text()); d['name']='Denní přehled prodeje'; p.write_text(json.dumps(d))
+        self.assertNotEqual(self.run_seed().returncode,0)
+        self.assertEqual(self.state.calls,[])
 
     def test_shell_vault_reads_use_private_files_and_cleanup_on_failure(self):
         bin_dir=self.dir/'bin';bin_dir.mkdir();fake=bin_dir/'az'
@@ -267,6 +260,15 @@ class ContentTest(unittest.TestCase):
     def test_unknown_credential_reference_fails_before_login(self):
         p=self.workflows/'0.json';d=json.loads(p.read_text());d['nodes'][0]['credentials']['postgres']['name']='other';p.write_text(json.dumps(d))
         self.assertEqual(self.run_seed().returncode,1);self.assertEqual(self.state.calls,[])
+
+    def test_retired_database_credential_fails_before_login(self):
+        p=self.workflows/'0.json';d=json.loads(p.read_text());d['nodes'][0]['credentials']['postgres']['name']='hartland-cz-pg';p.write_text(json.dumps(d))
+        self.assertEqual(self.run_seed().returncode,1);self.assertEqual(self.state.calls,[])
+
+    def test_explicit_readonly_credential_targets_czech_database(self):
+        self.seed()
+        pg=next(c for c in self.state.creds if c['type']=='postgres')['data']
+        self.assertEqual((pg['database'],pg['user']),('hartland','hartland_cz_readonly'))
 
 
     def test_reset_clears_pins_and_mergeable_settings_preserves_runtime_state(self):

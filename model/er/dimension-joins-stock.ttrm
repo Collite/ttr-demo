@@ -1,0 +1,119 @@
+package hartland
+
+model er
+
+// Samostatné vazby pro návrhy stock-cover.ttrm, delivery-performance.ttrm
+// a promotion-performance.ttrm z prověřeného modelu nad aafbd209, Core 0.21.1.
+//
+// Kardinalita cíle 1 vychází z doloženého zdroje klíče a konzistentních dat.
+// Čtyři kalendářní vazby mají nejvýše jeden cíl a připouštějí chybějící den.
+// Odečty, výpočty a výběr výchozího data zůstávají mimo tento návrh.
+// Vazby jsou logické. Překlad a viditelnost ve spotřebiteli vyžadují vlastní ověření.
+// Denní snímek zásob. Zdrojové vazby rel_stock_day_sku a rel_stock_day_site.
+// Datum as_of přebírá uložené stock_day.day.
+
+def relation rel_stock_cover_sku {
+    description: "Prodejní položka uloženého snímku zásob."
+    from: er.entity.stock_cover
+    to: er.entity.sku
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.stock_cover.sku_id, to: er.entity.sku.id }]
+}
+
+def relation rel_stock_cover_site_dc {
+    description: "Provozní místo v roli distribučního centra uloženého snímku zásob."
+    from: er.entity.stock_cover
+    to: er.entity.site
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.stock_cover.dc_id, to: er.entity.site.id }]
+}
+
+def relation rel_stock_cover_calendar_as_of {
+    description: "Kalendářní den uloženého snímku zásob."
+    from: er.entity.stock_cover
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.stock_cover.as_of, to: er.entity.calendar.day }]
+}
+
+// Zastávka koncové verze trasy. Zákazník pochází z objednávky zásilky,
+// centrum ze zásilky a dopravce z přesné verze trasy.
+// Kalendářní role vyžadují výslovnou podmínku pro vybrané datum.
+// Automatické spojení bez podmínky je při obou vazbách nejednoznačné.
+
+def relation rel_delivery_performance_customer_order {
+    description: "Zákazník objednávky, ke které je vedena zásilka zastávky."
+    from: er.entity.delivery_performance
+    to: er.entity.customer
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.delivery_performance.customer_id, to: er.entity.customer.id }]
+}
+
+def relation rel_delivery_performance_site_shipment_dc {
+    description: "Provozní místo v roli distribučního centra zásilky."
+    from: er.entity.delivery_performance
+    to: er.entity.site
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.delivery_performance.dc_id, to: er.entity.site.id }]
+}
+
+def relation rel_delivery_performance_carrier_route {
+    description: "Evidovaný dopravce přesné verze trasy zastávky."
+    from: er.entity.delivery_performance
+    to: er.entity.carrier
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.delivery_performance.carrier_id, to: er.entity.carrier.id }]
+}
+
+def relation rel_delivery_performance_calendar_route_day {
+    description: "Kalendářní den jízdy přesné verze trasy zastávky."
+    from: er.entity.delivery_performance
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.delivery_performance.day, to: er.entity.calendar.day }]
+}
+
+def relation rel_delivery_performance_calendar_shipment_planned_day {
+    description: "Kalendářní den původního plánu zásilky."
+    from: er.entity.delivery_performance
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.delivery_performance.planned_day, to: er.entity.calendar.day }]
+}
+
+// Uložený týdenní výsledek promoce. Prověřený dotaz vybírá řádky s nalezenou
+// kampaní, proto má jeho výstup campaign_id právě jeden cíl. Původní odkaz
+// promotion.campaign_id zůstává volitelný. Datum týdne se přebírá přesně.
+
+def relation rel_promotion_performance_promotion {
+    description: "Promoce, pro kterou byl uložen týdenní výsledek."
+    from: er.entity.promotion_performance
+    to: er.entity.promotion
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.promotion_performance.promotion_id, to: er.entity.promotion.id }]
+}
+
+def relation rel_promotion_performance_campaign {
+    description: "Kampaň nalezená přes odkaz promoce ve vybraném týdenním výsledku."
+    from: er.entity.promotion_performance
+    to: er.entity.campaign
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.promotion_performance.campaign_id, to: er.entity.campaign.id }]
+}
+
+def relation rel_promotion_performance_calendar_result_week {
+    description: "Kalendářní den odpovídající uloženému datu výsledkového týdne."
+    from: er.entity.promotion_performance
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.promotion_performance.week, to: er.entity.calendar.day }]
+}
+
+// Kontext mimo přímé dimenze:
+// Krytí zásob neobsahuje klíč plánu, pravidla ani revize.
+// Výsledek doručení ponechává klíče zásilky, zastávky a trasy v jejich zdrojových
+// rolích. Chybí výstupní klíče místa dodání, okresu, vozidla a centra trasy.
+// Okamžiky příjezdu a doručení nemají odvozený kalendářní den. Události mají
+// vlastní zrno a při vazbě na zastávku vyžadují stejnou verzi trasy.
+// Týdenní výsledek promoce neprojektuje klíč cílové řady, řady kampaně,
+// pracovníka ani SKU. Uložený příznak is_premium klíč řady neurčuje.
