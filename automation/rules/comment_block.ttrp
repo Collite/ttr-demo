@@ -1,0 +1,34 @@
+// The customer wrote something about the order. Each remark was given a type; one that nobody can place is `unknown`.
+// A remark that was read and has no type is a lost answer: it must never look like a remark that asks for nothing.
+import hartland.automation.*
+
+def schema remark      { remark_id: int }
+def schema remark_type { remark_type: closed_list.order_remark_types }
+
+rules comment_block(state: text, remarks: set of remark, types: set of remark_type) {
+    block    := block_state(state: state)
+    read     := count(remarks)
+    typed    := count(types)
+    lost     := read <> typed
+    unclear  := exists(types, remark_type = "unknown")
+    several  := exists(types, remark_type = "more_than_one")
+    change   := exists(types, remark_type = "change_order")
+    wait     := exists(types, remark_type = "hold")
+    harmless := every(types, remark_type in ("release_now", "no_request"))
+
+    switch block; read; lost; unclear; several; change; wait; harmless {
+        mode: first
+        case "not_active"            : not_active because "{block.because}"
+        case "hand_over"             : hand_over  because "{block.because}"
+        case read 0                  : hand_over  because "the block has no remark"
+        case lost true               : hand_over  because "remarks read: {read}, typed: {typed}"
+                                       set remarks_read := read, remarks_typed := typed
+        case unclear true            : hand_over  because "at least one remark is not clear" set remarks_read := read
+        case several true            : hand_over  because "at least one remark asks for more than one thing" set remarks_read := read
+        case change true             : hand_over  because "the customer asks for a change of the order" set remarks_read := read
+        case wait true               : keep       because "the customer asks to wait" set remarks_read := read
+        case "active"; harmless true : release    because "remarks read: {read}, none asks to wait or for a change"
+                                       set remarks_read := read
+        else                         : hand_over  because "no rule covers these remarks" set remarks_read := read
+    }
+}

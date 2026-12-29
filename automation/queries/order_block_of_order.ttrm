@@ -1,0 +1,13 @@
+// The block that a request names, only when it is a block of the order that the request names.
+package hartland.automation
+model query
+
+def query order_block_of_order {
+    description: "The type of one order block, asked for by the number of its order and its own key.",
+    sourceText: """sql
+SELECT b.block_type
+FROM er.entity.order_block b
+JOIN er.entity.sales_order o ON o.id = b.sales_order_id
+WHERE o.code = {order_code} AND b.id = {block_id}
+"""
+}

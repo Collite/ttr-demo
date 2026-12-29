@@ -1,0 +1,36 @@
+// Goods that are not in stock hold the order. Every line is compared with the stock of the order's distribution centre on
+// the last day of the data. A line without a stock there keeps its row, so that it cannot be taken for one in stock.
+uses world "hartland.worlds.demo"
+import hartland.*
+import hartland.automation.*
+
+recipe {
+    key: order_block.id
+
+    candidates blocks(out blocks) target erp """sql
+        WITH last_day AS (SELECT max(s.day) AS data_day FROM er.entity.stock_day s)
+        SELECT b.id, b.sales_order_id, b.state, o.dc_id, d.data_day
+        FROM   er.entity.order_block b
+               JOIN er.entity.sales_order o ON o.id = b.sales_order_id
+               LEFT JOIN last_day d ON true
+        WHERE  b.block_type = 'stock'
+    """
+
+    context lines(in blocks, out rows) target erp """sql
+        WITH order_lines AS (
+            SELECT l.id AS line_id, l.sales_order_id, l.sku_id, l.qty_cases FROM er.entity.sales_order_line l
+        )
+        SELECT b.id, l.line_id,
+               CASE WHEN s.on_hand_cases IS NULL THEN NULL
+                    WHEN l.qty_cases > s.on_hand_cases THEN 1 ELSE 0 END AS is_short,
+               CAST(CASE WHEN s.on_hand_cases IS NULL THEN NULL
+                         WHEN l.qty_cases > s.on_hand_cases THEN l.qty_cases - s.on_hand_cases ELSE 0 END AS decimal(13,3)) AS short_cases
+        FROM   blocks b
+               JOIN order_lines l ON l.sales_order_id = b.sales_order_id
+               LEFT JOIN er.entity.stock_day s ON s.sku_id = l.sku_id AND s.dc_id = b.dc_id AND s.day = b.data_day
+    """
+
+    decision verdict(in blocks, in lines) {
+        rules goods_not_in_stock(state: blocks.state, data_day: blocks.data_day, lines: lines)
+    }
+}

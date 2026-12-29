@@ -1,0 +1,20 @@
+rules: block_state
+cases:
+  - name: the block holds the order
+    inputs: { state: active }
+    expect: { route: active, because: "the block is active" }
+  - name: the block was released in the meantime
+    inputs: { state: released }
+    expect: { route: not_active, because: "the block is already released" }
+  - name: the block was withdrawn
+    inputs: { state: withdrawn }
+    expect: { route: not_active, because: "the block is already withdrawn" }
+  - name: the block has no state
+    inputs: { state: null }
+    expect: { route: hand_over, because: "the block has no state" }
+  - name: a state that no row names
+    inputs: { state: frozen }
+    expect: { route: hand_over, because: "the block is in the state frozen, which no rule covers" }
+  - name: the state was never read
+    inputs: {}
+    expect: { refused: missing_input, names: state }

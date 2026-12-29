@@ -1,0 +1,22 @@
+// The customer has not paid. Under the tolerance the order goes out all the same.
+// `overdue` holds what is still open of each overdue invoice, on the last day of the data.
+def schema overdue_amount { open_amount: decimal(14,2) }
+
+rules overdue_invoice(state: text, data_day: date, overdue: set of overdue_amount, tolerance: decimal(12,2)) {
+    block := block_state(state: state)
+    n     := count(overdue)
+    owed  := sum(overdue.open_amount)
+
+    switch block; data_day; n; owed {
+        mode: first
+        case "not_active"             : not_active because "{block.because}"
+        case "hand_over"              : hand_over  because "{block.because}"
+        case -; null                  : hand_over  because "the last day of the data is not known"
+        case "active"; -; 0           : release    because "no invoice is overdue"
+        case -; -; -; null            : hand_over  because "overdue invoices: {n}, at least one without an amount" set invoices_overdue := n
+        case "active"; -; -; < tolerance : release because "{owed} CZK overdue is under the tolerance"
+                                        set invoices_overdue := n, amount_overdue := owed
+        else                          : keep       because "overdue invoices: {n}, {owed} CZK in all"
+                                        set invoices_overdue := n, amount_overdue := owed
+    }
+}

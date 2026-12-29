@@ -1,0 +1,27 @@
+// Release a block, by the procedure of `data/order-release/30-procedure.sql`. The same action_id with the same block
+// gives the first answer again and changes nothing, so the call may be sent again when its answer was lost.
+package hartland.automation
+model automation
+
+def schema release_block_in { columns: [def column block_id { type: int }, def column action_id { type: text }] }
+def schema release_block_out { columns: [def column result_code { type: int }] }
+
+def operation release_order_block {
+    label: { en: "Release an order block", cs: "Uvolnit blokaci objednávky" },
+    kind: procedure,
+    connection: hartland_erp,
+    procedure: "hartland.release_order_block",
+    write: true,
+    request: release_block_in,
+    response: release_block_out,
+    idempotency: action_id,
+    code: result_code,
+    returns: {
+        0: done,
+        1: refused "the block is not active any more",
+        2: refused "there is no such block",
+        3: refused "the order is not held",
+        4: refused "the key was used for another block"
+    },
+    timeout: 30 seconds
+}

@@ -17,7 +17,7 @@ def world demo {
     def engine erp        { type: postgres }
     def engine automation { type: postgres }
 
-    // ERP is read-only until its new procedures and rights are defined and approved.
+    // No table of the ERP is written: a write is a call of a declared procedure, and the database gives the right to it.
     def storage erp_db {
         type: postgres, via: erp, hosts: [hartland]
     }
@@ -35,6 +35,21 @@ def world demo {
     def identity automation_decider { principal: "svc-hartland-automation", credential: TTR_CONN_AUTOMATION_DECIDER }   // no policy narrows it
     def identity process_engine     { principal: "process-engine",          credential: TTR_CONN_PROCESS_ENGINE }       // the engine's own client
     def identity marketa            { principal: "persona-marketa",         credential: TTR_CONN_PERSONA_MARKETA }
+
+    // ---- who may ask, and for what ----
+    // The process engine starts a workflow under its own client and polls for the result.
+    def client process_engine_client { keycloak_client: "process-engine", delivery: poll }
+
+    def grant { who: role.ops,                workflow: release_blocked_order, as: identity.automation_decider }
+    def grant { who: identity.process_engine, workflow: release_blocked_order, as: identity.automation_decider }
+
+    // Reads and writes as the named identity; when the request is for a user, a write also needs that user's right.
+    def deployment release_blocked_order {
+        workflow: release_blocked_order,
+        run_as: identity.automation_decider,
+        user: gates_writes,
+        deadline: 10 minutes
+    }
 
     // The process engine: REST in-cluster, and the egress proxy its HTTP connector calls the automation service through.
     def executor engine { extends: process_engine, url: "http://process-engine.process-engine.svc/engine-rest",

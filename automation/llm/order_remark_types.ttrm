@@ -1,0 +1,16 @@
+// The types a customer's remark can have. `unknown` belongs to every closed list and is not written.
+// What a type means is said twice: here for whoever reads the list, and in the prompt of `order_remark_type.ttrm` for the
+// model, which is sent the names alone. Change both, the golden set in `tests/`, and the rows of `comment_block`.
+package hartland.automation
+model automation
+
+def closed_list order_remark_types {
+    label: { en: "What an order remark asks for", cs: "Co žádá poznámka k objednávce" },
+    items: {
+        release_now: { description: "asks to send or release the order now or soon" },
+        hold: { description: "asks to wait with the order" },
+        change_order: { description: "asks for another item, quantity, price, address or date, or to cancel the order" },
+        no_request: { description: "asks for nothing" },
+        more_than_one: { description: "asks for two or more different things" }
+    }
+}

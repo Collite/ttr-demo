@@ -1,0 +1,29 @@
+// The customer's remarks hold the order. Every remark gets one type, and the rule set decides on the types.
+// It is given the remarks that were read as well as the types, so that a typing that was lost cannot release the order.
+// Only the remarks of an active block are read and sent to the model.
+uses world "hartland.worlds.demo"
+import hartland.*
+import hartland.automation.*
+
+recipe {
+    key: order_block.id
+    write_may_follow_typing: true
+
+    candidates blocks(out blocks) target erp """sql
+        SELECT b.id, b.sales_order_id, b.state
+        FROM   er.entity.order_block b
+        WHERE  b.block_type = 'comment'
+    """
+
+    context remarks(in blocks, out rows) target erp """sql
+        SELECT b.id, r.id AS remark_id, r.remark
+        FROM   blocks b JOIN er.entity.order_remark r ON r.sales_order_id = b.sales_order_id
+        WHERE  b.state = 'active'
+    """
+
+    context types(in remarks, out rows) llm order_remark_type per candidate (remark: remarks.remark)
+
+    decision verdict(in blocks, in remarks, in types) {
+        rules comment_block(state: blocks.state, remarks: remarks, types: types)
+    }
+}

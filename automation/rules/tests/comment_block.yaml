@@ -1,0 +1,50 @@
+rules: comment_block
+cases:
+  - name: one remark asks to send the order, the other for nothing
+    inputs: { state: active, remarks: [{ remark_id: 1 }, { remark_id: 2 }], types: [{ remark_type: release_now }, { remark_type: no_request }] }
+    expect: { route: release, because: "remarks read: 2, none asks to wait or for a change" }
+  - name: a block with no remark at all
+    inputs: { state: active, remarks: [], types: [] }
+    expect: { route: hand_over, because: "the block has no remark" }
+  - name: a remark that was not typed
+    inputs: { state: active, remarks: [{ remark_id: 1 }, { remark_id: 2 }], types: [{ remark_type: release_now }] }
+    expect: { route: hand_over, because: "remarks read: 2, typed: 1", values: { remarks_read: 2, remarks_typed: 1 } }
+  - name: no remark was typed
+    inputs: { state: active, remarks: [{ remark_id: 1 }], types: [] }
+    expect: { route: hand_over, because: "remarks read: 1, typed: 0" }
+  - name: more types than remarks
+    inputs: { state: active, remarks: [{ remark_id: 1 }], types: [{ remark_type: release_now }, { remark_type: release_now }] }
+    expect: { route: hand_over, because: "remarks read: 1, typed: 2" }
+  - name: a type without a remark
+    inputs: { state: active, remarks: [], types: [{ remark_type: release_now }] }
+    expect: { route: hand_over, because: "the block has no remark" }
+  - name: a remark that nobody can place
+    inputs: { state: active, remarks: [{ remark_id: 1 }, { remark_id: 2 }], types: [{ remark_type: release_now }, { remark_type: unknown }] }
+    expect: { route: hand_over, because: "at least one remark is not clear" }
+  - name: a typing without a value counts as unknown
+    inputs: { state: active, remarks: [{ remark_id: 1 }], types: [{ remark_type: null }] }
+    expect: { route: hand_over, because: "at least one remark is not clear" }
+  - name: a remark with two wishes
+    inputs: { state: active, remarks: [{ remark_id: 1 }], types: [{ remark_type: more_than_one }] }
+    expect: { route: hand_over, because: "at least one remark asks for more than one thing" }
+  - name: a change of the order
+    inputs: { state: active, remarks: [{ remark_id: 1 }], types: [{ remark_type: change_order }] }
+    expect: { route: hand_over, because: "the customer asks for a change of the order" }
+  - name: one of two remarks asks to wait
+    inputs: { state: active, remarks: [{ remark_id: 1 }, { remark_id: 2 }], types: [{ remark_type: release_now }, { remark_type: hold }] }
+    expect: { route: keep, because: "the customer asks to wait" }
+  - name: one remark asks to wait and the other for a change, which a person has to see
+    inputs: { state: active, remarks: [{ remark_id: 1 }, { remark_id: 2 }], types: [{ remark_type: hold }, { remark_type: change_order }] }
+    expect: { route: hand_over, because: "the customer asks for a change of the order" }
+  - name: the block was released, whatever the remark says
+    inputs: { state: released, remarks: [{ remark_id: 1 }], types: [{ remark_type: hold }] }
+    expect: { route: not_active, because: "the block is already released" }
+  - name: the remarks of a withdrawn block are not read
+    inputs: { state: withdrawn, remarks: [], types: [] }
+    expect: { route: not_active, because: "the block is already withdrawn" }
+  - name: the block has no state
+    inputs: { state: null, remarks: [{ remark_id: 1 }], types: [{ remark_type: release_now }] }
+    expect: { route: hand_over, because: "the block has no state" }
+  - name: a state that no row names
+    inputs: { state: frozen, remarks: [{ remark_id: 1 }], types: [{ remark_type: release_now }] }
+    expect: { route: hand_over, because: "the block is in the state frozen, which no rule covers" }
