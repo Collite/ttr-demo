@@ -1,6 +1,6 @@
 -- One made-up order that goes out whole: its customer has no outstanding invoice and its goods are in stock. The order and
 -- the customer are both `A3-0001`; no real row is changed. The way out is remove-example-order.sql.
--- After 20-rows.sql, never before: 20 numbers the held orders, and one more would move the blocks of the others.
+-- After 20-rows.sql, never before: 20 gives every held order its blocks, and this one would get others than it should.
 -- Refused as a whole when a key is taken or anything with the prefix `A3-` is there.
 --
 --   ordered on 31 October 2025: in none of the weeks that the summer and winter averages of the run-set read

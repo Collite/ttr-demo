@@ -60,7 +60,7 @@ In the pilot data every customer of an order held as `overdue` still owes, and e
 - **Everything of it begins with `A3-`,** which the data does not use: the order `A3-0001` and its customer `A3-0001`, who has no outstanding invoice.
 - **It adds** one row to each of `customer`, `delivery_point`, `sales_order` and `sales_order_line`, and two to `order_block`. No other row is changed.
 - **Any count or sum over those tables sees it.** Leave out what begins with `A3-` to get the numbers of the release. Its line has no price, and it was ordered in a week that the run-set's seasonal averages do not read.
-- **`remove-example-order.sql` takes it out again.** `reset.sql` brings it back to its first state like every other order.
+- **`remove-example-order.sql` takes it out again.** Run it first when the blocks are to be built anew: `20-rows.sql` would give this order the wrong ones. `reset.sql` brings it back to its first state like every other order.
 
 ## Tests
 

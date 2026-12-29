@@ -133,7 +133,9 @@ copy base winter
 pg winter -q -c "UPDATE hartland.sales_order SET ordered_on = DATE '2025-12-15' WHERE order_no = 'A3-0001'"
 if [ "$(season winter)" = "$(season plain)" ]; then bad "… the control: ordered in December it is seen"; else ok "… the control: ordered in December it is seen"; fi
 taken() { # taken <what> <sql> — a world with one key of it taken: the file is refused and leaves nothing
-  createdb "taken" -T plain && pg taken -q -c "$2" || bad "$1: the world was not built"
+  # Without the foreign keys, which the release's own tables do not have: with them nothing could stand there alone.
+  createdb "taken" -T plain && pg taken -tAq -c "SELECT format('ALTER TABLE %s DROP CONSTRAINT %I;', conrelid::regclass, conname) FROM pg_constraint WHERE contype = 'f' AND connamespace = 'hartland'::regnamespace" | pg taken -q -f - \
+    && pg taken -q -c "$2" || bad "$1: the world was not built"
   local before; before="$(state taken) $(pgq taken "SELECT count(*) FROM hartland.customer") $(pgq taken "SELECT count(*) FROM hartland.delivery_point")"
   refused "refused when $1 is taken" 'is taken, or the order is there already' taken 25-example-order.sql
   expect "… and nothing is added" "$(state taken) $(pgq taken "SELECT count(*) FROM hartland.customer") $(pgq taken "SELECT count(*) FROM hartland.delivery_point")" = "$before"
@@ -145,6 +147,12 @@ taken "the delivery point's id" "INSERT INTO hartland.delivery_point VALUES (688
 taken "the order's id" "INSERT INTO hartland.sales_order (sales_order_id, order_no, ordered_on, status, dc_site_id) VALUES (5844298841631906993, 'T-0099', DATE '2025-12-01', 'open', 1)"
 taken "the prefix in an order's number" "UPDATE hartland.sales_order SET order_no = 'A3-7' WHERE order_no = 'T-0000'"
 taken "the line's id" "UPDATE hartland.sales_order_line SET sales_order_line_id = 1550279644620629129 WHERE sales_order_line_id = 11"
+taken "the prefix in a delivery point's name" "UPDATE hartland.delivery_point SET name = 'A3-7'"
+taken "the customer of a delivery point" "UPDATE hartland.delivery_point SET customer_id = -4873708564884715571"
+taken "the customer of an order" "UPDATE hartland.sales_order SET customer_id = -4873708564884715571 WHERE order_no = 'T-0000'"
+taken "the order and the number of a line" "UPDATE hartland.sales_order_line SET sales_order_id = 5844298841631906993, line_no = 1 WHERE sales_order_line_id = 11"
+taken "the order of a block" "UPDATE hartland.order_block SET sales_order_id = 5844298841631906993 WHERE block_id = 1"
+taken "the customer of an invoice" "INSERT INTO hartland.invoice VALUES (1, -4873708564884715571)"
 createdb empty; sed '/^CREATE ROLE/d' "$HERE/fixture.sql" | pg empty -q -f - && apply empty 10-tables.sql
 refused "refused before 20-rows.sql" 'run 20-rows.sql first' empty 25-example-order.sql
 copy plain scarce
@@ -160,6 +168,14 @@ expect "… brings it back" "$(state whole)" = "$FIRST_STATE"
 applies "remove-example-order.sql after a release" gone remove-example-order.sql
 expect "nothing of it is left, and nothing else is gone" "$(others gone) $(pgq gone "SELECT (SELECT count(*) FROM hartland.sales_order) || ' ' || (SELECT count(*) FROM hartland.customer) || ' ' || (SELECT count(*) FROM hartland.delivery_point) || ' ' || (SELECT count(*) FROM hartland.order_block_call)") $(state gone)" = "$(others plain) 43 1 1 0 $(state plain)"
 applies "… a second time" gone remove-example-order.sql
+copy plain early
+pg early -q -f - < "$DIR/30-procedure.sql" && pg early -q -f - < "$DIR/40-rights.sql"
+next="$(pgq early "SELECT max(block_id) + 1 FROM hartland.order_block")"
+expect "a call for a number that has no block yet" "$(call early "$next" early-1)" = 2
+apply early 25-example-order.sql; expect "… which the example order then gets" "$(block early A3-0001 payment)" = "$next"
+expect "… and a release of it" "$(call early "$next" early-2)" = 0
+applies "… the way out" early remove-example-order.sql
+expect "… leaves the call that is not of the order, and only that" "$(pgq early "SELECT string_agg(action_id || ' ' || result_code, ', ') FROM hartland.order_block_call")" = "early-1 2"
 refused "verify.sql sees that it is missing" '0 orders with the prefix' gone verify.sql -v min_all_three=1
 applies "25-example-order.sql after the way out" gone 25-example-order.sql
 expect "the same rows again" "$(state gone)" = "$FIRST_STATE"
