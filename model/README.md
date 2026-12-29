@@ -8,7 +8,7 @@ Jediným kořenem modelu je tento adresář. Pro ukázky používáme [pilotní 
 | [M2 · analytika](STATUS-M2.md) | 36 cubeletů, 34 vazeb včetně pěti pozorovacích pohledů | Ověřit zrno a součty. Obecný plán a prodej nemají aktivní vazbu. Náklady a marže závislé na D89 zůstávají odložené. |
 | [M3 · slovník](STATUS-M3.md) | Česká terminologie a členové pilotu | Vyřešit kolize výrazů a ověřit odpovědi. Alternativní a historické seznamy zůstávají mimo snímek. |
 | [M4 · koncepty](STATUS-M4.md) | 479 konceptů, z toho 435 s vazbou na ER | Doplnit 44 nenavázaných konceptů a ověřit časové podmínky, role a parametry. |
-| [M5 · agent](STATUS-M5.md) | Stávající české pokyny a příklady stížností. V návrhu je deset otázek k SQL a dvanáct otázek H–L. | Ověřit oblast, oprávnění, načítání pokynů a odpovědi před zapnutím návrhů. |
+| [M5 · agent](STATUS-M5.md) | Stávající české pokyny a příklady stížností. Návrh obsahuje dvanáct otázek k devíti ukázkám SQL a samostatnou sadu dvanácti otázek H–L. | Ověřit oblast, oprávnění, načítání pokynů a odpovědi před zapnutím návrhů. |
 
 ## Jak číst stav
 
