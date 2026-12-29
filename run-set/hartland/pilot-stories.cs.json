@@ -1,0 +1,338 @@
+{
+  "version": 1,
+  "stories": [
+    {
+      "id": "chrudim",
+      "title": "Příjemka z Chrudimi",
+      "question": "Kterou příjemku máme prověřit jako první?",
+      "columns": [
+        "Příjemka",
+        "Sklad",
+        "Počet reklamací"
+      ],
+      "rows": [
+        [
+          "2025-11-06",
+          "Distribuční centrum Modřice",
+          "40"
+        ],
+        [
+          "2025-10-09",
+          "Distribuční centrum Modřice",
+          "1"
+        ]
+      ],
+      "takeaway": "Z 51 reklamací z 26. a 27. listopadu 2025 má 40 známou zásilku i výrobek. Všechny vedou k příjmu z 6. listopadu. Jedna zásilka čerpala také z příjmu z 9. října.",
+      "caution": "Simulace FIFO ukazuje 41 vazeb pro 40 reklamací. Je to vodítko k prověření, nikoli důkaz závady."
+    },
+    {
+      "id": "stock",
+      "title": "Zásoby v Modřicích",
+      "question": "Jak se z nedostatku zásob stal za čtyři dny přebytek?",
+      "columns": [
+        "Den",
+        "Na skladě (kartony)",
+        "Na cestě (kartony)",
+        "Dny krytí"
+      ],
+      "rows": [
+        [
+          "2024-03-31",
+          "789,2",
+          "0",
+          "5,97"
+        ],
+        [
+          "2024-04-01",
+          "0,0",
+          "6 600",
+          "0,00"
+        ],
+        [
+          "2024-04-02",
+          "0,0",
+          "6 600",
+          "0,00"
+        ],
+        [
+          "2024-04-03",
+          "0,0",
+          "6 600",
+          "0,00"
+        ],
+        [
+          "2024-04-04",
+          "3 960,0",
+          "2 640",
+          "29,69"
+        ],
+        [
+          "2024-04-05",
+          "6 345,2",
+          "0",
+          "47,57"
+        ]
+      ],
+      "takeaway": "Harcafé Gold 200 g má 4. dubna krytí 29,69 dne. O den později je krytí 47,57 dne, nad horní hranicí 35 dnů.",
+      "caution": "Počítadlo za celé období nedostatku uvádí 1 059 řádků. Nelze z něj vyčíslit ušlé tržby."
+    },
+    {
+      "id": "targets",
+      "title": "Splnění cíle akcí",
+      "question": "Zopakovali byste akci, které chybělo jen 0,20 procentního bodu?",
+      "columns": [
+        "Akce",
+        "Začátek",
+        "Nárůst poptávky",
+        "Cíl"
+      ],
+      "rows": [
+        [
+          "Polévky v kelímku – zpátky do školy",
+          "2025-08-25",
+          "17,80 %",
+          "18,00 %"
+        ],
+        [
+          "Prémiové polévky 1+1 zdarma",
+          "2025-10-13",
+          "234,45 %",
+          "90,00 %"
+        ]
+      ],
+      "takeaway": "Cíl splnilo 44 ze 49 vyhodnocených akcí. Kelímkovým polévkám chybělo 0,20 procentního bodu. U prémiových polévek dosáhl simulovaný nákup médií 928 390 Kč při rozpočtu 3,5 milionu Kč.",
+      "caution": "U 27 záznamů výsledek neznáme. Simulovaná poptávka před stanovením ceny nevypovídá o zisku."
+    },
+    {
+      "id": "season",
+      "title": "Sezónnost objednávek",
+      "question": "Máme na zimu zvýšit zásoby u všech řad stejně?",
+      "columns": [
+        "Řada",
+        "Zima · průměr kartonů za týden",
+        "Léto · průměr kartonů za týden",
+        "Poměr"
+      ],
+      "rows": [
+        [
+          "Prémiové polévky",
+          "6 371",
+          "1 992",
+          "3,198"
+        ],
+        [
+          "Sáčkové polévky",
+          "20 076",
+          "7 471",
+          "2,687"
+        ],
+        [
+          "Polévky v kelímku",
+          "11 129",
+          "5 628",
+          "1,978"
+        ],
+        [
+          "Gold",
+          "17 966",
+          "9 529",
+          "1,885"
+        ],
+        [
+          "Espresso",
+          "5 287",
+          "3 423",
+          "1,545"
+        ],
+        [
+          "Kávové směsi",
+          "18 280",
+          "12 296",
+          "1,487"
+        ],
+        [
+          "Classic",
+          "10 020",
+          "7 771",
+          "1,289"
+        ],
+        [
+          "Instantní nudle",
+          "7 949",
+          "6 585",
+          "1,207"
+        ],
+        [
+          "Bez kofeinu",
+          "2 923",
+          "2 739",
+          "1,067"
+        ],
+        [
+          "Profi káva",
+          "970",
+          "1 024",
+          "0,948"
+        ],
+        [
+          "Profi gastro",
+          "375",
+          "458",
+          "0,819"
+        ]
+      ],
+      "takeaway": "Průměrný týdenní počet objednaných kartonů v zimě je u prémiových polévek asi 3,20násobkem letního průměru. U řady Profi gastro dosahuje 82 %.",
+      "caution": "Zima zahrnuje týdny 45–52 a 1–8, léto týdny 27–33. Poslední týden roku 2025 je zastoupen třemi dny."
+    },
+    {
+      "id": "tv",
+      "title": "Akce s televizní podporou",
+      "question": "Jak se lišily televizní akce prémiových a ostatních řad?",
+      "columns": [
+        "Řady",
+        "Počet akcí",
+        "Průměrný nárůst"
+      ],
+      "rows": [
+        [
+          "Prémiové",
+          "10",
+          "148,7 %"
+        ],
+        [
+          "Ostatní",
+          "6",
+          "70,7 %"
+        ]
+      ],
+      "takeaway": "Rozdíl v průměrném nárůstu simulované poptávky činí 78 procentních bodů. Dalších osm záznamů nemá známý výsledek.",
+      "caution": "Obě skupiny měly televizní podporu. Samotný účinek reklamy z nich nelze určit."
+    },
+    {
+      "id": "visits",
+      "title": "Obchodní návštěvy",
+      "question": "Jak často je k obchodní návštěvě přiřazena objednávka?",
+      "columns": [
+        "Měsíc",
+        "Návštěvy",
+        "S objednávkou",
+        "Podíl"
+      ],
+      "rows": [
+        [
+          "2025-01",
+          "7 100",
+          "3 569",
+          "50,27 %"
+        ],
+        [
+          "2025-06",
+          "6 986",
+          "3 461",
+          "49,54 %"
+        ]
+      ],
+      "takeaway": "V obou měsících se objednávka ze stejného dne váže přibližně k polovině návštěv. Každá návštěva se započítá jen jednou.",
+      "caution": "Vazba vyžaduje stejnou návštěvu, zákazníka, datum a zdroj. Sama o sobě nepotvrzuje dodání."
+    },
+    {
+      "id": "stores",
+      "title": "Sortiment podle místa",
+      "question": "Která řada vede v prodejnách na různých místech?",
+      "columns": [
+        "Typ místa",
+        "Vedoucí řada",
+        "Jednoznačné prvenství",
+        "Celkem",
+        "Shoda na prvním místě"
+      ],
+      "rows": [
+        [
+          "Dopravní uzel",
+          "Kávové směsi",
+          "274",
+          "276",
+          "1"
+        ],
+        [
+          "Vesnice",
+          "Sáčkové polévky",
+          "1 351",
+          "1 403",
+          "19"
+        ],
+        [
+          "Hlavní třída",
+          "Gold",
+          "900",
+          "915",
+          "6"
+        ]
+      ],
+      "takeaway": "Ve vybraných maloobchodních prodejnách s jednoznačnou vazbou na zákazníka a kladným objemem objednávek v roce 2025 vedou u dopravních uzlů kávové směsi, na vesnicích sáčkové polévky a na hlavních třídách Gold.",
+      "caution": "Každá vybraná prodejna má jeden hlas. Shody zůstávají v celkovém počtu prodejen."
+    },
+    {
+      "id": "loans",
+      "title": "Zápůjčky stojanů Harcafé",
+      "question": "Kolik zápůjček stojanů z roku 2025 zůstávalo na konci roku otevřených?",
+      "columns": [
+        "Stav",
+        "Zápůjčky"
+      ],
+      "rows": [
+        [
+          "Vráceno do 31. 12. 2025",
+          "234"
+        ],
+        [
+          "Vráceno později",
+          "30"
+        ],
+        [
+          "Bez data vrácení",
+          "165"
+        ]
+      ],
+      "takeaway": "Z 429 zápůjček zahájených v roce 2025 zůstávalo na konci roku otevřených 195. Medián délky 234 ukončených zápůjček činil 122 dnů.",
+      "caution": "Chybějící datum vrácení neprokazuje ztrátu stojanu. Počítáme zápůjčky, nikoli unikátní stojany."
+    },
+    {
+      "id": "refunds",
+      "title": "Žádosti a finanční vypořádání",
+      "question": "Co skutečně víme o vyřízení žádosti o výměnu?",
+      "columns": [
+        "Požadavek",
+        "Řádků",
+        "Uhrazeno",
+        "Otevřeno",
+        "Nulová hodnota"
+      ],
+      "rows": [
+        [
+          "Výměna",
+          "1 738",
+          "1 720",
+          "9",
+          "9"
+        ],
+        [
+          "Vrácení peněz",
+          "1 838",
+          "1 824",
+          "4",
+          "10"
+        ],
+        [
+          "Náhrada",
+          "1 787",
+          "1 770",
+          "4",
+          "13"
+        ]
+      ],
+      "takeaway": "Z 1 738 řádků žádostí o výměnu má 1 720 stav uhrazeno, devět otevřeno a devět nulovou hodnotu.",
+      "caution": "Stav k 31. prosinci 2025 vypovídá o finančním vypořádání. Dodání náhradního zboží musí doložit zásilka."
+    }
+  ]
+}

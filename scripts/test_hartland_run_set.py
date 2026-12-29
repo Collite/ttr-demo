@@ -1,4 +1,7 @@
-"""Offline release contract. No SQL, browser or routing requests are executed."""
+"""Offline release contract. No SQL, notebook, browser or routing requests are executed."""
+import ast
+from html.parser import HTMLParser
+import json
 from pathlib import Path
 import unittest
 
@@ -6,6 +9,23 @@ import unittest
 RUN_SET = Path(__file__).resolve().parents[1] / "run-set"
 PACK = RUN_SET / "hartland"
 SCENES = ("chrudim", "season", "tv", "visits", "stores", "loans", "targets", "stock", "refunds")
+STUDIO_ORDER = ("chrudim", "stock", "targets", "season", "tv", "visits", "stores", "loans", "refunds")
+
+
+class LocalLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = set()
+
+    def handle_starttag(self, tag, attrs):
+        for name, value in attrs:
+            if name in ("href", "src"):
+                self.links.add(value)
+
+
+def query_lines(script):
+    # The annotated copies insert whole-line comments around the original SQL.
+    return [line.rstrip() for line in script.splitlines() if line.strip() and not line.lstrip().startswith("--")]
 
 
 class HartlandRunSet(unittest.TestCase):
@@ -34,3 +54,67 @@ class HartlandRunSet(unittest.TestCase):
         for name in queries:
             with self.subTest(name=name):
                 self.assertTrue((sql / name).read_text(encoding="utf-8").strip().endswith(";"))
+
+    def test_story_index_and_standalone_kits(self):
+        root = PACK / "stories"
+        index = LocalLinks()
+        index.feed((root / "index.html").read_text(encoding="utf-8"))
+        for number, name in enumerate(SCENES, 1):
+            folder = f"{number:02}-{name}"
+            with self.subTest(scene=name):
+                for filename in ("story.html", "presenter.html", f"{name}.sql", f"{name}.ipynb"):
+                    self.assertIn(f"{folder}/{filename}", index.links)
+                    self.assertTrue((root / folder / filename).is_file())
+                nb = json.loads((root / folder / f"{name}.ipynb").read_text(encoding="utf-8"))
+                self.assertEqual(nb["nbformat"], 4)
+                code = [cell for cell in nb["cells"] if cell["cell_type"] == "code"]
+                self.assertTrue(code)
+                for cell in code:
+                    self.assertEqual(cell["outputs"], [])
+                    self.assertIsNone(cell["execution_count"])
+                    ast.parse("".join(cell["source"]))
+        for page in root.rglob("*.html"):
+            links = LocalLinks()
+            links.feed(page.read_text(encoding="utf-8"))
+            for link in links.links:
+                with self.subTest(page=page.name, link=link):
+                    target = (page.parent / link.split("#", 1)[0]).resolve() if not link.startswith("#") else page.resolve()
+                    self.assertTrue(target.is_relative_to(PACK.resolve()) and target.is_file())
+
+    def test_notebook_sql_preserves_the_reference_query(self):
+        for number, scene in enumerate(SCENES, 1):
+            with self.subTest(scene=scene):
+                script = PACK / "stories" / f"{number:02}-{scene}" / f"{scene}.sql"
+                lines = query_lines(script.read_text(encoding="utf-8"))
+                source = query_lines((PACK / "sql" / script.name).read_text(encoding="utf-8"))
+                self.assertEqual(lines[:3], [
+                    "BEGIN TRANSACTION READ ONLY;",
+                    "SET TRANSACTION READ ONLY;",
+                    "SET LOCAL search_path = pg_catalog, hartland, pg_temp;",
+                ])
+                for line, setting in zip(lines[3:6], ("statement_timeout", "lock_timeout", "idle_in_transaction_session_timeout")):
+                    self.assertRegex(line, rf"^SET LOCAL {setting} = '[1-9][0-9]*(s|min)';$")
+                self.assertEqual(lines[6:], source + ["ROLLBACK;"])
+
+    def test_czech_library_contains_only_the_nine_display_tables(self):
+        payload = json.loads((PACK / "pilot-stories.cs.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(payload), {"version", "stories"})
+        self.assertIs(type(payload["version"]), int)
+        self.assertEqual(payload["version"], 1)
+        self.assertEqual(tuple(s["id"] for s in payload["stories"]), STUDIO_ORDER)
+        for story in payload["stories"]:
+            with self.subTest(scene=story["id"]):
+                self.assertEqual(set(story), {"id", "title", "question", "columns", "rows", "takeaway", "caution"})
+                columns, rows = story["columns"], story["rows"]
+                self.assertIsInstance(columns, list)
+                self.assertIsInstance(rows, list)
+                self.assertTrue(2 <= len(columns) <= 6)
+                self.assertTrue(1 <= len(rows) <= 12)
+                labels = [story[k] for k in ("title", "question", "takeaway", "caution")]
+                for row in rows:
+                    self.assertIsInstance(row, list)
+                    self.assertEqual(len(row), len(columns))
+                    labels.extend(row)
+                for text in columns + labels:
+                    self.assertIsInstance(text, str)
+                    self.assertTrue(1 <= len(text) <= 400 and text == text.strip())
