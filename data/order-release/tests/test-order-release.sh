@@ -77,12 +77,15 @@ pg base -q -f - < "$HERE/fixture.sql" || exit 1
 echo "== the files, in their order, and each a second time"
 applies "10-tables.sql" base 10-tables.sql
 applies "20-rows.sql" base 20-rows.sql
+copy base plain
+applies "25-example-order.sql" base 25-example-order.sql
 applies "30-procedure.sql" base 30-procedure.sql
 applies "40-rights.sql" base 40-rights.sql
 applies "verify.sql" base verify.sql -v min_all_three=1
 FIRST_STATE="$(state base)"
 refused "10-tables.sql again is refused" 'already exists' base 10-tables.sql
 refused "20-rows.sql again is refused" 'there are rows already' base 20-rows.sql
+refused "25-example-order.sql again is refused" 'is taken, or the order is there already' base 25-example-order.sql
 applies "30-procedure.sql again" base 30-procedure.sql
 applies "40-rights.sql again" base 40-rights.sql
 applies "verify.sql again" base verify.sql -v min_all_three=1
@@ -91,9 +94,9 @@ refused "verify.sql asks for twenty orders with all three when nothing else is s
 
 echo "== the rows"
 expect "a payment block for every held order and for no other" \
-  "$(pgq base "SELECT count(*) || ' ' || count(*) FILTER (WHERE status = 'held') FROM hartland.order_block JOIN hartland.sales_order USING (sales_order_id) WHERE block_type = 'payment'")" = "40 40"
+  "$(pgq base "SELECT count(*) || ' ' || count(*) FILTER (WHERE status = 'held') FROM hartland.order_block JOIN hartland.sales_order USING (sales_order_id) WHERE block_type = 'payment' AND order_no LIKE 'T-%'")" = "40 40"
 expect "a stock block for the orders above the last day's stock, not for those equal to it or without a row" \
-  "$(pgq base "SELECT string_agg(right(order_no, 2), ' ' ORDER BY order_no) FROM hartland.order_block JOIN hartland.sales_order USING (sales_order_id) WHERE block_type = 'stock'")" = "28 29 32 33 36 37 40"
+  "$(pgq base "SELECT string_agg(right(order_no, 2), ' ' ORDER BY order_no) FROM hartland.order_block JOIN hartland.sales_order USING (sales_order_id) WHERE block_type = 'stock' AND order_no LIKE 'T-%'")" = "28 29 32 33 36 37 40"
 expect "no block for an order that is not held" \
   "$(pgq base "SELECT count(*) FROM hartland.order_block JOIN hartland.sales_order USING (sales_order_id) WHERE order_no IN ('T-0000', 'T-0041', 'T-0042')")" -eq 0
 expect "remarks exactly for the orders with a comment block" \
@@ -104,8 +107,86 @@ expect "blocks that are withdrawn" "$(pgq base "SELECT count(*) FROM hartland.or
 expect "the keys run from 1 without a gap" \
   "$(pgq base "SELECT (SELECT min(block_id) = 1 AND max(block_id) = count(*) FROM hartland.order_block) AND (SELECT min(remark_id) = 1 AND max(remark_id) = count(*) FROM hartland.order_remark)")" = t
 createdb twin
-sed '/^CREATE ROLE/d' "$HERE/fixture.sql" | pg twin -q -f - && apply twin 10-tables.sql && apply twin 20-rows.sql
+sed '/^CREATE ROLE/d' "$HERE/fixture.sql" | pg twin -q -f - && apply twin 10-tables.sql && apply twin 20-rows.sql && apply twin 25-example-order.sql
 expect "a second build from the same world has the same rows" "$(state twin)" = "$FIRST_STATE"
+
+echo "== the example order"
+others() { # others <db> — one fingerprint of everything but the example order
+  pgq "$1" "SELECT md5(string_agg(x, '|' ORDER BY x)) FROM (
+              SELECT 'b' || b::text AS x FROM hartland.order_block b JOIN hartland.sales_order o USING (sales_order_id) WHERE order_no NOT LIKE 'A3-%' UNION ALL
+              SELECT 'r' || r::text FROM hartland.order_remark r UNION ALL
+              SELECT 'l' || l::text FROM hartland.sales_order_line l JOIN hartland.sales_order o USING (sales_order_id) WHERE order_no NOT LIKE 'A3-%' UNION ALL
+              SELECT 'o' || o::text FROM hartland.sales_order o WHERE order_no NOT LIKE 'A3-%' UNION ALL
+              SELECT 'k' || c::text FROM hartland.customer c WHERE code NOT LIKE 'A3-%' UNION ALL
+              SELECT 'd' || d::text FROM hartland.delivery_point d WHERE name NOT LIKE 'A3-%' UNION ALL
+              SELECT 's' || s::text FROM hartland.stock_day s) s"
+}
+season() { PGOPTIONS='-c search_path=hartland' pg "$1" -tAq -f - < "$DIR/../../run-set/hartland/sql/season.sql"; }
+expect "its two blocks, active, behind all the others" \
+  "$(blocks base A3-0001) $(pgq base "SELECT min(block_id) = (SELECT count(*) - 1 FROM hartland.order_block) FROM hartland.order_block JOIN hartland.sales_order USING (sales_order_id) WHERE order_no = 'A3-0001'")" = "payment=active stock=active t"
+expect "it asks for the item with the most free stock, in that centre" \
+  "$(pgq base "SELECT sku_id || ' ' || dc_site_id || ' ' || qty_cases FROM hartland.sales_order_line JOIN hartland.sales_order USING (sales_order_id) WHERE order_no = 'A3-0001'")" = "2 1 2.000"
+expect "nothing else is changed" "$(others base)" = "$(others plain)"
+expect "the seasonal averages do not see it" "$(season base)" = "$(season plain)"
+expect "… and there is something to see" "$(season plain | wc -l | tr -d ' ')" = 1
+copy base winter
+pg winter -q -c "UPDATE hartland.sales_order SET ordered_on = DATE '2025-12-15' WHERE order_no = 'A3-0001'"
+if [ "$(season winter)" = "$(season plain)" ]; then bad "… the control: ordered in December it is seen"; else ok "… the control: ordered in December it is seen"; fi
+taken() { # taken <what> <sql> — a world with one key of it taken: the file is refused and leaves nothing
+  # Without the foreign keys, which the release's own tables do not have: with them nothing could stand there alone.
+  createdb "taken" -T plain && pg taken -tAq -c "SELECT format('ALTER TABLE %s DROP CONSTRAINT %I;', conrelid::regclass, conname) FROM pg_constraint WHERE contype = 'f' AND connamespace = 'hartland'::regnamespace" | pg taken -q -f - \
+    && pg taken -q -c "$2" || bad "$1: the world was not built"
+  local before; before="$(state taken) $(pgq taken "SELECT count(*) FROM hartland.customer") $(pgq taken "SELECT count(*) FROM hartland.delivery_point")"
+  refused "refused when $1 is taken" 'is taken, or the order is there already' taken 25-example-order.sql
+  expect "… and nothing is added" "$(state taken) $(pgq taken "SELECT count(*) FROM hartland.customer") $(pgq taken "SELECT count(*) FROM hartland.delivery_point")" = "$before"
+  pgq postgres "DROP DATABASE taken" >/dev/null
+}
+taken "the customer's id" "INSERT INTO hartland.customer VALUES (-4873708564884715571, 'T-2', 'Test', 'small_retail', 14, 'small_retail', 'active')"
+taken "the prefix in a customer's code" "UPDATE hartland.customer SET code = 'A3-7'"
+taken "the delivery point's id" "INSERT INTO hartland.delivery_point VALUES (6883107438496109450, 1, 'Test', 'Town 1', 11, 1, 15)"
+taken "the order's id" "INSERT INTO hartland.sales_order (sales_order_id, order_no, ordered_on, status, dc_site_id) VALUES (5844298841631906993, 'T-0099', DATE '2025-12-01', 'open', 1)"
+taken "the prefix in an order's number" "UPDATE hartland.sales_order SET order_no = 'A3-7' WHERE order_no = 'T-0000'"
+taken "the line's id" "UPDATE hartland.sales_order_line SET sales_order_line_id = 1550279644620629129 WHERE sales_order_line_id = 11"
+taken "the prefix in a delivery point's name" "UPDATE hartland.delivery_point SET name = 'A3-7'"
+taken "the customer of a delivery point" "UPDATE hartland.delivery_point SET customer_id = -4873708564884715571"
+taken "the customer of an order" "UPDATE hartland.sales_order SET customer_id = -4873708564884715571 WHERE order_no = 'T-0000'"
+taken "the order and the number of a line" "UPDATE hartland.sales_order_line SET sales_order_id = 5844298841631906993, line_no = 1 WHERE sales_order_line_id = 11"
+taken "the order of a block" "UPDATE hartland.order_block SET sales_order_id = 5844298841631906993 WHERE block_id = 1"
+taken "the customer of an invoice" "INSERT INTO hartland.invoice VALUES (1, -4873708564884715571)"
+createdb empty; sed '/^CREATE ROLE/d' "$HERE/fixture.sql" | pg empty -q -f - && apply empty 10-tables.sql
+refused "refused before 20-rows.sql" 'run 20-rows.sql first' empty 25-example-order.sql
+copy plain scarce
+pg scarce -q -c "UPDATE hartland.stock_day SET reserved_cases = greatest(on_hand_cases - 1, 0)"
+refused "refused when nothing is free: what is reserved is not" 'has 2 free cases' scarce 25-example-order.sql
+copy base whole
+expect "the first of its blocks" "$(call whole "$(block whole A3-0001 payment)" e-1) $(order whole A3-0001)" = "0 held overdue"
+refused "verify.sql sees a block of it that is not active" 'are not both active' whole verify.sql -v min_all_three=1
+expect "the second: the order is released" "$(call whole "$(block whole A3-0001 stock)" e-2) $(order whole A3-0001)" = "0 released overdue"
+copy whole gone
+applies "reset.sql" whole reset.sql
+expect "… brings it back" "$(state whole)" = "$FIRST_STATE"
+applies "remove-example-order.sql after a release" gone remove-example-order.sql
+expect "nothing of it is left, and nothing else is gone" "$(others gone) $(pgq gone "SELECT (SELECT count(*) FROM hartland.sales_order) || ' ' || (SELECT count(*) FROM hartland.customer) || ' ' || (SELECT count(*) FROM hartland.delivery_point) || ' ' || (SELECT count(*) FROM hartland.order_block_call)") $(state gone)" = "$(others plain) 43 1 1 0 $(state plain)"
+applies "… a second time" gone remove-example-order.sql
+copy plain early
+pg early -q -f - < "$DIR/30-procedure.sql" && pg early -q -f - < "$DIR/40-rights.sql"
+next="$(pgq early "SELECT max(block_id) + 1 FROM hartland.order_block")"
+expect "a call for a number that has no block yet" "$(call early "$next" early-1)" = 2
+apply early 25-example-order.sql; expect "… which the example order then gets" "$(block early A3-0001 payment)" = "$next"
+expect "… and a release of it" "$(call early "$next" early-2)" = 0
+applies "… the way out" early remove-example-order.sql
+expect "… leaves the call that is not of the order, and only that" "$(pgq early "SELECT string_agg(action_id || ' ' || result_code, ', ') FROM hartland.order_block_call")" = "early-1 2"
+refused "verify.sql sees that it is missing" '0 orders with the prefix' gone verify.sql -v min_all_three=1
+applies "25-example-order.sql after the way out" gone 25-example-order.sql
+expect "the same rows again" "$(state gone)" = "$FIRST_STATE"
+wrong() { # wrong <what> <words> <sql> — verify.sql sees it
+  pgq postgres "DROP DATABASE IF EXISTS wrong" >/dev/null; copy base wrong; pg wrong -q -c "$3" || bad "$1: the fault itself failed"
+  refused "verify.sql sees $1" "$2" wrong verify.sql -v min_all_three=1
+}
+wrong "a second order with the prefix" '2 orders with the prefix' "UPDATE hartland.sales_order SET order_no = 'A3-7' WHERE order_no = 'T-0000'"
+wrong "an invoice of its customer" 'has an invoice' "INSERT INTO hartland.invoice VALUES (1, -4873708564884715571)"
+wrong "goods that are reserved" 'are not all in stock' "UPDATE hartland.stock_day SET reserved_cases = 24 WHERE sku_id = 2 AND on_hand_cases = 25"
+wrong "two lines that are too much together" 'are not all in stock' "INSERT INTO hartland.sales_order_line SELECT 9001, sales_order_id, 2, 2, 24 FROM hartland.sales_order WHERE order_no = 'A3-0001'"
 
 echo "== the codes"
 copy base codes

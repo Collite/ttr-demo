@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nine demo stories · Hartland</title><style>
+:root{--ink:#172e3b;--sea:#006b62;--sub:#405966;--line:#c8d7d6;--paper:#fffefa;--red:#a03e18}
+*{box-sizing:border-box}body{margin:0;background:#eef2f0;color:var(--ink);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(100%,980px);margin:2rem auto;padding:clamp(20px,5vw,62px);background:var(--paper);border-top:7px solid var(--sea)}
+header,footer,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,.tag,small,footer,dt{font-size:.77rem;letter-spacing:.07em;color:var(--sea);font-weight:700}
+header{border-bottom:1px solid var(--line);padding-bottom:1.05rem;text-transform:uppercase}
+a{color:var(--sea);text-underline-offset:4px}a:hover{color:var(--red)}
+h1,h2,.hero{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.03em;line-height:1.07;font-weight:500;margin:0}
+h1{font-size:clamp(2rem,4.6vw,3.3rem);margin:.65em 0 .4em;max-width:23em}
+h2{font-size:1.65rem;margin-top:.85em}p{margin:.5em 0 .85em}.lead{font-size:1.22em;line-height:1.45}
+.hero{font-size:clamp(2.4rem,4.3vw,3.45rem);color:var(--sea);font-variant-numeric:lining-nums;margin:.3em 0 .13em}
+figure{margin:22px 0;padding:24px 0;display:grid;grid-template-columns:31% 1fr;gap:5%;border-block:1px solid var(--line);align-items:center}
+.chart{display:grid;gap:12px}.line{gap:4px;font-size:.92em}.rail{background:#e2eae6;height:10px;border-radius:1px;margin-top:3px}.rail b{height:100%;display:block;background:var(--sea)}
+.chart>div:first-child b{background:#b24c25}.call{background:#e7f2ef;padding:1em 1.2em;margin:1.1em 0;border-left:4px solid var(--sea)}
+.call p:last-child{margin-bottom:0}.note{font-size:.94em;color:var(--sub)}
+nav{justify-content:flex-start;column-gap:22px;margin-top:1.5em;font-size:.89em;font-weight:600}
+.step{display:grid;grid-template-columns:10% 27% 1fr;gap:1%;border-top:1px solid var(--line);padding:.72em 0}
+.step b{color:var(--sea)}time{color:var(--red);font-variant-numeric:tabular-nums;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:5%}.grid>*{min-width:0}code{font-size:.89em;overflow-wrap:anywhere}
+footer{font-weight:400;border-top:1px solid var(--line);margin-top:22px;padding-top:12px;color:var(--sub);letter-spacing:0}
+.index{display:grid;grid-template-columns:6% 1fr auto;align-items:center;gap:12px;border-top:1px solid var(--line);padding:14px 0}.index a{text-decoration:none}.index strong{display:block}.index>span{display:flex;gap:14px;font-size:.88em}.index span a{text-decoration:underline}
+@media(max-width:680px){figure,.grid,.step,.index{grid-template-columns:1fr;gap:6px}main{margin:0}.lead{font-size:1.05em}}
+@page{size:A4;margin:16mm}
+@media print{body{background:white;font-size:10.4pt;line-height:1.4}main{margin:0;width:100%;padding:12px 0 0}h1{font-size:24pt}h2{font-size:16pt}.hero{font-size:27pt}.chart{gap:6px}.step{padding:7px 0}figure{padding:12px 0}.rail,.call{print-color-adjust:exact;-webkit-print-color-adjust:exact}nav,header a{display:none}.index{padding:6px 0}.index,.step,figure,footer{break-inside:avoid}a{text-decoration:none}}
+</style></head>
+<body><main><header><span>Hartland &nbsp; / &nbsp; Czech pilot &nbsp; / &nbsp; 2024–25</span><a href="index.html">All nine stories</a></header>
+<h1>Nine questions for Hartland</h1>
+<p class="lead">Choose a business question for the audience. Keep the notes on your own screen. Use the same figures in the offline demo, a SQL client or a pandas notebook.</p>
+<div class="call"><small>FIVE-MINUTE ROUTE</small><p>Start with <a href="01-chrudim/presenter.html">the extra receipt link</a>. Then switch to <a href="07-targets/presenter.html">the narrow miss</a>. For an operations audience, finish with <a href="08-stock/presenter.html">the stock already in transit</a>.</p></div>
+<div class="index"><small>01</small><a href="01-chrudim/story.html"><strong>Chrudim investigation</strong>Which receipt should Quality inspect first?</a><span><a href="01-chrudim/presenter.html">Notes</a><a href="01-chrudim/chrudim.sql" download>SQL</a><a href="01-chrudim/chrudim.ipynb" download>Pandas</a></span></div>
+<div class="index"><small>02</small><a href="02-season/story.html"><strong>Seasonality</strong>Would one winter stock plan fit every line?</a><span><a href="02-season/presenter.html">Notes</a><a href="02-season/season.sql" download>SQL</a><a href="02-season/season.ipynb" download>Pandas</a></span></div>
+<div class="index"><small>03</small><a href="03-tv/story.html"><strong>TV offers</strong>How did premium offers perform on TV?</a><span><a href="03-tv/presenter.html">Notes</a><a href="03-tv/tv.sql" download>SQL</a><a href="03-tv/tv.ipynb" download>Pandas</a></span></div>
+<div class="index"><small>04</small><a href="04-visits/story.html"><strong>Sales visits</strong>Did fewer visits turn into orders in June?</a><span><a href="04-visits/presenter.html">Notes</a><a href="04-visits/visits.sql" download>SQL</a><a href="04-visits/visits.ipynb" download>Pandas</a></span></div>
+<div class="index"><small>05</small><a href="05-stores/story.html"><strong>Store mix</strong>Which product belongs at the front of the store?</a><span><a href="05-stores/presenter.html">Notes</a><a href="05-stores/stores.sql" download>SQL</a><a href="05-stores/stores.ipynb" download>Pandas</a></span></div>
+<div class="index"><small>06</small><a href="06-loans/story.html"><strong>Display loans</strong>Which displays still needed follow-up at year-end?</a><span><a href="06-loans/presenter.html">Notes</a><a href="06-loans/loans.sql" download>SQL</a><a href="06-loans/loans.ipynb" download>Pandas</a></span></div>
+<div class="index"><small>07</small><a href="07-targets/story.html"><strong>Promotion targets</strong>Would you repeat the offer that just missed?</a><span><a href="07-targets/presenter.html">Notes</a><a href="07-targets/targets.sql" download>SQL</a><a href="07-targets/targets.ipynb" download>Pandas</a></span></div>
+<div class="index"><small>08</small><a href="08-stock/story.html"><strong>Stock</strong>How did zero cover become excess stock in four days?</a><span><a href="08-stock/presenter.html">Notes</a><a href="08-stock/stock.sql" download>SQL</a><a href="08-stock/stock.ipynb" download>Pandas</a></span></div>
+<div class="index"><small>09</small><a href="09-refunds/story.html"><strong>Refunds</strong>Does an exchange request tell us what happened?</a><span><a href="09-refunds/presenter.html">Notes</a><a href="09-refunds/refunds.sql" download>SQL</a><a href="09-refunds/refunds.ipynb" download>Pandas</a></span></div>
+<h2>How to present</h2>
+<p><strong>Screen.</strong> Open the <a href="../Hartland.html">offline demo</a> and pick the scene by name. Each story and notes page is printable. Studio’s direct pilot has the opening complaint counts. The offline demo provides all nine scenes.</p>
+<p><strong>Pandas.</strong> Open a downloaded notebook in Jupyter and run all cells. Each has its own synthetic SQL result. Change the example in section 4 to explore it. Install the <a href="requirements.txt">Python dependencies</a> once in your notebook environment.</p>
+<p><strong>SQL.</strong> Use a fresh session on a trusted, isolated PostgreSQL 16 copy of the matching pilot. Run one whole script. The queries are read-only and finish with rollback. Access to Studio alone does not provide database access.</p>
+<p class="note">All examples use the January 2024–December 2025 simulation. The SQL files reproduce the query definitions used in the D216 rehearsal. For setup and provenance see the <a href="README.md">guide</a>.</p>
+<footer><span>Simulated Czech pilot · 2024–25 &nbsp; / &nbsp; © OpenStreetMap contributors · Zdroj: ČSÚ</span><a href="../NOTICE.md">Data notice</a></footer>
+</main></body></html>

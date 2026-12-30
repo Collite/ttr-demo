@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does an exchange request tell us what happened? · Hartland</title><style>
+:root{--ink:#172e3b;--sea:#006b62;--sub:#405966;--line:#c8d7d6;--paper:#fffefa;--red:#a03e18}
+*{box-sizing:border-box}body{margin:0;background:#eef2f0;color:var(--ink);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(100%,980px);margin:2rem auto;padding:clamp(20px,5vw,62px);background:var(--paper);border-top:7px solid var(--sea)}
+header,footer,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,.tag,small,footer,dt{font-size:.77rem;letter-spacing:.07em;color:var(--sea);font-weight:700}
+header{border-bottom:1px solid var(--line);padding-bottom:1.05rem;text-transform:uppercase}
+a{color:var(--sea);text-underline-offset:4px}a:hover{color:var(--red)}
+h1,h2,.hero{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.03em;line-height:1.07;font-weight:500;margin:0}
+h1{font-size:clamp(2rem,4.6vw,3.3rem);margin:.65em 0 .4em;max-width:23em}
+h2{font-size:1.65rem;margin-top:.85em}p{margin:.5em 0 .85em}.lead{font-size:1.22em;line-height:1.45}
+.hero{font-size:clamp(2.4rem,4.3vw,3.45rem);color:var(--sea);font-variant-numeric:lining-nums;margin:.3em 0 .13em}
+figure{margin:22px 0;padding:24px 0;display:grid;grid-template-columns:31% 1fr;gap:5%;border-block:1px solid var(--line);align-items:center}
+.chart{display:grid;gap:12px}.line{gap:4px;font-size:.92em}.rail{background:#e2eae6;height:10px;border-radius:1px;margin-top:3px}.rail b{height:100%;display:block;background:var(--sea)}
+.chart>div:first-child b{background:#b24c25}.call{background:#e7f2ef;padding:1em 1.2em;margin:1.1em 0;border-left:4px solid var(--sea)}
+.call p:last-child{margin-bottom:0}.note{font-size:.94em;color:var(--sub)}
+nav{justify-content:flex-start;column-gap:22px;margin-top:1.5em;font-size:.89em;font-weight:600}
+.step{display:grid;grid-template-columns:10% 27% 1fr;gap:1%;border-top:1px solid var(--line);padding:.72em 0}
+.step b{color:var(--sea)}time{color:var(--red);font-variant-numeric:tabular-nums;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:5%}.grid>*{min-width:0}code{font-size:.89em;overflow-wrap:anywhere}
+footer{font-weight:400;border-top:1px solid var(--line);margin-top:22px;padding-top:12px;color:var(--sub);letter-spacing:0}
+.index{display:grid;grid-template-columns:6% 1fr auto;align-items:center;gap:12px;border-top:1px solid var(--line);padding:14px 0}.index a{text-decoration:none}.index strong{display:block}.index>span{display:flex;gap:14px;font-size:.88em}.index span a{text-decoration:underline}
+@media(max-width:680px){figure,.grid,.step,.index{grid-template-columns:1fr;gap:6px}main{margin:0}.lead{font-size:1.05em}}
+@page{size:A4;margin:16mm}
+@media print{body{background:white;font-size:10.4pt;line-height:1.4}main{margin:0;width:100%;padding:12px 0 0}h1{font-size:24pt}h2{font-size:16pt}.hero{font-size:27pt}.chart{gap:6px}.step{padding:7px 0}figure{padding:12px 0}.rail,.call{print-color-adjust:exact;-webkit-print-color-adjust:exact}nav,header a{display:none}.index{padding:6px 0}.index,.step,figure,footer{break-inside:avoid}a{text-decoration:none}}
+</style></head>
+<body><main><header><span>Hartland &nbsp; / &nbsp; 09 &nbsp; / &nbsp; Customer service  /  Follow-up</span><a href="../index.html">All nine stories</a></header>
+<h1>Does an exchange request tell us what happened?</h1>
+<p class="lead">A customer asks for an exchange. Finance can confirm a payment, while the fulfilment team still needs to establish what was shipped. The two questions belong in separate columns.</p>
+<figure><figcaption><div class="hero">1,720</div>exchange request lines marked paid</figcaption>
+<div class="chart"><div><div class="line"><span>Refund</span><strong>1,824 paid</strong></div><div class="rail" aria-hidden="true"><b style="width:100.000%"></b></div></div><div><div class="line"><span>Exchange</span><strong>1,720 paid</strong></div><div class="rail" aria-hidden="true"><b style="width:94.298%"></b></div></div><div><div class="line"><span>Replacement</span><strong>1,770 paid</strong></div><div class="rail" aria-hidden="true"><b style="width:97.039%"></b></div></div></div></figure>
+<h2>What the records show</h2><p>Of 5,363 request lines, 1,738 ask for an exchange. At 31 December 2025, 1,720 of those lines are marked paid, nine open and nine zero value. Across all three requested resolutions, the 17 lines with open status have 31 December as their credit issue date.</p>
+<div class="call"><small>THE DECISION</small><p>Send open credits to Finance for a subsequent payment check. Ask Logistics for shipment evidence before describing what the customer received.</p></div>
+<p class="note"><strong>What remains open.</strong> Payment date stands in for application date. Count request lines, not unique payments or documents. The zero status alone cannot prove a payment history. Physical fulfilment requires separate evidence.</p>
+<nav><a href="story.html">Story</a><a href="presenter.html">Presenter notes</a><a download href="refunds.sql">SQL script ↓</a><a download href="refunds.ipynb">Pandas notebook ↓</a><a href="../../Hartland.html">Open offline demo ↗</a></nav>
+<footer><span>Simulated Czech pilot · 2024–25 &nbsp; / &nbsp; © OpenStreetMap contributors · Zdroj: ČSÚ</span><a href="../../NOTICE.md">Data notice</a></footer>
+</main></body></html>

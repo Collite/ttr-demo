@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presenter · Chrudim investigation · Hartland</title><style>
+:root{--ink:#172e3b;--sea:#006b62;--sub:#405966;--line:#c8d7d6;--paper:#fffefa;--red:#a03e18}
+*{box-sizing:border-box}body{margin:0;background:#eef2f0;color:var(--ink);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(100%,980px);margin:2rem auto;padding:clamp(20px,5vw,62px);background:var(--paper);border-top:7px solid var(--sea)}
+header,footer,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,.tag,small,footer,dt{font-size:.77rem;letter-spacing:.07em;color:var(--sea);font-weight:700}
+header{border-bottom:1px solid var(--line);padding-bottom:1.05rem;text-transform:uppercase}
+a{color:var(--sea);text-underline-offset:4px}a:hover{color:var(--red)}
+h1,h2,.hero{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.03em;line-height:1.07;font-weight:500;margin:0}
+h1{font-size:clamp(2rem,4.6vw,3.3rem);margin:.65em 0 .4em;max-width:23em}
+h2{font-size:1.65rem;margin-top:.85em}p{margin:.5em 0 .85em}.lead{font-size:1.22em;line-height:1.45}
+.hero{font-size:clamp(2.4rem,4.3vw,3.45rem);color:var(--sea);font-variant-numeric:lining-nums;margin:.3em 0 .13em}
+figure{margin:22px 0;padding:24px 0;display:grid;grid-template-columns:31% 1fr;gap:5%;border-block:1px solid var(--line);align-items:center}
+.chart{display:grid;gap:12px}.line{gap:4px;font-size:.92em}.rail{background:#e2eae6;height:10px;border-radius:1px;margin-top:3px}.rail b{height:100%;display:block;background:var(--sea)}
+.chart>div:first-child b{background:#b24c25}.call{background:#e7f2ef;padding:1em 1.2em;margin:1.1em 0;border-left:4px solid var(--sea)}
+.call p:last-child{margin-bottom:0}.note{font-size:.94em;color:var(--sub)}
+nav{justify-content:flex-start;column-gap:22px;margin-top:1.5em;font-size:.89em;font-weight:600}
+.step{display:grid;grid-template-columns:10% 27% 1fr;gap:1%;border-top:1px solid var(--line);padding:.72em 0}
+.step b{color:var(--sea)}time{color:var(--red);font-variant-numeric:tabular-nums;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:5%}.grid>*{min-width:0}code{font-size:.89em;overflow-wrap:anywhere}
+footer{font-weight:400;border-top:1px solid var(--line);margin-top:22px;padding-top:12px;color:var(--sub);letter-spacing:0}
+.index{display:grid;grid-template-columns:6% 1fr auto;align-items:center;gap:12px;border-top:1px solid var(--line);padding:14px 0}.index a{text-decoration:none}.index strong{display:block}.index>span{display:flex;gap:14px;font-size:.88em}.index span a{text-decoration:underline}
+@media(max-width:680px){figure,.grid,.step,.index{grid-template-columns:1fr;gap:6px}main{margin:0}.lead{font-size:1.05em}}
+@page{size:A4;margin:16mm}
+@media print{body{background:white;font-size:10.4pt;line-height:1.4}main{margin:0;width:100%;padding:12px 0 0}h1{font-size:24pt}h2{font-size:16pt}.hero{font-size:27pt}.chart{gap:6px}.step{padding:7px 0}figure{padding:12px 0}.rail,.call{print-color-adjust:exact;-webkit-print-color-adjust:exact}nav,header a{display:none}.index{padding:6px 0}.index,.step,figure,footer{break-inside:avoid}a{text-decoration:none}}
+</style></head>
+<body><main><header><span>Hartland &nbsp; / &nbsp; 01 &nbsp; / &nbsp; Quality  /  A-15 &nbsp; / &nbsp; Presenter</span><a href="../index.html">All nine stories</a></header>
+<h1>Chrudim investigation</h1>
+<p class="lead">“Which receipt should Quality inspect first?”</p>
+<p lang="cs"><strong>Česky</strong> &nbsp; Kterou příjemku máme prověřit jako první?</p>
+<p class="note">Open <a href="../../Hartland.html">Hartland.html</a> and select <strong>Chrudim investigation</strong>. Studio’s direct Hartland pilot shows the opening counts. Use the offline scene for the receipt trace.</p>
+<div class="step"><time>0:00</time><b>1 · Daily counts</b><span>Point to 43 on 26 November and 8 on the 27th. Ask whether the other 28 days look like the spike. Their average was 6.8.</span></div><div class="step"><time>0:40</time><b>2 · Shipment links</b><span>Narrow 51 to 40. Read the five regional counts as 11, 9, 8, 7 and 5. All 40 point to Harsoup Hovězí, sáček 4 porce.</span></div><div class="step"><time>1:20</time><b>3 · Receipts</b><span>Show 40 links to 6 November and one to 9 October. Pause. Ask how many complaints are on screen.</span></div><div class="step"><time>2:00</time><b>4 · Count once</b><span>There are 41 links for 40 complaints. Thirty-nine point only to November. One points to both receipts. Ask for the two inspection records.</span></div>
+<div class="call"><small>CLOSE WITH</small><p>“Start with the 6 November receiving and inspection records. Retrieve the October record for the split shipment and keep the eleven complaints without a shipment in a separate queue.”</p></div>
+<div class="grid"><section><h2>Read the data</h2><p>Start with quality complaints received in Q4 2025. Restrict the trace to 26–27 November with shipment and SKU. Join d207_fifo on both keys and follow the receipt line. Count distinct complaint IDs separately from complaint–receipt pairs.</p><p class="note"><strong>SQL checkpoint.</strong> One result. November sums to 242. The 51 complaints include 40 linked and 11 without a shipment. Look for 41 pairs and one complaint linked twice.</p></section>
+<section><h2>If someone asks</h2><p><strong>Did all 51 come from Chrudim?</strong> We can trace forty. Eleven lack a shipment. The records give Quality a place to start investigating.</p><p class="note"><strong>Pandas detour.</strong> Change the two-day window in the notebook to 25–26 November. The daily series supports that change. The shipment trace stays fixed to 26–27 November.</p></section></div>
+<p class="note"><strong>Keep the claim precise.</strong> First-in, first-out (FIFO) links describe simulated stock movements. They cannot establish a defective batch or assign fault to a supplier.</p>
+<nav><a href="story.html">Story</a><a href="presenter.html">Presenter notes</a><a download href="chrudim.sql">SQL script ↓</a><a download href="chrudim.ipynb">Pandas notebook ↓</a><a href="../../Hartland.html">Open offline demo ↗</a></nav>
+<footer><span>Simulated Czech pilot · 2024–25 &nbsp; / &nbsp; © OpenStreetMap contributors · Zdroj: ČSÚ</span><a href="../../NOTICE.md">Data notice</a></footer>
+</main></body></html>
