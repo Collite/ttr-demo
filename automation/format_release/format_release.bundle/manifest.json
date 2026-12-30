@@ -2,7 +2,7 @@
   "schemaVersion": 5,
   "kind": "workflow",
   "ttrpVersion": 2,
-  "toolchain": "org.tatrman:ttrp:0.23.2",
+  "toolchain": "org.tatrman:ttrp:0.23.3",
   "world": {
     "qname": "hartland.worlds.demo",
     "fingerprint": "sha256:2a70d93ad0c39cee7c14a7f731dcec37135268c69e5d16f315af7bdedd501f00"

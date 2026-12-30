@@ -11,5 +11,5 @@ def recipe release_stock_block {
     routes: [not_active, hand_over, release],
     kinds: ["sql"],
     mode: "per-candidate",
-    fingerprints: { text: "sha256:70c9d1a8334a2c6db8ee8ea6a02b241282e0d3df64c2c0c03771d00c03cc4305", values: "sha256:cf4cebb35ea628b58234678c397e0b46b5222084bbc7d909320e7854c6222e9f", labels: "sha256:5670bba6638db270fb9d3746653b02777e525b24114812e4306d1c80c7ecac5c" }
+    fingerprints: { text: "sha256:f8c175a38ce56b9559402bff720c6e9d23ac25247a92f11b5e5b52a9f159c1e1", values: "sha256:cf4cebb35ea628b58234678c397e0b46b5222084bbc7d909320e7854c6222e9f", labels: "sha256:5670bba6638db270fb9d3746653b02777e525b24114812e4306d1c80c7ecac5c" }
 }

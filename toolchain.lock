@@ -8,7 +8,7 @@ ref = "grammar/v0.21.1"          # the gate's toolchain checkout (was inline in 
 [ttrp]
 # Recipe builds/checks move independently of the model reader and serving image.
 # A commit pin requires a prerelease version; delete version when moving ref to a release tag.
-ref = "grammar/v0.23.2"          # workflows, operations, LLM calls and clients (0.23); the automation service reads its
+ref = "grammar/v0.23.3"          # workflows, operations, LLM calls and clients (0.23); the automation service reads its
                                  # bundles with the same version. `just verify-automation` builds and checks with it
 
 [veles]
