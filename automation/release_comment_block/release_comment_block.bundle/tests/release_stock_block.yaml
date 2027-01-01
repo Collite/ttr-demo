@@ -1,0 +1,80 @@
+# The golden cases of the recipe `release_stock_block`: one blocked order each, in a small invented world, from the rows of
+# the tables to the route. `just verify-automation` runs them; `ttrp test` runs those of the rule sets.
+#   stock: item: [cases on hand, cases reserved] on the last day of the data; an item that is not named has no stock row
+#   lines: [item, cases], in the order of the lines
+#   null is a missing value
+recipe: release_stock_block
+cases:
+  # two lines of one item share its stock
+  - name: "two lines of one item, each in stock and not both"
+    stock: { a: [10, 0] }
+    lines: [[a, 6], [a, 6]]
+    route: hand_over
+    cases_short: 2
+  - name: "an item and its free goods, one case too many"
+    stock: { a: [10, 0] }
+    lines: [[a, 10], [a, 1]]
+    route: hand_over
+    cases_short: 1
+  - name: "two lines of one item, each short: the stock counts once"
+    stock: { a: [10, 0] }
+    lines: [[a, 12], [a, 12]]
+    route: hand_over
+    cases_short: 14
+  - name: two lines of one item that take exactly what is there
+    stock: { a: [10, 0] }
+    lines: [[a, 4], [a, 6]]
+    route: release
+  - name: "two items, each in stock"
+    stock: { a: [10, 0], b: [10, 0] }
+    lines: [[a, 6], [b, 6]]
+    route: release
+  - name: one of two items is short
+    stock: { a: [10, 0], b: [4, 0] }
+    lines: [[a, 6], [b, 6.5]]
+    route: hand_over
+    cases_short: 2.5
+  # a missing value never releases
+  - name: a line without a quantity
+    stock: { a: [10, 0] }
+    lines: [[a, null]]
+    route: hand_over
+  - name: a line without a quantity beside one of the same item
+    stock: { a: [10, 0] }
+    lines: [[a, 1], [a, null]]
+    route: hand_over
+  - name: a stock without an amount
+    stock: { a: [null, 0] }
+    lines: [[a, 1]]
+    route: hand_over
+  - name: an item without a stock
+    stock: {}
+    lines: [[a, 1]]
+    route: hand_over
+  - name: a line without an item
+    stock: { a: [10, 0] }
+    lines: [[a, 1], [null, 1]]
+    route: hand_over
+  # reserved cases are not free, summed for each item; a credit limit is a person's to judge
+  - name: most of the stock is reserved
+    stock: { a: [10, 8] }
+    lines: [[a, 6]]
+    route: hand_over
+    cases_short: 4
+  - name: two lines take exactly what is not reserved
+    stock: { a: [10, 4] }
+    lines: [[a, 2], [a, 4]]
+    route: release
+  - name: "two lines, and the reserved cases come off once"
+    stock: { a: [20, 8] }
+    lines: [[a, 6], [a, 6]]
+    route: release
+  - name: a stock without its reserved cases
+    stock: { a: [10, null] }
+    lines: [[a, 1]]
+    route: hand_over
+  - name: more is reserved than is on hand
+    stock: { a: [10, 14] }
+    lines: [[a, 1]]
+    route: hand_over
+    cases_short: 1

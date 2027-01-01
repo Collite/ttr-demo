@@ -9,7 +9,9 @@
 # The job's name is the required status check on master (ttr-demo#85) — renaming it unprotects master.
 #
 # What it runs:
-#   just verify-model             every model/agents/lexicon/automation suite
+#   just verify-model             every model/agents/lexicon suite
+#   just verify-automation        automation/: `ttrp check`, the golden cases, the package suite, on the [ttrp] toolchain
+#   just check-automation         automation/<name>/<name>.bundle is what the texts make, and nothing else
 #   just check-model              generated/resolved-packages.json is not stale
 #   just check-lexicon            generated/lexicon.tar.zst is not stale — ADDED 2026-09-16, after a
 #                                 model change went live with an archive that predated it: the model
@@ -141,6 +143,7 @@ jobs:
       - uses: ./hartland/.github/actions/toolchain
         with:
           with-loader: 'true'
+          with-ttrp: 'true'
 
       # The routing corpus: uv runs the runner (inline script metadata: httpx + pyyaml). Python is
       # PINNED: with no interpreter that satisfies requires-python, uv fetches the newest one and may
@@ -177,6 +180,15 @@ jobs:
       - name: Model suites
         working-directory: hartland
         run: just verify-model
+
+      # Steps of this job and not a job of their own: this job is the check that master requires.
+      - name: Automation texts, golden cases and package suite
+        working-directory: hartland
+        run: just verify-automation
+
+      - name: The automation bundles are those of the texts
+        working-directory: hartland
+        run: just check-automation
 
       - name: Metadata pin and managed regeneration specs
         working-directory: hartland

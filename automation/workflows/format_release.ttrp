@@ -1,0 +1,25 @@
+// What became of a block, in the six outcomes a caller knows. Every workflow that releases a block ends with it.
+uses world "hartland.worlds.demo"
+import hartland.*
+import hartland.automation.*
+
+workflow format_release {
+    request: release_outcome
+    result:  release_answer
+
+    let outcome := case
+        when request.route = "not_active"          then "not active"
+        when request.route = "keep"                then "not resolved"
+        when request.effect = "done_confirmed"     then "resolved"
+        when request.effect = "refused"            then "not resolved"
+        when request.effect = "done_not_confirmed" then "not yet known"
+        when request.effect = "skipped"            then "dry run, nothing written"
+        else "to be finished by a worker"
+    end
+    let message := case
+        when request.effect = "done_not_confirmed" then "the release was sent and its result is not known; the block may be released already"
+        else coalesce(request.reason, request.because, "no rule covers this block")
+    end
+
+    return { outcome: outcome, message: message }
+}

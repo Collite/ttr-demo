@@ -1,0 +1,53 @@
+// Goods that are not in stock hold the order. What an order needs of an item is the sum over all its lines, because
+// goods and their free goods can be two lines of one item. It is compared with what is free of the item in the order's
+// distribution centre on the last day of the data: on hand less reserved. An item without a stock there, or with a line
+// that has no quantity, keeps its row with nothing in it, so that it cannot be taken for one in stock.
+uses world "hartland.worlds.demo"
+import hartland.*
+import hartland.automation.*
+
+recipe {
+    key: order_block.id
+
+    candidates blocks(out blocks) target erp """sql
+        WITH last_day AS (SELECT max(s.day) AS data_day FROM er.entity.stock_day s)
+        SELECT b.id, b.sales_order_id, b.state, o.dc_id, d.data_day
+        FROM   er.entity.order_block b
+               JOIN er.entity.sales_order o ON o.id = b.sales_order_id
+               LEFT JOIN last_day d ON true
+        WHERE  b.block_type = 'stock'
+    """
+
+    context items(in blocks, out rows) target erp """sql
+        WITH order_lines AS (
+            SELECT l.id AS line_id, l.sales_order_id, l.sku_id, l.qty_cases FROM er.entity.sales_order_line l
+        ),
+        ordered AS (
+            SELECT b.id, b.dc_id, b.data_day, l.sku_id, sum(l.qty_cases) AS cases,
+                   count(l.line_id) AS line_count, count(l.qty_cases) AS with_cases
+            FROM   blocks b JOIN order_lines l ON l.sales_order_id = b.sales_order_id
+            GROUP BY b.id, b.dc_id, b.data_day, l.sku_id
+        ),
+        needed AS (
+            SELECT o.id, o.dc_id, o.data_day, o.sku_id, CASE WHEN o.line_count = o.with_cases THEN o.cases ELSE NULL END AS cases
+            FROM   ordered o
+        ),
+        stock AS (
+            SELECT s.sku_id, s.dc_id, s.day,
+                   CASE WHEN s.on_hand_cases IS NULL OR s.reserved_cases IS NULL THEN NULL
+                        WHEN s.on_hand_cases > s.reserved_cases THEN s.on_hand_cases - s.reserved_cases ELSE 0 END AS free_cases
+            FROM   er.entity.stock_day s
+        )
+        SELECT n.id, n.sku_id,
+               CASE WHEN n.cases IS NULL OR s.free_cases IS NULL THEN NULL
+                    WHEN n.cases > s.free_cases THEN 1 ELSE 0 END AS is_short,
+               CAST(CASE WHEN n.cases IS NULL OR s.free_cases IS NULL THEN NULL
+                         WHEN n.cases > s.free_cases THEN n.cases - s.free_cases ELSE 0 END AS decimal(13,3)) AS short_cases
+        FROM   needed n
+               LEFT JOIN stock s ON s.sku_id = n.sku_id AND s.dc_id = n.dc_id AND s.day = n.data_day
+    """
+
+    decision verdict(in blocks, in items) {
+        rules goods_not_in_stock(state: blocks.state, data_day: blocks.data_day, items: items)
+    }
+}

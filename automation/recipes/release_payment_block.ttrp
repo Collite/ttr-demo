@@ -1,0 +1,45 @@
+// Unpaid invoices hold the order. "Today" is the last day of the data, the last one that has a stock.
+// An invoice is overdue when it was due before that day and something of it is still open. A credit note and an invoice
+// inside the group are none. One without an amount or a due date keeps its row with nothing in it: the rules hand it over.
+// The rules also ask why the order is held: a customer over the credit limit may owe nothing that is overdue.
+uses world "hartland.worlds.demo"
+import hartland.*
+import hartland.automation.*
+
+recipe {
+    key:        order_block.id
+    parameters: [invoice_tolerance]
+
+    candidates blocks(out blocks) target erp """sql
+        WITH last_day AS (SELECT max(s.day) AS data_day FROM er.entity.stock_day s)
+        SELECT b.id, b.state, o.customer_id, o.hold_reason, d.data_day
+        FROM   er.entity.order_block b
+               JOIN er.entity.sales_order o ON o.id = b.sales_order_id
+               LEFT JOIN last_day d ON true
+        WHERE  b.block_type = 'payment'
+    """
+
+    context overdue(in blocks, out rows) target erp """sql
+        WITH invoices AS (
+            SELECT i.id AS invoice_id, i.customer_id, i.due_on, i.gross_amount_czk
+            FROM   er.entity.invoice i
+            WHERE  i.invoice_type = 'invoice'
+        ),
+        paid AS (
+            SELECT b.id, i.invoice_id, i.due_on, i.gross_amount_czk, sum(p.amount_czk) AS paid_czk
+            FROM   blocks b
+                   JOIN invoices i ON i.customer_id = b.customer_id
+                   LEFT JOIN er.entity.payment_allocation p ON p.invoice_id = i.invoice_id
+            WHERE  i.due_on < b.data_day OR i.due_on IS NULL
+            GROUP BY b.id, i.invoice_id, i.due_on, i.gross_amount_czk
+        )
+        SELECT o.id, o.invoice_id,
+               CAST(CASE WHEN o.due_on IS NULL THEN NULL ELSE o.gross_amount_czk - coalesce(o.paid_czk, 0) END AS decimal(14,2)) AS open_amount
+        FROM   paid o
+        WHERE  o.due_on IS NULL OR o.gross_amount_czk IS NULL OR o.gross_amount_czk - coalesce(o.paid_czk, 0) > 0
+    """
+
+    decision verdict(in blocks, in overdue) {
+        rules overdue_invoice(state: blocks.state, data_day: blocks.data_day, hold_reason: blocks.hold_reason, overdue: overdue, tolerance: :invoice_tolerance)
+    }
+}

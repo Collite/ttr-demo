@@ -1,0 +1,498 @@
+{
+  "schemaVersion": 5,
+  "kind": "workflow",
+  "ttrpVersion": 2,
+  "toolchain": "org.tatrman:ttrp:0.23.3",
+  "world": {
+    "qname": "hartland.worlds.demo",
+    "fingerprint": "sha256:2a70d93ad0c39cee7c14a7f731dcec37135268c69e5d16f315af7bdedd501f00"
+  },
+  "name": "release_blocked_order",
+  "fingerprints": {
+    "text": "sha256:044a77255d0a3286fe33f13a99a278bbe525c187f95736521e946e081b48feb5",
+    "values": "sha256:7b559b2ee285592ab6e481f4df63d2511591a93eeeaada9048edf687a233a920",
+    "labels": "sha256:9f4f7c8b09e811c8155a7c917e90cf9134e05097d04190fea15ce752c4cf342a"
+  },
+  "uses": [
+    {
+      "kind": "operation",
+      "name": "read_order_block",
+      "fingerprint": "sha256:50b40fbc888dba9daf90ecf4a8fcde5ea05b9a1a35394b55deb46af6f149df00"
+    },
+    {
+      "kind": "operation",
+      "name": "release_order_block",
+      "fingerprint": "sha256:66a5eb3ee24971334c53981e793c5b072f0d807694d15750ff27f9b4bea19813"
+    },
+    {
+      "kind": "recipe",
+      "name": "release_comment_block",
+      "fingerprint": "sha256:651b0d20b739579f8d1aa4c8e56ee0397ba8aad72fda7ca497c3af86debf019f"
+    },
+    {
+      "kind": "recipe",
+      "name": "release_payment_block",
+      "fingerprint": "sha256:cc940287b8764e7bddcf05f06d0387ebc6c6b93a8a9910bd0a9c703809a8e5a0"
+    },
+    {
+      "kind": "recipe",
+      "name": "release_stock_block",
+      "fingerprint": "sha256:f8c175a38ce56b9559402bff720c6e9d23ac25247a92f11b5e5b52a9f159c1e1"
+    },
+    {
+      "kind": "workflow",
+      "name": "format_release",
+      "fingerprint": "sha256:3b7ef6d540f5ea915c36bfcd48ae83eed5f5306cc6b4060b8d788afa6dd62d42"
+    }
+  ],
+  "files": [
+    {
+      "path": "bpmn/release_blocked_order.bpmn",
+      "sha256": "sha256:601f423fec4d96c8c3dea763c7b8218f2f3b4ed476c9bc9904356a9d805bd91d"
+    }
+  ],
+  "tests": [],
+  "workflow": {
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "order",
+        "block"
+      ],
+      "properties": {
+        "order": {
+          "type": "string"
+        },
+        "block": {
+          "type": "integer"
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome",
+        "message"
+      ],
+      "properties": {
+        "outcome": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "llm": "closed_static_list",
+    "bpmn": {
+      "file": "bpmn/release_blocked_order.bpmn",
+      "sha256": "sha256:601f423fec4d96c8c3dea763c7b8218f2f3b4ed476c9bc9904356a9d805bd91d",
+      "binding": 1,
+      "processKey": "wf_release_blocked_order_51f4a317350c"
+    },
+    "steps": [
+      {
+        "kind": "call",
+        "name": "block",
+        "path": "block",
+        "operation": "read_order_block",
+        "write": false,
+        "retryable": true,
+        "in": {
+          "order_code": {
+            "ref": "request.order",
+            "set": false
+          },
+          "block_id": {
+            "ref": "request.block",
+            "set": false
+          }
+        },
+        "out": {
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "block_type"
+            ],
+            "properties": {
+              "block_type": {
+                "type": "string"
+              }
+            }
+          },
+          "set": true
+        },
+        "timeout": {
+          "amount": 30,
+          "unit": "seconds"
+        },
+        "approval": "none",
+        "taint": "none",
+        "mode": "sync"
+      },
+      {
+        "kind": "switch",
+        "name": "by_type",
+        "path": "by_type",
+        "expr": "CAST(CAST(:block_block_type AS TEXT) AS TEXT)",
+        "in": {
+          "block_block_type": {
+            "ref": "block.block_type",
+            "set": false
+          }
+        },
+        "branches": [
+          {
+            "value": "payment",
+            "branch": "case_1",
+            "steps": [
+              {
+                "kind": "decide",
+                "name": "payment",
+                "path": "payment",
+                "recipe": {
+                  "name": "release_payment_block",
+                  "fingerprint": "sha256:cc940287b8764e7bddcf05f06d0387ebc6c6b93a8a9910bd0a9c703809a8e5a0"
+                },
+                "key": {
+                  "id": "request.block"
+                },
+                "given": {},
+                "out": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "route": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "because": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "invoices_overdue": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "amount_overdue": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "precision": 38,
+                        "scale": 2
+                      }
+                    }
+                  },
+                  "set": false
+                }
+              }
+            ]
+          },
+          {
+            "value": "stock",
+            "branch": "case_2",
+            "steps": [
+              {
+                "kind": "decide",
+                "name": "stock",
+                "path": "stock",
+                "recipe": {
+                  "name": "release_stock_block",
+                  "fingerprint": "sha256:f8c175a38ce56b9559402bff720c6e9d23ac25247a92f11b5e5b52a9f159c1e1"
+                },
+                "key": {
+                  "id": "request.block"
+                },
+                "given": {},
+                "out": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "route": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "because": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "items_short": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "cases_short": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "precision": 38,
+                        "scale": 3
+                      }
+                    }
+                  },
+                  "set": false
+                }
+              }
+            ]
+          },
+          {
+            "value": "comment",
+            "branch": "case_3",
+            "steps": [
+              {
+                "kind": "decide",
+                "name": "comment",
+                "path": "comment",
+                "recipe": {
+                  "name": "release_comment_block",
+                  "fingerprint": "sha256:651b0d20b739579f8d1aa4c8e56ee0397ba8aad72fda7ca497c3af86debf019f"
+                },
+                "key": {
+                  "id": "request.block"
+                },
+                "given": {},
+                "out": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "route": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "because": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "remarks_read": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "remarks_typed": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      }
+                    }
+                  },
+                  "set": false
+                }
+              }
+            ]
+          },
+          {
+            "value": "else",
+            "branch": "else",
+            "steps": []
+          }
+        ]
+      },
+      {
+        "kind": "let",
+        "name": "route",
+        "path": "route",
+        "expr": "CAST(CAST(COALESCE(CAST(:payment_route AS TEXT), CAST(:stock_route AS TEXT), CAST(:comment_route AS TEXT)) AS TEXT) AS TEXT)",
+        "in": {
+          "payment_route": {
+            "ref": "payment.route",
+            "set": false
+          },
+          "stock_route": {
+            "ref": "stock.route",
+            "set": false
+          },
+          "comment_route": {
+            "ref": "comment.route",
+            "set": false
+          }
+        },
+        "out": {
+          "type": "string"
+        }
+      },
+      {
+        "kind": "let",
+        "name": "because",
+        "path": "because",
+        "expr": "CAST(CAST(COALESCE(CAST(:payment_because AS TEXT), CAST(:stock_because AS TEXT), CAST(:comment_because AS TEXT), CAST(CASE WHEN (CAST(:block_block_type AS TEXT) IS NULL) THEN 'the order has no such block' ELSE NULL END AS TEXT)) AS TEXT) AS TEXT)",
+        "in": {
+          "payment_because": {
+            "ref": "payment.because",
+            "set": false
+          },
+          "stock_because": {
+            "ref": "stock.because",
+            "set": false
+          },
+          "comment_because": {
+            "ref": "comment.because",
+            "set": false
+          },
+          "block_block_type": {
+            "ref": "block.block_type",
+            "set": false
+          }
+        },
+        "out": {
+          "type": "string"
+        }
+      },
+      {
+        "kind": "if",
+        "name": "if_1",
+        "path": "if_1",
+        "expr": "CAST((CAST(:route AS TEXT) = 'release') AS BOOLEAN)",
+        "in": {
+          "route": {
+            "ref": "route",
+            "set": false
+          }
+        },
+        "branches": [
+          {
+            "value": true,
+            "branch": "then",
+            "steps": [
+              {
+                "kind": "call",
+                "name": "release",
+                "path": "release",
+                "operation": "release_order_block",
+                "write": true,
+                "retryable": true,
+                "in": {
+                  "block_id": {
+                    "ref": "request.block",
+                    "set": false
+                  }
+                },
+                "out": {
+                  "schema": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "result_code"
+                    ],
+                    "properties": {
+                      "result_code": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "set": false
+                },
+                "timeout": {
+                  "amount": 30,
+                  "unit": "seconds"
+                },
+                "approval": "none",
+                "taint": "closed",
+                "mode": "sync"
+              }
+            ]
+          },
+          {
+            "value": "else",
+            "branch": "else",
+            "steps": []
+          }
+        ]
+      },
+      {
+        "kind": "do",
+        "name": "answer",
+        "path": "answer",
+        "workflow": {
+          "name": "format_release",
+          "fingerprint": "sha256:3b7ef6d540f5ea915c36bfcd48ae83eed5f5306cc6b4060b8d788afa6dd62d42",
+          "processKey": "wf_format_release_e13e620dd0d8"
+        },
+        "in": {
+          "route": {
+            "ref": "route",
+            "set": false
+          },
+          "because": {
+            "ref": "because",
+            "set": false
+          },
+          "effect": {
+            "ref": "release.effect",
+            "set": false
+          },
+          "reason": {
+            "ref": "release.reason",
+            "set": false
+          }
+        },
+        "out": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "outcome",
+            "message"
+          ],
+          "properties": {
+            "outcome": {
+              "type": "string"
+            },
+            "message": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "kind": "return",
+        "id": "ttr_return_1",
+        "value": {
+          "outcome": "answer.outcome",
+          "message": "answer.message"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+// Read a block: which type it is. No row means that the order has no such block.
+package hartland.automation
+model automation
+
+def schema order_block_key { columns: [def column order_code { type: text }, def column block_id { type: int }] }
+def schema order_block_type { columns: [def column block_type { type: text }] }
+
+def operation read_order_block {
+    label: { en: "Read an order block", cs: "Přečíst blokaci objednávky" },
+    kind: query,
+    write: false,
+    request: order_block_key,
+    response: order_block_type,
+    query: order_block_of_order,
+    timeout: 30 seconds
+}

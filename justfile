@@ -10,7 +10,64 @@
 # RV-P3.2: the root data area is a third authored surface, and its guards belong in the
 # same command as the model's.)
 verify-model:
-    node --test $(find model agents lexicon automation -name '*.test.mjs' -not -path '*/node_modules/*')
+    node --test $(find model agents lexicon -name '*.test.mjs' -not -path '*/node_modules/*')
+
+# automation/ — the texts, their golden cases and the package suite, on the toolchain that toolchain.lock's [ttrp] names.
+# It is not in `verify-model`: the model's toolchain is older and does not read an operation, an LLM call or a client.
+# A warning fails too: `ttrp check` prints one line, the count, when there is nothing to say.
+# `ttrp test` runs the cases of rule sets and workflows; those of the recipes run on a throwaway PostgreSQL, which needs `uv`.
+verify-automation ttrp="../ttrp":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    ttrp="$(cd "{{ttrp}}" && pwd)"; cli="$ttrp/packages/kotlin/ttrp-cli/build/install/ttrp-cli/bin/ttrp-cli"
+    out="$(mktemp -d)"; trap 'rm -rf "$out"' EXIT
+    "$cli" check . > "$out/check.txt" || { cat "$out/check.txt"; exit 1; }
+    cat "$out/check.txt"
+    [[ "$(wc -l < "$out/check.txt")" -eq 1 ]] || { echo "verify-automation: ttrp check has a warning" >&2; exit 1; }
+    "$cli" test .
+    "$cli" build . --out "$out/bundles"
+    AUTOMATION_BUNDLES="$out/bundles" TATRMAN_PACKAGES="$ttrp/packages" node --test $(find automation -name '*.test.mjs')
+    automation/tests/recipe-cases.sh "$out/bundles"
+
+# What the automation service reads: one bundle for each workflow and recipe, `automation/<name>/<name>.bundle/`,
+# committed beside the texts it is built from. Run after a change of a text, a parameter or the [ttrp] pin.
+build-automation ttrp="../ttrp": (_automation-bundles ttrp "build")
+
+# The committed bundles are the ones these texts make: none is missing, changed by hand, or left from a piece that is gone.
+# And every recipe has golden cases of its own in its bundle: without one the automation service lets nobody approve it, and
+# no workflow that uses it can start. The compiler puts the cases of all recipes into each bundle, so the name counts.
+check-automation ttrp="../ttrp": (_automation-bundles ttrp "check")
+
+_automation-bundles ttrp mode:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cli="$(cd "{{ttrp}}" && pwd)/packages/kotlin/ttrp-cli/build/install/ttrp-cli/bin/ttrp-cli"
+    out="$(mktemp -d)"; trap 'rm -rf "$out"' EXIT
+    "$cli" build . --out "$out/built" > "$out/log.txt" || { cat "$out/log.txt"; exit 1; }
+    mkdir "$out/want" "$out/have"
+    for bundle in "$out"/built/*.bundle; do
+        name="$(basename "$bundle" .bundle)"; mkdir "$out/want/$name"; mv "$bundle" "$out/want/$name/"
+    done
+    while read -r bundle; do
+        dir="$(basename "$(dirname "$bundle")")"; mkdir -p "$out/have/$dir"; cp -R "$bundle" "$out/have/$dir/"
+    done < <(find automation -mindepth 2 -maxdepth 2 -type d -name '*.bundle')
+    if [[ "{{mode}}" == check ]]; then
+        diff -r "$out/have" "$out/want" || { echo "check-automation: the bundles are not those of the texts; run: just build-automation" >&2; exit 1; }
+        for manifest in "$out"/want/*/*.bundle/manifest.json; do
+            name="$(basename "$(dirname "$manifest")" .bundle)"
+            jq -e --arg own "tests/$name.yaml" '.kind != "recipe" or (.tests | index($own) != null)' "$manifest" > /dev/null \
+                || { echo "check-automation: the recipe $name has no golden cases; write automation/recipes/tests/$name.yaml" >&2; exit 1; }
+        done
+        echo "check-automation: $(ls "$out/want" | wc -l | tr -d ' ') bundles, as the texts make them"
+    else
+        for name in $(ls "$out/have"); do
+            [[ -d "$out/want/$name" ]] || echo "build-automation: automation/$name is made by no text any more; remove it" >&2
+        done
+        for name in $(ls "$out/want"); do
+            rm -rf "automation/$name/$name.bundle"; mkdir -p "automation/$name"; mv "$out/want/$name/$name.bundle" "automation/$name/"
+            echo "automation/$name/$name.bundle"
+        done
+    fi
 
 # XM-P3: read-only catalog acceptance after scan + two successful projection Jobs.
 verify-openmetadata:
@@ -58,6 +115,8 @@ _root-packages cli mode:
     fi
     if [[ -d automation ]]; then
         cp -R automation "$root/"
+        # Generated beside the texts (`just build-automation`); their entities are the automation service's alone.
+        find "$root/automation" -mindepth 2 -maxdepth 2 -type d -name '*.bundle' -prune -exec rm -rf {} +
     fi
     {{cli}} resolve-packages "$root" {{mode}} --out "$(pwd)/generated/resolved-packages.json"
 

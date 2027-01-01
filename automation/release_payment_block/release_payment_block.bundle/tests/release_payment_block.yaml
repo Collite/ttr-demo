@@ -1,0 +1,88 @@
+# The golden cases of the recipe `release_payment_block`: one blocked order each, in a small invented world, from the rows of
+# the tables to the route. `just verify-automation` runs them; `ttrp test` runs those of the rule sets.
+# The last day of the data is 2025-12-31, and the tolerance is 100.00.
+#   held: why the order is held; `overdue` when it is not named
+#   paid: the parts of the invoice that are paid
+#   null is a missing value
+recipe: release_payment_block
+cases:
+  # a missing value never releases
+  - name: an overdue invoice without an amount
+    invoices:
+      - { type: invoice, due: 2025-12-01, amount: null, paid: [] }
+    route: hand_over
+  - name: an overdue invoice without an amount beside a small one
+    invoices:
+      - { type: invoice, due: 2025-12-01, amount: null, paid: [] }
+      - { type: invoice, due: 2025-12-01, amount: 50, paid: [] }
+    route: hand_over
+  - name: an unpaid invoice without a due date
+    invoices:
+      - { type: invoice, due: null, amount: 900, paid: [] }
+    route: hand_over
+  - name: a payment without an amount pays nothing
+    invoices:
+      - { type: invoice, due: 2025-12-01, amount: 900, paid: [null] }
+    route: keep
+  - name: an overdue invoice without an amount beside a large one
+    invoices:
+      - { type: invoice, due: 2025-12-01, amount: null, paid: [] }
+      - { type: invoice, due: 2025-12-01, amount: 900, paid: [] }
+    route: hand_over
+  # what has to stay as it is
+  - name: no invoice
+    invoices: []
+    route: release
+  - name: an invoice due on the last day is not overdue
+    invoices:
+      - { type: invoice, due: 2025-12-31, amount: 900, paid: [] }
+    route: release
+  - name: an invoice due later
+    invoices:
+      - { type: invoice, due: 2026-01-15, amount: 900, paid: [] }
+    route: release
+  - name: an overdue invoice paid in two parts
+    invoices:
+      - { type: invoice, due: 2025-12-01, amount: 900, paid: [400, 500] }
+    route: release
+  - name: one cent under the tolerance
+    invoices:
+      - { type: invoice, due: 2025-12-01, amount: 900, paid: [800.01] }
+    route: release
+  - name: exactly the tolerance
+    invoices:
+      - { type: invoice, due: 2025-12-01, amount: 900, paid: [800] }
+    route: keep
+  - name: an overpaid invoice does not pay another one
+    invoices:
+      - { type: invoice, due: 2025-12-01, amount: 100, paid: [900] }
+      - { type: invoice, due: 2025-12-01, amount: 500, paid: [] }
+    route: keep
+  - name: a credit note and an invoice inside the group
+    invoices:
+      - { type: credit_note, due: 2025-12-01, amount: 900, paid: [] }
+      - { type: intercompany, due: 2025-12-01, amount: 900, paid: [] }
+    route: release
+  # reserved cases are not free, summed for each item; a credit limit is a person's to judge
+  - name: "held for the credit limit, nothing overdue"
+    held: credit_limit
+    invoices: []
+    route: hand_over
+  - name: "held for the credit limit, and little is overdue"
+    held: credit_limit
+    invoices:
+      - { type: invoice, due: 2025-12-01, amount: 40, paid: [] }
+    route: hand_over
+  - name: "held for the credit limit, and much is overdue"
+    held: credit_limit
+    invoices:
+      - { type: invoice, due: 2025-12-01, amount: 900, paid: [] }
+    route: keep
+  - name: "held without a reason, nothing overdue"
+    held: null
+    invoices: []
+    route: hand_over
+  - name: held for a reason that no rule names
+    held: another
+    invoices: []
+    route: hand_over

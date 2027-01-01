@@ -1,5 +1,5 @@
-// Hartland's retained automation parameters. Their presence does not assert legacy conceptual phases
-// or enable ERP write procedures in the Czech serving model.
+// Hartland's automation parameters. The first four are retained from an earlier version and no recipe reads them;
+// `invoice_tolerance` is read by the recipe of a payment block.
 // They live here, not under `../model/`, because a reader of `model/` alone knows no `def parameter`.
 // Every parameter carries a `{ en, cs }` label.
 package hartland.automation
@@ -9,6 +9,8 @@ def parameter tolerance              { type: decimal,  value: 0.01,  label: { en
 def parameter return_window          { type: days,     value: 30,    label: { en: "Return window", cs: "Lhůta pro vrácení" } }
 def parameter abuse_share            { type: decimal,  value: 0.40,  label: { en: "Return share limit", cs: "Limit podílu vratek" } }
 def parameter small_value            { type: decimal,  value: 15,    label: { en: "Small-value limit", cs: "Limit nízké hodnoty" } }
+// Under this amount of overdue money, in CZK, an order goes out all the same.
+def parameter invoice_tolerance      { type: { type: decimal, length: 12, precision: 2 }, value: 100.00, label: { en: "Tolerance for overdue invoices (CZK)", cs: "Tolerance pro faktury po splatnosti (Kč)" } }
 
 // The operators. The `model automation` header of this file is load-bearing: the automation service refuses a commit in
 // which no file declares it (the toolchain's own automation entities come with it). Keep the file, whatever leaves it.

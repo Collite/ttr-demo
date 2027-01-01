@@ -12,13 +12,17 @@
 # still leaves it cached.
 #
 # `with-loader: 'true'` (the gate) also builds the Kotlin loader veles serves with into `ttr-loader/` — when the lock's
-# [veles].strict-load is true; see that section below.
+# [veles].strict-load is true; see that section below. `with-ttrp: 'true'` (the gate) also builds the toolchain of the
+# automation texts into `ttrp/`, at the lock's [ttrp].
 name: ttr-core toolchain
 description: Check out ttr-core at toolchain.lock's ref beside hartland and build (or restore) the CLIs the justfile borrows.
 
 inputs:
   with-loader:
     description: "'true' to also build ttr-metadata-cli at veles's ttr-metadata version into ttr-loader/ (only when toolchain.lock's [veles].strict-load is true)"
+    default: 'false'
+  with-ttrp:
+    description: "'true' to also check out ttr-core at toolchain.lock's [ttrp] into ttrp/ and build ttrp-cli and the TS packages the automation suite reads"
     default: 'false'
 
 runs:
@@ -118,9 +122,52 @@ runs:
         path: ttr-loader/packages/kotlin/ttr-metadata-cli/build/install
         key: ttr-loader-${{ runner.os }}-${{ env.VELES_TTR_METADATA }}-${{ env.TTR_LOADER_SHA }}-${{ hashFiles('hartland/.github/actions/toolchain/action.yml') }}
 
-    # ── Gradle builds (a toolchain miss, a loader miss) ─────────────────────────────────────────────────────────────
+    # ── the toolchain of automation/ (toolchain.lock's [ttrp]) ──────────────────────────────────────────────────────
+    # A checkout of its own: this pin moves without the model's. `-Pversion` stamps the version into every bundle.
+    - uses: actions/checkout@v7
+      if: inputs.with-ttrp == 'true'
+      with:
+        repository: Collite/ttr-core
+        ref: ${{ env.TTRP_REF }}
+        path: ttrp
+
+    - name: The automation toolchain's commit (the cache key) and cached paths
+      if: inputs.with-ttrp == 'true'
+      shell: bash
+      run: |
+        {
+          echo "TTRP_SHA=$(git -C ttrp rev-parse HEAD)"
+          echo 'TTRP_CACHE_PATHS<<EOF'
+          echo 'ttrp/node_modules'
+          echo 'ttrp/packages/*/node_modules'
+          echo 'ttrp/packages/*/dist'
+          echo 'ttrp/packages/kotlin/ttrp-cli/build/install'
+          echo 'EOF'
+        } >> "$GITHUB_ENV"
+
+    - id: ttrp-restore
+      if: inputs.with-ttrp == 'true'
+      uses: actions/cache/restore@v6
+      with:
+        path: ${{ env.TTRP_CACHE_PATHS }}
+        key: ttrp-${{ runner.os }}-${{ env.TTRP_VERSION }}-${{ env.TTRP_SHA }}-${{ hashFiles('hartland/.github/actions/toolchain/action.yml') }}
+
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      if: inputs.with-ttrp == 'true' && steps.ttrp-restore.outputs.cache-hit != 'true'
+      with:
+        package_json_file: ttrp/package.json
+
+    - name: Build the automation toolchain's TS packages (parser, semantics, lint)
+      if: inputs.with-ttrp == 'true' && steps.ttrp-restore.outputs.cache-hit != 'true'
+      shell: bash
+      working-directory: ttrp
+      run: |
+        pnpm install --frozen-lockfile
+        pnpm --filter "@tatrman/lint..." --filter "@tatrman/semantics..." build
+
+    # ── Gradle builds (a toolchain miss, a loader miss, an automation toolchain miss) ─────────────────────────────────────────────────────────────
     - uses: gradle/actions/setup-gradle@0723195856401067f7a2779048b490ace7a47d7c # v5.0.2
-      if: steps.restore.outputs.cache-hit != 'true' || (inputs.with-loader == 'true' && env.STRICT_LOAD == 'true' && steps.loader-restore.outputs.cache-hit != 'true')
+      if: steps.restore.outputs.cache-hit != 'true' || (inputs.with-loader == 'true' && env.STRICT_LOAD == 'true' && steps.loader-restore.outputs.cache-hit != 'true') || (inputs.with-ttrp == 'true' && steps.ttrp-restore.outputs.cache-hit != 'true')
 
     # The model pin supplies the lexicon and the conceptual model's `ttr` (ttr-concept: `ttr cn hygiene`, CN-P6 S6.1).
     - name: Build the lexicon CLI and ttr
@@ -146,3 +193,15 @@ runs:
       with:
         path: ttr-loader/packages/kotlin/ttr-metadata-cli/build/install
         key: ${{ steps.loader-restore.outputs.cache-primary-key }}
+
+    - name: Build the automation toolchain's CLI (ttrp-cli, at the [ttrp] version)
+      if: inputs.with-ttrp == 'true' && steps.ttrp-restore.outputs.cache-hit != 'true'
+      shell: bash
+      working-directory: ttrp
+      run: ./gradlew --no-configuration-cache -Pversion="$TTRP_VERSION" :packages:kotlin:ttrp-cli:installDist
+
+    - uses: actions/cache/save@v6
+      if: inputs.with-ttrp == 'true' && steps.ttrp-restore.outputs.cache-hit != 'true'
+      with:
+        path: ${{ env.TTRP_CACHE_PATHS }}
+        key: ${{ steps.ttrp-restore.outputs.cache-primary-key }}

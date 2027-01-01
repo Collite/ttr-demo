@@ -1,0 +1,56 @@
+rules: overdue_invoice
+cases:
+  - name: nothing is overdue
+    inputs: { state: active, data_day: "2025-12-31", hold_reason: overdue, overdue: [], tolerance: 100.00 }
+    expect: { route: release, because: "no invoice is overdue" }
+  - name: under the tolerance
+    inputs: { state: active, data_day: "2025-12-31", hold_reason: overdue, overdue: [{ open_amount: 40.00 }, { open_amount: 20.50 }], tolerance: 100.00 }
+    expect: { route: release, because: "60.50 CZK overdue is under the tolerance", values: { amount_overdue: 60.50 } }
+  - name: exactly the tolerance is not under it
+    inputs: { state: active, data_day: "2025-12-31", hold_reason: overdue, overdue: [{ open_amount: 100.00 }], tolerance: 100.00 }
+    expect: { route: keep, because: "overdue invoices: 1, 100.00 CZK in all" }
+  - name: over the tolerance
+    inputs: { state: active, data_day: "2025-12-31", hold_reason: overdue, overdue: [{ open_amount: 90.00 }, { open_amount: 20.50 }], tolerance: 100.00 }
+    expect: { route: keep, because: "overdue invoices: 2, 110.50 CZK in all", values: { invoices_overdue: 2, amount_overdue: 110.50 } }
+  - name: an invoice without an amount
+    inputs: { state: active, data_day: "2025-12-31", hold_reason: overdue, overdue: [{ open_amount: 10.00 }, { open_amount: null }], tolerance: 100.00 }
+    expect: { route: hand_over, because: "overdue invoices: 2, at least one without an amount or a due date", values: { amount_overdue: null } }
+  - name: without a day nothing can be overdue, and nothing is released
+    inputs: { state: active, data_day: null, hold_reason: overdue, overdue: [], tolerance: 100.00 }
+    expect: { route: hand_over, because: "the last day of the data is not known" }
+  - name: without a tolerance an overdue amount is never small
+    inputs: { state: active, data_day: "2025-12-31", hold_reason: overdue, overdue: [{ open_amount: 10.00 }], tolerance: null }
+    expect: { route: keep }
+  - name: the tolerance was never set
+    inputs: { state: active, data_day: "2025-12-31", hold_reason: overdue, overdue: [] }
+    expect: { refused: missing_input, names: tolerance }
+  - name: the block was released, whatever is owed
+    inputs: { state: released, data_day: "2025-12-31", hold_reason: overdue, overdue: [{ open_amount: 900.00 }], tolerance: 100.00 }
+    expect: { route: not_active, because: "the block is already released" }
+  - name: the block was withdrawn
+    inputs: { state: withdrawn, data_day: "2025-12-31", hold_reason: overdue, overdue: [], tolerance: 100.00 }
+    expect: { route: not_active, because: "the block is already withdrawn" }
+  - name: the block has no state
+    inputs: { state: null, data_day: "2025-12-31", hold_reason: overdue, overdue: [], tolerance: 100.00 }
+    expect: { route: hand_over, because: "the block has no state" }
+  - name: a state that no row names
+    inputs: { state: frozen, data_day: "2025-12-31", hold_reason: overdue, overdue: [], tolerance: 100.00 }
+    expect: { route: hand_over, because: "the block is in the state frozen, which no rule covers" }
+  - name: over the credit limit, and nothing is overdue
+    inputs: { state: active, data_day: "2025-12-31", hold_reason: credit_limit, overdue: [], tolerance: 100.00 }
+    expect: { route: hand_over, because: "the customer is over the credit limit" }
+  - name: over the credit limit, and little is overdue
+    inputs: { state: active, data_day: "2025-12-31", hold_reason: credit_limit, overdue: [{ open_amount: 40.00 }], tolerance: 100.00 }
+    expect: { route: hand_over, because: "the customer is over the credit limit" }
+  - name: over the credit limit, and much is overdue
+    inputs: { state: active, data_day: "2025-12-31", hold_reason: credit_limit, overdue: [{ open_amount: 900.00 }], tolerance: 100.00 }
+    expect: { route: keep, because: "overdue invoices: 1, 900.00 CZK in all" }
+  - name: the order does not say why it is held
+    inputs: { state: active, data_day: "2025-12-31", hold_reason: null, overdue: [], tolerance: 100.00 }
+    expect: { route: hand_over, because: "the order does not say why it is held" }
+  - name: a reason that no row names, and nothing is overdue
+    inputs: { state: active, data_day: "2025-12-31", hold_reason: address, overdue: [], tolerance: 100.00 }
+    expect: { route: hand_over, because: "the order is held for address, which no rule covers" }
+  - name: a reason that no row names, and little is overdue
+    inputs: { state: active, data_day: "2025-12-31", hold_reason: address, overdue: [{ open_amount: 40.00 }], tolerance: 100.00 }
+    expect: { route: hand_over, because: "the order is held for address, which no rule covers" }

@@ -1,0 +1,458 @@
+{
+  "schemaVersion": 5,
+  "kind": "recipe",
+  "ttrpVersion": 2,
+  "toolchain": "org.tatrman:ttrp:0.23.3",
+  "world": {
+    "qname": "hartland.worlds.demo",
+    "fingerprint": "sha256:2a70d93ad0c39cee7c14a7f731dcec37135268c69e5d16f315af7bdedd501f00"
+  },
+  "name": "release_payment_block",
+  "fingerprints": {
+    "text": "sha256:cc940287b8764e7bddcf05f06d0387ebc6c6b93a8a9910bd0a9c703809a8e5a0",
+    "values": "sha256:c8d7977002fdde4b24f745ea7ba6d085d9dbb0f7c8779246df1db98a044b1455",
+    "labels": "sha256:0559ea8fa21f6e429550e1ea7683ea3d89f37a2ae6f87100462fe8432fa95e7e"
+  },
+  "uses": [
+    {
+      "kind": "rule_set",
+      "name": "block_state",
+      "fingerprint": "sha256:b892683ce0ba5a3103ef910e5af92b4343be6015111c6438814fd6dbc14782c8"
+    },
+    {
+      "kind": "rule_set",
+      "name": "overdue_invoice",
+      "fingerprint": "sha256:efa9d51c53309202d99bc5b81b4973d1b11d44d6b5db57512fae402c6dcca2e1"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "sha256:60b6ae20c2038dc25d08a3b68da6567b6ab15666e267f8d40a93d0ad5f75446a"
+    },
+    {
+      "path": "catalog/release_payment_block.ttrm",
+      "sha256": "sha256:2659988fa183d02b7b7017c92016004fc918b169f1f083e060eb26cbbed1126b"
+    },
+    {
+      "path": "catalog/release_payment_block_verdict.ttrm",
+      "sha256": "sha256:bd3516b0e87dcc4cd9e3f67f68f6d479b89ef7a540ef0b8278629a7e871c0c38"
+    },
+    {
+      "path": "islands/blocks.blocks.sql",
+      "sha256": "sha256:ddc4b8e2ebd4e177e99b11263dedc0cdcfbe446aceba8d49161b2312dc48519b"
+    },
+    {
+      "path": "islands/overdue.rows.sql",
+      "sha256": "sha256:c39baed2a88d25b5744edf7b33481900690b59c7d7f712ee7c62c4b019cd4a1e"
+    },
+    {
+      "path": "islands/verdict.verdict.duckdb.sql",
+      "sha256": "sha256:fe674fdc38c1f2bd12c0d5e88d6d7be2dd8456cacbe443f217bcd3ea0770f5d9"
+    },
+    {
+      "path": "parts/p_243ce4d2.sql",
+      "sha256": "sha256:c39baed2a88d25b5744edf7b33481900690b59c7d7f712ee7c62c4b019cd4a1e"
+    },
+    {
+      "path": "parts/p_b6b83123.sql",
+      "sha256": "sha256:ddc4b8e2ebd4e177e99b11263dedc0cdcfbe446aceba8d49161b2312dc48519b"
+    },
+    {
+      "path": "tests/release_comment_block.yaml",
+      "sha256": "sha256:32f5452eaf3e5c5f6c6c9bb27d63e203326c42f637454e185ef6130e01b684bb"
+    },
+    {
+      "path": "tests/release_payment_block.yaml",
+      "sha256": "sha256:594bea8ade4bbe3c588e7012e2c383f07901b3d16e11a8e2784d4c962300acc1"
+    },
+    {
+      "path": "tests/release_stock_block.yaml",
+      "sha256": "sha256:e38f3528d58ec75a3c9d4790cd1154f44e13fe9cdfd4c4baaeedd8a547b2eb09"
+    }
+  ],
+  "tests": [
+    "tests/release_comment_block.yaml",
+    "tests/release_payment_block.yaml",
+    "tests/release_stock_block.yaml"
+  ],
+  "program": "release_payment_block.ttrp",
+  "islands": [
+    {
+      "name": "blocks",
+      "engine": "erp",
+      "executor": "native",
+      "invocation": "sql-text",
+      "file": "islands/blocks.blocks.sql",
+      "sha256": "sha256:ddc4b8e2ebd4e177e99b11263dedc0cdcfbe446aceba8d49161b2312dc48519b",
+      "connections": [
+        "TTR_CONN_ERP"
+      ],
+      "outputs": [
+        {
+          "port": "blocks",
+          "file": "islands/blocks.blocks.sql",
+          "sha256": "sha256:ddc4b8e2ebd4e177e99b11263dedc0cdcfbe446aceba8d49161b2312dc48519b",
+          "columns": [
+            {
+              "name": "id",
+              "type": "int"
+            },
+            {
+              "name": "state",
+              "type": "text"
+            },
+            {
+              "name": "customer_id",
+              "type": "bigint"
+            },
+            {
+              "name": "hold_reason",
+              "type": "text"
+            },
+            {
+              "name": "data_day",
+              "type": "date"
+            }
+          ],
+          "keyed": true,
+          "storage": "erp_db"
+        }
+      ],
+      "schema": "er"
+    },
+    {
+      "name": "overdue",
+      "engine": "erp",
+      "executor": "native",
+      "invocation": "sql-text",
+      "file": "islands/overdue.rows.sql",
+      "sha256": "sha256:c39baed2a88d25b5744edf7b33481900690b59c7d7f712ee7c62c4b019cd4a1e",
+      "connections": [
+        "TTR_CONN_ERP"
+      ],
+      "outputs": [
+        {
+          "port": "rows",
+          "file": "islands/overdue.rows.sql",
+          "sha256": "sha256:c39baed2a88d25b5744edf7b33481900690b59c7d7f712ee7c62c4b019cd4a1e",
+          "columns": [
+            {
+              "name": "id",
+              "type": "int"
+            },
+            {
+              "name": "invoice_id",
+              "type": "bigint"
+            },
+            {
+              "name": "open_amount",
+              "type": "decimal"
+            }
+          ],
+          "keyed": true,
+          "storage": "erp_db"
+        }
+      ],
+      "schema": "er"
+    },
+    {
+      "name": "verdict",
+      "engine": "duckdb",
+      "executor": "native",
+      "invocation": "duckdb",
+      "file": "islands/verdict.verdict.duckdb.sql",
+      "sha256": "sha256:fe674fdc38c1f2bd12c0d5e88d6d7be2dd8456cacbe443f217bcd3ea0770f5d9",
+      "connections": [
+        "TTR_CONN_ERP"
+      ],
+      "params": [
+        "invoice_tolerance"
+      ],
+      "outputs": [
+        {
+          "port": "verdict",
+          "file": "islands/verdict.verdict.duckdb.sql",
+          "sha256": "sha256:fe674fdc38c1f2bd12c0d5e88d6d7be2dd8456cacbe443f217bcd3ea0770f5d9",
+          "columns": [
+            {
+              "name": "id",
+              "type": "int"
+            },
+            {
+              "name": "route",
+              "type": "text"
+            },
+            {
+              "name": "because",
+              "type": "text"
+            },
+            {
+              "name": "invoices_overdue",
+              "type": "int"
+            },
+            {
+              "name": "amount_overdue",
+              "type": "decimal"
+            },
+            {
+              "name": "ttr_refused",
+              "type": "text"
+            },
+            {
+              "name": "ttr_refused_names",
+              "type": "text"
+            },
+            {
+              "name": "ttr_explain",
+              "type": "text"
+            }
+          ],
+          "params": [
+            "invoice_tolerance"
+          ],
+          "keyed": true,
+          "combine": {
+            "file": "islands/verdict.verdict.duckdb.sql",
+            "sha256": "sha256:fe674fdc38c1f2bd12c0d5e88d6d7be2dd8456cacbe443f217bcd3ea0770f5d9",
+            "parts": [
+              "p_b6b83123",
+              "p_243ce4d2"
+            ],
+            "params": [
+              "invoice_tolerance"
+            ],
+            "engine": "duckdb",
+            "dialect": "duckdb"
+          }
+        }
+      ],
+      "schema": "db"
+    }
+  ],
+  "transfers": [],
+  "waves": [
+    [
+      "blocks"
+    ],
+    [
+      "overdue"
+    ],
+    [
+      "verdict"
+    ]
+  ],
+  "connections": [
+    "TTR_CONN_ERP"
+  ],
+  "displays": [],
+  "rejectSites": [],
+  "recipe": {
+    "name": "release_payment_block",
+    "key": [
+      "order_block.id"
+    ],
+    "asOf": "now",
+    "parameters": [
+      {
+        "name": "invoice_tolerance",
+        "type": "decimal",
+        "value": "100.00"
+      }
+    ],
+    "bindings": [
+      {
+        "name": "as_of",
+        "type": "datetime",
+        "source": "run"
+      }
+    ],
+    "roles": {
+      "candidates": "blocks",
+      "contexts": [
+        {
+          "name": "overdue",
+          "class": "per-candidate",
+          "kind": "sql"
+        }
+      ],
+      "decision": "verdict",
+      "routes": [
+        {
+          "name": "not_active",
+          "detail": [],
+          "turnFed": false
+        },
+        {
+          "name": "hand_over",
+          "detail": [],
+          "turnFed": false
+        },
+        {
+          "name": "keep",
+          "detail": [],
+          "turnFed": false
+        },
+        {
+          "name": "release",
+          "detail": [],
+          "turnFed": false
+        }
+      ]
+    },
+    "kinds": [
+      "sql"
+    ],
+    "mode": "per-candidate",
+    "windows": [],
+    "verdictSchema": {
+      "entity": "release_payment_block_verdict",
+      "columns": [
+        {
+          "name": "run",
+          "type": "text"
+        },
+        {
+          "name": "step",
+          "type": "text"
+        },
+        {
+          "name": "id",
+          "type": "int"
+        },
+        {
+          "name": "ordinal",
+          "type": "int"
+        },
+        {
+          "name": "route",
+          "type": "text"
+        },
+        {
+          "name": "refused",
+          "type": "text"
+        },
+        {
+          "name": "as_of",
+          "type": "timestamp"
+        },
+        {
+          "name": "verdict_reason",
+          "type": "text"
+        },
+        {
+          "name": "invoices_overdue",
+          "type": "int"
+        },
+        {
+          "name": "amount_overdue",
+          "type": "decimal"
+        },
+        {
+          "name": "parameters_fp",
+          "type": "text"
+        },
+        {
+          "name": "run_as",
+          "type": "text"
+        },
+        {
+          "name": "written_at",
+          "type": "timestamp"
+        }
+      ]
+    },
+    "objectsRead": [
+      "er.entity.invoice",
+      "er.entity.order_block",
+      "er.entity.payment_allocation",
+      "er.entity.sales_order",
+      "er.entity.stock_day"
+    ],
+    "fingerprints": {
+      "text": "sha256:cc940287b8764e7bddcf05f06d0387ebc6c6b93a8a9910bd0a9c703809a8e5a0",
+      "values": "sha256:c8d7977002fdde4b24f745ea7ba6d085d9dbb0f7c8779246df1db98a044b1455",
+      "labels": "sha256:0559ea8fa21f6e429550e1ea7683ea3d89f37a2ae6f87100462fe8432fa95e7e"
+    },
+    "protocol": "always",
+    "parts": [
+      {
+        "name": "p_243ce4d2",
+        "storage": "erp_db",
+        "engine": "erp",
+        "file": "parts/p_243ce4d2.sql",
+        "sha256": "sha256:c39baed2a88d25b5744edf7b33481900690b59c7d7f712ee7c62c4b019cd4a1e",
+        "columns": [
+          {
+            "name": "id",
+            "type": "int"
+          },
+          {
+            "name": "invoice_id",
+            "type": "bigint"
+          },
+          {
+            "name": "open_amount",
+            "type": "decimal"
+          }
+        ],
+        "params": [],
+        "keyed": true
+      },
+      {
+        "name": "p_b6b83123",
+        "storage": "erp_db",
+        "engine": "erp",
+        "file": "parts/p_b6b83123.sql",
+        "sha256": "sha256:ddc4b8e2ebd4e177e99b11263dedc0cdcfbe446aceba8d49161b2312dc48519b",
+        "columns": [
+          {
+            "name": "id",
+            "type": "int"
+          },
+          {
+            "name": "state",
+            "type": "text"
+          },
+          {
+            "name": "customer_id",
+            "type": "bigint"
+          },
+          {
+            "name": "hold_reason",
+            "type": "text"
+          },
+          {
+            "name": "data_day",
+            "type": "date"
+          }
+        ],
+        "params": [],
+        "keyed": true
+      }
+    ],
+    "tests": [
+      "tests/release_comment_block.yaml",
+      "tests/release_payment_block.yaml",
+      "tests/release_stock_block.yaml"
+    ],
+    "decision": {
+      "ruleSets": [
+        {
+          "name": "overdue_invoice",
+          "fingerprint": "sha256:efa9d51c53309202d99bc5b81b4973d1b11d44d6b5db57512fae402c6dcca2e1"
+        },
+        {
+          "name": "block_state",
+          "fingerprint": "sha256:b892683ce0ba5a3103ef910e5af92b4343be6015111c6438814fd6dbc14782c8"
+        }
+      ],
+      "engine": "duckdb",
+      "explain": true,
+      "mode": {
+        "overdue_invoice": "first",
+        "block_state": "exclusive"
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+// The customer has not paid. Under the tolerance the order goes out all the same, but only one that is held for `overdue`:
+// a reason that is added later goes to a person until it has a row here.
+// `overdue` holds what is still open of each overdue invoice, on the last day of the data; nothing for one without an
+// amount or a due date.
+def schema overdue_amount { open_amount: decimal(14,2) }
+
+rules overdue_invoice(state: text, data_day: date, hold_reason: text, overdue: set of overdue_amount, tolerance: decimal(12,2)) {
+    block := block_state(state: state)
+    n     := count(overdue)
+    owed  := sum(overdue.open_amount)
+    known := hold_reason = "overdue"
+
+    switch block; data_day; owed; n; hold_reason; known {
+        mode: first
+        case "not_active"             : not_active because "{block.because}"
+        case "hand_over"              : hand_over  because "{block.because}"
+        case -; null                  : hand_over  because "the last day of the data is not known"
+        case -; -; >= tolerance       : keep       because "overdue invoices: {n}, {owed} CZK in all"
+                                        set invoices_overdue := n, amount_overdue := owed
+        case -; -; -; -; "credit_limit" : hand_over because "the customer is over the credit limit"
+        case -; -; -; -; null         : hand_over  because "the order does not say why it is held"
+        case -; -; -; -; -; false     : hand_over  because "the order is held for {hold_reason}, which no rule covers"
+        case "active"; -; -; 0; "overdue" : release    because "no invoice is overdue"
+        case -; -; null               : hand_over  because "overdue invoices: {n}, at least one without an amount or a due date" set invoices_overdue := n
+        case "active"; -; < tolerance; -; "overdue" : release    because "{owed} CZK overdue is under the tolerance"
+                                        set invoices_overdue := n, amount_overdue := owed
+        else                          : keep       because "overdue invoices: {n}, {owed} CZK in all"
+                                        set invoices_overdue := n, amount_overdue := owed
+    }
+}

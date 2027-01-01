@@ -1,0 +1,24 @@
+// Some of the ordered goods may not be in stock. A person decides about an order that cannot go out whole.
+// `items` holds every ordered item once: 1 and the missing cases for a short one, 0 and 0 for one in stock,
+// nothing for one whose stock or quantity is not recorded.
+def schema ordered_item { is_short: int, short_cases: decimal(13,3) }
+
+rules goods_not_in_stock(state: text, data_day: date, items: set of ordered_item) {
+    block     := block_state(state: state)
+    ordered   := count(items)
+    no_record := exists(items, is_short is null or short_cases is null)
+    n         := sum(items.is_short)
+    short     := sum(items.short_cases)
+
+    switch block; data_day; ordered; no_record; n {
+        mode: first
+        case "not_active"         : not_active because "{block.because}"
+        case "hand_over"          : hand_over  because "{block.because}"
+        case -; null              : hand_over  because "the last day of the data is not known"
+        case -; -; 0              : hand_over  because "the order has no line"
+        case -; -; -; true        : hand_over  because "the stock or the quantity of at least one ordered item is not recorded"
+        case "active"; -; -; -; 0 : release    because "every ordered item is in stock"
+        else                      : hand_over  because "items not in stock: {n}, {short} cases short"
+                                    set items_short := n, cases_short := short
+    }
+}

@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 5,
+  "kind": "recipe",
+  "ttrpVersion": 2,
+  "toolchain": "org.tatrman:ttrp:0.23.3",
+  "world": {
+    "qname": "hartland.worlds.demo",
+    "fingerprint": "sha256:2a70d93ad0c39cee7c14a7f731dcec37135268c69e5d16f315af7bdedd501f00"
+  },
+  "name": "release_stock_block",
+  "fingerprints": {
+    "text": "sha256:f8c175a38ce56b9559402bff720c6e9d23ac25247a92f11b5e5b52a9f159c1e1",
+    "values": "sha256:cf4cebb35ea628b58234678c397e0b46b5222084bbc7d909320e7854c6222e9f",
+    "labels": "sha256:5670bba6638db270fb9d3746653b02777e525b24114812e4306d1c80c7ecac5c"
+  },
+  "uses": [
+    {
+      "kind": "rule_set",
+      "name": "block_state",
+      "fingerprint": "sha256:b892683ce0ba5a3103ef910e5af92b4343be6015111c6438814fd6dbc14782c8"
+    },
+    {
+      "kind": "rule_set",
+      "name": "goods_not_in_stock",
+      "fingerprint": "sha256:af67f71f4cdc6b91403eba7f71fb3897ba3f32bb5260e0308b01f4bc509f61b8"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "sha256:61fdcbfec128404cf2dfc39f6e63061e87f787d951f01d6bceb3ff352eaad2c4"
+    },
+    {
+      "path": "catalog/release_stock_block.ttrm",
+      "sha256": "sha256:33add656ed30ff6da356bc0fe4fc9da0e75e94681e3ef807c86111b1f07b861a"
+    },
+    {
+      "path": "catalog/release_stock_block_verdict.ttrm",
+      "sha256": "sha256:4f963e1c38f1281b489d6b5976e2afbdaaa298a733314cc4e0d5f836010da73d"
+    },
+    {
+      "path": "islands/blocks.blocks.sql",
+      "sha256": "sha256:47759c47a03ab1be2e75c8608285dfc9a65b7ad35858c99137b763956a296525"
+    },
+    {
+      "path": "islands/items.rows.sql",
+      "sha256": "sha256:af8b24868d8b581dd8bc9a2640780831217e63bbf84d92c36927af3c6756b88a"
+    },
+    {
+      "path": "islands/verdict.verdict.duckdb.sql",
+      "sha256": "sha256:c474a18eb4fea8fa0765f51ad23980d17bee090ed577b0453cf59cde1d809c6d"
+    },
+    {
+      "path": "parts/p_3094530b.sql",
+      "sha256": "sha256:af8b24868d8b581dd8bc9a2640780831217e63bbf84d92c36927af3c6756b88a"
+    },
+    {
+      "path": "parts/p_5091347e.sql",
+      "sha256": "sha256:47759c47a03ab1be2e75c8608285dfc9a65b7ad35858c99137b763956a296525"
+    },
+    {
+      "path": "tests/release_comment_block.yaml",
+      "sha256": "sha256:32f5452eaf3e5c5f6c6c9bb27d63e203326c42f637454e185ef6130e01b684bb"
+    },
+    {
+      "path": "tests/release_payment_block.yaml",
+      "sha256": "sha256:594bea8ade4bbe3c588e7012e2c383f07901b3d16e11a8e2784d4c962300acc1"
+    },
+    {
+      "path": "tests/release_stock_block.yaml",
+      "sha256": "sha256:e38f3528d58ec75a3c9d4790cd1154f44e13fe9cdfd4c4baaeedd8a547b2eb09"
+    }
+  ],
+  "tests": [
+    "tests/release_comment_block.yaml",
+    "tests/release_payment_block.yaml",
+    "tests/release_stock_block.yaml"
+  ],
+  "program": "release_stock_block.ttrp",
+  "islands": [
+    {
+      "name": "blocks",
+      "engine": "erp",
+      "executor": "native",
+      "invocation": "sql-text",
+      "file": "islands/blocks.blocks.sql",
+      "sha256": "sha256:47759c47a03ab1be2e75c8608285dfc9a65b7ad35858c99137b763956a296525",
+      "connections": [
+        "TTR_CONN_ERP"
+      ],
+      "outputs": [
+        {
+          "port": "blocks",
+          "file": "islands/blocks.blocks.sql",
+          "sha256": "sha256:47759c47a03ab1be2e75c8608285dfc9a65b7ad35858c99137b763956a296525",
+          "columns": [
+            {
+              "name": "id",
+              "type": "int"
+            },
+            {
+              "name": "sales_order_id",
+              "type": "bigint"
+            },
+            {
+              "name": "state",
+              "type": "text"
+            },
+            {
+              "name": "dc_id",
+              "type": "bigint"
+            },
+            {
+              "name": "data_day",
+              "type": "date"
+            }
+          ],
+          "keyed": true,
+          "storage": "erp_db"
+        }
+      ],
+      "schema": "er"
+    },
+    {
+      "name": "items",
+      "engine": "erp",
+      "executor": "native",
+      "invocation": "sql-text",
+      "file": "islands/items.rows.sql",
+      "sha256": "sha256:af8b24868d8b581dd8bc9a2640780831217e63bbf84d92c36927af3c6756b88a",
+      "connections": [
+        "TTR_CONN_ERP"
+      ],
+      "outputs": [
+        {
+          "port": "rows",
+          "file": "islands/items.rows.sql",
+          "sha256": "sha256:af8b24868d8b581dd8bc9a2640780831217e63bbf84d92c36927af3c6756b88a",
+          "columns": [
+            {
+              "name": "id",
+              "type": "int"
+            },
+            {
+              "name": "sku_id",
+              "type": "bigint"
+            },
+            {
+              "name": "is_short",
+              "type": "int"
+            },
+            {
+              "name": "short_cases",
+              "type": "decimal"
+            }
+          ],
+          "keyed": true,
+          "storage": "erp_db"
+        }
+      ],
+      "schema": "er"
+    },
+    {
+      "name": "verdict",
+      "engine": "duckdb",
+      "executor": "native",
+      "invocation": "duckdb",
+      "file": "islands/verdict.verdict.duckdb.sql",
+      "sha256": "sha256:c474a18eb4fea8fa0765f51ad23980d17bee090ed577b0453cf59cde1d809c6d",
+      "connections": [
+        "TTR_CONN_ERP"
+      ],
+      "outputs": [
+        {
+          "port": "verdict",
+          "file": "islands/verdict.verdict.duckdb.sql",
+          "sha256": "sha256:c474a18eb4fea8fa0765f51ad23980d17bee090ed577b0453cf59cde1d809c6d",
+          "columns": [
+            {
+              "name": "id",
+              "type": "int"
+            },
+            {
+              "name": "route",
+              "type": "text"
+            },
+            {
+              "name": "because",
+              "type": "text"
+            },
+            {
+              "name": "items_short",
+              "type": "int"
+            },
+            {
+              "name": "cases_short",
+              "type": "decimal"
+            },
+            {
+              "name": "ttr_refused",
+              "type": "text"
+            },
+            {
+              "name": "ttr_refused_names",
+              "type": "text"
+            },
+            {
+              "name": "ttr_explain",
+              "type": "text"
+            }
+          ],
+          "keyed": true,
+          "combine": {
+            "file": "islands/verdict.verdict.duckdb.sql",
+            "sha256": "sha256:c474a18eb4fea8fa0765f51ad23980d17bee090ed577b0453cf59cde1d809c6d",
+            "parts": [
+              "p_5091347e",
+              "p_3094530b"
+            ],
+            "params": [],
+            "engine": "duckdb",
+            "dialect": "duckdb"
+          }
+        }
+      ],
+      "schema": "db"
+    }
+  ],
+  "transfers": [],
+  "waves": [
+    [
+      "blocks"
+    ],
+    [
+      "items"
+    ],
+    [
+      "verdict"
+    ]
+  ],
+  "connections": [
+    "TTR_CONN_ERP"
+  ],
+  "displays": [],
+  "rejectSites": [],
+  "recipe": {
+    "name": "release_stock_block",
+    "key": [
+      "order_block.id"
+    ],
+    "asOf": "now",
+    "parameters": [],
+    "bindings": [
+      {
+        "name": "as_of",
+        "type": "datetime",
+        "source": "run"
+      }
+    ],
+    "roles": {
+      "candidates": "blocks",
+      "contexts": [
+        {
+          "name": "items",
+          "class": "per-candidate",
+          "kind": "sql"
+        }
+      ],
+      "decision": "verdict",
+      "routes": [
+        {
+          "name": "not_active",
+          "detail": [],
+          "turnFed": false
+        },
+        {
+          "name": "hand_over",
+          "detail": [],
+          "turnFed": false
+        },
+        {
+          "name": "release",
+          "detail": [],
+          "turnFed": false
+        }
+      ]
+    },
+    "kinds": [
+      "sql"
+    ],
+    "mode": "per-candidate",
+    "windows": [],
+    "verdictSchema": {
+      "entity": "release_stock_block_verdict",
+      "columns": [
+        {
+          "name": "run",
+          "type": "text"
+        },
+        {
+          "name": "step",
+          "type": "text"
+        },
+        {
+          "name": "id",
+          "type": "int"
+        },
+        {
+          "name": "ordinal",
+          "type": "int"
+        },
+        {
+          "name": "route",
+          "type": "text"
+        },
+        {
+          "name": "refused",
+          "type": "text"
+        },
+        {
+          "name": "as_of",
+          "type": "timestamp"
+        },
+        {
+          "name": "verdict_reason",
+          "type": "text"
+        },
+        {
+          "name": "items_short",
+          "type": "int"
+        },
+        {
+          "name": "cases_short",
+          "type": "decimal"
+        },
+        {
+          "name": "parameters_fp",
+          "type": "text"
+        },
+        {
+          "name": "run_as",
+          "type": "text"
+        },
+        {
+          "name": "written_at",
+          "type": "timestamp"
+        }
+      ]
+    },
+    "objectsRead": [
+      "er.entity.order_block",
+      "er.entity.sales_order",
+      "er.entity.sales_order_line",
+      "er.entity.stock_day"
+    ],
+    "fingerprints": {
+      "text": "sha256:f8c175a38ce56b9559402bff720c6e9d23ac25247a92f11b5e5b52a9f159c1e1",
+      "values": "sha256:cf4cebb35ea628b58234678c397e0b46b5222084bbc7d909320e7854c6222e9f",
+      "labels": "sha256:5670bba6638db270fb9d3746653b02777e525b24114812e4306d1c80c7ecac5c"
+    },
+    "protocol": "always",
+    "parts": [
+      {
+        "name": "p_3094530b",
+        "storage": "erp_db",
+        "engine": "erp",
+        "file": "parts/p_3094530b.sql",
+        "sha256": "sha256:af8b24868d8b581dd8bc9a2640780831217e63bbf84d92c36927af3c6756b88a",
+        "columns": [
+          {
+            "name": "id",
+            "type": "int"
+          },
+          {
+            "name": "sku_id",
+            "type": "bigint"
+          },
+          {
+            "name": "is_short",
+            "type": "int"
+          },
+          {
+            "name": "short_cases",
+            "type": "decimal"
+          }
+        ],
+        "params": [],
+        "keyed": true
+      },
+      {
+        "name": "p_5091347e",
+        "storage": "erp_db",
+        "engine": "erp",
+        "file": "parts/p_5091347e.sql",
+        "sha256": "sha256:47759c47a03ab1be2e75c8608285dfc9a65b7ad35858c99137b763956a296525",
+        "columns": [
+          {
+            "name": "id",
+            "type": "int"
+          },
+          {
+            "name": "sales_order_id",
+            "type": "bigint"
+          },
+          {
+            "name": "state",
+            "type": "text"
+          },
+          {
+            "name": "dc_id",
+            "type": "bigint"
+          },
+          {
+            "name": "data_day",
+            "type": "date"
+          }
+        ],
+        "params": [],
+        "keyed": true
+      }
+    ],
+    "tests": [
+      "tests/release_comment_block.yaml",
+      "tests/release_payment_block.yaml",
+      "tests/release_stock_block.yaml"
+    ],
+    "decision": {
+      "ruleSets": [
+        {
+          "name": "goods_not_in_stock",
+          "fingerprint": "sha256:af67f71f4cdc6b91403eba7f71fb3897ba3f32bb5260e0308b01f4bc509f61b8"
+        },
+        {
+          "name": "block_state",
+          "fingerprint": "sha256:b892683ce0ba5a3103ef910e5af92b4343be6015111c6438814fd6dbc14782c8"
+        }
+      ],
+      "engine": "duckdb",
+      "explain": true,
+      "mode": {
+        "goods_not_in_stock": "first",
+        "block_state": "exclusive"
+      }
+    }
+  }
+}

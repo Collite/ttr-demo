@@ -1,0 +1,38 @@
+rules: goods_not_in_stock
+cases:
+  - name: every ordered item is in stock
+    inputs: { state: active, data_day: "2025-12-31", items: [{ is_short: 0, short_cases: 0 }, { is_short: 0, short_cases: 0 }] }
+    expect: { route: release, because: "every ordered item is in stock" }
+  - name: two of three items are short
+    inputs:
+      state: active
+      data_day: "2025-12-31"
+      items: [{ is_short: 1, short_cases: 3 }, { is_short: 0, short_cases: 0 }, { is_short: 1, short_cases: 4.5 }]
+    expect:
+      route: hand_over
+      because: "items not in stock: 2, 7.500 cases short"
+      values: { items_short: 2, cases_short: 7.500 }
+  - name: an item without a record of its stock
+    inputs: { state: active, data_day: "2025-12-31", items: [{ is_short: 0, short_cases: 0 }, { is_short: null, short_cases: null }] }
+    expect: { route: hand_over, because: "the stock or the quantity of at least one ordered item is not recorded", values: { items_short: null, cases_short: null } }
+  - name: an item that does not say whether it is short
+    inputs: { state: active, data_day: "2025-12-31", items: [{ is_short: null, short_cases: 0 }] }
+    expect: { route: hand_over, because: "the stock or the quantity of at least one ordered item is not recorded" }
+  - name: an order without a line
+    inputs: { state: active, data_day: "2025-12-31", items: [] }
+    expect: { route: hand_over, because: "the order has no line" }
+  - name: no stock is recorded at all
+    inputs: { state: active, data_day: null, items: [{ is_short: 0, short_cases: 0 }] }
+    expect: { route: hand_over, because: "the last day of the data is not known" }
+  - name: the block was released, whatever is short
+    inputs: { state: released, data_day: "2025-12-31", items: [{ is_short: 1, short_cases: 3 }] }
+    expect: { route: not_active, because: "the block is already released" }
+  - name: the block was withdrawn
+    inputs: { state: withdrawn, data_day: "2025-12-31", items: [{ is_short: 0, short_cases: 0 }] }
+    expect: { route: not_active, because: "the block is already withdrawn" }
+  - name: the block has no state
+    inputs: { state: null, data_day: "2025-12-31", items: [{ is_short: 0, short_cases: 0 }] }
+    expect: { route: hand_over, because: "the block has no state" }
+  - name: a state that no row names
+    inputs: { state: frozen, data_day: "2025-12-31", items: [{ is_short: 0, short_cases: 0 }] }
+    expect: { route: hand_over, because: "the block is in the state frozen, which no rule covers" }

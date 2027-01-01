@@ -1,0 +1,31 @@
+// Releases one block of an order when the rules for its type say so. `order` is the order's number as people read it;
+// its key is too long for a number in JSON.
+uses world "hartland.worlds.demo"
+import hartland.*
+import hartland.automation.*
+
+def schema block_request { order: text, block: int }
+
+workflow release_blocked_order {
+    request: block_request
+    result:  release_answer
+    llm:     closed_static_list
+
+    block := call read_order_block(order_code: request.order, block_id: request.block)
+
+    by_type := switch block.block_type {
+        case "payment": { payment := decide release_payment_block(id: request.block) }
+        case "stock":   { stock   := decide release_stock_block(id: request.block) }
+        case "comment": { comment := decide release_comment_block(id: request.block) }
+    }
+    let route   := coalesce(payment.route, stock.route, comment.route)
+    let because := coalesce(payment.because, stock.because, comment.because,
+                            if block.block_type is null then "the order has no such block" else null)
+
+    if route = "release" {
+        release := call release_order_block(block_id: request.block)
+    }
+
+    answer := do format_release(route: route, because: because, effect: release.effect, reason: release.reason)
+    return { outcome: answer.outcome, message: answer.message }
+}
