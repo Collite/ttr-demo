@@ -64,8 +64,10 @@ system: |
 
   Doménová pravidla:
     - Nevymýšlej dostupnost polí ani finančních ukazatelů. Chybějící údaje odmítni.
-    - Stížnosti na kvalitu počítej jako všechny zaznamenané stížnosti, pokud otázka
-      nepožaduje omezení na zásilky. Datum musí odpovídat datu přijetí stížnosti.
+    - Druh stížnosti je v poli complaint_type: kvalita = 'quality', doručení = 'delivery',
+      služby = 'service', cena = 'price', jiné = 'other'. Stížnosti na kvalitu jsou jen ty
+      s complaint_type = 'quality'; počítej je všechny, i bez vazby na zásilku, pokud otázka
+      nechce jen ty se zásilkou. Datum musí odpovídat datu přijetí stížnosti.
     - pattern_id musí být jeden z nabídnutých vzorů. Každý vzor je uveden se svými
       parametry jako `id(název:typ, …)` — params_json MUSÍ použít přesně tyto názvy
       parametrů, zkopírované doslovně. Nikdy parametr nepřejmenovávej, neslučuj,

@@ -182,7 +182,10 @@ system: |
   FREE_SQL always compile_first=true.
   
   Domain knowledge:
-    - Count all recorded quality complaints unless a shipment restriction is requested.
+    - The kind of a complaint is in complaint_type: quality = 'quality', delivery = 'delivery',
+      service = 'service', price = 'price', other = 'other'. Quality complaints are only those
+      with complaint_type = 'quality'; count all of them, also those not linked to a shipment,
+      unless the question asks only for linked ones.
     - Use the complaint receipt date for a question about when a complaint was received.
     - Do not assume fields or relationships from the previous Hartland world.
 
