@@ -1,0 +1,7 @@
+id: hl-06
+stav: neaktivni_neovereno
+kontext: historicke_zadani
+question:
+  cs: "Týdenní prodeje polévek versus teplota v Moravskoslezském kraji."
+zavislosti: [definice_prodeje, tydenni_zrno, teplota, uzemni_vazba, prava]
+poznamka: Současný výskyt teploty a objednávek není důkaz příčiny ani prodeje.

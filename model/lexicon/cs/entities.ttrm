@@ -60,10 +60,6 @@ def term channel_listing_cs {
     for: er.entity.channel_listing
     forms: ["zalistování v kanálu", "zalistování v kanálech"]
 }
-def term seasonal_exclusion_cs {
-    for: er.entity.seasonal_exclusion
-    forms: ["sezónní výluka", "sezónní výluky", "sezónních výluk"]
-}
 def term campaign_cs {
     for: er.entity.campaign
     forms: ["kampaň", "kampaně", "kampaní"]
@@ -80,10 +76,6 @@ def term promotion_result_cs {
     for: er.entity.promotion_result
     forms: ["výsledek akce", "výsledky akcí", "výsledků akcí"]
 }
-def term campaign_cost_cs {
-    for: er.entity.campaign_cost
-    forms: ["náklad kampaně", "náklady kampaně", "nákladů kampaně"]
-}
 def term promotion_performance_cs {
     for: er.entity.promotion_performance
     forms: ["výkonnost akce", "výkonnost akcí"]
@@ -92,17 +84,9 @@ def term standard_price_list_cs {
     for: er.entity.standard_price_list
     forms: ["standardní ceník", "standardní ceníky", "standardních ceníků"]
 }
-def term standard_price_cs {
-    for: er.entity.standard_price
-    forms: ["standardní cena", "standardní ceny", "standardních cen"]
-}
 def term channel_price_list_cs {
     for: er.entity.channel_price_list
     forms: ["kanálový ceník", "kanálové ceníky", "kanálových ceníků"]
-}
-def term channel_price_cs {
-    for: er.entity.channel_price
-    forms: ["kanálová cena", "kanálové ceny", "kanálových cen"]
 }
 def term customer_condition_cs {
     for: er.entity.customer_condition
@@ -124,49 +108,26 @@ def term sales_order_cs {
     for: er.entity.sales_order
     forms: ["prodejní objednávka", "prodejní objednávky", "prodejních objednávek"]
 }
-def term sales_order_line_cs {
-    for: er.entity.sales_order_line
-    forms: ["řádek prodejní objednávky", "řádky prodejních objednávek", "řádků prodejních objednávek"]
-}
-def term sales_order_line_discount_cs {
-    for: er.entity.sales_order_line_discount
-    forms: ["sleva řádku objednávky", "slevy řádků objednávek"]
-}
 def term return_cs {
     for: er.entity.return
     forms: ["vratka", "vratky", "vratek"]
 }
 def term return_request_cs {
+    description: "Požadavek na vyřízení vrácení nebo reklamace se zákazníkem a objednávkou; není to samostatná stížnost ani jednotlivý řádek požadavku."
     for: er.entity.return_request
-    forms: ["reklamace", "reklamace zboží", "reklamací zboží"]
-}
-def term return_request_line_cs {
-    for: er.entity.return_request_line
-    forms: ["položka reklamace", "položky reklamací", "položek reklamací"]
+    forms: ["reklamace", "reklamace zboží", "reklamací zboží", "žádost o vrácení", "žádosti o vrácení", "žádostí o vrácení"]
 }
 def term purchase_order_cs {
     for: er.entity.purchase_order
     forms: ["nákupní objednávka", "nákupní objednávky", "nákupních objednávek"]
 }
-def term purchase_order_line_cs {
-    for: er.entity.purchase_order_line
-    forms: ["řádek nákupní objednávky", "řádky nákupních objednávek", "řádků nákupních objednávek"]
-}
 def term goods_receipt_cs {
     for: er.entity.goods_receipt
     forms: ["příjemka", "příjemky", "příjemek"]
 }
-def term goods_receipt_line_cs {
-    for: er.entity.goods_receipt_line
-    forms: ["položka příjemky", "položky příjemek", "položek příjemek"]
-}
 def term stock_day_cs {
     for: er.entity.stock_day
     forms: ["denní stav zásob", "denní stavy zásob", "denních stavů zásob"]
-}
-def term stock_movement_cs {
-    for: er.entity.stock_movement
-    forms: ["pohyb zásob", "pohyby zásob", "pohybů zásob"]
 }
 def term stockout_cs {
     for: er.entity.stockout
@@ -225,12 +186,14 @@ def term delivery_performance_cs {
     forms: ["výkonnost doručení", "výkonnost závozů"]
 }
 def term tourplan_cs {
+    description: "Platný opakovaný cyklus návštěv zaměstnance v prodejně; neoznačuje jednotlivou plánovanou návštěvu v konkrétním dni."
     for: er.entity.tourplan
-    forms: ["plán návštěvní trasy", "plány návštěvních tras", "plánů návštěvních tras"]
+    forms: ["plán návštěvní trasy", "plány návštěvních tras", "plánů návštěvních tras", "cyklus návštěv prodejny", "cykly návštěv prodejny", "cyklů návštěv prodejny"]
 }
 def term visit_plan_cs {
+    description: "Jedna plánovaná návštěva prodejny v konkrétním dni; není to opakovaný cyklus návštěv ani záznam uskutečněné návštěvy."
     for: er.entity.visit_plan
-    forms: ["plán návštěvy", "plány návštěv", "plánů návštěv"]
+    forms: ["plán návštěvy", "plány návštěv", "plánů návštěv", "plánovaná návštěva prodejny", "plánované návštěvy prodejen", "plánovaných návštěv prodejen"]
 }
 def term visit_plan_planned_day_cs {
     for: er.entity.visit_plan.planned_day
@@ -238,7 +201,7 @@ def term visit_plan_planned_day_cs {
 }
 def term visit_cs {
     for: er.entity.visit
-    forms: ["návštěva", "návštěvy", "návštěv"]
+    forms: ["návštěva", "návštěvy", "návštěv", "uskutečněná návštěva prodejny", "uskutečněné návštěvy prodejen", "uskutečněných návštěv prodejen"]
 }
 def term visit_observation_cs {
     for: er.entity.visit_observation
@@ -260,25 +223,18 @@ def term rep_prompt_cs {
     for: er.entity.rep_prompt
     forms: ["podnět", "podněty", "podnětů"]
 }
-def term pos_handout_cs {
-    for: er.entity.pos_handout
-    forms: ["předání propagačního materiálu", "předání propagačních materiálů"]
-}
 def term document_cs {
     for: er.entity.document
     forms: ["dokument", "dokumenty", "dokumentů"]
 }
 def term complaint_cs {
+    description: "Evidovaná stížnost zákazníka; typ kvalita je pouze jedním druhem. Stížnost není automaticky žádostí o vrácení ani jejím řádkem."
     for: er.entity.complaint
-    forms: ["stížnost", "stížnosti", "stížností"]
+    forms: ["stížnost", "stížnosti", "stížností", "stížnost zákazníka", "stížnosti zákazníků", "stížností zákazníků"]
 }
 def term invoice_cs {
     for: er.entity.invoice
     forms: ["faktura", "faktury", "faktur"]
-}
-def term invoice_line_cs {
-    for: er.entity.invoice_line
-    forms: ["položka faktury", "položky faktur", "položek faktur"]
 }
 def term receivable_cs {
     for: er.entity.receivable
@@ -308,10 +264,6 @@ def term supplier_cs {
     for: er.entity.supplier
     forms: ["dodavatel", "dodavatelé", "dodavatelů"]
 }
-def term asset_register_cs {
-    for: er.entity.asset_register
-    forms: ["evidence majetku", "karta majetku", "karty majetku"]
-}
 def term sales_plan_cs {
     for: er.entity.sales_plan
     forms: ["plán prodeje", "plány prodeje", "plánů prodeje"]
@@ -335,10 +287,6 @@ def term lifecycle_rule_cs {
 def term shop_receipt_cs {
     for: er.entity.shop_receipt
     forms: ["účtenka vlastní prodejny", "účtenky vlastních prodejen", "účtenek vlastních prodejen"]
-}
-def term shop_receipt_line_cs {
-    for: er.entity.shop_receipt_line
-    forms: ["položka účtenky", "položky účtenek", "položek účtenek"]
 }
 def term menu_item_cs {
     for: er.entity.menu_item
@@ -367,10 +315,6 @@ def term okres_cs {
 def term area_cs {
     for: er.entity.area
     forms: ["obchodní oblast", "obchodní oblasti", "obchodních oblastí"]
-}
-def term area_okres_cs {
-    for: er.entity.area_okres
-    forms: ["okres obchodní oblasti", "okresy obchodních oblastí"]
 }
 def term weather_daily_cs {
     for: er.entity.weather_daily

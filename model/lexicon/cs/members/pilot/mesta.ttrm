@@ -67,7 +67,7 @@ def term member_mesta_154298517a5c18ed138c_cs {
 
 def term member_mesta_e59f88c546f651ebbadf_cs {
     for: er.entity.store.town
-    forms: ["Brno"]
+    forms: ["Brno", "město Brno", "města Brna", "městě Brně"]
 }
 
 def term member_mesta_fedacf7f02b0b480b057_cs {
@@ -162,7 +162,7 @@ def term member_mesta_25a47bdff8c7cce61102_cs {
 
 def term member_mesta_1f17b00bb0337fa165d6_cs {
     for: er.entity.store.town
-    forms: ["Chrudim"]
+    forms: ["Chrudim", "město Chrudim", "města Chrudimi", "městě Chrudimi"]
 }
 
 def term member_mesta_d4bcafbca18b2035f995_cs {
@@ -712,7 +712,7 @@ def term member_mesta_49235150b5eea8869bb1_cs {
 
 def term member_mesta_749d971a27c43e1ddddc_cs {
     for: er.entity.store.town
-    forms: ["Modřice"]
+    forms: ["Modřice", "město Modřice", "města Modřic", "městě Modřicích"]
 }
 
 def term member_mesta_101ee3bec01f1cbfd393_cs {

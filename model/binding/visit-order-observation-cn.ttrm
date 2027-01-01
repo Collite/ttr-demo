@@ -1,0 +1,12 @@
+package hartland
+
+model binding
+
+// Zdroj je ER pozorování z dotazu, nikoli přímý grant nebo výpočet míry.
+def cn2er_kind visit_order_observation_kind { kind: cn.VisitOrderObservation, target: er.entity.visit_order_observation }
+def cn2er_quality visit_order_observation_visit_id_cn { quality: cn.visit_order_observation_visit_id, target: er.entity.visit_order_observation.visit_id }
+def cn2er_quality visit_order_observation_day_cn { quality: cn.visit_order_observation_day, target: er.entity.visit_order_observation.visit_day }
+def cn2er_quality visit_order_observation_employee_id_cn { quality: cn.visit_order_observation_employee_id, target: er.entity.visit_order_observation.employee_id }
+def cn2er_quality visit_order_observation_store_id_cn { quality: cn.visit_order_observation_store_id, target: er.entity.visit_order_observation.store_id }
+def cn2er_quality visit_order_observation_customer_id_cn { quality: cn.visit_order_observation_customer_id, target: er.entity.visit_order_observation.customer_id }
+def cn2er_quality visit_order_observation_has_linked_order_cn { quality: cn.visit_order_observation_has_linked_order, target: er.entity.visit_order_observation.has_linked_order }

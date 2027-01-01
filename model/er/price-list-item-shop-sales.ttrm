@@ -13,8 +13,8 @@ SELECT
     sp.price_case_czk AS price_case,
     sl.valid_from AS valid_from,
     sl.valid_to AS valid_to
-FROM standard_price AS sp
-JOIN standard_price_list AS sl ON sp.standard_price_list_id = sl.id
+FROM er.entity.standard_price AS sp
+JOIN er.entity.standard_price_list AS sl ON sp.standard_price_list_id = sl.id
 UNION ALL
 SELECT
     CAST('channel' AS VARCHAR(16)) AS list_kind,
@@ -24,8 +24,8 @@ SELECT
     cp.price_case_czk AS price_case,
     cl.valid_from AS valid_from,
     cl.valid_to AS valid_to
-FROM channel_price AS cp
-JOIN channel_price_list AS cl ON cp.channel_price_list_id = cl.id
+FROM er.entity.channel_price AS cp
+JOIN er.entity.channel_price_list AS cl ON cp.channel_price_list_id = cl.id
 """
 }
 
@@ -86,9 +86,11 @@ SELECT
     sr.issued_at AS issued_at,
     rl.sku_id AS sku,
     rl.menu_item_id AS menu_item,
-    rl.quantity AS qty
-FROM shop_receipt_line AS rl
-JOIN shop_receipt AS sr ON rl.shop_receipt_id = sr.id
+    rl.quantity AS qty,
+    rl.quantity * rl.gross_unit_price_czk AS gross,
+    rl.vat_rate AS vat_rate
+FROM er.entity.shop_receipt_line AS rl
+JOIN er.entity.shop_receipt AS sr ON rl.shop_receipt_id = sr.id
 """
 }
 
@@ -101,14 +103,23 @@ def entity shop_sales {
     attributes: [
         def attribute shop_receipt_line_id { type: bigint, isKey: true, description: "Stabilní identifikátor řádku účtenky." },
         def attribute shop_receipt_id { type: bigint, description: "Identifikátor společné účtenky pro její řádky." },
-        def attribute site { type: bigint, displayLabel: { cs: "Provozovna" } },
+        def attribute site { type: bigint, displayLabel: { cs: "Klíč provozovny na účtence" } },
         def attribute issued_at { type: datetime, displayLabel: { cs: "Okamžik vydání" }, description: "Okamžik převzatý z hlavičky účtenky." },
         def attribute sku { type: bigint, optional: true, displayLabel: { cs: "Přímo prodaná položka" } },
-        def attribute menu_item { type: bigint, optional: true, displayLabel: { cs: "Položka nabídky" } },
+        def attribute menu_item { type: bigint, optional: true, displayLabel: { cs: "Klíč položky nabídky na účtence" } },
         def attribute qty {
             type: { type: decimal, length: 12, precision: 3 },
             displayLabel: { cs: "Množství" },
             description: "Uložené množství v kusech přímo prodané položky nebo v porcích položky nabídky."
+        },
+        def attribute gross {
+            type: { type: decimal, length: 26, precision: 5 },
+            displayLabel: { cs: "Hrubá částka řádku" },
+            description: "Uložené množství krát cena za jednotku včetně DPH v Kč, bez opakování částky celé účtenky."
+        },
+        def attribute vat_rate {
+            type: { type: decimal, length: 5, precision: 2 },
+            displayLabel: { cs: "Sazba DPH řádku" }
         }
     ]
 }

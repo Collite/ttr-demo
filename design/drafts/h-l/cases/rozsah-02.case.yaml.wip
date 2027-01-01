@@ -1,0 +1,10 @@
+id: rozsah-02
+stav: neaktivni_neovereno
+kontext: historicke_zadani
+otazka_odkaz: hl-10
+question:
+  cs: "Pohledávky po splatnosti podle kanálu."
+typ_volajiciho: produktove_rizeni
+overit: Rozhodnutí schválené politiky o odmítnutí nebo povoleném omezeném pohledu; neověřený rozsah neposkytnout.
+zavislosti: [otevrene_zustatky, rozhodne_datum, identita_testovaciho_volajiciho, vynucena_politika, definice_povoleneho_pohledu]
+poznamka: Volbu odmítnutí či omezených řádků nelze odvodit z názvu činnosti.

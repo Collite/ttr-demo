@@ -4,6 +4,10 @@ model cn
 // Uložené hodnoty jsou popsány v jejich původním zrnu; žádná nepředstavuje oprávnění.
 def quality sale_ordered_on { of: Sale, label: { cs: "Den objednání prodeje" }, grounds: er.entity.sales.ordered_on }
 def quality sale_cases { of: Sale, label: { cs: "Objednané kartony" }, grounds: er.entity.sales.cases }
+// Zaznamenané množství a datum jsou vlastnosti téhož řádku prodeje;
+// datum doručení je poslední dostupný údaj celé objednávky a může chybět.
+def quality sale_pieces { of: Sale, label: { cs: "Objednané kusy" }, grounds: er.entity.sales.pieces }
+def quality sale_recorded_delivery_on { of: Sale, label: { cs: "Den posledního zaznamenaného doručení objednávky" }, grounds: er.entity.sales.delivered_on }
 def quality order_placed_on { of: Order, label: { cs: "Den objednání" }, grounds: er.entity.sales_order.ordered_on }
 def quality invoice_issued_on { of: Invoice, label: { cs: "Den vystavení" }, grounds: er.entity.invoice.issued_on }
 def quality price_valid_from { of: PriceList, label: { cs: "Platnost ceníku od" }, grounds: er.entity.price_list_item.valid_from }
@@ -16,6 +20,8 @@ def quality promotion_valid_to { of: Promotion, label: { cs: "Platnost promoce d
 def quality campaign_valid_from { of: Campaign, label: { cs: "Platnost kampaně od" }, grounds: er.entity.campaign.valid_from }
 def quality campaign_valid_to { of: Campaign, label: { cs: "Platnost kampaně do" }, grounds: er.entity.campaign.valid_to }
 def quality route_departure { of: Route, label: { cs: "Plánovaný odjezd" }, grounds: er.entity.route.planned_departure }
+def quality dispatch_case_from { of: DispatchCase, label: { cs: "Začátek dispečerského případu" }, grounds: er.entity.dispatch_case.opened_at }
+def quality dispatch_case_to { of: DispatchCase, label: { cs: "Evidovaný konec dispečerského případu" }, grounds: er.entity.dispatch_case.closed_at }
 def quality loan_start { of: PosLoan, label: { cs: "Začátek zápůjčky" }, grounds: er.entity.pos_loan.lent_on }
 def quality loan_return { of: PosLoan, label: { cs: "Vrácení zápůjčky" }, grounds: er.entity.pos_loan.returned_on }
 def quality tourplan_from { of: Tourplan, label: { cs: "Platnost plánu návštěv od" }, grounds: er.entity.tourplan.valid_from }
@@ -28,6 +34,7 @@ def quality days_cover { of: StockSnapshot, label: { cs: "Krytí zásob ve dnech
 def quality delivery_at { of: Delivery, label: { cs: "Okamžik doručení" }, grounds: er.entity.shipment.delivered_at }
 def quality delivery_event_at { of: DeliveryEvent, label: { cs: "Okamžik události na trase" }, grounds: er.entity.delivery_event.occurred_at }
 def quality visit_arrived_at { of: Visit, label: { cs: "Čas příchodu" }, grounds: er.entity.visit.arrived_at }
+def quality visit_recorded { of: Visit, label: { cs: "Příznak zápisu návštěvy" }, grounds: er.entity.visit.recorded }
 def quality payment_received_on { of: Payment, label: { cs: "Den přijetí platby" }, grounds: er.entity.payment.received_on }
 def quality goods_received_on { of: GoodsReceipt, label: { cs: "Den příjmu zboží" }, grounds: er.entity.goods_receipt.received_on }
 def quality complaint_received_on { of: ComplaintReceived, label: { cs: "Den přijetí stížnosti" }, grounds: er.entity.complaint.received_on }
@@ -42,9 +49,17 @@ def quality placement_on { of: Placement, label: { cs: "Den umístění" }, grou
 def quality withdrawal_on { of: Withdrawal, label: { cs: "Den vrácení" }, grounds: er.entity.pos_loan.returned_on }
 def quality assignment_started_on { of: AssignmentStarted, label: { cs: "Den začátku pověření" }, grounds: er.entity.assignment.valid_from }
 def quality dispatch_opened_at { of: DispatchCaseOpened, label: { cs: "Otevření případu" }, grounds: er.entity.dispatch_case.opened_at }
+def quality dispatch_closed_at { of: DispatchCaseClosed, label: { cs: "Okamžik uzavření případu" }, grounds: er.entity.dispatch_case.closed_at }
 
 // Rozlišovací vlastnosti variant a časové hranice jednotlivých epizod.
 def quality site_type { of: Site, label: { cs: "Druh provozního místa" }, grounds: er.entity.site.site_type }
+def quality document_family { of: Document, label: { cs: "Rodina dokumentu" }, grounds: er.entity.document.family }
+def quality prompt_rule_from { of: PromptRule, label: { cs: "Platnost pravidla podnětu od" }, grounds: er.entity.prompt_rule.valid_from }
+def quality prompt_rule_to { of: PromptRule, label: { cs: "Platnost pravidla podnětu do" }, grounds: er.entity.prompt_rule.valid_to }
+def quality lifecycle_rule_from { of: LifecycleRule, label: { cs: "Platnost pravidla životní fáze od" }, grounds: er.entity.lifecycle_rule.valid_from }
+def quality lifecycle_rule_to { of: LifecycleRule, label: { cs: "Platnost pravidla životní fáze do" }, grounds: er.entity.lifecycle_rule.valid_to }
+def quality stock_policy_from { of: StockPolicy, label: { cs: "Platnost pravidla zásob od" }, grounds: er.entity.stock_policy.valid_from }
+def quality stock_policy_to { of: StockPolicy, label: { cs: "Platnost pravidla zásob do" }, grounds: er.entity.stock_policy.valid_to }
 def quality list_kind { of: PriceList, label: { cs: "Druh ceníku" }, grounds: er.entity.price_list_item.list_kind }
 def quality agreement_type { of: PriceAgreement, label: { cs: "Druh cenové dohody" }, grounds: er.entity.price_agreement.agreement_type }
 def quality mechanic { of: Promotion, label: { cs: "Mechanika promoce" }, grounds: er.entity.promotion.mechanic }
@@ -109,3 +124,15 @@ def quality outstanding_at {
     of: Invoice, label: { cs: "Neuhrazený zůstatek dokladu ke dni" }, valued_state: true, abstract: true,
     description: "Zůstatek k požadovanému dni po zohlednění doložených přiřazených plateb; aktuální snímek není historický zůstatek."
 }
+
+def quality employee_recorded_role { of: Employee, label: { cs: "Evidovaná pracovní role" }, grounds: er.entity.employee.role }
+
+// Uložené klíče jedné epizody pověření. Oblast, region, zákazník, řada a
+// provozní místo jsou samostatné volitelné rozsahy; chybějící klíč není výběrem.
+def quality assignment_record_id { of: Assignment, label: { cs: "Klíč pověření" }, grounds: er.entity.assignment.id }
+def quality assignment_employee_id { of: Assignment, label: { cs: "Klíč pověřeného zaměstnance" }, grounds: er.entity.assignment.employee_id }
+def quality assignment_area_id { of: Assignment, label: { cs: "Klíč oblasti pověření" }, grounds: er.entity.assignment.area_id }
+def quality assignment_region_id { of: Assignment, label: { cs: "Klíč regionu pověření" }, grounds: er.entity.assignment.region_id }
+def quality assignment_customer_id { of: Assignment, label: { cs: "Klíč zákazníka pověření" }, grounds: er.entity.assignment.customer_id }
+def quality assignment_product_line_id { of: Assignment, label: { cs: "Klíč řady pověření" }, grounds: er.entity.assignment.product_line_id }
+def quality assignment_site_id { of: Assignment, label: { cs: "Klíč místa pověření" }, grounds: er.entity.assignment.site_id }

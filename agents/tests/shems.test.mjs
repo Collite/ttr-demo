@@ -37,13 +37,19 @@ async function dirNonEmpty(relPath) {
 const agentDef = await loadYaml('agents/hartland.yaml');
 const mainShem = await loadYaml('agents/golem/shems/golem-hartland/shem.yaml');
 const financeShem = await loadYaml('agents/golem/shems/golem-hartland-finance/shem.yaml');
+const pilotCases = JSON.parse(await readFile(path.join(hartlandRoot, 'scripts/fixtures/hartland-pilot-cases.cs.json'), 'utf-8'));
 
-test('T6.a — agents/hartland.yaml parses and matches the ai-models agent-def shape', () => {
+test('T6.a — the Hartland agent registers the test Shem with its declared area', () => {
+  assert.equal(agentDef.apiVersion, 'agents.kantheon/v1');
   assert.equal(agentDef.kind, 'golem');
   assert.equal(agentDef.id, 'hartland');
+  assert.equal(agentDef.enabled, true);
+  assert.deepEqual(agentDef.environments, ['test']);
   assert.ok(agentDef.label?.length > 0 && agentDef.label.length <= 40, 'label must be 1-40 chars');
   assert.ok(!agentDef.label.includes("'"), "label must not contain a single quote (env.js passthrough)");
   assert.deepEqual(agentDef.shem.areas, ['hartland']);
+  assert.equal(mainShem.source.id, agentDef.id);
+  assert.deepEqual(mainShem.source.areas, agentDef.shem.areas);
 });
 
 test('T6.b — both Shem overlays parse and reference the hartland agent def', () => {
@@ -66,6 +72,22 @@ test('T6.c — both Shems mount prompts/{en,cs}, non-empty', async () => {
   }
 });
 
+test('the Hartland ConfigMap names the runtime files the Shem can load', async () => {
+  const bundle = 'agents/golem/shems/golem-hartland';
+  const { configMapGenerator, generatorOptions } = await loadYaml(`${bundle}/kustomization.yaml`);
+  const files = [
+    'shem.yaml',
+    'prompts-en-intent.yaml=prompts/en/intent.yaml',
+    'prompts-cs-intent.yaml=prompts/cs/intent.yaml',
+  ];
+  assert.deepEqual(configMapGenerator, [{ name: 'golem-hartland-shem', files }]);
+  assert.equal(generatorOptions.disableNameSuffixHash, true);
+  for (const entry of files) {
+    const source = entry.split('=').at(-1);
+    assert.ok((await readFile(path.join(hartlandRoot, bundle, source), 'utf-8')).trim());
+  }
+});
+
 test('T6.d — visibility contrast: the two Shems have disjoint visibility_roles (F-1 governance cameo)', () => {
   const mainRoles = new Set(mainShem.overlay.visibility_roles);
   const financeRoles = new Set(financeShem.overlay.visibility_roles);
@@ -75,17 +97,26 @@ test('T6.d — visibility contrast: the two Shems have disjoint visibility_roles
   assert.deepEqual(overlap, [], `visibility_roles overlap: ${overlap.join(', ')} — finance Shem must be unroutable for the main role`);
 });
 
-test('T6.e — Czech analytics examples and no finance suggestions', () => {
-  assert.deepEqual(mainShem.overlay.example_questions.cs, [
-    'Kolik stížností na kvalitu bylo přijato 26. listopadu 2025?',
-    'Kolik stížností na kvalitu bylo přijato 27. listopadu 2025?',
-  ]);
+test('T6.e — the two Czech Shem examples have pilot witnesses and Finance has no suggestions', () => {
+  const examples = ['kvalita-26', 'kvalita-27'].map((id) => pilotCases.cases.find((entry) => entry.id === id));
+  assert.ok(examples.every((entry) => entry?.source === 'chrudim' && entry.expected_rows?.length === 1));
+  assert.deepEqual(mainShem.overlay.example_questions.cs, examples.map((entry) => entry.question.cs));
   assert.ok(mainShem.overlay.counter_examples.cs.length > 0);
   for (const field of ['example_questions', 'counter_examples']) {
     assert.deepEqual(mainShem.overlay[field].en, []);
     assert.deepEqual(financeShem.overlay[field].cs, []);
     assert.deepEqual(financeShem.overlay[field].en, []);
   }
+});
+
+test('the synthetic pilot cases preserve the authored Czech questions and SQL sources', async () => {
+  const draft = await loadYaml('agents/golem/shems/golem-hartland/questions.cs.yaml.wip');
+  assert.equal(pilotCases.scope, 'synthetic-pilot-2024-2025');
+  assert.deepEqual(pilotCases.cases.map((entry) => ({
+    id: entry.id,
+    text: entry.question.cs,
+    source: pilotCases.sources[entry.source].sql,
+  })), draft.otazky.map((entry) => ({ id: entry.id, text: entry.text, source: entry.zdroj_ukazky })));
 });
 
 // Deployment and routing must close Finance independently of this content check.

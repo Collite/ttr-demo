@@ -1,0 +1,7 @@
+id: hl-07
+stav: neaktivni_neovereno
+kontext: historicke_zadani
+question:
+  cs: "Kteří zákazníci vypadli z fáze VIP za poslední půlrok?"
+zavislosti: [historie_fazi, definice_opusteni_vip, rozhodne_datum, rozsah_zakazniku, prava]
+poznamka: Současný stav bez doložené historie nestačí k určení přechodu.

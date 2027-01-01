@@ -25,10 +25,10 @@ SELECT
     sh.qty_cases AS qty_cases,
     st.status AS stop_status,
     sh.status AS shipment_status
-FROM route_stop st
-JOIN shipment sh ON st.shipment_id = sh.id
-JOIN route rt ON st.route_id = rt.id
-JOIN sales_order so ON sh.sales_order_id = so.id
+FROM er.entity.route_stop st
+JOIN er.entity.shipment sh ON st.shipment_id = sh.id
+JOIN er.entity.route rt ON st.route_id = rt.id
+JOIN er.entity.sales_order so ON sh.sales_order_id = so.id
 WHERE rt.successor_id IS NULL
 """
 }

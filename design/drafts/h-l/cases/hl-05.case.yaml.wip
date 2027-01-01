@@ -1,0 +1,7 @@
+id: hl-05
+stav: neaktivni_neovereno
+kontext: historicke_zadani
+question:
+  cs: "Jak zafungovala TV kampaň na Gold v bohatých a chudých okresech?"
+zavislosti: [kampan_gold, vymezeni_okresu_a_skupin, srovnatelne_obdobi, vystup_kampane, prava]
+poznamka: Rozdíl skupin sám o sobě neprokazuje účinek televize.

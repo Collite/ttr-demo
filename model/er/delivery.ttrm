@@ -3,7 +3,7 @@ package hartland
 model er
 
 def entity shipment {
-    description: "Jeden řádek představuje jednu zásilku z prodejní objednávky pro konkrétní místo dodání a eviduje výsledek doručení, pokud je znám."
+    description: "Jeden řádek představuje jednu zásilku z prodejní objednávky pro konkrétní místo dodání a případný výsledek doručení; není hlavičkou příjemky ani vratkou."
     displayLabel: { cs: "Zásilka" }
     labelPlural: "Zásilky"
     // Transakční entita.
@@ -13,8 +13,8 @@ def entity shipment {
         def attribute dc_id             { type: bigint },
         def attribute delivery_point_id { type: bigint },
         def attribute planned_day       { type: date, description: "Původní plánovaný den zásilky." },
-        def attribute qty_cases         { type: { type: decimal, length: 12, precision: 3 } },
-        def attribute weight_kg         { type: { type: decimal, length: 10, precision: 1 } },
+        def attribute qty_cases         { type: { type: decimal, length: 12, precision: 3 }, displayLabel: { cs: "Množství zásilky v baleních" }, description: "Evidované množství zásilky v přepravních baleních, nikoli samo o sobě potvrzené doručené množství." },
+        def attribute weight_kg         { type: { type: decimal, length: 10, precision: 1 }, displayLabel: { cs: "Hmotnost zásilky v kg" } },
         def attribute status {
             type: text,
             valueLabels: {
@@ -26,7 +26,7 @@ def entity shipment {
                 "rescheduled": { cs: "Přeplánovaná" }
             }
         },
-        def attribute delivered_at { type: datetime, optional: true },
+        def attribute delivered_at { type: datetime, optional: true, displayLabel: { cs: "Čas doručení" }, description: "Případný evidovaný okamžik doručení; chybějící údaj zůstává neznámý." },
         def attribute otif         { type: bool, optional: true, description: "Výsledek doručení včas a v plném rozsahu; prázdný před vyhodnocením." }
     ]
 }

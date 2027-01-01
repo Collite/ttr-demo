@@ -344,6 +344,11 @@
       "schema": "er"
     },
     {
+      "qname": "hartland.er.entity.marketing_cost",
+      "package": "hartland",
+      "schema": "er"
+    },
+    {
       "qname": "hartland.er.entity.menu_item",
       "package": "hartland",
       "schema": "er"
@@ -405,6 +410,11 @@
     },
     {
       "qname": "hartland.er.entity.pos_return",
+      "package": "hartland",
+      "schema": "er"
+    },
+    {
+      "qname": "hartland.er.entity.pos_return_material_observation",
       "package": "hartland",
       "schema": "er"
     },
@@ -524,6 +534,11 @@
       "schema": "er"
     },
     {
+      "qname": "hartland.er.entity.return_request_outcome",
+      "package": "hartland",
+      "schema": "er"
+    },
+    {
       "qname": "hartland.er.entity.route",
       "package": "hartland",
       "schema": "er"
@@ -614,7 +629,17 @@
       "schema": "er"
     },
     {
+      "qname": "hartland.er.entity.stock_cover_observation",
+      "package": "hartland",
+      "schema": "er"
+    },
+    {
       "qname": "hartland.er.entity.stock_day",
+      "package": "hartland",
+      "schema": "er"
+    },
+    {
+      "qname": "hartland.er.entity.stock_episode_observation",
       "package": "hartland",
       "schema": "er"
     },
@@ -715,6 +740,11 @@
     },
     {
       "qname": "hartland.er.entity.visit_observation",
+      "package": "hartland",
+      "schema": "er"
+    },
+    {
+      "qname": "hartland.er.entity.visit_order_observation",
       "package": "hartland",
       "schema": "er"
     },

@@ -1,0 +1,16 @@
+package hartland
+
+model binding
+
+// Dva zdroje zachovávají zrno hlavičky a řádku; spojení přes identitu
+// objednávky a jeho překlad čtečkou vyžadují samostatné ověření.
+def md2db_cubelet sales_order_lines_fact {
+    cubelet: md.salesOrderLines, target: db.hartland.sales_order_line, shape: wide,
+    attributes: { SalesOrderLine.lineId: sales_order_line_id, SalesOrder.orderId: sales_order_id, Product.skuId: sku_id },
+    measures: { orderedCases: qty_cases, orderedPieces: qty_pieces, salesOrderLineCount: sales_order_line_id }
+}
+def md2db_cubelet sales_orders_fact {
+    cubelet: md.salesOrders, target: db.hartland.sales_order, shape: wide,
+    attributes: { SalesOrder.orderId: sales_order_id, Customer.customerId: customer_id, Calendar.day: ordered_on, Channel.channel: channel, Salesforce.employeeId: taken_by_employee_id, DistributionCentre.siteId: dc_site_id },
+    measures: { salesOrderCount: sales_order_id }
+}

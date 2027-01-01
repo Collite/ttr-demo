@@ -34,30 +34,30 @@ otazky:
     zdroj_ukazky: run-set/hartland/sql/season.sql
     omezeni: Objednané kartony nejsou tržby; uvést vymezení týdnů a neúplný závěrečný týden.
   - id: tv-nabidky
-    text: Jaký byl průměrný simulovaný nárůst u úplných TV nabídek podle skupiny výrobků?
+    text: Jaký byl průměrný simulovaný nárůst u jednoznačně spárovaných TV promocí se známým výsledkem podle skupiny výrobků?
     zdroj_ukazky: run-set/hartland/sql/tv.sql
-    omezeni: Neúplná období nezahrnovat; rozdíl neprokazuje příčinný účinek TV.
+    omezeni: Řádky s neznámým výsledkem uvést zvlášť. Z jejich počtu nelze určit počet různých promocí ani příčinu chybějícího výsledku. Rozdíl mezi skupinami neprokazuje účinek TV.
   - id: navstevy
-    text: Jaký podíl obchodních návštěv měl ve stejný den navázanou objednávku v lednu a v červnu 2025?
+    text: U jakého podílu obchodních návštěv se známým zákazníkem a identifikátorem návštěvy vznikla ve stejný den navázaná objednávka? Porovnej leden a červen 2025.
     zdroj_ukazky: run-set/hartland/sql/visits.sql
-    omezeni: Objednávka musí odpovídat návštěvě, zákazníkovi, dni a zdroji návštěvy.
+    omezeni: Každou návštěvu započítat jednou. Objednávka musí pocházet z návštěvy a musí souhlasit identifikátor návštěvy, zákazník i den.
   - id: prodejny
-    text: Které výrobky vedly v malých prodejnách podle typu lokality v roce 2025?
+    text: V kolika malých prodejnách v roce 2025 vedla v počtu objednaných kartonů vybraná výrobková řada sama? Porovnej Kávové směsi u dopravních uzlů, Sáčkové polévky na vesnicích a Gold na hlavních obchodních ulicích.
     zdroj_ukazky: run-set/hartland/sql/stores.sql
-    omezeni: Zachovat shodná maxima a podmínky výběru prodejen; nevydávat za obecnou segmentaci.
+    omezeni: Vybrat prodejny s jediným zákazníkem a kladným součtem kartonů. Každá má jeden hlas. Shodná maxima uvést zvlášť a zahrnout do celkového počtu prodejen.
   - id: zapujcky
     text: Kolik zápůjček stojanů Harcafé z roku 2025 bylo vráceno do konce roku?
     zdroj_ukazky: run-set/hartland/sql/loans.sql
     omezeni: Oddělit později vrácené od záznamů bez data; medián se týká jen vrácených.
   - id: promo-cile
-    text: Kolik úplných období promocí v pilotu splnilo cíl simulované poptávky?
+    text: Kolik způsobilých záznamů se známým výsledkem splnilo cíl simulované poptávky?
     zdroj_ukazky: run-set/hartland/sql/targets.sql
-    omezeni: Úplnost období a nenulový základ jsou nutné; nejde o zisk ani fakturaci.
+    omezeni: Neznámé stavy do výpočtu nezahrnout. Počet takových řádků v celém kalendáři uvádí sloupec unknown_periods v souboru run-set/hartland/sql/tv.sql. Nejde o zisk ani fakturaci.
   - id: zasoby
-    text: Jak se v pilotu vyvíjelo krytí zásob Gold 200 g v Modřicích od 31. března do 5. dubna 2024?
+    text: Jak se v pilotu vyvíjelo krytí zásob Gold 200 g v distribučním centru Modřice od 31. března do 5. dubna 2024?
     zdroj_ukazky: run-set/hartland/sql/stock.sql
     omezeni: Denní snímky nesčítat; kontrolovat jednoznačnost snímku a epizody.
   - id: vratky
-    text: Jaký finanční stav je zaznamenán u žádostí podle požadovaného řešení?
+    text: Kolik řádků žádostí má jednotlivé finanční stavy podle požadovaného řešení?
     zdroj_ukazky: run-set/hartland/sql/refunds.sql
     omezeni: Stav neprokazuje fyzické vrácení ani náhradní zásilku; kontrolovat chybějící a opakované identifikátory.

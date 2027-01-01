@@ -117,7 +117,23 @@ def term previous_month_lines_bought_cs { for: md.measure.previousMonthLinesBoug
 def term volume_discount_pct_cs { for: md.measure.volumeDiscountPct, forms: ["objemová sleva v procentech", "objemové slevy v procentech"] }
 def term cross_sell_discount_pct_cs { for: md.measure.crossSellDiscountPct, forms: ["sortimentní sleva v procentech", "sortimentní slevy v procentech"] }
 def term applied_discount_entries_cs { for: md.measure.appliedDiscountEntries, forms: ["počet použitých slevových položek", "počet použitých slevových podmínek"] }
-def term budget_cases_cs { for: md.measure.budgetCases, forms: ["rozpočtované kartony", "rozpočtovaných kartonů", "kartony v ročním rozpočtu"] }
-def term budget_net_revenue_cs { for: md.measure.budgetNetRevenue, forms: ["rozpočtované čisté tržby", "rozpočtovaných čistých tržeb", "čisté tržby v ročním rozpočtu"] }
-def term forecast_cases_cs { for: md.measure.forecastCases, forms: ["předpovídané kartony", "předpovídaných kartonů", "kartony v aktuálním výhledu"] }
-def term forecast_net_revenue_cs { for: md.measure.forecastNetRevenue, forms: ["předpovídané čisté tržby", "předpovídaných čistých tržeb", "čisté tržby v aktuálním výhledu"] }
+def term budget_cases_cs {
+    description: "Kartony v rozpočtové verzi plánu; nezaměňovat s výhledem ani se skutečně objednaným objemem."
+    for: md.measure.budgetCases
+    forms: ["rozpočtované kartony", "rozpočtovaných kartonů", "kartony v ročním rozpočtu", "kartony v ročním plánu"]
+}
+def term budget_net_revenue_cs {
+    description: "Čisté tržby v rozpočtové verzi plánu; nejde o výhled ani o zaúčtované tržby."
+    for: md.measure.budgetNetRevenue
+    forms: ["rozpočtované čisté tržby", "rozpočtovaných čistých tržeb", "čisté tržby v ročním rozpočtu", "čisté tržby v ročním plánu"]
+}
+def term forecast_cases_cs {
+    description: "Kartony ve verzi výhledu; nezaměňovat s ročním rozpočtem ani se skutečně objednaným objemem."
+    for: md.measure.forecastCases
+    forms: ["předpovídané kartony", "předpovídaných kartonů", "kartony v aktuálním výhledu", "kartony v aktuálním plánu"]
+}
+def term forecast_net_revenue_cs {
+    description: "Čisté tržby ve verzi výhledu; nejde o roční rozpočet ani o zaúčtované tržby."
+    for: md.measure.forecastNetRevenue
+    forms: ["předpovídané čisté tržby", "předpovídaných čistých tržeb", "čisté tržby v aktuálním výhledu", "čisté tržby v aktuálním plánu"]
+}

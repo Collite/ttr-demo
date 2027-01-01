@@ -11,7 +11,11 @@ def phase DebtorCustomer { of: Customer, label: { cs: "Zákazník s pohledávkou
 def phase StockBelowMin { of: StockSnapshot, label: { cs: "Snímek pod minimální zásobou" }, definition: """snapshot_day = :as_of and snapshot_below_min = true""" }
 def phase DisplayNotEarning { of: PosAsset, label: { cs: "Nevýkonné vystavení" }, abstract: true }
 def phase LapsedCustomer { of: Customer, label: { cs: "Zákazník bez nedávného odběru" }, abstract: true }
-def phase UnreportedVisit { of: Visit, label: { cs: "Nezaznamenaná návštěva" }, abstract: true }
+def phase UnreportedVisit {
+    of: Visit, label: { cs: "Nezaznamenaná návštěva" },
+    description: "Uskutečněná návštěva s výslovným záporným příznakem zápisu. Čas příchodu a odchodu v takovém záznamu chybí.",
+    definition: """visit_recorded = false"""
+}
 def phase TargetMissedPromotion { of: Promotion, label: { cs: "Promoce bez splnění cíle" }, abstract: true, description: "Nárůst vážený kartony za celé plánované období je pod cílem; při chybějících týdnech nebo nulovém základu není výsledek znám." }
 // HeldOrder, OverdueInvoice a LateRoute jsou společné fáze v phases.ttrm.
 // Parametry lookback_days a tolerance nemají výchozí hodnotu; jejich použití a

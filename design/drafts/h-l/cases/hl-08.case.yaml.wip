@@ -1,0 +1,7 @@
+id: hl-08
+stav: neaktivni_neovereno
+kontext: historicke_zadani
+question:
+  cs: "Krytí zásob Gold 200 g v Jirnech dnes proti minimu."
+zavislosti: [aktualni_snimek, jednoznacna_polozka_a_misto, platne_minimum, predpoved, prava]
+poznamka: Historický pilotní snímek v Modřicích není dnešní stav v Jirnech.

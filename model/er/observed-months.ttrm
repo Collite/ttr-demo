@@ -64,6 +64,12 @@ WITH p AS (
          COUNT(DISTINCT id) AS observed_visits, MIN("day") AS first_visit_day,
          MAX("day") AS last_visit_day
   FROM er.entity.visit GROUP BY employee_id, CAST(date_trunc('month', "day") AS date)
+), linked AS (
+  SELECT employee_id, CAST(date_trunc('month', visit_day) AS date) AS month,
+         COUNT(DISTINCT visit_id) AS eligible_sales_visits,
+         COUNT(DISTINCT CASE WHEN has_linked_order THEN visit_id END) AS visits_with_order
+  FROM er.entity.visit_order_observation
+  GROUP BY employee_id, CAST(date_trunc('month', visit_day) AS date)
 ), o AS (
   SELECT taken_by_id AS employee_id, CAST(date_trunc('month', ordered_on) AS date) AS month,
          COUNT(DISTINCT id) AS orders_taken, MIN(ordered_on) AS first_ordered_on,
@@ -75,10 +81,14 @@ WITH p AS (
 )
 SELECT k.employee_id, k.month, p.planned_visits, p.first_planned_day, p.last_planned_day,
        v.observed_visits, v.first_visit_day, v.last_visit_day,
+       CASE WHEN v.observed_visits IS NOT NULL THEN COALESCE(l.eligible_sales_visits, 0) END AS eligible_sales_visits,
+       CASE WHEN v.observed_visits IS NOT NULL THEN COALESCE(l.visits_with_order, 0) END AS visits_with_order,
+       CAST(l.visits_with_order AS DECIMAL(38, 12)) / NULLIF(l.eligible_sales_visits, 0) AS conversion,
        o.orders_taken, o.first_ordered_on, o.last_ordered_on
 FROM keys k
 LEFT JOIN p ON p.employee_id = k.employee_id AND p.month = k.month
 LEFT JOIN v ON v.employee_id = k.employee_id AND v.month = k.month
+LEFT JOIN linked l ON l.employee_id = k.employee_id AND l.month = k.month
 LEFT JOIN o ON o.employee_id = k.employee_id AND o.month = k.month
 """
 }
@@ -96,6 +106,14 @@ def entity rep_month {
         def attribute observed_visits { type: bigint, optional: true },
         def attribute first_visit_day { type: date, optional: true },
         def attribute last_visit_day { type: date, optional: true },
+        def attribute eligible_sales_visits { type: bigint, optional: true, displayLabel: { cs: "Obchodní návštěvy se známým zákazníkem" } },
+        def attribute visits_with_order { type: bigint, optional: true, displayLabel: { cs: "Návštěvy s odpovídající objednávkou" } },
+        def attribute conversion {
+            type: { type: decimal, length: 38, precision: 12 },
+            optional: true,
+            displayLabel: { cs: "Podíl návštěv s odpovídající objednávkou" },
+            description: "Podíl způsobilých obchodních návštěv. Bez způsobilých návštěv je prázdný."
+        },
         def attribute orders_taken { type: bigint, optional: true },
         def attribute first_ordered_on { type: date, optional: true },
         def attribute last_ordered_on { type: date, optional: true }

@@ -1,0 +1,8 @@
+id: detektor-s2
+stav: neaktivni_neovereno
+kontext: historicky_detektor
+cilovy_dotaz: story_s2
+question:
+  cs: "Ukaž mi kontrolu televizně podpořených promocí."
+zavislosti: [historicke_promoce, definice_detektoru_s2, modelovy_dotaz, prava, ocekavane_radky]
+poznamka: Pilotní rozdíl dvou skupin neurčuje příčinný účinek TV ani historický výsledek.

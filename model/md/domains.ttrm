@@ -14,8 +14,13 @@ def domain Week { type: int }
 def domain Month { type: int }
 def domain Quarter { type: int }
 def domain Year { type: int }
+def domain IsoYear { type: int }
 def domain Flag { type: bool }
 def domain Decimal { type: decimal }
 
 def domain CampaignId { type: int }
 def domain KrajId { type: int }
+def domain OkresId { type: int }
+def domain CustomerId { type: int }
+def domain StoreId { type: int }
+def domain ChainId { type: int }

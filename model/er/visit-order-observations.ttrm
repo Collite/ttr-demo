@@ -1,0 +1,65 @@
+package hartland
+
+model er
+
+// Scéna návštěv: jedna obchodní návštěva se známým zákazníkem má nejvýše jeden
+// výsledek, i když jí odpovídá více objednávek. Shoda vyžaduje stejnou návštěvu,
+// zákazníka, den objednání i zdroj návštěvy. Nenahrazuje dodání ani fakturaci.
+// Překlad vázaných entit, dostupnost zdroje a úplnost řádků čekají na ověření.
+def query visit_order_observation_q {
+    description: "Obchodní návštěvy se známým zákazníkem a příznakem, zda existuje odpovídající objednávka."
+    sourceText: """sql
+SELECT v.id AS visit_id, v."day" AS visit_day, v.employee_id, v.store_id, v.customer_id,
+       EXISTS (
+           SELECT 1 FROM er.entity.sales_order o
+           WHERE o.visit_id = v.id
+             AND o.customer_id = v.customer_id
+             AND o.ordered_on = v."day"
+             AND o.source = 'visit'
+       ) AS has_linked_order
+FROM er.entity.visit v
+WHERE v.visit_type = 'sales' AND v.customer_id IS NOT NULL
+"""
+}
+
+def entity visit_order_observation {
+    description: "Jedna obchodní návštěva se známým zákazníkem; existence objednávky neznamená dodání."
+    displayLabel: { cs: "Obchodní návštěva a stav vazby na objednávku" }
+    binding: { target: { query: er.query.visit_order_observation_q } }
+    attributes: [
+        def attribute visit_id { type: bigint, isKey: true, displayLabel: { cs: "Klíč návštěvy" } },
+        def attribute visit_day { type: date, displayLabel: { cs: "Den návštěvy" } },
+        def attribute employee_id { type: bigint, displayLabel: { cs: "Klíč pracovníka návštěvy" } },
+        def attribute store_id { type: bigint, displayLabel: { cs: "Klíč navštívené prodejny" } },
+        def attribute customer_id { type: bigint, displayLabel: { cs: "Klíč navštíveného zákazníka" } },
+        def attribute has_linked_order { type: bool, displayLabel: { cs: "Má odpovídající objednávku" } }
+    ]
+}
+
+def relation rel_visit_order_observation_employee {
+    from: er.entity.visit_order_observation
+    to: er.entity.employee
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.visit_order_observation.employee_id, to: er.entity.employee.id }]
+}
+
+def relation rel_visit_order_observation_store {
+    from: er.entity.visit_order_observation
+    to: er.entity.store
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.visit_order_observation.store_id, to: er.entity.store.id }]
+}
+
+def relation rel_visit_order_observation_customer {
+    from: er.entity.visit_order_observation
+    to: er.entity.customer
+    cardinality: { from: "0..*", to: "1" }
+    join: [{ from: er.entity.visit_order_observation.customer_id, to: er.entity.customer.id }]
+}
+
+def relation rel_visit_order_observation_calendar {
+    from: er.entity.visit_order_observation
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.visit_order_observation.visit_day, to: er.entity.calendar.day }]
+}

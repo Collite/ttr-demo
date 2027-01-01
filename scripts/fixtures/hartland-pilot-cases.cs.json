@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "scope": "synthetic-pilot-2024-2025",
+  "run_set_tree": "ec22fb76a1337e8312b55d9f1c6196a6ac2b3514",
+  "sources": {
+    "chrudim": {
+      "sql": "run-set/hartland/sql/chrudim.sql",
+      "sql_sha256": "9e182cc75c7df02b4df5112734f37a845b6dd5420217b8f7be5f7e6f35db728c",
+      "notebook": "run-set/hartland/stories/01-chrudim/chrudim.ipynb"
+    },
+    "season": {
+      "sql": "run-set/hartland/sql/season.sql",
+      "sql_sha256": "e768f09dc6da2549a32e00fe5ee60fea3a7be31276b1be2693985e50c5d19392",
+      "notebook": "run-set/hartland/stories/02-season/season.ipynb"
+    },
+    "tv": {
+      "sql": "run-set/hartland/sql/tv.sql",
+      "sql_sha256": "a16c3acba298fde8272b2b96e4d9e8c0e8d7b1bae676e3927f75aef8d314bcf8",
+      "notebook": "run-set/hartland/stories/03-tv/tv.ipynb"
+    },
+    "visits": {
+      "sql": "run-set/hartland/sql/visits.sql",
+      "sql_sha256": "d32916f66f8dd742cfc2f2023054a4cff20cc4bc05622b0288b11ae4e9cb3e05",
+      "notebook": "run-set/hartland/stories/04-visits/visits.ipynb"
+    },
+    "stores": {
+      "sql": "run-set/hartland/sql/stores.sql",
+      "sql_sha256": "71a5f0c61322f238c04ae6c91047df594793ce87605439c3be9281f19b3aa180",
+      "notebook": "run-set/hartland/stories/05-stores/stores.ipynb"
+    },
+    "loans": {
+      "sql": "run-set/hartland/sql/loans.sql",
+      "sql_sha256": "2711674ea48622957ac159e50aba9a9cc03b1ec3c2591d4f18204be15e86a265",
+      "notebook": "run-set/hartland/stories/06-loans/loans.ipynb"
+    },
+    "targets": {
+      "sql": "run-set/hartland/sql/targets.sql",
+      "sql_sha256": "fdd870e86874f4560825024c46479701ea2775553659cf80d79372217044f87e",
+      "notebook": "run-set/hartland/stories/07-targets/targets.ipynb"
+    },
+    "stock": {
+      "sql": "run-set/hartland/sql/stock.sql",
+      "sql_sha256": "fb6521bda2dcc68f5ba0e4a26346b9783a7aed2a9e7502c5b9e4b776871d27a9",
+      "notebook": "run-set/hartland/stories/08-stock/stock.ipynb"
+    },
+    "refunds": {
+      "sql": "run-set/hartland/sql/refunds.sql",
+      "sql_sha256": "08d36e65d75e04a9a284c8f49ac5bf63b5332d2344ff8508e2a32e5e55092717",
+      "notebook": "run-set/hartland/stories/09-refunds/refunds.ipynb"
+    }
+  },
+  "cases": [
+    {
+      "id": "kvalita-26",
+      "question": {
+        "cs": "Kolik stížností na kvalitu bylo přijato 26. listopadu 2025?"
+      },
+      "source": "chrudim",
+      "expected_rows": [
+        {
+          "november_26_quality_complaints": 43
+        }
+      ]
+    },
+    {
+      "id": "kvalita-27",
+      "question": {
+        "cs": "Kolik stížností na kvalitu bylo přijato 27. listopadu 2025?"
+      },
+      "source": "chrudim",
+      "expected_rows": [
+        {
+          "november_27_quality_complaints": 8
+        }
+      ]
+    },
+    {
+      "id": "chrudim-prijemka",
+      "question": {
+        "cs": "Kterou příjemku má oddělení kvality prověřit jako první a proč jedna zásilka vyžaduje kontrolu dvou příjemek?"
+      },
+      "source": "chrudim",
+      "expected_rows": [
+        {
+          "receipts": [
+            {
+              "dc": "Distribuční centrum Modřice",
+              "date": "2025-10-09",
+              "skus": 1,
+              "supplier": "Harsoup Chrudim a.s.",
+              "complaints": 1
+            },
+            {
+              "dc": "Distribuční centrum Modřice",
+              "date": "2025-11-06",
+              "skus": 1,
+              "supplier": "Harsoup Chrudim a.s.",
+              "complaints": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chrudim-pocitat-jednou",
+      "question": {
+        "cs": "Kolik různých stížností se podařilo dohledat k příjemkám a proč není součet vazeb jejich počtem?"
+      },
+      "source": "chrudim",
+      "expected_rows": [
+        {
+          "spike_complaints": 51,
+          "linked_complaints": 40,
+          "missing_shipment_complaints": 11,
+          "traced_complaints": 40,
+          "complaint_receipt_pairs": 41,
+          "distinct_receipts": 2,
+          "complaints_with_multiple_receipts": 1
+        }
+      ]
+    },
+    {
+      "id": "sezonnost",
+      "question": {
+        "cs": "Jak se lišily objednávky prémiových polévek mezi zimou a létem v pilotu?"
+      },
+      "source": "season",
+      "where": {
+        "code": "PREMIUM"
+      },
+      "expected_rows": [
+        {
+          "code": "PREMIUM",
+          "winter_weeks": 33,
+          "summer_weeks": 14,
+          "winter_avg_cases": "6371.2060606060606061",
+          "summer_avg_cases": "1992.3071428571428571",
+          "winter_summer_ratio": "3.198"
+        }
+      ]
+    },
+    {
+      "id": "tv-nabidky",
+      "question": {
+        "cs": "Jaký byl průměrný simulovaný nárůst u jednoznačně spárovaných TV promocí se známým výsledkem podle skupiny výrobků?"
+      },
+      "source": "tv",
+      "expected_rows": [
+        {
+          "is_premium": true,
+          "promotion_count": 10,
+          "unknown_tv": 8,
+          "average_simulated_uplift_pct": "148.6956128795417302"
+        },
+        {
+          "is_premium": false,
+          "promotion_count": 6,
+          "unknown_tv": 8,
+          "average_simulated_uplift_pct": "70.6718950254120709"
+        }
+      ]
+    },
+    {
+      "id": "navstevy",
+      "question": {
+        "cs": "U jakého podílu obchodních návštěv se známým zákazníkem a identifikátorem návštěvy vznikla ve stejný den navázaná objednávka? Porovnej leden a červen 2025."
+      },
+      "source": "visits",
+      "expected_rows": [
+        {
+          "month_start": "2025-01-01",
+          "eligible_sales_visits": 7100,
+          "visits_with_linked_order": 3569,
+          "linked_order_pct": "50.27"
+        },
+        {
+          "month_start": "2025-06-01",
+          "eligible_sales_visits": 6986,
+          "visits_with_linked_order": 3461,
+          "linked_order_pct": "49.54"
+        }
+      ]
+    },
+    {
+      "id": "prodejny",
+      "question": {
+        "cs": "V kolika malých prodejnách v roce 2025 vedla v počtu objednaných kartonů vybraná výrobková řada sama? Porovnej Kávové směsi u dopravních uzlů, Sáčkové polévky na vesnicích a Gold na hlavních obchodních ulicích."
+      },
+      "source": "stores",
+      "expected_rows": [
+        {
+          "street_type": "transport_hub",
+          "featured_line": "Kávové směsi",
+          "eligible_stores": 276,
+          "featured_sole_leaders": 274,
+          "tied_stores": 1,
+          "other_sole_leaders": 1
+        },
+        {
+          "street_type": "village",
+          "featured_line": "Sáčkové polévky",
+          "eligible_stores": 1403,
+          "featured_sole_leaders": 1351,
+          "tied_stores": 19,
+          "other_sole_leaders": 33
+        },
+        {
+          "street_type": "high_street",
+          "featured_line": "Gold",
+          "eligible_stores": 915,
+          "featured_sole_leaders": 900,
+          "tied_stores": 6,
+          "other_sole_leaders": 9
+        }
+      ]
+    },
+    {
+      "id": "zapujcky",
+      "question": {
+        "cs": "Kolik zápůjček stojanů Harcafé z roku 2025 bylo vráceno do konce roku?"
+      },
+      "source": "loans",
+      "expected_rows": [
+        {
+          "loans_issued": 429,
+          "returned_by_cutoff": 234,
+          "outstanding_at_cutoff": 195,
+          "later_return_date": 30,
+          "undated_return": 165,
+          "median_elapsed_days": 122.0
+        }
+      ]
+    },
+    {
+      "id": "promo-cile",
+      "question": {
+        "cs": "Kolik způsobilých záznamů se známým výsledkem splnilo cíl simulované poptávky?"
+      },
+      "source": "targets",
+      "expected_attainment": {
+        "eligible_known_rows": 49,
+        "attained": 44
+      }
+    },
+    {
+      "id": "zasoby",
+      "question": {
+        "cs": "Jak se v pilotu vyvíjelo krytí zásob Gold 200 g v distribučním centru Modřice od 31. března do 5. dubna 2024?"
+      },
+      "source": "stock",
+      "expected_rows": [
+        {
+          "sku_code": "2931000000180",
+          "dc_code": "DC-MODRICE",
+          "day": "2024-03-31",
+          "snapshot_count": 1,
+          "days_cover": "5.9684921548006410"
+        },
+        {
+          "sku_code": "2931000000180",
+          "dc_code": "DC-MODRICE",
+          "day": "2024-04-01",
+          "snapshot_count": 1,
+          "days_cover": "0E-16"
+        },
+        {
+          "sku_code": "2931000000180",
+          "dc_code": "DC-MODRICE",
+          "day": "2024-04-02",
+          "snapshot_count": 1,
+          "days_cover": "0E-16"
+        },
+        {
+          "sku_code": "2931000000180",
+          "dc_code": "DC-MODRICE",
+          "day": "2024-04-03",
+          "snapshot_count": 1,
+          "days_cover": "0E-16"
+        },
+        {
+          "sku_code": "2931000000180",
+          "dc_code": "DC-MODRICE",
+          "day": "2024-04-04",
+          "snapshot_count": 1,
+          "days_cover": "29.6903877369701600"
+        },
+        {
+          "sku_code": "2931000000180",
+          "dc_code": "DC-MODRICE",
+          "day": "2024-04-05",
+          "snapshot_count": 1,
+          "days_cover": "47.5732831495803300"
+        }
+      ]
+    },
+    {
+      "id": "vratky",
+      "question": {
+        "cs": "Kolik řádků žádostí má jednotlivé finanční stavy podle požadovaného řešení?"
+      },
+      "source": "refunds",
+      "expected_rows": [
+        {
+          "requested_resolution": "exchange",
+          "request_line_rows": 1738,
+          "distinct_request_lines": 1738,
+          "missing_request_line_ids": 0,
+          "paid": 1720,
+          "open": 9,
+          "zero": 9,
+          "unknown": 0,
+          "other_status": 0
+        },
+        {
+          "requested_resolution": "refund",
+          "request_line_rows": 1838,
+          "distinct_request_lines": 1838,
+          "missing_request_line_ids": 0,
+          "paid": 1824,
+          "open": 4,
+          "zero": 10,
+          "unknown": 0,
+          "other_status": 0
+        },
+        {
+          "requested_resolution": "replacement",
+          "request_line_rows": 1787,
+          "distinct_request_lines": 1787,
+          "missing_request_line_ids": 0,
+          "paid": 1770,
+          "open": 4,
+          "zero": 13,
+          "unknown": 0,
+          "other_status": 0
+        }
+      ]
+    }
+  ],
+  "chrudim_display_rows": [
+    [
+      "2025-11-06",
+      "Distribuční centrum Modřice",
+      "40"
+    ],
+    [
+      "2025-10-09",
+      "Distribuční centrum Modřice",
+      "1"
+    ]
+  ]
+}

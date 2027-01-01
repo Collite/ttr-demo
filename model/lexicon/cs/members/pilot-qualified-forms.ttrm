@@ -1,0 +1,28 @@
+package hartland
+
+model lexicon locale cs
+
+// Ručně doplněné tvary pro pilot. Podkladové seznamy členů se převezmou beze změny.
+def term pilot_dc_modrice_qualified_cs {
+    description: "Distribuční centrum Modřice (DC-MODRICE)."
+    for: db.hartland.site.name
+    forms: ["distribuční centrum v Modřicích", "distribučního centra v Modřicích", "distribučním centru v Modřicích"]
+}
+
+def term pilot_town_modrice_qualified_cs {
+    description: "Obec Modřice jako sídlo prodejny."
+    for: er.entity.store.town
+    forms: ["obec Modřice", "obce Modřic", "obci Modřicích"]
+}
+
+def term pilot_dc_jirny_qualified_cs {
+    description: "Distribuční centrum Jirny (DC-JIRNY)."
+    for: db.hartland.site.name
+    forms: ["distribuční centrum v Jirnech", "distribučního centra v Jirnech", "distribučním centru v Jirnech"]
+}
+
+def term pilot_sku_gold_200g_qualified_cs {
+    description: "Harcafé Gold, sklenice 200 g (2931000000180). Intenzivní a Crema mají vlastní položky."
+    for: er.entity.sku.name
+    forms: ["Harcafé Gold ve sklenici 200 g", "Harcafé Gold ve sklenici o hmotnosti 200 g"]
+}

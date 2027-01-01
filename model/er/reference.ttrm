@@ -65,8 +65,8 @@ def entity okres {
     semantics { name: name, code: code }
     attributes: [
         def attribute id              { type: bigint, isKey: true },
-        def attribute code            { type: text },
-        def attribute name            { type: text },
+        def attribute code            { type: text, displayLabel: { cs: "Kód okresu" } },
+        def attribute name            { type: text, displayLabel: { cs: "Název okresu" } },
         def attribute kraj_id         { type: bigint },
         def attribute parent_id       { type: bigint, optional: true },
         def attribute affluence_index { type: { type: decimal, length: 4, precision: 3 }, description: "Uložený modelový index odvozený z mzdových podkladů." },

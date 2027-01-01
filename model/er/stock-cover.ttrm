@@ -32,7 +32,7 @@ SELECT d.sku_id,
        d.days_cover,
        d.below_min,
        d.above_max
-FROM stock_day d
+FROM er.entity.stock_day d
 """
 }
 

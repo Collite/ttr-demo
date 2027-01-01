@@ -70,6 +70,12 @@ def cubelet purchases {
 def cubelet purchaseOrders {
     description: { cs: "Nákupní objednávky" }, grain: [PurchaseOrder.orderId, SupplierEntity.entityId, DistributionCentre.siteId, Calendar.day], measures: [orders]
 }
+// Přímé množství z položky objednávky včetně identity objednávky.
+def cubelet purchaseOrderLines {
+    description: { cs: "Objednané nákupní položky" },
+    grain: [PurchaseOrderLine.lineId, PurchaseOrder.orderId, Product.skuId],
+    measures: [purchaseOrderedCases]
+}
 // Shipment quantity is created, not necessarily delivered, quantity; planned_day is the planned day.
 def cubelet deliveries {
     description: { cs: "Plánované zásilky" }, grain: [DistributionCentre.siteId, Calendar.day], measures: [cases, shipments]
@@ -89,9 +95,12 @@ def cubelet weather {
 def cubelet tradeSpend {
     description: { cs: "Obchodní náklady" }, grain: [Calendar.day, Channel.channel, DiscountKind.kind, Promotion.promotionId], measures: [amount, cases, appliedDiscountEntries]
 }
-// This is loan-start grain, not active inventory on each calendar day.
+// Jeden záznam zápůjčky; den označuje začátek zápůjčky, datum vrácení může chybět.
 def cubelet posLoans {
-    description: { cs: "Zápůjčky vybavení" }, grain: [Store.storeId, Customer.customerId, PosAsset.assetId, Calendar.day], measures: [assets]
+    description: { cs: "Zápůjčky vybavení" },
+    grain: [PosLoan.loanId, Store.storeId, Customer.customerId, PosAsset.assetId, Calendar.day],
+    // Počet různých inventárních kusů čeká na podporu countDistinct.
+    measures: [recordedPosLoanRows]
 }
 
 // Separate plan and actual source rows; day is planned_day for planned rows and

@@ -1,0 +1,7 @@
+id: hl-09
+stav: neaktivni_neovereno
+kontext: historicke_zadani
+question:
+  cs: "Kolik tras dopravce X mělo v pondělí zpoždění?"
+zavislosti: [upresneni_dopravce, konkretni_pondeli, definice_zpozdeni, zaznamy_tras, prava]
+poznamka: X je zástupný údaj, nikoli identita skutečného dopravce.

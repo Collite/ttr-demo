@@ -4,61 +4,61 @@ model er
 
 // Transakční entita.
 def entity invoice {
-    description: "Jeden vystavený doklad včetně dobropisů a vnitropodnikových faktur."
+    description: "Jedna hlavička vystaveného dokladu zahrnuje faktury, dobropisy i vnitropodnikové doklady; její stav a částky nejsou samy dokladem fyzického plnění."
     displayLabel: { cs: "Faktura" }
     semantics { code: code }
     attributes: [
         def attribute id               { type: bigint, isKey: true },
-        def attribute code             { type: text, description: "Číslo faktury." },
-        def attribute invoice_type     { type: text },
-        def attribute customer_id      { type: bigint, optional: true },
+        def attribute code             { type: text, displayLabel: { cs: "Číslo dokladu" }, description: "Evidované číslo faktury, dobropisu nebo vnitropodnikového dokladu." },
+        def attribute invoice_type     { type: text, displayLabel: { cs: "Druh dokladu" }, valueLabels: { "invoice": { cs: "Faktura" }, "credit_note": { cs: "Dobropis" }, "intercompany": { cs: "Vnitropodnikový doklad" } } },
+        def attribute customer_id      { type: bigint, optional: true, description: "Případný zákazník dokladu; chybějící hodnota neoznačuje konkrétního zákazníka." },
         def attribute issuer_id        { type: bigint },
-        def attribute issued_on        { type: date },
-        def attribute due_on           { type: date },
-        def attribute net_amount_czk   { type: { type: decimal, length: 14, precision: 2 } },
-        def attribute vat_amount_czk   { type: { type: decimal, length: 14, precision: 2 } },
-        def attribute gross_amount_czk { type: { type: decimal, length: 14, precision: 2 } },
-        def attribute shipment_id      { type: bigint, optional: true },
-        def attribute sales_order_id   { type: bigint, optional: true },
+        def attribute issued_on        { type: date, displayLabel: { cs: "Datum vystavení" } },
+        def attribute due_on           { type: date, displayLabel: { cs: "Datum splatnosti" }, description: "Splatnost dokladu, nikoli datum přijetí platby." },
+        def attribute net_amount_czk   { type: { type: decimal, length: 14, precision: 2 }, displayLabel: { cs: "Částka bez DPH v Kč" } },
+        def attribute vat_amount_czk   { type: { type: decimal, length: 14, precision: 2 }, displayLabel: { cs: "DPH v Kč" } },
+        def attribute gross_amount_czk { type: { type: decimal, length: 14, precision: 2 }, displayLabel: { cs: "Částka s DPH v Kč" }, description: "Uložená částka dokladu, nikoli sama o sobě neuhrazený zůstatek." },
+        def attribute shipment_id      { type: bigint, optional: true, description: "Případný odkaz na zásilku; chybějící odkaz není důkazem o fyzickém doručení." },
+        def attribute sales_order_id   { type: bigint, optional: true, description: "Případný odkaz na prodejní objednávku." },
         def attribute status { type: text, valueLabels: { "open": { cs: "Otevřená" }, "paid": { cs: "Zaplacená" }, "partly_paid": { cs: "Částečně zaplacená" }, "overdue": { cs: "Po splatnosti" }, "written_off": { cs: "Odepsaná" } } }
     ]
 }
 
 // Interní transakční zdroj.
 def entity invoice_line {
-    description: "Jeden řádek faktury nebo dobropisu s množstvím, částkami a případným důvodem dobropisu slouží jako interní zdroj pro dotazy na kontext faktury."
+    description: "Jeden řádek faktury nebo dobropisu je interním zdrojem; na hlavičku dokladu se ptejte přes invoice, částky hlavičky a řádků však nesčítejte dohromady."
     attributes: [
         def attribute id                  { type: bigint, isKey: true },
         def attribute invoice_id          { type: bigint },
-        def attribute sales_order_line_id { type: bigint, optional: true },
-        def attribute qty_cases           { type: { type: decimal, length: 12, precision: 3 } },
+        def attribute sales_order_line_id { type: bigint, optional: true, description: "Případný odkaz na řádek objednávky." },
+        def attribute qty_cases           { type: { type: decimal, length: 12, precision: 3 }, description: "Množství uložené na řádku dokladu v přepravních baleních." },
         def attribute net_amount_czk      { type: { type: decimal, length: 14, precision: 2 } },
         def attribute vat_rate            { type: { type: decimal, length: 5, precision: 2 } },
         def attribute vat_amount_czk      { type: { type: decimal, length: 14, precision: 2 } },
-        def attribute credit_reason       { type: text, optional: true }
+        def attribute credit_reason       { type: text, optional: true, description: "Případný evidovaný důvod dobropisu; chybějící hodnota neurčuje důvod." }
     ]
 }
 
 // Transakční entita.
 def entity payment {
-    description: "Jeden evidovaný platební záznam zákazníka včetně data, částky a způsobu."
+    description: "Jeden evidovaný příjem platby zákazníka s datem, částkou a způsobem; přiřazení ke konkrétnímu dokladu je samostatný záznam."
     displayLabel: { cs: "Platba" }
     attributes: [
         def attribute id          { type: bigint, isKey: true },
         def attribute customer_id { type: bigint },
-        def attribute received_on { type: date },
-        def attribute amount_czk  { type: { type: decimal, length: 14, precision: 2 } },
+        def attribute received_on { type: date, displayLabel: { cs: "Datum přijetí platby" }, description: "Den přijetí platby, nikoli samostatně zaznamenané datum jejího přiřazení k dokladu." },
+        def attribute amount_czk  { type: { type: decimal, length: 14, precision: 2 }, displayLabel: { cs: "Přijatá platba v Kč" } },
         def attribute method { type: text, valueLabels: { "transfer": { cs: "Převodem" }, "card": { cs: "Kartou" }, "prepaid": { cs: "Předem" }, "cash": { cs: "Hotově" } } }
     ]
 }
 
 // Interní strukturální vazba platby na fakturu.
 def entity payment_allocation {
-    description: "Jedna uložená dvojice platby a faktury s částkou slouží jako interní zdroj pro dotazy na uhrazenou a otevřenou částku pohledávky."
+    description: "Jedna uložená dvojice platby a dokladu s přiřazenou částkou je interním zdrojem; na doklad a přijatou platbu se ptejte přes invoice a payment."
     attributes: [
         def attribute payment_id { type: bigint, isKey: true },
         def attribute invoice_id { type: bigint, isKey: true },
-        def attribute amount_czk { type: { type: decimal, length: 14, precision: 2 } }
+        def attribute amount_czk { type: { type: decimal, length: 14, precision: 2 }, description: "Částka této dvojice v Kč; zdroj samostatné datum přiřazení neobsahuje." }
     ]
 }
 
@@ -138,7 +138,7 @@ def entity supplier {
 
 // Interní kmenová evidence. Obchodní objekt pro dotazy zatím není určen.
 def entity asset_register {
-    description: "Jedna interně evidovaná majetková položka, u vybavení prodejen případně souhrnná, zachycuje datum pořízení, cenu a dobu životnosti; samostatný objekt pro obchodní dotazy zatím není určen."
+    description: "Jedna interně evidovaná majetková položka, u vybavení prodejen případně souhrnná, zachycuje datum pořízení, cenu a dobu životnosti; jednotlivé kusy prodejního vybavení hledejte v entitě pos_asset bez předpokladu přímé vazby na tuto položku."
     attributes: [
         def attribute id                 { type: bigint, isKey: true },
         def attribute code               { type: text },

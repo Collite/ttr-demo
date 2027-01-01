@@ -1,0 +1,7 @@
+id: hl-01
+stav: neaktivni_neovereno
+kontext: historicke_zadani
+question:
+  cs: "Jaké byly čisté tržby Harcafé Gold v Jihomoravském kraji za minulý měsíc?"
+zavislosti: [definice_cistych_trzeb, uzemni_vazba, rozhodne_datum, mesicni_data, prava]
+poznamka: Objednaný objem ani simulovaná poptávka nejsou čisté tržby.

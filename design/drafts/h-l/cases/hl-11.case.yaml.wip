@@ -1,0 +1,7 @@
+id: hl-11
+stav: neaktivni_neovereno
+kontext: historicke_zadani
+question:
+  cs: "Obrat podle kanálu a značky letos proti loňsku."
+zavislosti: [definice_obratu, rozhodne_datum, srovnatelna_obdobi, kanal_a_znacka, data_obou_let, prava]
+poznamka: Obrat a objednaná poptávka nejsou bez definice zaměnitelné.

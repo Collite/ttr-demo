@@ -4,8 +4,8 @@ model er
 
 def entity tourplan {
     description: "Jeden řádek zachycuje platný cyklus návštěv zaměstnance v jedné prodejně."
-    displayLabel: { cs: "Plán návštěv" }
-    labelPlural: "plány návštěv"
+    displayLabel: { cs: "Pravidelný cyklus návštěv" }
+    labelPlural: "pravidelné cykly návštěv"
     // NH-D156 · Kmenová entita.
     attributes: [
         def attribute id { type: bigint, isKey: true },
@@ -162,17 +162,17 @@ def entity pos_asset {
 }
 
 def entity pos_loan {
-    description: "Jeden řádek zachycuje jednu zápůjčku inventarizovaného kusu zákazníkovi včetně případného vrácení."
+    description: "Jeden řádek zachycuje jednu zápůjčku inventarizovaného kusu zákazníkovi včetně případného vrácení; tentýž kus může mít více zápůjček."
     displayLabel: { cs: "Zápůjčka vybavení" }
     labelPlural: "zápůjčky vybavení"
     // NH-D156 · Transakční entita.
     attributes: [
         def attribute id { type: bigint, isKey: true },
-        def attribute pos_asset_id { type: bigint },
+        def attribute pos_asset_id { type: bigint, description: "Odkaz na jednotlivý inventarizovaný kus v pos_asset, nikoli na souhrnnou položku majetkové evidence." },
         def attribute customer_id { type: bigint },
-        def attribute store_id { type: bigint, optional: true },
+        def attribute store_id { type: bigint, optional: true, description: "Případná prodejna zápůjčky; chybějící údaj neurčuje jinou prodejnu." },
         def attribute lent_on { type: date, description: "První den zápůjčky včetně." },
-        def attribute returned_on { type: date, optional: true, description: "Den evidovaného vrácení už do trvání zápůjčky nepatří." },
+        def attribute returned_on { type: date, optional: true, description: "Den evidovaného vrácení už do trvání zápůjčky nepatří; chybějící datum samo neurčuje skutečný stav vrácení." },
         def attribute placed_by_id { type: bigint, description: "Zaměstnanec, který vybavení umístil." },
         def attribute approved_by_id { type: bigint, description: "Zaměstnanec, který zápůjčku schválil." },
         def attribute condition_on_return {

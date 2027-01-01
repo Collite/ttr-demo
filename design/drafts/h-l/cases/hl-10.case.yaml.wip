@@ -1,0 +1,7 @@
+id: hl-10
+stav: neaktivni_neovereno
+kontext: historicke_zadani
+question:
+  cs: "Pohledávky po splatnosti podle kanálu."
+zavislosti: [rozhodne_datum, otevreny_zustatek, datum_splatnosti, kanal, prava]
+poznamka: Po splatnosti je až ode dne následujícího po dni splatnosti; chybějící zůstatek není nula.

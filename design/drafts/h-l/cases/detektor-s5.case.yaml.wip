@@ -1,0 +1,8 @@
+id: detektor-s5
+stav: neaktivni_neovereno
+kontext: historicky_detektor
+cilovy_dotaz: story_s5
+question:
+  cs: "Ukaž mi kontrolu kvality výběru umístění stojanů podle předpovědi před rozhodnutím."
+zavislosti: [audit_rozhodnuti, predpoved_pred_rozhodnutim, definice_detektoru_s5, modelovy_dotaz, prava, ocekavane_radky]
+poznamka: Pilotní zápůjčky jsou jiný příběh; kvalita výběru není příčinný zisk ani návratnost.

@@ -1,0 +1,141 @@
+package hartland
+
+model lexicon locale cs
+
+// Termíny popisují pozorování výpadků zásob a vracení materiálů POS.
+// Překlad dotazů a dostupnost zdrojů je třeba ověřit při integraci.
+
+def term stock_episode_observation_cs {
+    description: "Denní snímek s počtem aktivních epizod pro položku a centrum. Není to epizoda sama; chybějící den nebo klíč nedokládá nulový počet."
+    for: er.entity.stock_episode_observation
+    forms: ["denní pozorování epizod výpadku zásob", "denní pozorování epizod výpadků zásob"]
+}
+def term stock_episode_observation_day_cs {
+    for: er.entity.stock_episode_observation.day
+    forms: ["den snímku epizod výpadku", "dny snímků epizod výpadku"]
+}
+def term stock_episode_observation_sku_cs {
+    for: er.entity.stock_episode_observation.sku_id
+    forms: ["klíč položky snímku epizod výpadku", "klíče položek snímků epizod výpadku"]
+}
+def term stock_episode_observation_site_cs {
+    for: er.entity.stock_episode_observation.dc_site_id
+    forms: ["klíč centra snímku epizod výpadku", "klíče center snímků epizod výpadku"]
+}
+def term stock_episode_observation_snapshot_count_cs {
+    description: "Počet zdrojových snímků krytí ve skupině; není to počet epizod výpadku."
+    for: er.entity.stock_episode_observation.snapshot_count
+    forms: ["počet snímků v pozorování epizod výpadku", "počty snímků v pozorováních epizod výpadku"]
+}
+def term stock_episode_observation_episode_count_cs {
+    description: "Počet epizod aktivních ve zvolený den; konec epizody je první den mimo interval. Při chybějícím klíči je počet neznámý."
+    for: er.entity.stock_episode_observation.episode_count
+    forms: ["počet aktivních epizod výpadku ke dni", "počty aktivních epizod výpadku ke dni"]
+}
+def term stock_episode_observation_stockout_cs {
+    description: "Klíč je znám jen při právě jedné aktivní epizodě ve skupině."
+    for: er.entity.stock_episode_observation.stockout_id
+    forms: ["klíč jediné aktivní epizody výpadku", "klíče jediných aktivních epizod výpadku"]
+}
+
+def term pos_return_material_observation_cs {
+    description: "Zápůjčka s katalogovým druhem vybavení a případně kandidátním řádkem objednávky. Kandidát se může opakovat u více zápůjček; nejde o připsaný prodej, účinek ani návratnost."
+    for: er.entity.pos_return_material_observation
+    forms: ["pozorování zápůjčky podle druhu vybavení", "pozorování zápůjček podle druhu vybavení"]
+}
+def term pos_return_material_observation_loan_cs {
+    for: er.entity.pos_return_material_observation.pos_loan_id
+    forms: ["klíč zápůjčky v pozorování materiálu", "klíče zápůjček v pozorování materiálu"]
+}
+def term pos_return_material_observation_asset_cs {
+    for: er.entity.pos_return_material_observation.pos_asset_id
+    forms: ["klíč kusu v pozorování materiálu", "klíče kusů v pozorování materiálu"]
+}
+def term pos_return_material_observation_customer_cs {
+    for: er.entity.pos_return_material_observation.loan_customer_id
+    forms: ["klíč zákazníka zápůjčky v pozorování materiálu", "klíče zákazníků zápůjček v pozorování materiálu"]
+}
+def term pos_return_material_observation_store_cs {
+    for: er.entity.pos_return_material_observation.loan_store_id
+    forms: ["klíč prodejny zápůjčky v pozorování materiálu", "klíče prodejen zápůjček v pozorování materiálu"]
+}
+def term pos_return_material_observation_lent_cs {
+    for: er.entity.pos_return_material_observation.lent_on
+    forms: ["den zapůjčení v pozorování materiálu", "dny zapůjčení v pozorování materiálu"]
+}
+def term pos_return_material_observation_returned_cs {
+    description: "Datum vrácení může chybět; nepřítomné datum nedokazuje ztrátu vybavení."
+    for: er.entity.pos_return_material_observation.returned_on
+    forms: ["den vrácení v pozorování materiálu", "dny vrácení v pozorování materiálu"]
+}
+def term pos_return_material_observation_order_line_cs {
+    description: "Volitelný kandidátní řádek objednávky, nikoli výsledek připsaný zápůjčce."
+    for: er.entity.pos_return_material_observation.line_id
+    forms: ["klíč kandidátního řádku objednávky u zápůjčky", "klíče kandidátních řádků objednávek u zápůjček"]
+}
+def term pos_return_material_observation_cases_cs {
+    description: "Objednané kartony kandidátního řádku; nesčítají se přes zápůjčky jako připsaný prodej."
+    for: er.entity.pos_return_material_observation.cases
+    forms: ["kartony kandidátního řádku u zápůjčky", "kartonů kandidátních řádků u zápůjček"]
+}
+def term pos_return_material_observation_period_cs {
+    for: er.entity.pos_return_material_observation.period_role
+    forms: ["období kandidátní objednávky vůči zápůjčce", "období kandidátních objednávek vůči zápůjčkám"]
+}
+def term pos_return_material_observation_material_cs {
+    for: er.entity.pos_return_material_observation.pos_material_id
+    forms: ["klíč druhu vybavení v pozorování zápůjčky", "klíče druhů vybavení v pozorováních zápůjček"]
+}
+def term pos_return_material_observation_material_code_cs {
+    for: er.entity.pos_return_material_observation.material_code
+    forms: ["kód druhu vybavení v pozorování zápůjčky", "kódy druhů vybavení v pozorováních zápůjček"]
+}
+def term pos_return_material_observation_material_name_cs {
+    for: er.entity.pos_return_material_observation.material_name
+    forms: ["název druhu vybavení v pozorování zápůjčky", "názvy druhů vybavení v pozorováních zápůjček"]
+}
+def term pos_return_material_observation_material_type_cs {
+    for: er.entity.pos_return_material_observation.material_type
+    forms: ["typ materiálu v pozorování zápůjčky", "typy materiálu v pozorováních zápůjček"]
+}
+def term pos_return_material_observation_material_line_cs {
+    for: er.entity.pos_return_material_observation.material_product_line_id
+    forms: ["klíč produktové řady materiálu u zápůjčky", "klíče produktových řad materiálu u zápůjček"]
+}
+
+def term pos_return_material_observation_placed_by_cs {
+    for: er.entity.pos_return_material_observation.placed_by_id
+    forms: ["klíč pracovníka umístění v pozorování zápůjčky", "klíče pracovníků umístění v pozorováních zápůjček"]
+}
+def term pos_return_material_observation_approved_by_cs {
+    for: er.entity.pos_return_material_observation.approved_by_id
+    forms: ["klíč schvalujícího pracovníka v pozorování zápůjčky", "klíče schvalujících pracovníků v pozorováních zápůjček"]
+}
+def term pos_return_material_observation_asset_region_cs {
+    for: er.entity.pos_return_material_observation.asset_region_id
+    forms: ["klíč regionu kusu v pozorování zápůjčky", "klíče regionů kusů v pozorováních zápůjček"]
+}
+def term pos_return_material_observation_store_region_cs {
+    for: er.entity.pos_return_material_observation.loan_store_region_id
+    forms: ["klíč regionu prodejny v pozorování zápůjčky", "klíče regionů prodejen v pozorováních zápůjček"]
+}
+def term pos_return_material_observation_order_cs {
+    for: er.entity.pos_return_material_observation.order_id
+    forms: ["klíč kandidátní objednávky u zápůjčky", "klíče kandidátních objednávek u zápůjček"]
+}
+def term pos_return_material_observation_order_customer_cs {
+    for: er.entity.pos_return_material_observation.order_customer_id
+    forms: ["klíč zákazníka kandidátní objednávky u zápůjčky", "klíče zákazníků kandidátních objednávek u zápůjček"]
+}
+def term pos_return_material_observation_ordered_cs {
+    for: er.entity.pos_return_material_observation.ordered_on
+    forms: ["den kandidátní objednávky u zápůjčky", "dny kandidátních objednávek u zápůjček"]
+}
+def term pos_return_material_observation_delivered_cs {
+    for: er.entity.pos_return_material_observation.delivered_on
+    forms: ["den doručení kandidátní objednávky u zápůjčky", "dny doručení kandidátních objednávek u zápůjček"]
+}
+def term pos_return_material_observation_order_line_product_cs {
+    for: er.entity.pos_return_material_observation.product_line_id
+    forms: ["klíč objednané řady v pozorování zápůjčky", "klíče objednaných řad v pozorováních zápůjček"]
+}

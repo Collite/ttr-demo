@@ -1,0 +1,32 @@
+package hartland
+
+model binding
+
+// Volitelné cizí klíče se nepřevádějí na náhradní hodnoty. Kardinalita
+// popisuje nejvýše jeden cíl; zachování NULL při překladu vyžaduje ověření.
+def md2db_map customer_to_chain_map {
+    map: md.customer_to_chain, target: db.hartland.customer,
+    columns: { CustomerId: customer_id, ChainId: chain_id }
+}
+def md2db_map customer_to_store_map {
+    map: md.customer_to_store, target: db.hartland.customer,
+    columns: { CustomerId: customer_id, StoreId: store_id }
+}
+def md2db_map store_to_chain_map {
+    map: md.store_to_chain, target: db.hartland.store,
+    columns: { StoreId: store_id, ChainId: chain_id }
+}
+
+// Hodnoty týden, měsíc a čtvrtletí nejsou samostatnými časovými klíči.
+def md2db_map calendar_day_to_year_map {
+    map: md.calendar_day_to_year, target: db.hartland.calendar, columns: { Day: day, Year: year }
+}
+def md2db_map calendar_day_to_month_map {
+    map: md.calendar_day_to_month, target: db.hartland.calendar, columns: { Day: day, Month: month }
+}
+def md2db_map calendar_day_to_quarter_map {
+    map: md.calendar_day_to_quarter, target: db.hartland.calendar, columns: { Day: day, Quarter: quarter }
+}
+def md2db_map calendar_day_to_week_map {
+    map: md.calendar_day_to_week, target: db.hartland.calendar, columns: { Day: day, Week: week }
+}

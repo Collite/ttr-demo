@@ -1,0 +1,23 @@
+package hartland
+
+model cn
+
+// NEAKTIVNÍ NÁVRH · agregované pozorování podle dne, položky a centra.
+// Zdrojové seskupení může mít prázdný den nebo klíč a nemá deklarovaný klíč
+// entity. Návrh žádný klíč nevytváří; před aktivací je nutné vyřešit identitu
+// agregátu a volitelnost bez nahrazení NULL či výběru jednoho z duplicit.
+def kind StockCoverAggregateObservation {
+    label: { cs: "Souhrnné pozorování denního krytí" },
+    description: "Počet zdrojových snímků a hodnoty dostupné pouze při jediném snímku."
+}
+def quality stock_cover_aggregate_day { of: StockCoverAggregateObservation, label: { cs: "Den snímku" } }
+def quality stock_cover_aggregate_sku_id { of: StockCoverAggregateObservation, label: { cs: "Klíč položky" } }
+def quality stock_cover_aggregate_dc_site_id { of: StockCoverAggregateObservation, label: { cs: "Klíč distribučního centra" } }
+def quality stock_cover_aggregate_snapshot_count { of: StockCoverAggregateObservation, label: { cs: "Počet zdrojových snímků" } }
+def quality stock_cover_aggregate_on_hand_cases { of: StockCoverAggregateObservation, label: { cs: "Kartony na skladě" } }
+def quality stock_cover_aggregate_in_transit_cases { of: StockCoverAggregateObservation, label: { cs: "Kartony na cestě" } }
+def quality stock_cover_aggregate_forecast_cases_14d { of: StockCoverAggregateObservation, label: { cs: "Čtrnáctidenní výhled kartonů" } }
+def quality stock_cover_aggregate_forecast_status { of: StockCoverAggregateObservation, label: { cs: "Stav výhledu" } }
+def quality stock_cover_aggregate_days_cover { of: StockCoverAggregateObservation, label: { cs: "Dny krytí" } }
+def quality stock_cover_aggregate_min_days { of: StockCoverAggregateObservation, label: { cs: "Dolní mez ve dnech" } }
+def quality stock_cover_aggregate_max_days { of: StockCoverAggregateObservation, label: { cs: "Horní mez ve dnech" } }

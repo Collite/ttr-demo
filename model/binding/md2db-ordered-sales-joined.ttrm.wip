@@ -1,0 +1,8 @@
+// NEAKTIVNÍ NÁVRH — nenahrazuje sales_pl ani účetní tržby.
+// Po doložení podporovaného poskytovatele lze navrhnout pohled po jednom
+// řádku sales_order_line s připojením sales_order přes sales_order_id.
+// Datum, zákazník, kanál, pracovník a distribuční centrum patří hlavičce;
+// SKU, počet kartonů a kusů patří řádku. Volitelný pracovník musí zůstat NULL.
+// Stav objednávky a zboží zdarma vyžadují výslovný filtr podle otázky.
+// Ceny za karton bez množství nejsou částkou řádku; uznané tržby ani
+// náklady se zde neodvozují. Zrno, viditelnost a překlad nejprve ověřit.
