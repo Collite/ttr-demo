@@ -1,0 +1,6 @@
+package hartland
+
+def area hartland {
+    description: "Česká analytická oblast Hartland"
+    packages: [hartland]
+}
