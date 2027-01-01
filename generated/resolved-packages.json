@@ -729,5 +729,15 @@
       "schema": "er"
     }
   ],
-  "areas": []
+  "areas": [
+    {
+      "name": "hartland",
+      "resolvedPackages": [
+        "hartland",
+        "hartland.automation",
+        "hartland.worlds"
+      ],
+      "resolvedEntities": []
+    }
+  ]
 }
