@@ -18,7 +18,7 @@ def term d212_billing_month_cs {
 }
 def term d212_billing_scheduled_cs {
     for: er.entity.d212_billing.scheduled_issue_on
-    forms: ["plánovaný den vystavení faktury za zásilku", "plánované dny vystavení faktur za zásilky"]
+    forms: ["plánovaný den vystavení faktury za zásilku", "plánované dny vystavení faktur za zásilky", "plánovaný den vystavení", "plánovaného dne vystavení", "plánovanému dni vystavení", "plánovaném dni vystavení", "plánovaným dnem vystavení", "plánované dny vystavení", "plánovaných dnů vystavení", "plánovaných dní vystavení", "plánovaných dnech vystavení"]
 }
 def term d212_billing_carried_cs {
     description: "Přesun do dalšího fakturačního cyklu nemění den doručení zásilky."

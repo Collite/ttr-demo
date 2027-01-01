@@ -188,6 +188,10 @@ def term shipment_cs {
     for: er.entity.shipment
     forms: ["zásilka", "zásilky", "zásilek"]
 }
+def term shipment_planned_day_cs {
+    for: er.entity.shipment.planned_day
+    forms: ["plánovaný den", "plánovaného dne", "plánovanému dni", "plánovaném dni", "plánovaným dnem", "plánované dny", "plánovaných dnů", "plánovaných dní", "plánovaných dnech"]
+}
 def term route_cs {
     for: er.entity.route
     forms: ["trasa", "trasy", "tras"]
@@ -227,6 +231,10 @@ def term tourplan_cs {
 def term visit_plan_cs {
     for: er.entity.visit_plan
     forms: ["plán návštěvy", "plány návštěv", "plánů návštěv"]
+}
+def term visit_plan_planned_day_cs {
+    for: er.entity.visit_plan.planned_day
+    forms: ["plánovaný den návštěvy", "plánovaného dne návštěvy", "plánovanému dni návštěvy", "plánovaném dni návštěvy", "plánovaným dnem návštěvy", "plánované dny návštěv", "plánovaných dnů návštěv", "plánovaných dní návštěv", "plánovaných dnech návštěv"]
 }
 def term visit_cs {
     for: er.entity.visit
@@ -371,6 +379,11 @@ def term weather_daily_cs {
 def term site_cs {
     for: er.entity.site
     forms: ["provozovna", "provozovny", "provozoven"]
+}
+// Bez "distribuční centrum": první pád je popisek hodnoty site_type = dc a musí zůstat jí.
+def term distribution_centre_cs {
+    for: er.entity.site
+    forms: ["distribučního centra", "distribučnímu centru", "distribučním centru", "distribučním centrem"]
 }
 def term legal_entity_cs {
     for: er.entity.legal_entity
