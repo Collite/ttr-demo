@@ -1,0 +1,8 @@
+id: detektor-s4
+stav: neaktivni_neovereno
+kontext: historicky_detektor
+cilovy_dotaz: story_s4
+question:
+  cs: "Ukaž mi kontrolu sortimentu prodejen podle lokality."
+zavislosti: [historicke_prodejny, definice_detektoru_s4, modelovy_dotaz, prava, ocekavane_radky]
+poznamka: Popis pilotních typů ulic není výsledek shlukování ani celé historické kontroly.

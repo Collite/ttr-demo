@@ -1,0 +1,7 @@
+id: hl-03
+stav: neaktivni_neovereno
+kontext: historicke_zadani
+question:
+  cs: "Zákaznická marže na korunu slevy podle obchodního zástupce za Q3 2026."
+zavislosti: [historie_q3_2026, schvalena_marze, sleva, casove_prirazeni_zastupce, prava]
+poznamka: Náklady a marži nenahrazovat náhradní mírou; D89 zůstává uzavřeno.

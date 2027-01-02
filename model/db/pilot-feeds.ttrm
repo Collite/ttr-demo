@@ -104,6 +104,7 @@ def view d206_stock_cover {
     """
 }
 
+// Publikovaný pilotní pohled je pro čtečku fyzický zdroj. Jeho DDL spravuje pilot/feeds.sql.
 def view d214_returns {
     columns: [
         def column snapshot_row_id { type: bigint },
@@ -122,9 +123,6 @@ def view d214_returns {
         def column signed_refund { type: { type: decimal, length: 38, precision: 16 }, optional: true },
         def column status { type: text, optional: true }
     ]
-    definitionSql: """
-        SELECT "snapshot_row_id", "request_line_id", "request_number", "requested_resolution", "sales_order_line_id", "return_id", "credit_invoice_id", "credit_note_id", "issued_on", "signed_gross", "refund_payment_id", "source_payment_id", "paid_on", "signed_refund", "status" FROM nh_input.d214_returns
-    """
 }
 
 def view d214_media {

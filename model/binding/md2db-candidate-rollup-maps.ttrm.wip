@@ -1,0 +1,16 @@
+package hartland
+
+model binding
+
+// Referenční sloupce; přístup z cubeletu vyžaduje samostatnou fyzickou souřadnici.
+def md2db_map store_to_okres_map {
+    map: md.store_to_okres, target: db.hartland.store,
+    columns: { StoreId: store_id, OkresId: okres_id }
+}
+def md2db_map okres_id_to_kraj_map {
+    map: md.okres_id_to_kraj, target: db.hartland.okres,
+    columns: { OkresId: okres_id, KrajId: kraj_id }
+}
+def md2db_map calendar_day_to_iso_year_map {
+    map: md.calendar_day_to_iso_year, target: db.hartland.calendar, columns: { Day: day, IsoYear: iso_year }
+}

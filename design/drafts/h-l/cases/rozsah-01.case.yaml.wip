@@ -1,0 +1,10 @@
+id: rozsah-01
+stav: neaktivni_neovereno
+kontext: historicke_zadani
+otazka_odkaz: hl-12
+question:
+  cs: "Kolik nových zákazníků získal každý obchodní zástupce v Praze letos?"
+typ_volajiciho: obchodni_zastupce
+overit: Omezení na vlastní doložený rozsah při platné politice a rozhodném datu; při neověřeném rozsahu údaje neposkytnout.
+zavislosti: [definice_ziskani, casove_prirazeni, identita_testovaciho_volajiciho, vynucena_politika, referencni_radky]
+poznamka: Typ volajícího je abstraktní testovací záměr, nikoli vytvořený účet či oprávnění.

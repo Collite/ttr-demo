@@ -1,0 +1,51 @@
+package hartland
+
+model er
+
+// Jeden řádek na požadovaný způsob řešení v existujícím výstupu D214.
+// Nevyplněný způsob tvoří samostatnou skupinu; řádky se nevyřazují.
+// Počet fyzických řádků, odlišných identifikátorů a chybějících identifikátorů
+// není počet plateb, dokladů ani jedinečných zákazníků. Stav je převzatý
+// z výstupu zdroje s jeho vlastní časovou hranicí; dotaz nepřidává nový řez.
+// Neurčuje dodání náhrady ani novou platbu. Překlad, dostupnost vstupu,
+// časovou hranici zdroje a shodu s referenčním SQL je nutné samostatně ověřit.
+// Podmínky jsou uvnitř agregací kvůli tvaru plánu na připnuté čtečce.
+def query return_request_outcome_q {
+    description: "Počty řádků vypořádání podle požadovaného řešení a uloženého stavu zdroje."
+    sourceText: """sql
+SELECT requested_resolution,
+       COUNT(*) AS source_rows,
+       COUNT(DISTINCT request_line_id) AS distinct_request_lines,
+       COUNT(CASE WHEN request_line_id IS NULL THEN 1 END) AS missing_request_line_ids,
+       COUNT(CASE WHEN status = 'paid' THEN 1 END) AS paid_status_rows,
+       COUNT(CASE WHEN status = 'open' THEN 1 END) AS open_status_rows,
+       COUNT(CASE WHEN status = 'zero' THEN 1 END) AS zero_status_rows,
+       COUNT(CASE WHEN status = 'unknown' THEN 1 END) AS unknown_status_rows,
+       COUNT(CASE WHEN status IS NULL THEN 1 END) AS missing_status_rows,
+       COUNT(CASE WHEN status IS NOT NULL AND status NOT IN ('paid', 'open', 'zero', 'unknown') THEN 1 END) AS other_status_rows,
+       MIN(CASE WHEN status = 'open' THEN issued_on END) AS first_open_issue,
+       MAX(CASE WHEN status = 'open' THEN issued_on END) AS last_open_issue
+FROM er.entity.d214_returns
+GROUP BY requested_resolution
+"""
+}
+
+def entity return_request_outcome {
+    description: "Souhrn evidovaných řádků podle požadovaného řešení. Prázdné řešení zůstává samostatnou skupinou."
+    displayLabel: { cs: "Stavy řádků žádostí podle požadovaného řešení" }
+    binding: { target: { query: er.query.return_request_outcome_q } }
+    attributes: [
+        def attribute requested_resolution { type: text, optional: true, displayLabel: { cs: "Požadované řešení" } },
+        def attribute source_rows { type: bigint, displayLabel: { cs: "Počet zdrojových řádků" } },
+        def attribute distinct_request_lines { type: bigint, displayLabel: { cs: "Počet odlišných řádků žádostí" } },
+        def attribute missing_request_line_ids { type: bigint, displayLabel: { cs: "Řádky bez identifikátoru žádosti" } },
+        def attribute paid_status_rows { type: bigint, displayLabel: { cs: "Řádky se stavem uhrazeno" }, description: "Uložený stav zdroje, nikoli počet samostatných plateb." },
+        def attribute open_status_rows { type: bigint, displayLabel: { cs: "Řádky se stavem otevřeno" } },
+        def attribute zero_status_rows { type: bigint, displayLabel: { cs: "Řádky s nulovou hodnotou" } },
+        def attribute unknown_status_rows { type: bigint, displayLabel: { cs: "Řádky s neznámým stavem zdroje" } },
+        def attribute missing_status_rows { type: bigint, displayLabel: { cs: "Řádky bez stavu" } },
+        def attribute other_status_rows { type: bigint, displayLabel: { cs: "Řádky s jiným stavem" } },
+        def attribute first_open_issue { type: date, optional: true, displayLabel: { cs: "První datum vystavení otevřeného řádku" } },
+        def attribute last_open_issue { type: date, optional: true, displayLabel: { cs: "Poslední datum vystavení otevřeného řádku" } }
+    ]
+}

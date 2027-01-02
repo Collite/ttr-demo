@@ -1,0 +1,63 @@
+package hartland
+
+model er
+
+// Denní vstup výhledu se seskupuje podle položky, centra a dne. Více snímků
+// nedává oprávnění vybrat jeden z nich: počet je viditelný a hodnoty chybí.
+// Chybějící den nemá řádek; prázdné klíče se nevydávají za konkrétní dimenzi.
+// Překlad a viditelnost zdroje vyžadují samostatné ověření na příslušném světě.
+def query stock_cover_observation_q {
+    description: "Denní krytí podle uloženého výhledu s počtem zdrojových snímků."
+    sourceText: """sql
+SELECT day, sku_id, dc_site_id, COUNT(*) AS snapshot_count,
+       CASE WHEN COUNT(*) = 1 THEN MAX(on_hand_cases) END AS on_hand_cases,
+       CASE WHEN COUNT(*) = 1 THEN MAX(in_transit_cases) END AS in_transit_cases,
+       CASE WHEN COUNT(*) = 1 THEN MAX(forecast_cases_14d) END AS forecast_cases_14d,
+       CASE WHEN COUNT(*) = 1 THEN MAX(forecast_status) END AS forecast_status,
+       CASE WHEN COUNT(*) = 1 THEN MAX(days_cover) END AS days_cover,
+       CASE WHEN COUNT(*) = 1 THEN MAX(min_days) END AS min_days,
+       CASE WHEN COUNT(*) = 1 THEN MAX(max_days) END AS max_days
+FROM er.entity.d206_stock_cover
+GROUP BY day, sku_id, dc_site_id
+"""
+}
+
+def entity stock_cover_observation {
+    description: "Pozorované denní krytí; při více snímcích zůstávají hodnoty neznámé."
+    displayLabel: { cs: "Denní souhrn snímků krytí zásob" }
+    binding: { target: { query: er.query.stock_cover_observation_q } }
+    attributes: [
+        def attribute day { type: date, optional: true, displayLabel: { cs: "Den snímku" } },
+        def attribute sku_id { type: bigint, optional: true, displayLabel: { cs: "Klíč položky" } },
+        def attribute dc_site_id { type: bigint, optional: true, displayLabel: { cs: "Klíč distribučního centra" } },
+        def attribute snapshot_count { type: bigint, displayLabel: { cs: "Počet snímků" } },
+        def attribute on_hand_cases { type: { type: decimal, length: 38, precision: 16 }, optional: true, displayLabel: { cs: "Kartony na skladě" } },
+        def attribute in_transit_cases { type: { type: decimal, length: 38, precision: 16 }, optional: true, displayLabel: { cs: "Kartony na cestě" } },
+        def attribute forecast_cases_14d { type: { type: decimal, length: 38, precision: 16 }, optional: true, displayLabel: { cs: "Výhled kartonů na 14 dní" } },
+        def attribute forecast_status { type: text, optional: true, displayLabel: { cs: "Stav výhledu" } },
+        def attribute days_cover { type: { type: decimal, length: 38, precision: 16 }, optional: true, displayLabel: { cs: "Dny krytí" } },
+        def attribute min_days { type: { type: decimal, length: 38, precision: 16 }, optional: true, displayLabel: { cs: "Dolní mez ve dnech" } },
+        def attribute max_days { type: { type: decimal, length: 38, precision: 16 }, optional: true, displayLabel: { cs: "Horní mez ve dnech" } }
+    ]
+}
+
+def relation rel_stock_cover_observation_sku {
+    from: er.entity.stock_cover_observation
+    to: er.entity.sku
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.stock_cover_observation.sku_id, to: er.entity.sku.id }]
+}
+
+def relation rel_stock_cover_observation_site {
+    from: er.entity.stock_cover_observation
+    to: er.entity.site
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.stock_cover_observation.dc_site_id, to: er.entity.site.id }]
+}
+
+def relation rel_stock_cover_observation_calendar {
+    from: er.entity.stock_cover_observation
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.stock_cover_observation.day, to: er.entity.calendar.day }]
+}

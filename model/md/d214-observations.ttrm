@@ -22,6 +22,11 @@ def dimension returnObservation {
         def attribute status { domain: md.Text, description: { cs: "Stav" } }
     ]
 }
+// Stav z pohledu může chybět. Samostatná osa zachovává identitu řádku snímku.
+def dimension returnObservationStatus {
+    description: { cs: "Stav pozorování vratky" }, key: status,
+    attributes: [def attribute status { domain: md.Text, isKey: true, description: { cs: "Stav pozorování vratky" } }]
+}
 // Signed values can repeat across request lines. max is only a row-level
 // selector; it does not make totals or netting safe across observations.
 def measure returnSignedGross {
@@ -30,14 +35,21 @@ def measure returnSignedGross {
 def measure returnSignedRefund {
     domain: md.Decimal, description: { cs: "Podepsaná vrácená platba" }, class: nonAdditive, aggregation: max
 }
+// Pilotní pohled promítá každý záznam snímku právě jednou.
+def measure returnObservationRows { domain: md.Decimal, description: { cs: "Počet řádků pozorování" }, aggregation: count }
+
+// Rozlišené známé identifikátory ve zvoleném snímku. NULL není identita;
+// opakovaný doklad nebo platba se nepočítá jednou za každý řádek žádosti.
+// Tyto míry se k analytickému čtení připojí po doložení podpory countDistinct.
+def measure returnKnownRequestLines { domain: md.Decimal, description: { cs: "Počet známých řádků žádostí" }, aggregation: countDistinct }
+def measure returnKnownCreditInvoices { domain: md.Decimal, description: { cs: "Počet známých opravných faktur" }, aggregation: countDistinct }
+def measure returnKnownCreditNotes { domain: md.Decimal, description: { cs: "Počet známých dobropisů" }, aggregation: countDistinct }
+def measure returnKnownRefundPayments { domain: md.Decimal, description: { cs: "Počet známých vratných plateb" }, aggregation: countDistinct }
+def measure returnKnownSourcePayments { domain: md.Decimal, description: { cs: "Počet známých původních plateb" }, aggregation: countDistinct }
 def cubelet returnCreditObservation {
     description: { cs: "Pozorování dobropisů a vratek" },
-    grain: [returnObservation.rowId, returnObservation.requestLineId, returnObservation.requestNumber,
-            returnObservation.resolution, returnObservation.orderLineId, returnObservation.returnId,
-            returnObservation.creditInvoiceId, returnObservation.creditNoteId, returnObservation.issuedOn,
-            returnObservation.refundPaymentId, returnObservation.sourcePaymentId, returnObservation.paidOn,
-            returnObservation.status],
-    measures: [returnSignedGross, returnSignedRefund]
+    grain: [returnObservation.rowId, returnObservationStatus.status],
+    measures: [returnSignedGross, returnSignedRefund, returnObservationRows]
 }
 
 // Purchases are simulated campaign inputs, not evidence of outcomes. Row IDs
@@ -56,6 +68,10 @@ def dimension mediaObservation {
         def attribute source { domain: md.Text, description: { cs: "Zdroj" } }
     ]
 }
+def dimension mediaObservationSource {
+    description: { cs: "Zdroj pozorování nákupu médií" }, key: source,
+    attributes: [def attribute source { domain: md.Text, isKey: true, description: { cs: "Zdroj pozorování nákupu médií" } }]
+}
 // max retains the observed value at row grain; it is not a revenue, ROI,
 // mixed-currency total or a rate aggregated over purchases.
 def measure mediaQuantity { domain: md.Decimal, description: { cs: "Množství" }, class: nonAdditive, aggregation: max }
@@ -63,8 +79,6 @@ def measure mediaUnitRate { domain: md.Decimal, description: { cs: "Jednotková 
 def measure mediaAmount { domain: md.Decimal, description: { cs: "Částka nákupu médií" }, class: nonAdditive, aggregation: max }
 def cubelet mediaPurchaseObservation {
     description: { cs: "Simulované nákupy médií" },
-    grain: [mediaObservation.rowId, mediaObservation.campaignCostId, mediaObservation.campaignId,
-            mediaObservation.purchasedOn, mediaObservation.month, mediaObservation.media,
-            mediaObservation.unit, mediaObservation.currency, mediaObservation.source],
+    grain: [mediaObservation.rowId, mediaObservationSource.source],
     measures: [mediaQuantity, mediaUnitRate, mediaAmount]
 }

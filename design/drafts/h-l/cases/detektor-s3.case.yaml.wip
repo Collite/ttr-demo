@@ -1,0 +1,8 @@
+id: detektor-s3
+stav: neaktivni_neovereno
+kontext: historicky_detektor
+cilovy_dotaz: story_s3
+question:
+  cs: "Ukaž mi kontrolu rozdílů mezi obchodními zástupci."
+zavislosti: [historicka_prirazeni, definice_detektoru_s3, modelovy_dotaz, prava, ocekavane_radky]
+poznamka: Pilotní vazba návštěvy a objednávky sama neměří schopnost jednotlivce.

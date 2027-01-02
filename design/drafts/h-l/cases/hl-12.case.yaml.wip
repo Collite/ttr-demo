@@ -1,0 +1,7 @@
+id: hl-12
+stav: neaktivni_neovereno
+kontext: historicke_zadani
+question:
+  cs: "Kolik nových zákazníků získal každý obchodní zástupce v Praze letos?"
+zavislosti: [definice_ziskani, rozhodne_datum, mistni_vazba, casove_prirazeni_zastupce, prava]
+poznamka: Bez rozhodného data a historického přiřazení nevytvářet odhad.

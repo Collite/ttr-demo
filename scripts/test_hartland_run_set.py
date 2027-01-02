@@ -1,5 +1,6 @@
 """Offline release contract. No SQL, notebook, browser or routing requests are executed."""
 import ast
+import hashlib
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -8,6 +9,7 @@ import unittest
 
 RUN_SET = Path(__file__).resolve().parents[1] / "run-set"
 PACK = RUN_SET / "hartland"
+PILOT_CASES = RUN_SET.parent / "scripts/fixtures/hartland-pilot-cases.cs.json"
 SCENES = ("chrudim", "season", "tv", "visits", "stores", "loans", "targets", "stock", "refunds")
 STUDIO_ORDER = ("chrudim", "stock", "targets", "season", "tv", "visits", "stores", "loans", "refunds")
 
@@ -26,6 +28,19 @@ class LocalLinks(HTMLParser):
 def query_lines(script):
     # The annotated copies insert whole-line comments around the original SQL.
     return [line.rstrip() for line in script.splitlines() if line.strip() and not line.lstrip().startswith("--")]
+
+
+def frozen_payloads(notebook):
+    # Read the saved JSON literal, without executing the notebook or its SQL.
+    for cell in notebook["cells"]:
+        if cell["cell_type"] != "code":
+            continue
+        for node in ast.walk(ast.parse("".join(cell["source"]))):
+            if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                    and isinstance(node.func.value, ast.Name) and node.func.value.id == "json"
+                    and node.func.attr == "loads" and len(node.args) == 1
+                    and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str)):
+                yield json.loads(node.args[0].value)
 
 
 class HartlandRunSet(unittest.TestCase):
@@ -95,6 +110,53 @@ class HartlandRunSet(unittest.TestCase):
                 for line, setting in zip(lines[3:6], ("statement_timeout", "lock_timeout", "idle_in_transaction_session_timeout")):
                     self.assertRegex(line, rf"^SET LOCAL {setting} = '[1-9][0-9]*(s|min)';$")
                 self.assertEqual(lines[6:], source + ["ROLLBACK;"])
+
+    def test_czech_pilot_questions_match_exact_frozen_rows(self):
+        repo = RUN_SET.parent
+        pack = json.loads(PILOT_CASES.read_text(encoding="utf-8"))
+        self.assertEqual(pack["version"], 1)
+        self.assertEqual(pack["scope"], "synthetic-pilot-2024-2025")
+        self.assertEqual(set(pack["sources"]), set(SCENES))
+        inputs = {}
+        for index, scene in enumerate(SCENES, 1):
+            witness = pack["sources"][scene]
+            self.assertEqual(witness["sql"], f"run-set/hartland/sql/{scene}.sql")
+            self.assertEqual(witness["notebook"], f"run-set/hartland/stories/{index:02}-{scene}/{scene}.ipynb")
+            sql = (repo / witness["sql"]).read_bytes()
+            self.assertEqual(hashlib.sha256(sql).hexdigest(), witness["sql_sha256"], scene)
+            notebook = json.loads((repo / witness["notebook"]).read_text(encoding="utf-8"))
+            payloads = list(frozen_payloads(notebook))
+            self.assertEqual(len(payloads), 1, scene)
+            inputs[scene] = payloads[0]
+
+        cases = pack["cases"]
+        self.assertEqual(len(cases), 12)
+        self.assertEqual(len({case["id"] for case in cases}), len(cases))
+        self.assertEqual({case["source"] for case in cases}, set(SCENES))
+        for case in cases:
+            with self.subTest(case=case["id"]):
+                self.assertEqual(set(case["question"]), {"cs"})
+                self.assertTrue(case["question"]["cs"].strip())
+                rows = inputs[case["source"]]
+                if case["id"] == "promo-cile":
+                    self.assertTrue(all(type(row["attained"]) is bool for row in rows))
+                    self.assertEqual({"eligible_known_rows": len(rows), "attained": sum(row["attained"] for row in rows)},
+                                     case["expected_attainment"])
+                else:
+                    where = case.get("where", {})
+                    expected = case["expected_rows"]
+                    self.assertTrue(expected)
+                    columns = expected[0].keys()
+                    actual = [{column: row[column] for column in columns} for row in rows
+                              if all(row[key] == value for key, value in where.items())]
+                    self.assertEqual(actual, expected)
+
+    def test_chrudim_pilot_case_matches_approved_display(self):
+        pack = json.loads(PILOT_CASES.read_text(encoding="utf-8"))
+        library = json.loads((PACK / "pilot-stories.cs.json").read_text(encoding="utf-8"))
+        stories = [story for story in library["stories"] if story["id"] == "chrudim"]
+        self.assertEqual(len(stories), 1)
+        self.assertEqual(stories[0]["rows"], pack["chrudim_display_rows"])
 
     def test_czech_library_contains_only_the_nine_display_tables(self):
         payload = json.loads((PACK / "pilot-stories.cs.json").read_text(encoding="utf-8"))

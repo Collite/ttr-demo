@@ -5,7 +5,7 @@ model cn
 def event Sale { label: { cs: "Prodej" }, involves: [Customer, SKU, Channel, Rep], period: { at: sale_ordered_on } }
 def event OrderPlaced { label: { cs: "Zadání objednávky" }, involves: [Order, Customer], period: { at: placed_event_on } }
 def event Delivery { label: { cs: "Doručení zásilky" }, period: { at: delivery_at } }
-def event DeliveryEvent { label: { cs: "Událost na trase" }, period: { at: delivery_event_at } }
+def event DeliveryEvent { involves: [Route], label: { cs: "Událost na trase" }, period: { at: delivery_event_at } }
 def event Visit { label: { cs: "Návštěva" }, involves: [Rep, Store], period: { at: visit_arrived_at } }
 def event Payment { label: { cs: "Přijetí platby" }, period: { at: payment_received_on } }
 def event GoodsReceipt { label: { cs: "Příjem zboží" }, period: { at: goods_received_on } }
@@ -23,7 +23,9 @@ def variant Refused { of: DeliveryEvent, label: { cs: "Odmítnutí převzetí" }
 def variant ShortPicked { of: DeliveryEvent, label: { cs: "Neúplné vychystání" }, definition: """event_type = 'short_picked'""" }
 def variant WeatherEvent { of: DeliveryEvent, label: { cs: "Událost počasí" }, definition: """event_type = 'weather'""" }
 
-def event DispatchCaseOpened { involves: [Dispatcher], label: { cs: "Otevření dispečerského případu" }, period: { at: dispatch_opened_at } }
+// Účastník je evidovaný zaměstnanec případu. Vazba nedokládá členství v roli ani oprávnění.
+def event DispatchCaseOpened { involves: [DispatchCase, Employee as dispatcher], label: { cs: "Otevření dispečerského případu" }, period: { at: dispatch_opened_at } }
+def event DispatchCaseClosed { involves: [DispatchCase], label: { cs: "Uzavření dispečerského případu" }, period: { at: dispatch_closed_at } }
 
 // Mezery: okamžik zjištění konkurence a vydání promoce a ceníku není ve zdroji doložen.
 // Datum platnosti ani den návštěvy se nesmí vydávat za okamžik vydání či zjištění.

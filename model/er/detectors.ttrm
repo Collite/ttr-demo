@@ -10,18 +10,18 @@ model er
 def query story_s1 {
     description: "Objednané kartony podle řady a začátku týdne. Poslední týden roku 2025 je neúplný."
     sourceText: """sql
-SELECT pl.product_line_id, pl.code, pl.name,
-       date_trunc('week', o.ordered_on::timestamp)::date AS week_start,
+SELECT pl.id AS product_line_id, pl.code, pl.name,
+       CAST(date_trunc('week', CAST(o.ordered_on AS TIMESTAMP)) AS DATE) AS week_start,
        sum(l.qty_cases) AS ordered_cases
-FROM sales_order_line l
-JOIN sales_order o ON o.sales_order_id = l.sales_order_id
-JOIN sku s ON s.sku_id = l.sku_id
-JOIN product p ON p.product_id = s.product_id
-JOIN product_line pl ON pl.product_line_id = p.product_line_id
+FROM er.entity.sales_order_line l
+JOIN er.entity.sales_order o ON o.id = l.sales_order_id
+JOIN er.entity.sku s ON s.id = l.sku_id
+JOIN er.entity.product p ON p.id = s.product_id
+JOIN er.entity.product_line pl ON pl.id = p.product_line_id
 WHERE o.ordered_on >= DATE '2024-01-01'
   AND o.ordered_on < DATE '2026-01-01'
-GROUP BY pl.product_line_id, pl.code, pl.name,
-         date_trunc('week', o.ordered_on::timestamp)::date
+GROUP BY pl.id, pl.code, pl.name,
+         CAST(date_trunc('week', CAST(o.ordered_on AS TIMESTAMP)) AS DATE)
 """
 }
 
@@ -43,14 +43,14 @@ def query story_s2 {
     sourceText: """sql
 WITH matched AS (
     SELECT
-        p.promotion_id,
+        p.id AS promotion_id,
         l.is_premium,
         a.uplift_pct,
-        count(*) OVER (PARTITION BY p.promotion_id) AS joined_rows
-    FROM d207_attainment a
-    JOIN promotion p ON p.promotion_id = a.promotion_id
-    JOIN campaign c ON c.campaign_id = p.campaign_id
-    JOIN product_line l ON l.product_line_id = p.target_product_line_id
+        count(*) OVER (PARTITION BY p.id) AS joined_rows
+    FROM er.entity.d207_attainment a
+    JOIN er.entity.promotion p ON p.id = a.promotion_id
+    JOIN er.entity.campaign c ON c.id = p.campaign_id
+    JOIN er.entity.product_line l ON l.id = p.target_product_line_id
     WHERE a.status = 'known'
       AND a.basis = 'simulated_pre_pricing_demand'
       AND a.uplift_pct IS NOT NULL
@@ -60,12 +60,12 @@ WITH matched AS (
 SELECT
     is_premium,
     count(*) AS promotion_count,
-    (SELECT count(*) FROM d207_attainment a
-     JOIN promotion p ON p.promotion_id = a.promotion_id
-     JOIN campaign c ON c.campaign_id = p.campaign_id
+    (SELECT count(*) FROM er.entity.d207_attainment a
+     JOIN er.entity.promotion p ON p.id = a.promotion_id
+     JOIN er.entity.campaign c ON c.id = p.campaign_id
      WHERE c.has_tv AND a.status = 'unknown') AS unknown_tv,
-    (SELECT count(*) FROM d207_attainment WHERE status = 'unknown') AS unknown_periods,
-    (SELECT count(*) FROM d207_attainment) AS calendar_entries,
+    (SELECT count(*) FROM er.entity.d207_attainment WHERE status = 'unknown') AS unknown_periods,
+    (SELECT count(*) FROM er.entity.d207_attainment) AS calendar_entries,
     avg(uplift_pct) AS average_simulated_uplift_pct
 FROM matched
 WHERE joined_rows = 1
@@ -147,30 +147,30 @@ def query story_s4 {
     sourceText: """sql
 -- D216 S4: one vote per positive-volume store, ties retained in denominators.
 WITH customer_per_store AS (
-    SELECT store_id, min(customer_id) AS customer_id
-    FROM customer
+    SELECT store_id, min(id) AS customer_id
+    FROM er.entity.customer
     WHERE store_id IS NOT NULL
     GROUP BY store_id
     HAVING count(*) = 1
 ), eligible_customer AS (
-    SELECT s.store_id, s.street_type, c.customer_id
+    SELECT s.id AS store_id, s.street_type, c.id AS customer_id
     FROM customer_per_store u
-    JOIN customer c ON c.customer_id = u.customer_id AND c.store_id = u.store_id
-    JOIN store s ON s.store_id = u.store_id
+    JOIN er.entity.customer c ON c.id = u.customer_id AND c.store_id = u.store_id
+    JOIN er.entity.store s ON s.id = u.store_id
     WHERE c.channel = 'small_retail'
       AND s.street_type IN ('transport_hub', 'village', 'high_street')
 ), store_line AS (
-    SELECT e.store_id, e.street_type, pl.product_line_id, pl.name,
+    SELECT e.store_id, e.street_type, pl.id AS product_line_id, pl.name,
            sum(l.qty_cases) AS ordered_cases
     FROM eligible_customer e
-    JOIN sales_order o ON o.customer_id = e.customer_id
-    JOIN sales_order_line l ON l.sales_order_id = o.sales_order_id
-    JOIN sku s ON s.sku_id = l.sku_id
-    JOIN product p ON p.product_id = s.product_id
-    JOIN product_line pl ON pl.product_line_id = p.product_line_id
+    JOIN er.entity.sales_order o ON o.customer_id = e.customer_id
+    JOIN er.entity.sales_order_line l ON l.sales_order_id = o.id
+    JOIN er.entity.sku s ON s.id = l.sku_id
+    JOIN er.entity.product p ON p.id = s.product_id
+    JOIN er.entity.product_line pl ON pl.id = p.product_line_id
     WHERE o.ordered_on >= DATE '2025-01-01'
       AND o.ordered_on < DATE '2026-01-01'
-    GROUP BY e.store_id, e.street_type, pl.product_line_id, pl.name
+    GROUP BY e.store_id, e.street_type, pl.id, pl.name
 ), ranked AS (
     SELECT *, sum(ordered_cases) OVER (PARTITION BY store_id) AS store_total_cases,
            rank() OVER (PARTITION BY store_id ORDER BY ordered_cases DESC) AS position

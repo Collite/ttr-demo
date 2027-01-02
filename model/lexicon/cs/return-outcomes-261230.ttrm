@@ -1,0 +1,100 @@
+package hartland
+
+model lexicon locale cs
+
+// Termíny navazují na return_request_outcome a míry pozorovaných vratek.
+// Dostupnost zdroje a rozhodné datum je třeba ověřit. Slovník nepotvrzuje plnění.
+
+def term return_request_outcome_cs {
+    description: "Souhrn zdrojových řádků podle požadovaného řešení; nevyplněné řešení zůstává samostatnou skupinou. Stav zdroje nedokazuje fyzické vyřízení ani novou platbu."
+    for: er.entity.return_request_outcome
+    forms: ["souhrn stavů žádostí podle požadovaného řešení", "souhrny stavů žádostí podle požadovaného řešení"]
+}
+def term return_request_outcome_resolution_cs {
+    description: "Požadované řešení ze zdroje; může chybět a samo o sobě nedokazuje uskutečněné vyřízení."
+    for: er.entity.return_request_outcome.requested_resolution
+    forms: ["požadované řešení v souhrnu žádostí", "požadovaná řešení v souhrnu žádostí"]
+}
+def term return_request_outcome_source_rows_cs {
+    description: "Počet zdrojových řádků ve skupině, nikoli počet různých dokladů, plateb nebo zákazníků."
+    for: er.entity.return_request_outcome.source_rows
+    forms: ["počet zdrojových řádků v souhrnu řešení", "počty zdrojových řádků v souhrnech řešení"]
+}
+def term return_request_outcome_distinct_lines_cs {
+    description: "Počet různých známých identifikátorů řádků žádostí; chybějící identifikátor se nepočítá jako samostatný řádek."
+    for: er.entity.return_request_outcome.distinct_request_lines
+    forms: ["počet odlišných známých řádků žádostí v souhrnu", "počty odlišných známých řádků žádostí v souhrnech"]
+}
+def term return_request_outcome_missing_lines_cs {
+    description: "Počet zdrojových řádků bez identifikátoru řádku žádosti; není to počet různých chybějících žádostí."
+    for: er.entity.return_request_outcome.missing_request_line_ids
+    forms: ["počet zdrojových řádků bez klíče řádku žádosti", "počty zdrojových řádků bez klíče řádku žádosti"]
+}
+def term return_request_outcome_paid_cs {
+    description: "Počet řádků se stavem uhrazeno uloženým zdrojem; není to počet různých plateb."
+    for: er.entity.return_request_outcome.paid_status_rows
+    forms: ["počet řádků se zdrojovým stavem uhrazeno", "počty řádků se zdrojovým stavem uhrazeno"]
+}
+def term return_request_outcome_open_cs {
+    description: "Počet řádků se stavem otevřeno v časovém řezu zdroje; datum řezu nelze z této míry doplnit."
+    for: er.entity.return_request_outcome.open_status_rows
+    forms: ["počet řádků se zdrojovým stavem otevřeno", "počty řádků se zdrojovým stavem otevřeno"]
+}
+def term return_request_outcome_zero_cs {
+    description: "Počet zdrojových řádků se stavem nulové hodnoty; není to důkaz fyzického vyřízení."
+    for: er.entity.return_request_outcome.zero_status_rows
+    forms: ["počet řádků se zdrojovým nulovým stavem", "počty řádků se zdrojovým nulovým stavem"]
+}
+def term return_request_outcome_unknown_cs {
+    for: er.entity.return_request_outcome.unknown_status_rows
+    forms: ["počet řádků se zdrojovým neznámým stavem", "počty řádků se zdrojovým neznámým stavem"]
+}
+def term return_request_outcome_missing_status_cs {
+    for: er.entity.return_request_outcome.missing_status_rows
+    forms: ["počet zdrojových řádků bez stavu", "počty zdrojových řádků bez stavu"]
+}
+def term return_request_outcome_other_status_cs {
+    for: er.entity.return_request_outcome.other_status_rows
+    forms: ["počet zdrojových řádků s jiným stavem", "počty zdrojových řádků s jiným stavem"]
+}
+def term return_request_outcome_first_open_cs {
+    description: "Nejčasnější známé datum vystavení mezi zdrojovými řádky se stavem otevřeno; může chybět."
+    for: er.entity.return_request_outcome.first_open_issue
+    forms: ["první známé datum vystavení otevřeného řádku", "první známá data vystavení otevřených řádků"]
+}
+def term return_request_outcome_last_open_cs {
+    description: "Nejpozdější známé datum vystavení mezi zdrojovými řádky se stavem otevřeno; může chybět."
+    for: er.entity.return_request_outcome.last_open_issue
+    forms: ["poslední známé datum vystavení otevřeného řádku", "poslední známá data vystavení otevřených řádků"]
+}
+
+def term return_observation_rows_cs {
+    description: "Počet různých známých identifikátorů řádků pozorování ve zvoleném snímku; nejde o počet dokladů ani plateb."
+    for: md.measure.returnObservationRows
+    forms: ["počet známých řádků pozorování vratek", "počty známých řádků pozorování vratek"]
+}
+def term return_known_request_lines_cs {
+    description: "Počet různých známých identifikátorů řádků žádostí ve zvoleném snímku; chybějící identifikátory se nepočítají."
+    for: md.measure.returnKnownRequestLines
+    forms: ["počet různých známých řádků žádostí o vrácení", "počty různých známých řádků žádostí o vrácení"]
+}
+def term return_known_credit_invoices_cs {
+    description: "Počet různých známých identifikátorů opravných faktur ve zvoleném snímku; opakovaný doklad se nepočítá znovu za každý řádek."
+    for: md.measure.returnKnownCreditInvoices
+    forms: ["počet známých opravných faktur v pozorování vratek", "počty známých opravných faktur v pozorování vratek"]
+}
+def term return_known_credit_notes_cs {
+    description: "Počet různých známých identifikátorů dobropisů ve zvoleném snímku; chybějící identifikátory se nepočítají."
+    for: md.measure.returnKnownCreditNotes
+    forms: ["počet známých dobropisů v pozorování vratek", "počty známých dobropisů v pozorování vratek"]
+}
+def term return_known_refund_payments_cs {
+    description: "Počet různých známých identifikátorů plateb vrácení ve zvoleném snímku; stav řádku ani chybějící identifikátor nevytváří další platbu."
+    for: md.measure.returnKnownRefundPayments
+    forms: ["počet známých plateb vrácení v pozorování vratek", "počty známých plateb vrácení v pozorování vratek"]
+}
+def term return_known_source_payments_cs {
+    description: "Počet různých známých identifikátorů původních zdrojových plateb ve zvoleném snímku; nejde o počet plateb vrácení."
+    for: md.measure.returnKnownSourcePayments
+    forms: ["počet známých původních plateb v pozorování vratek", "počty známých původních plateb v pozorování vratek"]
+}

@@ -1,0 +1,7 @@
+id: hl-02
+stav: neaktivni_neovereno
+kontext: historicke_zadani
+question:
+  cs: "Které promoce v roce 2025 nesplnily svůj cíl?"
+zavislosti: [historicke_promoce, schvalena_definice_cile, uplnost_obdobi, nenulovy_zaklad, prava]
+poznamka: Pilotní cíle jsou samostatná simulovaná poptávka, nikoli výsledek historie.

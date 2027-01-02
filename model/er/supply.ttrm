@@ -47,7 +47,7 @@ def entity purchase_order_line {
 }
 
 def entity goods_receipt {
-    description: "Jeden řádek zachycuje příjem k nákupní objednávce v distribučním centru v určitém dni."
+    description: "Jedna hlavička příjemky zachycuje příjem k nákupní objednávce v distribučním centru; položky a jejich množství jsou na samostatných řádcích."
     displayLabel: { cs: "Příjemka" }
     labelPlural: "Příjemky"
     // Transakční entita.
@@ -55,21 +55,21 @@ def entity goods_receipt {
         def attribute id                   { type: bigint, isKey: true },
         def attribute purchase_order_id    { type: bigint },
         def attribute dc_id                { type: bigint },
-        def attribute received_on          { type: date },
-        def attribute inbound_transport_id { type: bigint, optional: true }
+        def attribute received_on          { type: date, displayLabel: { cs: "Datum příjmu" }, description: "Den evidovaného příjmu do centra, nikoli datum odeslání zákazníkovi ani vrácení zboží." },
+        def attribute inbound_transport_id { type: bigint, optional: true, description: "Případný odkaz na příchozí přepravu; chybějící odkaz její existenci ani neexistenci nedokládá." }
     ]
 }
 
 def entity goods_receipt_line {
-    description: "Jeden řádek představuje přijatou položku a šarži, na které se ptejte v kontextu příjemky."
+    description: "Jeden interní řádek příjemky představuje přijatou položku a evidovanou šarži; na hlavičku a datum příjmu se ptejte přes goods_receipt, nikoli přes zásilku či vratku."
     // Transakční entita.
     attributes: [
         def attribute id               { type: bigint, isKey: true },
         def attribute goods_receipt_id { type: bigint },
         def attribute sku_id           { type: bigint },
-        def attribute qty_cases        { type: { type: decimal, length: 12, precision: 3 } },
-        def attribute batch_code       { type: text },
-        def attribute best_before      { type: date }
+        def attribute qty_cases        { type: { type: decimal, length: 12, precision: 3 }, description: "Přijaté množství této položky v přepravních baleních." },
+        def attribute batch_code       { type: text, description: "Kód šarže evidovaný na tomto řádku příjemky." },
+        def attribute best_before      { type: date, description: "Datum minimální trvanlivosti evidované šarže, nikoli datum příjmu." }
     ]
 }
 

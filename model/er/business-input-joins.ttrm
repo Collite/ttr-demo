@@ -94,3 +94,10 @@ def relation rel_marketing_campaign_cost_context_campaign {
     cardinality: { from: "0..*", to: "1" }
     join: [{ from: er.entity.marketing_campaign_cost_context.campaign_id, to: er.entity.campaign.id }]
 }
+
+def relation rel_marketing_cost_product_line {
+    from: er.entity.marketing_cost
+    to: er.entity.product_line
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.marketing_cost.product_line_id, to: er.entity.product_line.id }]
+}

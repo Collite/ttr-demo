@@ -1,0 +1,9 @@
+package hartland
+
+model md
+
+// Zdrojové vztahy pro současnou prodejnu a kalendář.
+// Analytické souřadnice čekají na ověřený překlad a zachování řádků.
+def map store_to_okres { from: md.StoreId, to: md.OkresId, cardinality: { from: "N", to: "1" } }
+def map okres_id_to_kraj { from: md.OkresId, to: md.KrajId, cardinality: { from: "N", to: "1" } }
+def map calendar_day_to_iso_year { from: md.Day, to: md.IsoYear, cardinality: { from: "N", to: "1" } }

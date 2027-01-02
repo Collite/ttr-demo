@@ -1,0 +1,8 @@
+id: detektor-s1
+stav: neaktivni_neovereno
+kontext: historicky_detektor
+cilovy_dotaz: story_s1
+question:
+  cs: "Ukaž mi kontrolu sezónnosti."
+zavislosti: [historicka_data, definice_detektoru_s1, modelovy_dotaz, prava, ocekavane_radky]
+poznamka: Pilotní srovnání týdenních objednávek není certifikací historického detektoru.

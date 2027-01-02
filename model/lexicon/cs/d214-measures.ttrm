@@ -1,0 +1,29 @@
+package hartland
+
+model lexicon locale cs
+
+def term return_signed_gross_measure_cs {
+    description: "Hrubá částka dobropisu v jednom pozorování se zdrojovým znaménkem. Tentýž doklad se může opakovat na více řádcích."
+    for: md.measure.returnSignedGross
+    forms: ["hrubá částka dobropisu v pozorování vratek", "hrubé částky dobropisů v pozorování vratek", "hrubých částek dobropisů v pozorování vratek"]
+}
+def term return_signed_refund_measure_cs {
+    description: "Částka vrácené platby v jednom pozorování se zdrojovým znaménkem. Bez doložené platby zůstává neznámá."
+    for: md.measure.returnSignedRefund
+    forms: ["částka vrácené platby v pozorování vratek", "částky vrácených plateb v pozorování vratek", "částek vrácených plateb v pozorování vratek"]
+}
+def term media_quantity_measure_cs {
+    description: "Množství na řádku simulovaného nákupu média ve zdrojové jednotce. Různé jednotky se nesčítají."
+    for: md.measure.mediaQuantity
+    forms: ["množství v pozorování nákupu médií", "množství v pozorováních nákupů médií"]
+}
+def term media_unit_rate_measure_cs {
+    description: "Jednotková sazba jednoho pozorovaného nákupu média v jeho měně a jednotce."
+    for: md.measure.mediaUnitRate
+    forms: ["jednotková sazba v pozorování nákupu médií", "jednotkové sazby v pozorováních nákupů médií", "jednotkových sazeb v pozorováních nákupů médií"]
+}
+def term media_amount_measure_cs {
+    description: "Částka jednoho simulovaného nákupu média ve zdrojové měně. Řádek nedokládá výsledek kampaně ani úhradu."
+    for: md.measure.mediaAmount
+    forms: ["částka v pozorování nákupu médií", "částky v pozorováních nákupů médií", "částek v pozorováních nákupů médií"]
+}

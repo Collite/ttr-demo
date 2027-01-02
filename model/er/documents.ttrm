@@ -4,7 +4,7 @@ model er
 
 // NH-D156 · Strukturální entita registru dokumentů. Jedinečný kód tvoří klíč zapisovače.
 def entity document {
-    description: "Jeden řádek představuje záznam v registru dokumentů s původem, formátem a technickým odkazem na soubor."
+    description: "Jeden řádek představuje záznam v registru dokumentů s původem, formátem a technickým odkazem na soubor; nejde o samotný záznam stížnosti."
     displayLabel: { cs: "Dokument" }
     labelPlural: "dokumenty"
     semantics { code: code }
@@ -24,7 +24,7 @@ def entity document {
                 "competitor_note":      { cs: "Konkurenční zpráva" }
             }
         },
-        def attribute received_at { type: datetime },
+        def attribute received_at { type: datetime, displayLabel: { cs: "Čas přijetí dokumentu" }, description: "Evidovaný okamžik přijetí dokumentu, který není zaměnitelný s datem stížnosti." },
         def attribute channel {
             type: text,
             valueLabels: {
@@ -57,7 +57,7 @@ def entity document {
 
 // NH-D156 · Transakční entita obchodní evidence mimo extrakční projekci DocWH. Jedinečný kód tvoří klíč zapisovače.
 def entity complaint {
-    description: "Jeden řádek zachycuje evidovanou stížnost zákazníka s případnými vazbami na dokument, položku a obchodní případ."
+    description: "Jeden řádek zachycuje jednu evidovanou stížnost zákazníka s případnými vazbami na dokument, položku a obchodní případ; při spojování s více souvisejícími záznamy zůstává jednotkou stížnost."
     displayLabel: { cs: "Stížnost" }
     labelPlural: "stížnosti"
     semantics { code: code }
@@ -65,8 +65,8 @@ def entity complaint {
         def attribute id          { type: bigint, isKey: true },
         def attribute code        { type: text },
         def attribute customer_id { type: bigint },
-        def attribute document_id { type: bigint, optional: true },
-        def attribute received_on { type: date },
+        def attribute document_id { type: bigint, optional: true, description: "Případný odkaz na záznam dokumentu; chybějící odkaz sám neurčuje, zda dokument existuje." },
+        def attribute received_on { type: date, displayLabel: { cs: "Datum přijetí stížnosti" }, description: "Den evidovaného přijetí stížnosti, nikoli okamžik přijetí dokumentu nebo vyřízení." },
         def attribute complaint_type {
             type: text,
             valueLabels: {
@@ -80,7 +80,7 @@ def entity complaint {
         def attribute sku_id         { type: bigint, optional: true },
         def attribute sales_order_id { type: bigint, optional: true },
         def attribute invoice_id     { type: bigint, optional: true },
-        def attribute shipment_id    { type: bigint, optional: true },
+        def attribute shipment_id    { type: bigint, optional: true, description: "Případný odkaz na zásilku; sám neurčuje konkrétní příjemku ani šarži." },
         def attribute severity {
             type: text,
             valueLabels: {

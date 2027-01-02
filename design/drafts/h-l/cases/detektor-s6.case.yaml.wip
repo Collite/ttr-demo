@@ -1,0 +1,8 @@
+id: detektor-s6
+stav: neaktivni_neovereno
+kontext: historicky_detektor
+cilovy_dotaz: story_s6
+question:
+  cs: "Ukaž mi kontrolu účinnosti slev a promocí."
+zavislosti: [schvalena_marze_a_naklady, historicke_slevy_a_promoce, definice_detektoru_s6, modelovy_dotaz, prava, ocekavane_radky]
+poznamka: D89 trvá; pilotní splnění cíle simulované poptávky nenahrazuje nákladový detektor.

@@ -1,0 +1,43 @@
+package hartland
+
+model md
+
+// Objednávka a její řádek mají samostatnou fyzickou identitu. Objednané
+// množství zahrnuje i řádky zboží zdarma a není dodaným ani zaúčtovaným prodejem.
+def dimension SalesOrder {
+    description: { cs: "Prodejní objednávka" }, key: orderId,
+    attributes: [
+        def attribute orderId { domain: md.Id, isKey: true, description: { cs: "Prodejní objednávka" } },
+        // Popisný atribut; samostatnou analytickou souřadnici zatím nemá.
+        def attribute status { domain: md.Text, description: { cs: "Stav objednávky" } }
+    ]
+}
+def dimension SalesOrderLine {
+    description: { cs: "Řádek prodejní objednávky" }, key: lineId,
+    attributes: [
+        def attribute lineId { domain: md.Id, isKey: true, description: { cs: "Řádek prodejní objednávky" } },
+        // Popisný atribut; samostatnou analytickou souřadnici zatím nemá.
+        def attribute isFreeGoods { domain: md.Flag, description: { cs: "Zboží zdarma" } }
+    ]
+}
+
+def measure orderedCases { domain: md.Decimal, description: { cs: "Objednané kartony" }, aggregation: sum }
+def measure orderedPieces { domain: md.Decimal, description: { cs: "Objednané kusy" }, aggregation: sum }
+// Počítají se neprázdné primární klíče samostatných tabulek hlaviček a řádků.
+def measure salesOrderCount { domain: md.Decimal, description: { cs: "Počet prodejních objednávek" }, aggregation: count }
+def measure salesOrderLineCount { domain: md.Decimal, description: { cs: "Počet řádků prodejních objednávek" }, aggregation: count }
+
+// Jeden zdrojový řádek objednávky; hlavičkové údaje žijí v samostatném cubeletu.
+def cubelet salesOrderLines {
+    description: { cs: "Objednané položky" },
+    grain: [SalesOrderLine.lineId, SalesOrder.orderId, Product.skuId],
+    // Počet různých objednávek z řádků čeká na podporu countDistinct.
+    measures: [orderedCases, orderedPieces, salesOrderLineCount]
+}
+
+// Všechny uložené stavy; bez filtru se nejedná o uskutečněné dodávky.
+def cubelet salesOrders {
+    description: { cs: "Prodejní objednávky" },
+    grain: [SalesOrder.orderId, Customer.customerId, Calendar.day, Channel.channel, Salesforce.employeeId, DistributionCentre.siteId],
+    measures: [salesOrderCount]
+}

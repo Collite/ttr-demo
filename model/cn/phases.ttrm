@@ -7,16 +7,11 @@ def phase InStockout { of: SKU, label: { cs: "Výpadek zásob" }, involves: [SKU
 
 // Životní fáze se čte pouze z uložených epizod; chybějící epizoda není důkazem stavu.
 def phase CustomerLifecycle { of: Customer, label: { cs: "Životní fáze zákazníka" }, involves: [Customer], period: { start: lifecycle_episode_from, end: lifecycle_episode_to } }
-// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
-def phase Potential { of: Customer, label: { cs: "Potenciální zákazník" }, definition: """exists LifecycleEpisode involving this as customer where lifecycle_code = 'potential' and lifecycle_from <= :as_of and lifecycle_to >= :as_of""" }
-// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
-def phase Occasional { of: Customer, label: { cs: "Příležitostný zákazník" }, definition: """exists LifecycleEpisode involving this as customer where lifecycle_code = 'occasional' and lifecycle_from <= :as_of and lifecycle_to >= :as_of""" }
-// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
-def phase Regular { of: Customer, label: { cs: "Pravidelný zákazník" }, definition: """exists LifecycleEpisode involving this as customer where lifecycle_code = 'regular' and lifecycle_from <= :as_of and lifecycle_to >= :as_of""" }
-// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
-def phase VIP { of: Customer, label: { cs: "Významný zákazník" }, definition: """exists LifecycleEpisode involving this as customer where lifecycle_code = 'vip' and lifecycle_from <= :as_of and lifecycle_to >= :as_of""" }
-// WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
-def phase Lost { of: Customer, label: { cs: "Ztracený zákazník" }, definition: """exists LifecycleEpisode involving this as customer where lifecycle_code = 'lost' and lifecycle_from <= :as_of and lifecycle_to >= :as_of""" }
+def phase Potential { of: Customer, label: { cs: "Potenciální zákazník" }, basis: current_state, definition: """exists LifecycleEpisode e involving this as customer where e.period contains :as_of and lifecycle_code = 'potential'""" }
+def phase Occasional { of: Customer, label: { cs: "Příležitostný zákazník" }, basis: current_state, definition: """exists LifecycleEpisode e involving this as customer where e.period contains :as_of and lifecycle_code = 'occasional'""" }
+def phase Regular { of: Customer, label: { cs: "Pravidelný zákazník" }, basis: current_state, definition: """exists LifecycleEpisode e involving this as customer where e.period contains :as_of and lifecycle_code = 'regular'""" }
+def phase VIP { of: Customer, label: { cs: "Významný zákazník" }, basis: current_state, definition: """exists LifecycleEpisode e involving this as customer where e.period contains :as_of and lifecycle_code = 'vip'""" }
+def phase Lost { of: Customer, label: { cs: "Ztracený zákazník" }, basis: current_state, definition: """exists LifecycleEpisode e involving this as customer where e.period contains :as_of and lifecycle_code = 'lost'""" }
 // Stavy objednávek, stížností a promoce níže jsou stavem uloženého snímku, nikoli historií změn.
 // Pět fází faktury a plánovaná promoce čekají na určení hranic vlastníkem.
 def phase IssuedInvoice { of: Invoice, label: { cs: "Vystavená faktura" }, abstract: true }
@@ -74,4 +69,28 @@ def phase PromotionValid {
     // WIP: zamýšlený basis current_state není pro tuto definici doložen epizodou.
     of: Promotion, label: { cs: "Promoce platná ke dni" },
     definition: """promotion_valid_from <= :as_of and promotion_valid_to >= :as_of"""
+}
+
+// Pouze existence záznamu pověření s uloženým druhem a obdobím obsahujícím
+// vyžádaný den. Fáze nepřidělují roli ani oprávnění, neurčují vítěze mezi
+// překrývajícími se záznamy a nedoplňují chybějící rozsah.
+def phase RecordedRepAssignment {
+    of: Employee, label: { cs: "Evidované pověření zástupce" }, basis: current_state,
+    definition: """exists Assignment a involving this as employee where a.period contains :as_of and assignment_type = 'rep_area'"""
+}
+def phase RecordedAreaManagerAssignment {
+    of: Employee, label: { cs: "Evidované pověření oblastního manažera" }, basis: current_state,
+    definition: """exists Assignment a involving this as employee where a.period contains :as_of and assignment_type = 'area_manager_region'"""
+}
+def phase RecordedKeyAccountAssignment {
+    of: Employee, label: { cs: "Evidované pověření ke klíčovému zákazníkovi" }, basis: current_state,
+    definition: """exists Assignment a involving this as employee where a.period contains :as_of and assignment_type = 'kam_customer'"""
+}
+def phase RecordedProductManagerAssignment {
+    of: Employee, label: { cs: "Evidované pověření produktového manažera" }, basis: current_state,
+    definition: """exists Assignment a involving this as employee where a.period contains :as_of and assignment_type = 'pm_line'"""
+}
+def phase RecordedDispatcherAssignment {
+    of: Employee, label: { cs: "Evidované pověření dispečera" }, basis: current_state,
+    definition: """exists Assignment a involving this as employee where a.period contains :as_of and assignment_type = 'dispatcher_dc'"""
 }

@@ -92,3 +92,28 @@ def entity marketing_campaign_cost_context {
         def attribute product_line_id { type: bigint }
     ]
 }
+
+def query marketing_cost_q {
+    description: "Součet evidovaných částek kampaní podle měsíce, produktové řady kampaně a média."
+    sourceText: """sql
+SELECT cc.month, c.product_line_id, cc.media, SUM(cc.recorded_amount_czk) AS recorded_amount_czk
+FROM er.entity.campaign_cost cc
+JOIN er.entity.campaign c ON c.id = cc.campaign_id
+GROUP BY cc.month, c.product_line_id, cc.media
+"""
+}
+
+def entity marketing_cost {
+    description: "Evidované částky podle produktové řady kampaně, měsíce a média v Kč. Chybějící evidence nevytváří nulovou skupinu. Částka se nepřiděluje prodejním řádkům."
+    displayLabel: { cs: "Evidované náklady kampaní" }
+    binding: { target: { query: er.query.marketing_cost_q } }
+    attributes: [
+        def attribute month { type: date, isKey: true, displayLabel: { cs: "Měsíc evidence" } },
+        def attribute product_line_id { type: bigint, isKey: true, displayLabel: { cs: "Produktová řada kampaně" } },
+        def attribute media { type: text, isKey: true, displayLabel: { cs: "Médium kampaně" } },
+        def attribute recorded_amount_czk {
+            type: { type: decimal, length: 38, precision: 2 },
+            displayLabel: { cs: "Evidovaná částka kampaní v Kč" }
+        }
+    ]
+}

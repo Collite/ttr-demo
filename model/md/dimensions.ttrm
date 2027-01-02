@@ -13,6 +13,7 @@ def dimension Calendar {
         def attribute quarter { domain: md.Quarter, description: { cs: "Čtvrtletí" } },
         def attribute month { domain: md.Month, description: { cs: "Měsíc" } },
         def attribute week { domain: md.Week, description: { cs: "Týden" } },
+        def attribute isoYear { domain: md.IsoYear, description: { cs: "Rok ISO týdne" } },
         def attribute season { domain: md.Text, description: { cs: "Sezóna" } },
         def attribute isWorkingDay { domain: md.Flag, description: { cs: "Pracovní den" } },
         def attribute holiday { domain: md.Text, description: { cs: "Svátek" } }
@@ -39,10 +40,11 @@ def dimension Customer {
     description: { cs: "Zákazník" },
     key: customerId,
     attributes: [
-        def attribute customerId { domain: md.Id, isKey: true, description: { cs: "Zákazník" } },
+        def attribute customerId { domain: md.CustomerId, isKey: true, description: { cs: "Zákazník" } },
         def attribute channel { domain: md.Text, description: { cs: "Kanál" } },
         def attribute subChannel { domain: md.Text, description: { cs: "Podkanál" } },
-        def attribute chainId { domain: md.Id, description: { cs: "Řetězec" } },
+        def attribute chainId { domain: md.ChainId, description: { cs: "Řetězec" } },
+        def attribute storeId { domain: md.StoreId, description: { cs: "Prodejna zákazníka" } },
         def attribute paymentTerms { domain: md.Decimal, description: { cs: "Platební podmínky" } },
         def attribute creditLimit { domain: md.Decimal, description: { cs: "Úvěrový limit" } },
         def attribute since { domain: md.Day, description: { cs: "Zákazníkem od" } }
@@ -53,13 +55,14 @@ def dimension Store {
     description: { cs: "Prodejna" },
     key: storeId,
     attributes: [
-        def attribute storeId { domain: md.Id, isKey: true, description: { cs: "Prodejna" } },
+        def attribute storeId { domain: md.StoreId, isKey: true, description: { cs: "Prodejna" } },
         def attribute storeClass { domain: md.Text, description: { cs: "Třída prodejny" } },
         def attribute streetType { domain: md.Text, description: { cs: "Typ ulice" } },
         def attribute sizeClass { domain: md.Text, description: { cs: "Velikostní třída" } },
         def attribute weeklyHours { domain: md.Decimal, description: { cs: "Týdenní otevírací doba" } },
         def attribute sundayOpen { domain: md.Flag, description: { cs: "Otevřeno v neděli" } },
-        def attribute chainId { domain: md.Id, description: { cs: "Řetězec" } }
+        def attribute chainId { domain: md.ChainId, description: { cs: "Řetězec" } },
+        def attribute okresId { domain: md.OkresId, description: { cs: "Identifikátor okresu" } }
     ]
 }
 
@@ -69,6 +72,7 @@ def dimension Geography {
     key: okresCode,
     attributes: [
         def attribute okresCode { domain: md.Text, isKey: true, description: { cs: "Území" } },
+        def attribute okresId { domain: md.OkresId, description: { cs: "Identifikátor okresu" } },
         def attribute krajId { domain: md.KrajId, description: { cs: "Kraj" } },
         def attribute regionId { domain: md.Id, description: { cs: "Obchodní region" } },
         def attribute areaId { domain: md.Id, description: { cs: "Oblast" } },
@@ -178,6 +182,17 @@ def map product_to_line { from: md.ProductId, to: md.ProductLineId, cardinality:
 def map line_to_brand { from: md.ProductLineId, to: md.BrandId, cardinality: { from: "N", to: "1" } }
 def map brand_to_business { from: md.BrandId, to: md.BusinessId, cardinality: { from: "N", to: "1" } }
 
+// Vztahy zůstávají volitelné podle zdrojových sloupců; žádné NULL nenahrazuje člen.
+def map customer_to_chain { from: md.CustomerId, to: md.ChainId, cardinality: { from: "N", to: "1" } }
+def map customer_to_store { from: md.CustomerId, to: md.StoreId, cardinality: { from: "N", to: "1" } }
+def map store_to_chain { from: md.StoreId, to: md.ChainId, cardinality: { from: "N", to: "1" } }
+
+// Samostatné atributy dne; číslo týdne ani měsíce samo neurčuje období napříč roky.
+def map calendar_day_to_year { from: md.Day, to: md.Year, cardinality: { from: "N", to: "1" } }
+def map calendar_day_to_month { from: md.Day, to: md.Month, cardinality: { from: "N", to: "1" } }
+def map calendar_day_to_quarter { from: md.Day, to: md.Quarter, cardinality: { from: "N", to: "1" } }
+def map calendar_day_to_week { from: md.Day, to: md.Week, cardinality: { from: "N", to: "1" } }
+
 // Source-level identities retain roles where the analytical join is not declared.
 def dimension PlanVersion {
     description: { cs: "Verze plánu" }, key: version,
@@ -230,6 +245,14 @@ def hierarchy geographyKraj { dimension: md.Geography, levels: [okresCode, krajI
 def dimension PosAsset {
     description: { cs: "Inventární kus" }, key: assetId,
     attributes: [def attribute assetId { domain: md.Id, isKey: true, description: { cs: "Inventární kus" } }]
+}
+def dimension PosLoan {
+    description: { cs: "Zápůjčka vybavení" }, key: loanId,
+    attributes: [
+        def attribute loanId { domain: md.Id, isKey: true, description: { cs: "Identifikátor zápůjčky" } },
+        // Popisný atribut; samostatnou analytickou souřadnici zatím nemá.
+        def attribute returnedOn { domain: md.Day, description: { cs: "Datum vrácení" } }
+    ]
 }
 
 // Physical source identities distinguish repeated products within one order or receipt.

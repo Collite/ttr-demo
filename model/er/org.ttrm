@@ -3,20 +3,21 @@ package hartland
 model er
 
 def entity employee {
-    description: "Jeden řádek představuje zaměstnance s rolí, organizačním zařazením a údaji o době zaměstnání."
+    description: "Jeden řádek představuje zaměstnance s evidovanou pracovní rolí, organizačním zařazením a údaji o době zaměstnání; tato role sama není přístupovým oprávněním."
     displayLabel: { cs: "Zaměstnanec" }
     labelPlural: "Zaměstnanci"
-    // Faseta celého jména čeká na doložené složení jména a příjmení ze dvou sloupců.
+    // Celé jméno pro vyhledání nabízí samostatná projekce employee_name se stejným klíčem zaměstnance.
     // NH-D156 · Kmenová entita.
     semantics { code: code }
     attributes: [
         def attribute id          { type: bigint, isKey: true },
-        def attribute code        { type: text },
-        def attribute first_name  { type: text },
-        def attribute last_name   { type: text },
+        def attribute code        { type: text, displayLabel: { cs: "Kód zaměstnance" } },
+        def attribute first_name  { type: text, displayLabel: { cs: "Jméno" } },
+        def attribute last_name   { type: text, displayLabel: { cs: "Příjmení" } },
         def attribute org_unit_id { type: bigint },
         def attribute role {
             type: text,
+            description: "Uložená pracovní role zaměstnance, nikoli ověřená identita ani právo k datům.",
             valueLabels: {
                 "rep":                  { cs: "Obchodní zástupce" },
                 "area_manager":         { cs: "Oblastní manažer" },
@@ -31,9 +32,9 @@ def entity employee {
                 "shop_manager":         { cs: "Vedoucí prodejny" }
             }
         },
-        def attribute manager_id { type: bigint, optional: true },
-        def attribute hired_on   { type: date },
-        def attribute left_on    { type: date, optional: true }
+        def attribute manager_id { type: bigint, optional: true, description: "Případný evidovaný vedoucí; chybějící odkaz neurčuje jiného vedoucího." },
+        def attribute hired_on   { type: date, description: "Evidovaný den nástupu zaměstnance." },
+        def attribute left_on    { type: date, optional: true, description: "Případný evidovaný den odchodu; chybějící datum samo neověřuje aktuální přístup." }
     ]
 }
 
@@ -53,7 +54,7 @@ def entity org_unit {
 }
 
 def entity assignment {
-    description: "Jeden řádek představuje časově platné pověření zaměstnance pro oblast, region, zákazníka, produktovou řadu nebo distribuční centrum."
+    description: "Jeden řádek představuje evidované časové pověření zaměstnance pro oblast, region, zákazníka, produktovou řadu nebo distribuční centrum; sám neuděluje právo přístupu."
     displayLabel: { cs: "Pověření" }
     labelPlural: "Pověření"
     // NH-D156 · Kmenová entita.
@@ -62,6 +63,7 @@ def entity assignment {
         def attribute employee_id { type: bigint },
         def attribute assignment_type {
             type: text,
+            description: "Evidovaný druh pověření; jeho použitelný rozsah vyžaduje příslušnou uloženou vazbu a období.",
             valueLabels: {
                 "rep_area":            { cs: "Obchodní zástupce v oblasti" },
                 "area_manager_region": { cs: "Oblastní manažer regionu" },
@@ -70,12 +72,12 @@ def entity assignment {
                 "dispatcher_dc":       { cs: "Dispečer distribučního centra" }
             }
         },
-        def attribute area_id         { type: bigint, optional: true },
-        def attribute region_id       { type: bigint, optional: true },
-        def attribute customer_id     { type: bigint, optional: true },
-        def attribute product_line_id { type: bigint, optional: true },
-        def attribute site_id         { type: bigint, optional: true },
-        def attribute valid_from      { type: date, description: "První den platnosti pověření." },
+        def attribute area_id         { type: bigint, optional: true, description: "Případná evidovaná oblast pověření." },
+        def attribute region_id       { type: bigint, optional: true, description: "Případný evidovaný region pověření." },
+        def attribute customer_id     { type: bigint, optional: true, description: "Případný evidovaný zákazník pověření." },
+        def attribute product_line_id { type: bigint, optional: true, description: "Případná evidovaná produktová řada pověření." },
+        def attribute site_id         { type: bigint, optional: true, description: "Případné evidované provozní místo pověření." },
+        def attribute valid_from      { type: date, description: "První den platnosti pověření včetně." },
         def attribute valid_to        { type: date, description: "Poslední den platnosti včetně; 9999-12-31 je otevřený konec." }
     ]
 }

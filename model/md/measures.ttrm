@@ -52,9 +52,11 @@ def measure gross { domain: md.Decimal, description: { cs: "Hrubá částka" }, 
 def measure tempMean { domain: md.Decimal, description: { cs: "Průměrná teplota" }, class: nonAdditive, aggregation: avg }
 def measure precip { domain: md.Decimal, description: { cs: "Srážky" }, aggregation: sum }
 def measure assets { domain: md.Decimal, description: { cs: "Počet inventárních kusů" }, aggregation: countDistinct }
+def measure recordedPosLoanRows { domain: md.Decimal, description: { cs: "Počet záznamů zápůjček" }, aggregation: count }
 
 // Line value uses the source's quantity × stored unit price, without transport allocation.
 def measure purchaseValue { domain: md.Decimal, description: { cs: "Hodnota nákupu" }, aggregation: sum }
+def measure purchaseOrderedCases { domain: md.Decimal, description: { cs: "Objednané kartony nákupu" }, aggregation: sum }
 // Union-view counts are 1/0 markers, not identities shared between populations.
 def measure plannedVisitRows { domain: md.Decimal, description: { cs: "Plánované návštěvy ze záznamů" }, aggregation: sum }
 def measure actualVisitRows { domain: md.Decimal, description: { cs: "Uskutečněné návštěvy ze záznamů" }, aggregation: sum }

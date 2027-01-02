@@ -1,0 +1,37 @@
+# NEAKTIVNÍ NÁVRH — podklad M2 S2.1 T5, nikoli spustitelný kontrakt.
+# Neobsahuje očekávanou hodnotu, dotaz, výpočet ani povolení k přístupu.
+stav: "Pozastaveno; předpoklady, zdroje, přístup a význam nejsou ověřeny."
+pripad: "Jedna hodnota čistých tržeb za rok 2025"
+rok: 2025
+mena: "CZK; jednotnou měnu a přesnost musí doložit vybraný poskytovatel."
+spolecny_rozsah: >-
+  Stejný vybraný svět, úplný rok 2025, stejný výběr zákazníků, kanálů,
+  produktů a stavů, datum události a pravidla pro dobropisy. Žádný vstup
+  z druhého světa. Přesná pravidla a jejich oprávnění zůstávají neurčena.
+zrno: >-
+  První tři cesty mají vycházet ze stejné množiny řádků sales_pl; jejich
+  identita je line_id. Účetní deník má měsíční zrno a jinou identitu, proto
+  vyžaduje doložený převod rozsahu a uznání před porovnáním.
+cteni:
+  - nazev: "Rychlá cesta Golema"
+    podklad: "model/er/sales-strict-er.ttrm: sales_q a entita sales; T5 připouští do M5 náhradu čtením entity."
+    omezeni: "Současná nefinanční projekce neobsahuje net_revenue; rychlá cesta ani finanční hodnota nejsou doložené."
+  - nazev: "Fyzický pohled prodeje"
+    podklad: "model/db/views.ttrm: db.hartland.sales_pl.net_revenue a ordered_on."
+    omezeni: "Deklarace nedokazuje naplnění a obnovu pohledu, oprávnění, přesnost ani bezpečné zpřístupnění jeho nákladových sloupců."
+  - nazev: "Analytická míra"
+    podklad: "model/md/cubelets.ttrm: sales; model/md/measures.ttrm: netRevenue; model/binding/md2db-sales.ttrm.wip."
+    omezeni: "Vazba je neaktivní; překlad, přístup a soulad zdroje nejsou doloženy."
+  - nazev: "Účetní deník po G4"
+    podklad: "model/db/finance.ttrm: gl_journal.month, gl_account_id a amount; model/md/cubelets.ttrm: gl je pozastaven."
+    omezeni: "Potřebný zápis, účetní výběr, znaménka, období a soulad uznání nejsou doloženy; G4 a D89 zůstávají pozastaveny."
+vylouceni_a_neznamosti: >-
+  Objednané kartony ani ceny za jednotku nejsou zaúčtovanými tržbami.
+  Neodvozovat účetní pravidla, částky, alokace, hodnotu NULL ani chybějící
+  řádky. Bez doložených pravidel nevybírat účet ani neztotožňovat datum
+  objednávky s účetním obdobím. Nepoužít obecný plán ani směs jeho verzí.
+hranice_srovnani: >-
+  Po samostatném uvolnění a doložení společného rozsahu porovnat tři čtení
+  téhož zdroje a teprve poté samostatně odsouhlasit rozdíly proti deníku.
+  Shoda prvních tří neprokazuje nezávislou účetní správnost. T5 vyžaduje
+  shodu v CZK; žádný výsledek ani tolerance zde nejsou určeny.

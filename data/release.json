@@ -3,7 +3,7 @@
   "publication": "staged only",
   "attribution": "See LICENSE-DATA.md and data/reference/SOURCES.md",
   "agent_runtime_verified": false,
-  "candidate_model_sha256": "a48bec1c33dca201c332075ee817a2c0e3b14c8e8e300a3d540b34f41cbb1707",
+  "candidate_model_sha256": "1e01fda0e9873e6d2c8aac908da91e6be743bdbc97e0bd988eddbd6af559684c",
   "data": [
     {
       "file": "nh-pilot-tables.tar.zst",

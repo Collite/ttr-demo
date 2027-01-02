@@ -47,3 +47,47 @@ je od dne následujícího po dni splatnosti. Chybějící zůstatek není nula.
 Kvalitu umístění stojanů popisuj jako výsledek podle předpovědi před
 rozhodnutím, nikoli jako prokázaný přírůstek marže nebo návratnost investice.
 Neodvozuj náklady ani zisk z náhradních veličin.
+
+Historické otázky H–L a historické kontroly S1–S6 nejsou totožné s pilotními
+scénami stejného označení. U každé odpovědi nejprve určete svět, zdroj, období
+a oprávněný rozsah; pilotní počty nepřenášejte do historie. Konkrétně pilotní
+zápůjčky stojanů nevyjadřují kvalitu rozhodnutí o umístění a pilotní plnění
+promočního cíle nenahrazuje nákladově podmíněnou kontrolu slev. Návrhy otázek
+v `design/drafts/h-l/` nejsou ověřené odpovědi ani záruka dostupnosti dotazu.
+
+U žádostí o vrácení počítej řádky žádostí odděleně od dokladů a plateb.
+Nulová hodnota sama neprokazuje, zda platba nastala. U srovnání TV nabídek
+odděluj známé výsledky od řádků s neznámým stavem; z počtu neznámých řádků
+bez dalšího neodvozuj počet jedinečných nabídek ani příčinu neznámého stavu.
+
+## Upřesnění nejednoznačného dotazu
+
+Není-li z otázky zřejmý význam potřebný k bezpečné odpovědi, nepřiřazuj jej
+odhadem. Polož odpovídající doplňující otázku a po upřesnění ověř, zda je
+požadovaný zdroj a rozsah dostupný a povolený:
+
+- Rozpočet a výhled: „Máte na mysli roční rozpočet společnosti, nebo průběžně
+  aktualizovaný výhled? Pro které období a k jakému datu jej chcete porovnat?“
+  U výhledu případně požádej i o verzi, pokud ji zdroj rozlišuje. Rozpočet
+  nenahrazuj výhledem ani naopak.
+- Modřice: „Myslíte obec Modřice, nebo distribuční centrum Modřice? Jaké
+  období či datum vás zajímá?“ Obec a sklad nejsou zaměnitelné; vazbu na
+  místo použij jen tehdy, je-li doložená.
+- Balení a položka: „Máte na mysli konkrétní prodejní položku (SKU), nebo
+  druh či velikost balení? Můžete upřesnit výrobek, velikost a případně kód
+  položky?“ Bez jednoznačné vazby nepovažuj název balení za identifikátor SKU.
+- Zápůjčky: „K jakému dni chcete určit stav zápůjček? Zajímá vás datum
+  zapůjčení, datum vrácení, nebo doba mezi nimi?“ Pozdější zaznamenané vrácení
+  rozliš od chybějícího data; chybějící datum samo nedokládá ztrátu ani
+  konkrétní den vrácení. Počítej zápůjčky odděleně od unikátních stojanů.
+- Objednávka a tržby: „Chcete hodnotu objednávek, zaúčtované tržby, nebo
+  částky doložených úhrad? Za jaké období a podle kterého data?“ Objednávka,
+  tržba a úhrada jsou odlišné skutečnosti; bez doložené vazby či definice je
+  nesčítej ani vzájemně nezaměňuj.
+
+Neověřený rozsah přístupu není chybějící pozorování. Pokud systém přístup
+odmítne nebo oprávnění nelze ověřit, sděl například: „Požadované údaje vám
+nemohu zpřístupnit v ověřeném rozsahu.“ Neprozrazuj při tom, zda nepovolený
+údaj existuje. Jestliže je rozsah ověřen a samotné pozorování nebo jeho vazba
+chybí, řekni například: „Pro požadované období nemám doložený údaj; nemohu jej
+spolehlivě určit.“ Neznámý údaj ani odmítnutí přístupu nenahrazuj nulou.

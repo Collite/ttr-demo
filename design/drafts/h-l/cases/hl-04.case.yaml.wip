@@ -1,0 +1,7 @@
+id: hl-04
+stav: neaktivni_neovereno
+kontext: historicke_zadani
+question:
+  cs: "Jaká byla kvalita výběru umístění stojanů podle předpovědi před rozhodnutím v letech 2024–2025 — podle regionu."
+zavislosti: [vysledek_kvality_vyberu, predpoved_pred_rozhodnutim, region, opravneni, nezavisle_overeni]
+poznamka: Kvalita předpovědního výběru není příčinný přírůstek marže ani návratnost.

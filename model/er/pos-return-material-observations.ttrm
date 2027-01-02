@@ -1,0 +1,84 @@
+package hartland
+
+model er
+
+// Kontext materiálu přes evidovaný kus vybavení. Zachovává zrno a omezení
+// pos_return: jeden řádek zápůjčky a kandidátního řádku objednávky, případně
+// zápůjčka bez řádku. Stejný řádek může patřit více kandidátům a nelze ho
+// sčítat přes zápůjčky jako připsaný prodej. Nejde o návratnost ani dopad.
+// Chybějící inventární kus nebo materiál zůstává bez kontextu; žádná náhrada
+// ani aktuální datum se nedoplňují. Překlad a viditelnost čekají na ověření.
+def query pos_return_material_observation_q {
+    description: "Popisné pozorování zápůjčky a objednávky s katalogovým druhem vybavení."
+    sourceText: """sql
+SELECT r.pos_loan_id, r.pos_asset_id, r.loan_customer_id, r.loan_store_id,
+       r.lent_on, r.returned_on, r.placed_by_id, r.approved_by_id,
+       r.asset_region_id, r.loan_store_region_id,
+       r.line_id, r.order_id, r.order_customer_id, r.ordered_on, r.delivered_on,
+       r.product_line_id, r.cases, r.period_role,
+       a.pos_material_id, m.code AS material_code, m.name AS material_name,
+       m.material_type, m.product_line_id AS material_product_line_id
+FROM er.entity.pos_return r
+LEFT JOIN er.entity.pos_asset a ON a.id = r.pos_asset_id
+LEFT JOIN er.entity.pos_material m ON m.id = a.pos_material_id
+"""
+}
+
+def entity pos_return_material_observation {
+    description: "Katalogový druh vybavení u kandidátního pozorování zápůjčky, bez připsání účinku."
+    displayLabel: { cs: "Zápůjčka s údaji o druhu vybavení" }
+    binding: { target: { query: er.query.pos_return_material_observation_q } }
+    attributes: [
+        def attribute pos_loan_id { type: bigint, displayLabel: { cs: "Klíč zápůjčky" } },
+        def attribute pos_asset_id { type: bigint, displayLabel: { cs: "Klíč inventárního kusu" } },
+        def attribute loan_customer_id { type: bigint, displayLabel: { cs: "Klíč zákazníka zápůjčky" } },
+        def attribute loan_store_id { type: bigint, optional: true, displayLabel: { cs: "Klíč prodejny zápůjčky" } },
+        def attribute lent_on { type: date, displayLabel: { cs: "Den zapůjčení" } },
+        def attribute returned_on { type: date, optional: true, displayLabel: { cs: "Den vrácení" } },
+        def attribute placed_by_id { type: bigint, displayLabel: { cs: "Klíč pracovníka umístění" } },
+        def attribute approved_by_id { type: bigint, displayLabel: { cs: "Klíč schvalujícího pracovníka" } },
+        def attribute asset_region_id { type: bigint, displayLabel: { cs: "Klíč regionu kusu" } },
+        def attribute loan_store_region_id { type: bigint, optional: true, displayLabel: { cs: "Klíč regionu prodejny zápůjčky" } },
+        def attribute line_id { type: bigint, optional: true, displayLabel: { cs: "Klíč řádku objednávky" } },
+        def attribute order_id { type: bigint, optional: true, displayLabel: { cs: "Klíč objednávky" } },
+        def attribute order_customer_id { type: bigint, optional: true, displayLabel: { cs: "Klíč zákazníka objednávky" } },
+        def attribute ordered_on { type: date, optional: true, displayLabel: { cs: "Den objednání" } },
+        def attribute delivered_on { type: date, optional: true, displayLabel: { cs: "Den doručení" } },
+        def attribute product_line_id { type: bigint, optional: true, displayLabel: { cs: "Klíč objednané řady" } },
+        def attribute cases { type: { type: decimal, length: 12, precision: 3 }, optional: true, displayLabel: { cs: "Kartony na možném souvisejícím řádku objednávky" } },
+        def attribute period_role { type: text, optional: true, displayLabel: { cs: "Období vůči zapůjčení" } },
+        def attribute pos_material_id { type: bigint, optional: true, displayLabel: { cs: "Klíč druhu vybavení" } },
+        def attribute material_code { type: text, optional: true, displayLabel: { cs: "Kód druhu vybavení" } },
+        def attribute material_name { type: text, optional: true, displayLabel: { cs: "Název druhu vybavení" } },
+        def attribute material_type { type: text, optional: true, displayLabel: { cs: "Typ materiálu" } },
+        def attribute material_product_line_id { type: bigint, optional: true, displayLabel: { cs: "Klíč řady materiálu" } }
+    ]
+}
+
+def relation rel_pos_return_material_observation_loan {
+    from: er.entity.pos_return_material_observation
+    to: er.entity.pos_loan
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.pos_return_material_observation.pos_loan_id, to: er.entity.pos_loan.id }]
+}
+
+def relation rel_pos_return_material_observation_asset {
+    from: er.entity.pos_return_material_observation
+    to: er.entity.pos_asset
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.pos_return_material_observation.pos_asset_id, to: er.entity.pos_asset.id }]
+}
+
+def relation rel_pos_return_material_observation_material {
+    from: er.entity.pos_return_material_observation
+    to: er.entity.pos_material
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.pos_return_material_observation.pos_material_id, to: er.entity.pos_material.id }]
+}
+
+def relation rel_pos_return_material_observation_material_product_line {
+    from: er.entity.pos_return_material_observation
+    to: er.entity.product_line
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.pos_return_material_observation.material_product_line_id, to: er.entity.product_line.id }]
+}

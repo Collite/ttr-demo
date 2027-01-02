@@ -9,8 +9,8 @@ def entity customer {
     semantics { name: name, code: code }
     attributes: [
         def attribute id                 { type: bigint, isKey: true },
-        def attribute code               { type: text },
-        def attribute name               { type: text },
+        def attribute code               { type: text, displayLabel: { cs: "Kód zákazníka" }, search { searchable method: EXACT } },
+        def attribute name               { type: text, displayLabel: { cs: "Název zákazníka" }, search { searchable method: TYPOS(1) } },
         def attribute channel { type: text, valueLabels: { "big_retail": { cs: "Velké řetězce" }, "small_retail": { cs: "Tradiční trh" }, "gas_ka": { cs: "Čerpací stanice – klíčoví zákazníci" }, "own_shops": { cs: "Vlastní prodejny" }, "web": { cs: "E-shop" }, "vending": { cs: "Automaty" }, "horeca": { cs: "Gastro" } } },
         def attribute sub_channel { type: text, optional: true, valueLabels: { "special_retail": { cs: "Čerpací stanice v tradičním trhu" } } },
         def attribute chain_id           { type: bigint, optional: true },
@@ -34,8 +34,8 @@ def entity store {
     semantics { name: name, code: osm_id }
     attributes: [
         def attribute id           { type: bigint, isKey: true },
-        def attribute osm_id       { type: text },
-        def attribute name         { type: text },
+        def attribute osm_id       { type: text, displayLabel: { cs: "Identifikátor prodejny v OpenStreetMap" } },
+        def attribute name         { type: text, displayLabel: { cs: "Název prodejny" } },
         def attribute osm_brand    { type: text, optional: true },
         def attribute chain_id     { type: bigint, optional: true },
         def attribute store_class { type: text, valueLabels: { "hyper": { cs: "Hypermarket" }, "super": { cs: "Supermarket" }, "discount": { cs: "Diskont" }, "convenience": { cs: "Večerka" }, "minimarket": { cs: "Minimarket" }, "village": { cs: "Venkovská prodejna" }, "petrol": { cs: "Čerpací stanice" }, "horeca": { cs: "Gastro provoz" } } },
@@ -62,8 +62,8 @@ def entity chain {
     semantics { name: name, code: code }
     attributes: [
         def attribute id             { type: bigint, isKey: true },
-        def attribute code           { type: text },
-        def attribute name           { type: text },
+        def attribute code           { type: text, displayLabel: { cs: "Kód řetězce" } },
+        def attribute name           { type: text, displayLabel: { cs: "Název řetězce" } },
         def attribute chain_type { type: text, valueLabels: { "modern_trade": { cs: "Moderní trh" }, "petrol": { cs: "Čerpací stanice" }, "convenience_franchise": { cs: "Franšízová síť" }, "cooperative": { cs: "Družstvo" } } },
         def attribute is_key_account { type: bool }
     ]

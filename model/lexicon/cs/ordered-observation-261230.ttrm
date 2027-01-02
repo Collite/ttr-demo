@@ -1,0 +1,111 @@
+package hartland
+
+model lexicon locale cs
+
+// Termíny spojují pozorování návštěv a zásob s mírami objednaného zboží.
+// Vazby a dostupnost dat je ještě třeba ověřit v cílovém prostředí.
+// Objednávka nedokládá dodání ani fakturaci. Denní snímek nevymezuje dobu výpadku.
+
+def term visit_order_observation_cs {
+    description: "Jedna obchodní návštěva se známým zákazníkem a příznakem odpovídající objednávky. Více odpovídajících objednávek nemění počet návštěv; existence objednávky neprokazuje dodání ani fakturaci."
+    for: er.entity.visit_order_observation
+    forms: ["obchodní návštěva s příznakem objednávky", "obchodní návštěvy s příznakem objednávky", "obchodních návštěv s příznakem objednávky"]
+}
+def term visit_order_observation_visit_cs {
+    for: er.entity.visit_order_observation.visit_id
+    forms: ["klíč pozorované obchodní návštěvy", "klíče pozorovaných obchodních návštěv"]
+}
+def term visit_order_observation_day_cs {
+    for: er.entity.visit_order_observation.visit_day
+    forms: ["den pozorované obchodní návštěvy", "dny pozorovaných obchodních návštěv"]
+}
+def term visit_order_observation_employee_cs {
+    for: er.entity.visit_order_observation.employee_id
+    forms: ["klíč pracovníka pozorované návštěvy", "klíče pracovníků pozorovaných návštěv"]
+}
+def term visit_order_observation_store_cs {
+    for: er.entity.visit_order_observation.store_id
+    forms: ["klíč prodejny pozorované návštěvy", "klíče prodejen pozorovaných návštěv"]
+}
+def term visit_order_observation_customer_cs {
+    for: er.entity.visit_order_observation.customer_id
+    forms: ["klíč zákazníka pozorované návštěvy", "klíče zákazníků pozorovaných návštěv"]
+}
+def term visit_order_observation_linked_cs {
+    description: "Příznak existence objednávky odpovídající návštěvě, zákazníkovi, dni a zdroji návštěvy; nejde o počet objednávek."
+    for: er.entity.visit_order_observation.has_linked_order
+    forms: ["příznak odpovídající objednávky návštěvy", "příznaky odpovídajících objednávek návštěv", "příznak objednávky navázané na návštěvu", "příznaky objednávek navázaných na návštěvy", "příznaků objednávek navázaných na návštěvy"]
+}
+
+def term stock_cover_observation_cs {
+    description: "Denní skupina snímků podle položky a distribučního centra. Při více zdrojových snímcích zůstávají hodnoty neznámé; chybějící den nevytváří nulový řádek."
+    for: er.entity.stock_cover_observation
+    forms: ["skupinové denní pozorování krytí zásob", "skupinová denní pozorování krytí zásob"]
+}
+def term stock_cover_observation_day_cs {
+    for: er.entity.stock_cover_observation.day
+    forms: ["den skupinového snímku krytí", "dny skupinových snímků krytí"]
+}
+def term stock_cover_observation_sku_cs {
+    for: er.entity.stock_cover_observation.sku_id
+    forms: ["klíč položky skupinového snímku krytí", "klíče položek skupinových snímků krytí"]
+}
+def term stock_cover_observation_site_cs {
+    for: er.entity.stock_cover_observation.dc_site_id
+    forms: ["klíč centra skupinového snímku krytí", "klíče center skupinových snímků krytí"]
+}
+def term stock_cover_observation_count_cs {
+    description: "Počet zdrojových snímků v dané skupině; není to počet výpadků zásob."
+    for: er.entity.stock_cover_observation.snapshot_count
+    forms: ["počet zdrojových snímků krytí ve skupině", "počty zdrojových snímků krytí ve skupinách"]
+}
+def term stock_cover_observation_on_hand_cs {
+    for: er.entity.stock_cover_observation.on_hand_cases
+    forms: ["kartony na skladě v jedinečném skupinovém snímku", "kartonů na skladě v jedinečném skupinovém snímku"]
+}
+def term stock_cover_observation_in_transit_cs {
+    for: er.entity.stock_cover_observation.in_transit_cases
+    forms: ["kartony na cestě v jedinečném skupinovém snímku", "kartonů na cestě v jedinečném skupinovém snímku"]
+}
+def term stock_cover_observation_forecast_cs {
+    for: er.entity.stock_cover_observation.forecast_cases_14d
+    forms: ["čtrnáctidenní výhled kartonů ve skupinovém snímku", "čtrnáctidenní výhledy kartonů ve skupinových snímcích"]
+}
+def term stock_cover_observation_forecast_status_cs {
+    for: er.entity.stock_cover_observation.forecast_status
+    forms: ["stav výhledu ve skupinovém snímku krytí", "stavy výhledu ve skupinových snímcích krytí"]
+}
+def term stock_cover_observation_days_cs {
+    description: "Dny krytí v jedinečném zdrojovém snímku; při nejednoznačné skupině nejsou známy."
+    for: er.entity.stock_cover_observation.days_cover
+    forms: ["dny krytí v jedinečném skupinovém snímku", "dnů krytí v jedinečném skupinovém snímku"]
+}
+def term stock_cover_observation_min_cs {
+    for: er.entity.stock_cover_observation.min_days
+    forms: ["dolní mez krytí ve skupinovém snímku", "dolní meze krytí ve skupinových snímcích"]
+}
+def term stock_cover_observation_max_cs {
+    for: er.entity.stock_cover_observation.max_days
+    forms: ["horní mez krytí ve skupinovém snímku", "horní meze krytí ve skupinových snímcích"]
+}
+
+def term ordered_cases_cs {
+    description: "Objednané množství v kartonech včetně zboží zdarma; nevyjadřuje dodané množství ani zaúčtovaný prodej."
+    for: md.measure.orderedCases
+    forms: ["objednané kartony", "objednaných kartonů"]
+}
+def term ordered_pieces_cs {
+    description: "Objednané množství v kusech včetně zboží zdarma; nejde o dodané ani fakturované kusy."
+    for: md.measure.orderedPieces
+    forms: ["objednané kusy", "objednaných kusů"]
+}
+def term sales_order_count_cs {
+    description: "Počet různých prodejních objednávek ve všech uložených stavech; nejde o počet faktur."
+    for: md.measure.salesOrderCount
+    forms: ["počet prodejních objednávek", "počty prodejních objednávek"]
+}
+def term sales_order_line_count_cs {
+    description: "Počet různých řádků prodejních objednávek; nezaměňovat s počtem objednávek ani fakturačních řádků."
+    for: md.measure.salesOrderLineCount
+    forms: ["počet řádků prodejních objednávek", "počty řádků prodejních objednávek"]
+}

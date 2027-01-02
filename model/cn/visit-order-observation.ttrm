@@ -1,0 +1,16 @@
+package hartland
+
+model cn
+
+// Jedna způsobilá evidovaná návštěva se známým zákazníkem. Výsledek říká
+// pouze existenci odpovídající objednávky, nikoli dodání, fakturaci či míru.
+def kind VisitOrderObservation {
+    label: { cs: "Pozorování objednávky při návštěvě" },
+    description: "Jeden řádek na obchodní návštěvu se známým zákazníkem a příznakem odpovídající objednávky."
+}
+def quality visit_order_observation_visit_id { of: VisitOrderObservation, label: { cs: "Klíč návštěvy" } }
+def quality visit_order_observation_day { of: VisitOrderObservation, label: { cs: "Den návštěvy" } }
+def quality visit_order_observation_employee_id { of: VisitOrderObservation, label: { cs: "Klíč pracovníka návštěvy" } }
+def quality visit_order_observation_store_id { of: VisitOrderObservation, label: { cs: "Klíč navštívené prodejny" } }
+def quality visit_order_observation_customer_id { of: VisitOrderObservation, label: { cs: "Klíč navštíveného zákazníka" } }
+def quality visit_order_observation_has_linked_order { of: VisitOrderObservation, label: { cs: "Existence odpovídající objednávky" } }

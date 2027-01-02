@@ -24,6 +24,10 @@ def kind Policy { label: { cs: "Směrnice" }, abstract: true }
 def kind Rule { label: { cs: "Pravidlo" }, abstract: true }
 // Znám je plánovaný odjezd; konec životnosti trasy není určen.
 def kind Route { label: { cs: "Trasa" } }
+def kind DispatchCase {
+    label: { cs: "Dispečerský případ" }, involves: [DeliveryEvent, Employee as dispatcher],
+    period: { start: dispatch_case_from, end: dispatch_case_to, end_open: unknown }
+}
 def kind PosAsset { label: { cs: "Stojan" }, grounds: er.entity.pos_asset }
 def kind PosLoan { label: { cs: "Zápůjčka vybavení" }, involves: [PosAsset, Customer, Store], period: { start: loan_start, end: loan_return, end_open: open } }
 def kind Tourplan { label: { cs: "Plán návštěv" }, period: { start: tourplan_from, end: tourplan_to } }
@@ -35,7 +39,7 @@ def kind StockSnapshot { label: { cs: "Denní snímek zásob" }, grounds: er.ent
 def kind Complaint { label: { cs: "Stížnost" }, grounds: er.entity.complaint }
 def kind Weather { label: { cs: "Denní počasí" }, grounds: er.entity.weather_daily }
 
-// Rozlišení partnerů vyžaduje schválenou klasifikaci obchodních rolí.
+// Řetězec a dopravce mají vlastní evidence; ostatní varianty čekají na klasifikaci partnerů.
 def variant Chain { of: Party, label: { cs: "Řetězec" } }
 def variant IndependentStore { of: Party, label: { cs: "Nezávislá prodejna" } }
 def variant StationShop { of: Party, label: { cs: "Čerpací stanice" } }
@@ -50,14 +54,14 @@ def variant DistributionCentre { of: Site, label: { cs: "Distribuční centrum" 
 def variant FactorySite { of: Site, label: { cs: "Závod" }, definition: """site_type = 'factory'""" }
 def variant OwnShopSite { of: Site, label: { cs: "Vlastní prodejna jako místo" }, definition: """site_type = 'shop'""" }
 def variant Headquarters { of: Site, label: { cs: "Centrála" }, definition: """site_type = 'hq'""" }
-def variant ReturnRequestDocument { of: Document, label: { cs: "Žádost o vrácení" } }
-def variant ComplaintDocument { of: Document, label: { cs: "Dokument stížnosti" } }
-def variant PromotionSheet { of: Document, label: { cs: "Promoční list" } }
-def variant PriceMemo { of: Document, label: { cs: "Cenové sdělení" } }
-def variant ProductAnnouncement { of: Document, label: { cs: "Oznámení výrobku" } }
-def variant PolicyDocument { of: Document, label: { cs: "Dokument směrnice" } }
-def variant CampaignBrief { of: Document, label: { cs: "Zadání kampaně" } }
-def variant CompetitorNote { of: Document, label: { cs: "Záznam o konkurenci" } }
+def variant ReturnRequestDocument { of: Document, label: { cs: "Žádost o vrácení" }, definition: """document_family = 'return_request'""" }
+def variant ComplaintDocument { of: Document, label: { cs: "Dokument stížnosti" }, definition: """document_family = 'complaint'""" }
+def variant PromotionSheet { of: Document, label: { cs: "Promoční list" }, definition: """document_family = 'promotion_sheet'""" }
+def variant PriceMemo { of: Document, label: { cs: "Cenové sdělení" }, definition: """document_family = 'price_memo'""" }
+def variant ProductAnnouncement { of: Document, label: { cs: "Oznámení výrobku" }, definition: """document_family = 'product_announcement'""" }
+def variant PolicyDocument { of: Document, label: { cs: "Dokument směrnice" }, definition: """document_family = 'policy'""" }
+def variant CampaignBrief { of: Document, label: { cs: "Zadání kampaně" }, definition: """document_family = 'campaign_brief'""" }
+def variant CompetitorNote { of: Document, label: { cs: "Záznam o konkurenci" }, definition: """document_family = 'competitor_note'""" }
 def variant StandardPriceList { of: PriceList, label: { cs: "Standardní ceník" }, definition: """list_kind = 'standard'""" }
 def variant ChannelPriceList { of: PriceList, label: { cs: "Kanálový ceník" }, definition: """list_kind = 'channel'""" }
 def variant AgreedDiscount { of: PriceAgreement, label: { cs: "Dohodnutá sleva" }, definition: """agreement_type = 'agreed_discount'""" }
@@ -71,12 +75,19 @@ def variant DiscountPolicy { of: Policy, label: { cs: "Slevová směrnice" } }
 def variant PosPolicy { of: Policy, label: { cs: "Směrnice pro vybavení prodejen" } }
 def variant CreditPolicy { of: Policy, label: { cs: "Úvěrová směrnice" } }
 def variant ReturnPolicy { of: Policy, label: { cs: "Směrnice pro vrácení" } }
-// Zamýšlený zdroj er.entity.prompt_rule není zatím připojen platnou vazbou.
-def variant PromptRule { of: Rule, label: { cs: "Pravidlo podnětu" } }
-// Zamýšlený zdroj er.entity.lifecycle_rule není zatím připojen platnou vazbou.
-def variant LifecycleRule { of: Rule, label: { cs: "Pravidlo životního cyklu" } }
-// Zamýšlený zdroj er.entity.stock_policy není zatím připojen platnou vazbou.
-def variant StockPolicy { of: Rule, label: { cs: "Pravidlo zásob" } }
+// Každá varianta popisuje jeden evidovaný řádek a jeho uložené hraniční dny.
+def variant PromptRule {
+    of: Rule, label: { cs: "Pravidlo podnětu" },
+    period: { start: prompt_rule_from, end: prompt_rule_to }
+}
+def variant LifecycleRule {
+    of: Rule, label: { cs: "Pravidlo životního cyklu" },
+    period: { start: lifecycle_rule_from, end: lifecycle_rule_to }
+}
+def variant StockPolicy {
+    of: Rule, label: { cs: "Pravidlo zásob" },
+    period: { start: stock_policy_from, end: stock_policy_to }
+}
 
 // Každý řádek je uložená epizoda konkrétního zákazníka; mimo evidovaný kanál
 // se absence řádku nepovažuje za žádnou konkrétní fázi.

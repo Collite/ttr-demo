@@ -68,6 +68,11 @@ def md2db_cubelet purchase_orders_fact {
     cubelet: md.purchaseOrders, target: db.hartland.purchase_order, shape: wide,
     attributes: { PurchaseOrder.orderId: purchase_order_id, SupplierEntity.entityId: supplier_entity_id, DistributionCentre.siteId: dc_site_id, Calendar.day: ordered_on }, measures: { orders: purchase_order_id }
 }
+def md2db_cubelet purchase_order_lines_fact {
+    cubelet: md.purchaseOrderLines, target: db.hartland.purchase_order_line, shape: wide,
+    attributes: { PurchaseOrderLine.lineId: purchase_order_line_id, PurchaseOrder.orderId: purchase_order_id, Product.skuId: sku_id },
+    measures: { purchaseOrderedCases: qty_cases }
+}
 def md2db_cubelet deliveries_fact {
     cubelet: md.deliveries, target: db.hartland.shipment, shape: wide,
     attributes: { DistributionCentre.siteId: dc_site_id, Calendar.day: planned_day }, measures: { cases: cases, shipments: shipment_id }
@@ -94,7 +99,8 @@ def md2db_map promotion_to_campaign_map { map: md.promotion_to_campaign, target:
 def md2db_map okres_to_kraj_map { map: md.okres_to_kraj, target: db.hartland.okres, columns: { Text: code, KrajId: kraj_id } }
 def md2db_cubelet pos_loans_fact {
     cubelet: md.posLoans, target: db.hartland.pos_loan, shape: wide,
-    attributes: { Store.storeId: store_id, Customer.customerId: customer_id, PosAsset.assetId: pos_asset_id, Calendar.day: lent_on }, measures: { assets: pos_asset_id }
+    attributes: { PosLoan.loanId: pos_loan_id, Store.storeId: store_id, Customer.customerId: customer_id, PosAsset.assetId: pos_asset_id, Calendar.day: lent_on },
+    measures: { recordedPosLoanRows: pos_loan_id }
 }
 
 // One stored condition per customer and calendar month. Its previous-month

@@ -1,0 +1,60 @@
+# Návrh sdělení o rozsahu přístupu — neaktivní
+
+Tento text je podkladem pro pozdější schválení a vynucení pravidel. Není právo,
+rozhodnutí o přístupu ani potvrzení, že pravidla fungují. Nepoužívat jej jako
+aktivní pokyn ani jej nevydávat za ověřené sdělení o současném uživateli.
+
+## Společná podmínka
+
+Případné sdělení o rozsahu lze použít teprve po ověření identity, aktuálního
+pověření, příslušného zdroje, řádků a polí i rozhodného dne. Při chybějící,
+odvolané, neověřené nebo rozporné identitě či autoritě se přístup odmítá;
+samotný název skupiny, dostupná tabulka nebo souhrnný výsledek jej nezakládá.
+Překrývající se či konfliktní pověření, chybějící vazba a neznámý rozsah se
+nesmějí vyřešit rozšířením viditelnosti. Ochrana musí platit před spojením i
+souhrnem a také pro katalog, přímé čtení a cache.
+
+Neznámé nebo chybějící **pozorování** je jiná situace než neověřená autorita:
+i při později ověřeném oprávnění nesmí být chybějící hodnota nahrazena nulou,
+odhadem ani tvrzením, že záznam neexistuje. Odmítnutý přístup nelze obcházet
+jiným zdrojem ani z něj odvozovat obsah skrytých řádků.
+
+## Zamýšlené rozsahy k rozhodnutí
+
+Každá následující věta je podmíněný návrh, nikoli sdělení, že přístup existuje:
+
+- **Obchodní zástupce (`hartland-rep`):** Po ověření příslušného pověření by
+  vymezení mohlo sledovat přiřazenou oblast a schválenou cestu každého zdroje.
+  U zákazníka je třeba rozhodnout cestu přes prodejnu nebo okres; u návštěvy
+  rozlišit navštívenou prodejnu a zákazníka.
+- **Oblastní manažer (`hartland-area-manager`):** Po ověření příslušného
+  regionálního pověření by vymezení mohlo sledovat oblasti daného regionu.
+  Rozhodný den platnosti a cestu každého zdroje je třeba určit.
+- **Manažer klíčových zákazníků (`hartland-kam`):** Po ověření pověření by
+  vymezení mohlo sledovat jednotlivé přiřazené zákazníky. Chybějící zákazník
+  u dokladu, návštěvy nebo trasy sám o sobě přístup neopravňuje.
+- **Produktový manažer (`hartland-product-manager`):** Po ověření pověření by
+  vymezení mohlo sledovat přiřazené produktové řady napříč kanály. U dokladu
+  s chybějící nebo více řadami se nesmí bez rozhodnutí vybrat pravidlo pro celý doklad.
+- **Finance (`hartland-finance`):** Návrh počítá s nefiltrovaným rozsahem jen
+  tam, kde bude zvlášť schválen a ověřen pro konkrétní zdroj a pole. Skupina
+  sama nestačí k závěru o dostupnosti finančních údajů.
+- **Provoz (`hartland-ops`):** Návrh počítá s nefiltrovaným rozsahem jen tam,
+  kde bude zvlášť schválen a ověřen pro konkrétní zdroj a pole. Skupina sama
+  nestačí k závěru o dostupnosti provozních údajů.
+- **Marketing (`hartland-marketing`):** Zamýšlený rozsah po jednotlivých
+  entitách a zdrojích dosud není schválen. Případné sdělení vyžaduje ověření
+  příslušného rozsahu i povolených polí.
+- **Dispečink (`hartland-dispatch`):** Pověření k distribučnímu centru samo
+  neurčuje přístup ke každé trase. Rozsah po entitách, příslušnost trasy,
+  rozhodný den a oprávnění ke zdroji je třeba zvlášť určit a ověřit.
+
+## Otevřená rozhodnutí před jakýmkoli použitím
+
+Určit jednoznačné propojení ověřeného subjektu s pracovníkem a odvolání
+pověření; pravidla pro více skupin a jejich konflikty; rozhodný den a historickou
+platnost; cestu oblasti či zákazníka pro každou entitu; zacházení s chybějícími
+vazbami a více řadami na dokladu; povolené zdroje a pole pro finance, provoz,
+marketing a dispečink. Samostatně doložit vynucení napříč čtečkou, databází,
+katalogem a cache, včetně odmítnutí neověřeného rozsahu. Do té doby zůstává
+text neaktivní a žádné právo se z něj neodvozuje.

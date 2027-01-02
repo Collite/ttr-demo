@@ -1,0 +1,18 @@
+package hartland
+
+model er
+
+// NEAKTIVNÍ NÁVRH · NH-D25 · Kvalita výběru umístění stojanů.
+// Zdroj db.hartland.pos_placement_decision deklaruje jednotlivá běžná rozhodnutí,
+// jejich předvýběrový výhled, výsledek a odkazy. Samotná deklarace nedokládá
+// dostupnost zdroje, úplnost exportu ani integritu auditního manifestu.
+//
+// Před aktivací je nutné doložit certifikovaný zdroj a identitu hodnocení,
+// vybrat způsobilé kandidáty podle NH-D25, zachovat selected i cancelled,
+// porovnat vybrané s nevybranými v témže regionu a dni rozhodnutí a ponechat
+// prázdný výsledek pro kolo bez jedné ze stran. Shody mají poloviční váhu.
+// Podporu a úplnost vykázat zvlášť; chybějící nebo neúplný zdroj není nula.
+// Skupinový výsledek bez dostatečné podpory nesmí být předložen jako závěr.
+// Výhled není prokázaný přírůstek, návratnost ani kauzální účinek. Ekonomické
+// údaje a náklady zůstávají samostatné; D89 a S6 tento návrh neodemyká.
+// Nejde o aktivní dotaz, certifikaci ani přístupové pravidlo.

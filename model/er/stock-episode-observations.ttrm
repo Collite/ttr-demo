@@ -1,0 +1,85 @@
+package hartland
+
+model er
+
+// Jeden řádek na pozorovaný den, položku a centrum. Výpadky jsou před spojením
+// shrnuty podle stejného klíče, takže více epizod nerozmnoží snímek. Konec
+// epizody je první den mimo interval. Chybějící klíč nedává počet nula; počet
+// jedna umožňuje navigaci na jedinou epizodu, více než jedna ponechá klíč prázdný.
+// Počítadlo nedostatkových řádků patří celé epizodě, ne každému dni zvlášť.
+// Viditelnost zdrojů, překlad a shoda s referenčním SQL čekají na ověření.
+def query stock_episode_observation_q {
+    description: "Počet aktivních epizod výpadku pro pozorovaný den, položku a centrum."
+    sourceText: """sql
+WITH active_episodes AS (
+    SELECT c.day, c.sku_id, c.dc_site_id,
+           COUNT(*) AS episode_count, MIN(e.id) AS only_episode_id
+    FROM er.entity.stock_cover_observation c
+    JOIN er.entity.stockout e
+      ON e.sku_id = c.sku_id AND e.dc_id = c.dc_site_id
+     AND e.started_on <= c.day AND (e.ended_on IS NULL OR c.day < e.ended_on)
+    GROUP BY c.day, c.sku_id, c.dc_site_id
+)
+SELECT c.day, c.sku_id, c.dc_site_id, c.snapshot_count,
+       CASE WHEN c.day IS NULL OR c.sku_id IS NULL OR c.dc_site_id IS NULL THEN NULL
+            ELSE COALESCE(a.episode_count, 0) END AS episode_count,
+       CASE WHEN a.episode_count = 1 THEN a.only_episode_id END AS stockout_id
+FROM er.entity.stock_cover_observation c
+LEFT JOIN active_episodes a
+  ON a.day = c.day AND a.sku_id = c.sku_id AND a.dc_site_id = c.dc_site_id
+"""
+}
+
+def entity stock_episode_observation {
+    description: "Vazba denního pozorování zásob k aktivním epizodám bez násobení snímku."
+    displayLabel: { cs: "Denní pozorování výpadků zásob" }
+    binding: { target: { query: er.query.stock_episode_observation_q } }
+    attributes: [
+        def attribute day { type: date, optional: true, displayLabel: { cs: "Den snímku" } },
+        def attribute sku_id { type: bigint, optional: true, displayLabel: { cs: "Klíč položky" } },
+        def attribute dc_site_id { type: bigint, optional: true, displayLabel: { cs: "Klíč distribučního centra" } },
+        def attribute snapshot_count { type: bigint, displayLabel: { cs: "Počet snímků" } },
+        def attribute episode_count { type: bigint, optional: true, displayLabel: { cs: "Počet aktivních epizod" }, description: "Prázdný údaj znamená, že chybí den, položka nebo centrum." },
+        def attribute stockout_id { type: bigint, optional: true, displayLabel: { cs: "Klíč jediné aktivní epizody" }, description: "Vyplněn jen při právě jedné shodě." }
+    ]
+}
+
+def relation rel_stock_episode_observation_stockout {
+    from: er.entity.stock_episode_observation
+    to: er.entity.stockout
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.stock_episode_observation.stockout_id, to: er.entity.stockout.id }]
+}
+
+def relation rel_stock_episode_observation_sku {
+    from: er.entity.stock_episode_observation
+    to: er.entity.sku
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.stock_episode_observation.sku_id, to: er.entity.sku.id }]
+}
+
+def relation rel_stock_episode_observation_site {
+    from: er.entity.stock_episode_observation
+    to: er.entity.site
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.stock_episode_observation.dc_site_id, to: er.entity.site.id }]
+}
+
+def relation rel_stock_episode_observation_calendar {
+    from: er.entity.stock_episode_observation
+    to: er.entity.calendar
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [{ from: er.entity.stock_episode_observation.day, to: er.entity.calendar.day }]
+}
+
+def relation rel_stock_episode_observation_cover {
+    description: "Stejný pozorovaný den, položka a centrum; chybějící klíč nemá protějšek."
+    from: er.entity.stock_episode_observation
+    to: er.entity.stock_cover_observation
+    cardinality: { from: "0..*", to: "0..1" }
+    join: [
+        { from: er.entity.stock_episode_observation.day, to: er.entity.stock_cover_observation.day },
+        { from: er.entity.stock_episode_observation.sku_id, to: er.entity.stock_cover_observation.sku_id },
+        { from: er.entity.stock_episode_observation.dc_site_id, to: er.entity.stock_cover_observation.dc_site_id }
+    ]
+}

@@ -1,0 +1,18 @@
+package hartland
+
+model binding
+
+// NEAKTIVNÍ NÁVRH · nejprve doložit identitu agregačního řádku, volitelnost
+// a překlad zdrojového dotazu. Duplicitní snímky zůstávají nerozhodnuté.
+def cn2er_kind stock_cover_aggregate_kind { kind: cn.StockCoverAggregateObservation, target: er.entity.stock_cover_observation }
+def cn2er_quality stock_cover_aggregate_day_cn { quality: cn.stock_cover_aggregate_day, target: er.entity.stock_cover_observation.day }
+def cn2er_quality stock_cover_aggregate_sku_id_cn { quality: cn.stock_cover_aggregate_sku_id, target: er.entity.stock_cover_observation.sku_id }
+def cn2er_quality stock_cover_aggregate_dc_site_id_cn { quality: cn.stock_cover_aggregate_dc_site_id, target: er.entity.stock_cover_observation.dc_site_id }
+def cn2er_quality stock_cover_aggregate_snapshot_count_cn { quality: cn.stock_cover_aggregate_snapshot_count, target: er.entity.stock_cover_observation.snapshot_count }
+def cn2er_quality stock_cover_aggregate_on_hand_cases_cn { quality: cn.stock_cover_aggregate_on_hand_cases, target: er.entity.stock_cover_observation.on_hand_cases }
+def cn2er_quality stock_cover_aggregate_in_transit_cases_cn { quality: cn.stock_cover_aggregate_in_transit_cases, target: er.entity.stock_cover_observation.in_transit_cases }
+def cn2er_quality stock_cover_aggregate_forecast_cases_14d_cn { quality: cn.stock_cover_aggregate_forecast_cases_14d, target: er.entity.stock_cover_observation.forecast_cases_14d }
+def cn2er_quality stock_cover_aggregate_forecast_status_cn { quality: cn.stock_cover_aggregate_forecast_status, target: er.entity.stock_cover_observation.forecast_status }
+def cn2er_quality stock_cover_aggregate_days_cover_cn { quality: cn.stock_cover_aggregate_days_cover, target: er.entity.stock_cover_observation.days_cover }
+def cn2er_quality stock_cover_aggregate_min_days_cn { quality: cn.stock_cover_aggregate_min_days, target: er.entity.stock_cover_observation.min_days }
+def cn2er_quality stock_cover_aggregate_max_days_cn { quality: cn.stock_cover_aggregate_max_days, target: er.entity.stock_cover_observation.max_days }

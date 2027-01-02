@@ -10,6 +10,7 @@
 #
 # What it runs:
 #   just verify-model             every model/agents/lexicon/automation suite
+#   just verify-prompts           mounted intent prompt placeholder contracts
 #   just check-model              generated/resolved-packages.json is not stale
 #   just check-lexicon            generated/lexicon.tar.zst is not stale — ADDED 2026-09-16, after a
 #                                 model change went live with an archive that predated it: the model
@@ -177,6 +178,14 @@ jobs:
       - name: Model suites
         working-directory: hartland
         run: just verify-model
+
+      - name: Czech pilot lexicon forms
+        working-directory: hartland
+        run: python3 -B -m unittest scripts.test_hartland_lexicon_forms
+
+      - name: Mounted intent prompt contracts
+        working-directory: hartland
+        run: just verify-prompts
 
       - name: Metadata pin and managed regeneration specs
         working-directory: hartland

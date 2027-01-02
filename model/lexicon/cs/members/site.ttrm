@@ -33,13 +33,15 @@ def term site_fa_chrudim_cs {
 def term site_dc_jirny_cs {
     description: "Distribuční centrum Jirny (DC-JIRNY)"
     for: db.hartland.site.name
-    forms: ["Distribuční centrum Jirny", "Jirny"]
+    forms: ["Distribuční centrum Jirny", "Jirny", "distribučního centra Jirny", "distribučním centru Jirny"]
 }
 
 def term site_dc_modrice_cs {
+    // Samotné „Modřice“ se shodují s názvem obce v pilotním seznamu prodejen.
+    // Bez určení distribučního centra nebo obce zůstává výběr cíle nejednoznačný.
     description: "Distribuční centrum Modřice (DC-MODRICE)"
     for: db.hartland.site.name
-    forms: ["Distribuční centrum Modřice", "Modřice"]
+    forms: ["Distribuční centrum Modřice", "Modřice", "distribučního centra Modřice", "distribučním centru Modřice"]
 }
 
 def term site_sh_praha_1_cs {

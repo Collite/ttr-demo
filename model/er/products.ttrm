@@ -5,7 +5,7 @@ model er
 def entity business {
     // Kmenová entita.
     description: "Jeden řádek představuje obchodní oblast sortimentu Hartlandu."
-    displayLabel: { cs: "Obchodní oblast" }
+    displayLabel: { cs: "Oblast sortimentu" }
     semantics { name: name, code: code }
     attributes: [
         def attribute id   { type: bigint, isKey: true },
@@ -22,8 +22,8 @@ def entity brand {
     attributes: [
         def attribute id          { type: bigint, isKey: true },
         def attribute business_id { type: bigint },
-        def attribute code        { type: text },
-        def attribute name        { type: text }
+        def attribute code        { type: text, search { searchable method: EXACT } },
+        def attribute name        { type: text, search { searchable method: TYPOS(1) } }
     ]
 }
 
@@ -35,8 +35,8 @@ def entity product_line {
     attributes: [
         def attribute id                      { type: bigint, isKey: true },
         def attribute brand_id                { type: bigint },
-        def attribute code                    { type: text },
-        def attribute name                    { type: text },
+        def attribute code                    { type: text, search { searchable method: EXACT } },
+        def attribute name                    { type: text, search { searchable method: TYPOS(1) } },
         def attribute is_premium              { type: bool },
         def attribute is_professional         { type: bool },
         def attribute max_agreed_discount_pct { type: { type: decimal, length: 5, precision: 2 } }
@@ -51,8 +51,8 @@ def entity product {
     attributes: [
         def attribute id              { type: bigint, isKey: true },
         def attribute product_line_id { type: bigint },
-        def attribute code            { type: text },
-        def attribute name            { type: text }
+        def attribute code            { type: text, search { searchable method: EXACT } },
+        def attribute name            { type: text, search { searchable method: TOKENS } }
     ]
 }
 
@@ -63,9 +63,9 @@ def entity sku {
     semantics { name: name, code: code }
     attributes: [
         def attribute id                 { type: bigint, isKey: true },
-        def attribute code               { type: text },
+        def attribute code               { type: text, displayLabel: { cs: "Kód položky" }, search { searchable method: EXACT } },
         def attribute product_id         { type: bigint },
-        def attribute name               { type: text },
+        def attribute name               { type: text, displayLabel: { cs: "Název položky" }, search { searchable method: TOKENS } },
         def attribute pack_format { type: text, valueLabels: { "jar": { cs: "Sklenice" }, "refill": { cs: "Doplňovací balení" }, "stick_box": { cs: "Krabička sáčků" }, "bag": { cs: "Sáček" }, "box": { cs: "Krabice" }, "cup": { cs: "Kelímek" }, "pouch": { cs: "Kapsička" }, "tub": { cs: "Dóza" }, "bucket": { cs: "Kbelík" }, "multipack": { cs: "Vícebalení" } } },
         def attribute net_weight_g       { type: int },
         def attribute units_per_case     { type: int },

@@ -1,6 +1,6 @@
 # Concept hygiene
 
-479 concepts — 435 er-grounded · 44 ungrounded
+514 concepts — 476 er-grounded · 38 ungrounded
 
 | Concept | Stereotype | Grade | Via | Grounding | Hop | Lands on | Open tier |
 |---|---|---|---|---|---|---|---|
@@ -15,8 +15,8 @@
 | cn.Breakdown | subkind | er-grounded | direct | — | — | er.entity.delivery_event (← cn.DeliveryEvent) | — |
 | cn.Campaign | kind | er-grounded | direct | er.entity.campaign | — | er.entity.campaign | — |
 | cn.CampaignBrief | subkind | er-grounded | direct | — | — | er.entity.document (← cn.Document) | — |
-| cn.Carrier | subkind | ungrounded | — | — | — | — (← cn.Party) | — |
-| cn.Chain | subkind | ungrounded | — | — | — | — (← cn.Party) | — |
+| cn.Carrier | subkind | er-grounded | direct | er.entity.carrier | — | er.entity.carrier | — |
+| cn.Chain | subkind | er-grounded | direct | er.entity.chain | — | er.entity.chain | — |
 | cn.Channel | kind | er-grounded | direct | er.entity.sales.channel | — | er.entity.sales.channel | — |
 | cn.ChannelPriceList | subkind | er-grounded | direct | — | — | er.entity.price_list_item (← cn.PriceList) | — |
 | cn.ClosedPromotion | phase | er-grounded | direct | — | — | er.entity.promotion (← cn.Promotion) | — |
@@ -68,6 +68,8 @@
 | cn.Delivery | event | er-grounded | direct | er.entity.shipment | — | er.entity.shipment | — |
 | cn.DeliveryEvent | event | er-grounded | direct | er.entity.delivery_event | — | er.entity.delivery_event | — |
 | cn.DiscountPolicy | subkind | ungrounded | — | — | — | — (← cn.Policy) | — |
+| cn.DispatchCase | kind | er-grounded | direct | er.entity.dispatch_case | — | er.entity.dispatch_case | — |
+| cn.DispatchCaseClosed | event | er-grounded | direct | er.entity.dispatch_case | — | er.entity.dispatch_case | — |
 | cn.DispatchCaseOpened | event | er-grounded | direct | er.entity.dispatch_case | — | er.entity.dispatch_case | — |
 | cn.Dispatcher | role | ungrounded | — | — | — | — | — |
 | cn.DisplayNotEarning | phase | ungrounded | — | — | — | — | — |
@@ -96,7 +98,7 @@
 | cn.LateRoute | phase | ungrounded | — | — | — | — | — |
 | cn.Launch | event | er-grounded | direct | er.entity.sku | — | er.entity.sku | — |
 | cn.LifecycleEpisode | kind | er-grounded | direct | er.entity.lifecycle_phase | — | er.entity.lifecycle_phase | — |
-| cn.LifecycleRule | subkind | ungrounded | — | — | — | — (← cn.Rule) | — |
+| cn.LifecycleRule | subkind | er-grounded | direct | er.entity.lifecycle_rule | — | er.entity.lifecycle_rule | — |
 | cn.Lost | phase | er-grounded | direct | — | — | er.entity.customer (← cn.Customer) | — |
 | cn.MandatoryPromotionDue | phase | ungrounded | — | — | — | — | — |
 | cn.NoShow | subkind | er-grounded | direct | — | — | er.entity.delivery_event (← cn.DeliveryEvent) | — |
@@ -138,8 +140,13 @@
 | cn.PromotionWeek | kind | er-grounded | direct | er.entity.promotion_result | — | er.entity.promotion_result | — |
 | cn.PromptClassified | event | er-grounded | direct | er.entity.rep_prompt | — | er.entity.rep_prompt | — |
 | cn.PromptGenerated | event | er-grounded | direct | er.entity.rep_prompt | — | er.entity.rep_prompt | — |
-| cn.PromptRule | subkind | ungrounded | — | — | — | — (← cn.Rule) | — |
+| cn.PromptRule | subkind | er-grounded | direct | er.entity.prompt_rule | — | er.entity.prompt_rule | — |
 | cn.ReceiptBatch | kind | er-grounded | direct | er.entity.goods_receipt_line | — | er.entity.goods_receipt_line | — |
+| cn.RecordedAreaManagerAssignment | phase | er-grounded | direct | — | — | er.entity.employee (← cn.Employee) | — |
+| cn.RecordedDispatcherAssignment | phase | er-grounded | direct | — | — | er.entity.employee (← cn.Employee) | — |
+| cn.RecordedKeyAccountAssignment | phase | er-grounded | direct | — | — | er.entity.employee (← cn.Employee) | — |
+| cn.RecordedProductManagerAssignment | phase | er-grounded | direct | — | — | er.entity.employee (← cn.Employee) | — |
+| cn.RecordedRepAssignment | phase | er-grounded | direct | — | — | er.entity.employee (← cn.Employee) | — |
 | cn.Refused | subkind | er-grounded | direct | — | — | er.entity.delivery_event (← cn.DeliveryEvent) | — |
 | cn.Regular | phase | er-grounded | direct | — | — | er.entity.customer (← cn.Customer) | — |
 | cn.RejectedComplaint | phase | er-grounded | direct | — | — | er.entity.complaint (← cn.Complaint) | — |
@@ -163,18 +170,19 @@
 | cn.StandardPriceList | subkind | er-grounded | direct | — | — | er.entity.price_list_item (← cn.PriceList) | — |
 | cn.StationShop | subkind | ungrounded | — | — | — | — (← cn.Party) | — |
 | cn.StockBelowMin | phase | er-grounded | direct | — | — | er.entity.stock_cover (← cn.StockSnapshot) | — |
-| cn.StockPolicy | subkind | ungrounded | — | — | — | — (← cn.Rule) | — |
+| cn.StockPolicy | subkind | er-grounded | direct | er.entity.stock_policy | — | er.entity.stock_policy | — |
 | cn.StockSnapshot | kind | er-grounded | direct | er.entity.stock_cover | — | er.entity.stock_cover | — |
 | cn.StockoutEpisode | kind | er-grounded | direct | er.entity.stockout | — | er.entity.stockout | — |
 | cn.Store | kind | er-grounded | direct | er.entity.store | — | er.entity.store | — |
 | cn.Supplier | role | er-grounded | direct | er.entity.supplier | — | er.entity.supplier | — |
 | cn.TargetMissedPromotion | phase | ungrounded | — | — | — | — | — |
 | cn.Tourplan | kind | er-grounded | direct | er.entity.tourplan | — | er.entity.tourplan | — |
-| cn.UnreportedVisit | phase | ungrounded | — | — | — | — | — |
+| cn.UnreportedVisit | phase | er-grounded | direct | — | — | er.entity.visit (← cn.Visit) | — |
 | cn.UnsuppliedItem | phase | ungrounded | — | — | — | — | — |
 | cn.VIP | phase | er-grounded | direct | — | — | er.entity.customer (← cn.Customer) | — |
 | cn.VendingOperator | subkind | ungrounded | — | — | — | — (← cn.Party) | — |
 | cn.Visit | event | er-grounded | direct | er.entity.visit | — | er.entity.visit | — |
+| cn.VisitOrderObservation | kind | er-grounded | direct | er.entity.visit_order_observation | — | er.entity.visit_order_observation | — |
 | cn.Weather | kind | er-grounded | direct | er.entity.weather_daily | — | er.entity.weather_daily | — |
 | cn.WeatherEvent | subkind | er-grounded | direct | — | — | er.entity.delivery_event (← cn.DeliveryEvent) | — |
 | cn.Wholesaler | subkind | ungrounded | — | — | — | — (← cn.Party) | — |
@@ -186,7 +194,14 @@
 | cn.agreement_valid_to | quality | er-grounded | direct | er.entity.price_agreement.valid_to | — | er.entity.price_agreement.valid_to | — |
 | cn.applicable_price | quality | ungrounded | — | — | — | — | — |
 | cn.application_amount | quality | er-grounded | direct | er.entity.payment_allocation.amount_czk | — | er.entity.payment_allocation.amount_czk | — |
+| cn.assignment_area_id | quality | er-grounded | direct | er.entity.assignment.area_id | — | er.entity.assignment.area_id | — |
+| cn.assignment_customer_id | quality | er-grounded | direct | er.entity.assignment.customer_id | — | er.entity.assignment.customer_id | — |
+| cn.assignment_employee_id | quality | er-grounded | direct | er.entity.assignment.employee_id | — | er.entity.assignment.employee_id | — |
 | cn.assignment_from | quality | er-grounded | direct | er.entity.assignment.valid_from | — | er.entity.assignment.valid_from | — |
+| cn.assignment_product_line_id | quality | er-grounded | direct | er.entity.assignment.product_line_id | — | er.entity.assignment.product_line_id | — |
+| cn.assignment_record_id | quality | er-grounded | direct | er.entity.assignment.id | — | er.entity.assignment.id | — |
+| cn.assignment_region_id | quality | er-grounded | direct | er.entity.assignment.region_id | — | er.entity.assignment.region_id | — |
+| cn.assignment_site_id | quality | er-grounded | direct | er.entity.assignment.site_id | — | er.entity.assignment.site_id | — |
 | cn.assignment_started_on | quality | er-grounded | direct | er.entity.assignment.valid_from | — | er.entity.assignment.valid_from | — |
 | cn.assignment_to | quality | er-grounded | direct | er.entity.assignment.valid_to | — | er.entity.assignment.valid_to | — |
 | cn.assignment_type | quality | er-grounded | direct | er.entity.assignment.assignment_type | — | er.entity.assignment.assignment_type | — |
@@ -423,7 +438,12 @@
 | cn.days_cover | quality | er-grounded | direct | er.entity.stock_cover.days_cover | — | er.entity.stock_cover.days_cover | — |
 | cn.delivery_at | quality | er-grounded | direct | er.entity.shipment.delivered_at | — | er.entity.shipment.delivered_at | — |
 | cn.delivery_event_at | quality | er-grounded | direct | er.entity.delivery_event.occurred_at | — | er.entity.delivery_event.occurred_at | — |
+| cn.dispatch_case_from | quality | er-grounded | direct | er.entity.dispatch_case.opened_at | — | er.entity.dispatch_case.opened_at | — |
+| cn.dispatch_case_to | quality | er-grounded | direct | er.entity.dispatch_case.closed_at | — | er.entity.dispatch_case.closed_at | — |
+| cn.dispatch_closed_at | quality | er-grounded | direct | er.entity.dispatch_case.closed_at | — | er.entity.dispatch_case.closed_at | — |
 | cn.dispatch_opened_at | quality | er-grounded | direct | er.entity.dispatch_case.opened_at | — | er.entity.dispatch_case.opened_at | — |
+| cn.document_family | quality | er-grounded | direct | er.entity.document.family | — | er.entity.document.family | — |
+| cn.employee_recorded_role | quality | er-grounded | direct | er.entity.employee.role | — | er.entity.employee.role | — |
 | cn.event_type | quality | er-grounded | direct | er.entity.delivery_event.event_type | — | er.entity.delivery_event.event_type | — |
 | cn.goods_received_on | quality | er-grounded | direct | er.entity.goods_receipt.received_on | — | er.entity.goods_receipt.received_on | — |
 | cn.hit_target | quality | ungrounded | — | — | — | — | — |
@@ -433,6 +453,8 @@
 | cn.lifecycle_episode_from | quality | er-grounded | direct | er.entity.lifecycle_phase.valid_from | — | er.entity.lifecycle_phase.valid_from | — |
 | cn.lifecycle_episode_to | quality | er-grounded | direct | er.entity.lifecycle_phase.valid_to | — | er.entity.lifecycle_phase.valid_to | — |
 | cn.lifecycle_from | quality | er-grounded | direct | er.entity.lifecycle_phase.valid_from | — | er.entity.lifecycle_phase.valid_from | — |
+| cn.lifecycle_rule_from | quality | er-grounded | direct | er.entity.lifecycle_rule.valid_from | — | er.entity.lifecycle_rule.valid_from | — |
+| cn.lifecycle_rule_to | quality | er-grounded | direct | er.entity.lifecycle_rule.valid_to | — | er.entity.lifecycle_rule.valid_to | — |
 | cn.lifecycle_to | quality | er-grounded | direct | er.entity.lifecycle_phase.valid_to | — | er.entity.lifecycle_phase.valid_to | — |
 | cn.list_channel | quality | er-grounded | direct | er.entity.price_list_item.channel | — | er.entity.price_list_item.channel | — |
 | cn.list_id | quality | er-grounded | direct | er.entity.price_list_item.list_id | — | er.entity.price_list_item.list_id | — |
@@ -465,11 +487,15 @@
 | cn.promotion_week_baseline | quality | er-grounded | direct | er.entity.promotion_result.baseline_cases | — | er.entity.promotion_result.baseline_cases | — |
 | cn.prompt_classified_on | quality | er-grounded | direct | er.entity.rep_prompt.classified_on | — | er.entity.rep_prompt.classified_on | — |
 | cn.prompt_generated_on | quality | er-grounded | direct | er.entity.rep_prompt.generated_on | — | er.entity.rep_prompt.generated_on | — |
+| cn.prompt_rule_from | quality | er-grounded | direct | er.entity.prompt_rule.valid_from | — | er.entity.prompt_rule.valid_from | — |
+| cn.prompt_rule_to | quality | er-grounded | direct | er.entity.prompt_rule.valid_to | — | er.entity.prompt_rule.valid_to | — |
 | cn.receipt_batch_cases | quality | er-grounded | direct | er.entity.goods_receipt_line.qty_cases | — | er.entity.goods_receipt_line.qty_cases | — |
 | cn.receipt_batch_code | quality | er-grounded | direct | er.entity.goods_receipt_line.batch_code | — | er.entity.goods_receipt_line.batch_code | — |
 | cn.route_departure | quality | er-grounded | direct | er.entity.route.planned_departure | — | er.entity.route.planned_departure | — |
 | cn.sale_cases | quality | er-grounded | direct | er.entity.sales.cases | — | er.entity.sales.cases | — |
 | cn.sale_ordered_on | quality | er-grounded | direct | er.entity.sales.ordered_on | — | er.entity.sales.ordered_on | — |
+| cn.sale_pieces | quality | er-grounded | direct | er.entity.sales.pieces | — | er.entity.sales.pieces | — |
+| cn.sale_recorded_delivery_on | quality | er-grounded | direct | er.entity.sales.delivered_on | — | er.entity.sales.delivered_on | — |
 | cn.shipment_cases | quality | er-grounded | direct | er.entity.shipment.qty_cases | — | er.entity.shipment.qty_cases | — |
 | cn.site_type | quality | er-grounded | direct | er.entity.site.site_type | — | er.entity.site.site_type | — |
 | cn.sku_delist_on | quality | er-grounded | direct | er.entity.sku.delisted_on | — | er.entity.sku.delisted_on | — |
@@ -477,11 +503,20 @@
 | cn.snapshot_above_max | quality | er-grounded | direct | er.entity.stock_cover.above_max | — | er.entity.stock_cover.above_max | — |
 | cn.snapshot_below_min | quality | er-grounded | direct | er.entity.stock_cover.below_min | — | er.entity.stock_cover.below_min | — |
 | cn.snapshot_day | quality | er-grounded | direct | er.entity.stock_cover.as_of | — | er.entity.stock_cover.as_of | — |
+| cn.stock_policy_from | quality | er-grounded | direct | er.entity.stock_policy.valid_from | — | er.entity.stock_policy.valid_from | — |
+| cn.stock_policy_to | quality | er-grounded | direct | er.entity.stock_policy.valid_to | — | er.entity.stock_policy.valid_to | — |
 | cn.stockout_end | quality | er-grounded | direct | er.entity.stockout.ended_on | — | er.entity.stockout.ended_on | — |
 | cn.stockout_start | quality | er-grounded | direct | er.entity.stockout.started_on | — | er.entity.stockout.started_on | — |
 | cn.tourplan_from | quality | er-grounded | direct | er.entity.tourplan.valid_from | — | er.entity.tourplan.valid_from | — |
 | cn.tourplan_to | quality | er-grounded | direct | er.entity.tourplan.valid_to | — | er.entity.tourplan.valid_to | — |
 | cn.visit_arrived_at | quality | er-grounded | direct | er.entity.visit.arrived_at | — | er.entity.visit.arrived_at | — |
+| cn.visit_order_observation_customer_id | quality | er-grounded | direct | er.entity.visit_order_observation.customer_id | — | er.entity.visit_order_observation.customer_id | — |
+| cn.visit_order_observation_day | quality | er-grounded | direct | er.entity.visit_order_observation.visit_day | — | er.entity.visit_order_observation.visit_day | — |
+| cn.visit_order_observation_employee_id | quality | er-grounded | direct | er.entity.visit_order_observation.employee_id | — | er.entity.visit_order_observation.employee_id | — |
+| cn.visit_order_observation_has_linked_order | quality | er-grounded | direct | er.entity.visit_order_observation.has_linked_order | — | er.entity.visit_order_observation.has_linked_order | — |
+| cn.visit_order_observation_store_id | quality | er-grounded | direct | er.entity.visit_order_observation.store_id | — | er.entity.visit_order_observation.store_id | — |
+| cn.visit_order_observation_visit_id | quality | er-grounded | direct | er.entity.visit_order_observation.visit_id | — | er.entity.visit_order_observation.visit_id | — |
+| cn.visit_recorded | quality | er-grounded | direct | er.entity.visit.recorded | — | er.entity.visit.recorded | — |
 | cn.withdrawal_on | quality | er-grounded | direct | er.entity.pos_loan.returned_on | — | er.entity.pos_loan.returned_on | — |
 
 Open-tier relation types: cn.fifo_batch_shipment.
@@ -504,47 +539,61 @@ None — checked once vocabulary versions register (CN-P5 S5.3).
 
 ## Definitions
 
-- cn.AboveMax — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:45: the definition cannot render on md: `snapshot_day`, `snapshot_above_max` have no md grounding and no md element hops to their E-R landing
-- cn.AcknowledgedComplaint — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:50: the definition cannot render on md: `complaint_status` has no md grounding and no md element hops to its E-R landing
-- cn.AgreedDiscount — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:63: the definition cannot render on md: `agreement_type` has no md grounding and no md element hops to its E-R landing
-- cn.BelowMin — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:43: the definition cannot render on md: `snapshot_day`, `snapshot_below_min` have no md grounding and no md element hops to their E-R landing
+- cn.AboveMax — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:40: the definition cannot render on md: `snapshot_day`, `snapshot_above_max` have no md grounding and no md element hops to their E-R landing
+- cn.AcknowledgedComplaint — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:45: the definition cannot render on md: `complaint_status` has no md grounding and no md element hops to its E-R landing
+- cn.AgreedDiscount — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:67: the definition cannot render on md: `agreement_type` has no md grounding and no md element hops to its E-R landing
+- cn.BelowMin — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:38: the definition cannot render on md: `snapshot_day`, `snapshot_below_min` have no md grounding and no md element hops to their E-R landing
 - cn.Breakdown — cn/definition-unreachable(md) (hygiene) at model/cn/events.ttrm:18: the definition cannot render on md: `event_type` has no md grounding and no md element hops to its E-R landing
-- cn.ChannelPriceList — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:62: the definition cannot render on md: `list_kind` has no md grounding and no md element hops to its E-R landing
-- cn.ClosedPromotion — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:41: the definition cannot render on md: `promotion_status` has no md grounding and no md element hops to its E-R landing
-- cn.ConditionalPriceOff — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:67: the definition cannot render on md: `mechanic` has no md grounding and no md element hops to its E-R landing
+- cn.CampaignBrief — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:63: the definition cannot render on md: `document_family` has no md grounding and no md element hops to its E-R landing
+- cn.ChannelPriceList — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:66: the definition cannot render on md: `list_kind` has no md grounding and no md element hops to its E-R landing
+- cn.ClosedPromotion — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:36: the definition cannot render on md: `promotion_status` has no md grounding and no md element hops to its E-R landing
+- cn.CompetitorNote — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:64: the definition cannot render on md: `document_family` has no md grounding and no md element hops to its E-R landing
+- cn.ComplaintDocument — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:58: the definition cannot render on md: `document_family` has no md grounding and no md element hops to its E-R landing
+- cn.ConditionalPriceOff — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:71: the definition cannot render on md: `mechanic` has no md grounding and no md element hops to its E-R landing
 - cn.D208RecordedGift — cn/definition-unreachable(md) (hygiene) at model/cn/d208-phases.ttrm:14: the definition cannot render on md: `d207_order_price_is_free_goods` has no md grounding and no md element hops to its E-R landing
-- cn.DistributionCentre — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:49: the definition cannot render on md: `site_type` has no md grounding and no md element hops to its E-R landing
-- cn.FactorySite — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:50: the definition cannot render on md: `site_type` has no md grounding and no md element hops to its E-R landing
-- cn.FreeGoodsOther — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:69: the definition cannot render on md: `mechanic` has no md grounding and no md element hops to its E-R landing
-- cn.FreeGoodsSame — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:68: the definition cannot render on md: `mechanic` has no md grounding and no md element hops to its E-R landing
-- cn.Headquarters — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:52: the definition cannot render on md: `site_type` has no md grounding and no md element hops to its E-R landing
-- cn.HeldOrder — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:30: the definition cannot render on md: `order_status` has no md grounding and no md element hops to its E-R landing
-- cn.IndividualPrice — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:64: the definition cannot render on md: `agreement_type` has no md grounding and no md element hops to its E-R landing
-- cn.InvoiceMaturityPassed — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:65: the definition cannot render on md: `invoice_issued_on`, `invoice_due_on` have no md grounding and no md element hops to their E-R landing
-- cn.InvoicedOrder — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:36: the definition cannot render on md: `order_status` has no md grounding and no md element hops to its E-R landing
+- cn.DistributionCentre — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:53: the definition cannot render on md: `site_type` has no md grounding and no md element hops to its E-R landing
+- cn.FactorySite — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:54: the definition cannot render on md: `site_type` has no md grounding and no md element hops to its E-R landing
+- cn.FreeGoodsOther — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:73: the definition cannot render on md: `mechanic` has no md grounding and no md element hops to its E-R landing
+- cn.FreeGoodsSame — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:72: the definition cannot render on md: `mechanic` has no md grounding and no md element hops to its E-R landing
+- cn.Headquarters — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:56: the definition cannot render on md: `site_type` has no md grounding and no md element hops to its E-R landing
+- cn.HeldOrder — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:25: the definition cannot render on md: `order_status` has no md grounding and no md element hops to its E-R landing
+- cn.IndividualPrice — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:68: the definition cannot render on md: `agreement_type` has no md grounding and no md element hops to its E-R landing
+- cn.InvoiceMaturityPassed — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:60: the definition cannot render on md: `invoice_issued_on`, `invoice_due_on` have no md grounding and no md element hops to their E-R landing
+- cn.InvoicedOrder — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:31: the definition cannot render on md: `order_status` has no md grounding and no md element hops to its E-R landing
 - cn.Late — cn/definition-unreachable(md) (hygiene) at model/cn/events.ttrm:19: the definition cannot render on md: `event_type` has no md grounding and no md element hops to its E-R landing
-- cn.Lost — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:19: the definition cannot render on md: `LifecycleEpisode`, `lifecycle_code`, `lifecycle_from`, `lifecycle_to` have no md grounding and no md element hops to their E-R landing
+- cn.Lost — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:14: the definition cannot render on md: `LifecycleEpisode`, `lifecycle_code` have no md grounding and no md element hops to their E-R landing
 - cn.NoShow — cn/definition-unreachable(md) (hygiene) at model/cn/events.ttrm:20: the definition cannot render on md: `event_type` has no md grounding and no md element hops to its E-R landing
-- cn.Occasional — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:13: the definition cannot render on md: `LifecycleEpisode`, `lifecycle_code`, `lifecycle_from`, `lifecycle_to` have no md grounding and no md element hops to their E-R landing
-- cn.OpenComplaint — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:48: the definition cannot render on md: `complaint_status` has no md grounding and no md element hops to its E-R landing
-- cn.OpenOrder — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:28: the definition cannot render on md: `order_status` has no md grounding and no md element hops to its E-R landing
-- cn.OwnShopSite — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:51: the definition cannot render on md: `site_type` has no md grounding and no md element hops to its E-R landing
-- cn.Potential — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:11: the definition cannot render on md: `LifecycleEpisode`, `lifecycle_code`, `lifecycle_from`, `lifecycle_to` have no md grounding and no md element hops to their E-R landing
-- cn.PriceAgreementValid — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:71: the definition cannot render on md: `agreement_valid_from`, `agreement_valid_to` have no md grounding and no md element hops to their E-R landing
-- cn.PriceListItemValid — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:59: the definition cannot render on md: `price_valid_from`, `price_valid_to` have no md grounding and no md element hops to their E-R landing
-- cn.PriceOff — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:66: the definition cannot render on md: `mechanic` has no md grounding and no md element hops to its E-R landing
-- cn.PromotionValid — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:76: the definition cannot render on md: `promotion_valid_from`, `promotion_valid_to` have no md grounding and no md element hops to their E-R landing
+- cn.Occasional — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:11: the definition cannot render on md: `LifecycleEpisode`, `lifecycle_code` have no md grounding and no md element hops to their E-R landing
+- cn.OpenComplaint — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:43: the definition cannot render on md: `complaint_status` has no md grounding and no md element hops to its E-R landing
+- cn.OpenOrder — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:23: the definition cannot render on md: `order_status` has no md grounding and no md element hops to its E-R landing
+- cn.OwnShopSite — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:55: the definition cannot render on md: `site_type` has no md grounding and no md element hops to its E-R landing
+- cn.PolicyDocument — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:62: the definition cannot render on md: `document_family` has no md grounding and no md element hops to its E-R landing
+- cn.Potential — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:10: the definition cannot render on md: `LifecycleEpisode`, `lifecycle_code` have no md grounding and no md element hops to their E-R landing
+- cn.PriceAgreementValid — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:66: the definition cannot render on md: `agreement_valid_from`, `agreement_valid_to` have no md grounding and no md element hops to their E-R landing
+- cn.PriceListItemValid — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:54: the definition cannot render on md: `price_valid_from`, `price_valid_to` have no md grounding and no md element hops to their E-R landing
+- cn.PriceMemo — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:60: the definition cannot render on md: `document_family` has no md grounding and no md element hops to its E-R landing
+- cn.PriceOff — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:70: the definition cannot render on md: `mechanic` has no md grounding and no md element hops to its E-R landing
+- cn.ProductAnnouncement — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:61: the definition cannot render on md: `document_family` has no md grounding and no md element hops to its E-R landing
+- cn.PromotionSheet — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:59: the definition cannot render on md: `document_family` has no md grounding and no md element hops to its E-R landing
+- cn.PromotionValid — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:71: the definition cannot render on md: `promotion_valid_from`, `promotion_valid_to` have no md grounding and no md element hops to their E-R landing
+- cn.RecordedAreaManagerAssignment — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:83: the definition cannot render on md: `Assignment`, `assignment_type` have no md grounding and no md element hops to their E-R landing
+- cn.RecordedDispatcherAssignment — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:95: the definition cannot render on md: `Assignment`, `assignment_type` have no md grounding and no md element hops to their E-R landing
+- cn.RecordedKeyAccountAssignment — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:87: the definition cannot render on md: `Assignment`, `assignment_type` have no md grounding and no md element hops to their E-R landing
+- cn.RecordedProductManagerAssignment — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:91: the definition cannot render on md: `Assignment`, `assignment_type` have no md grounding and no md element hops to their E-R landing
+- cn.RecordedRepAssignment — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:79: the definition cannot render on md: `Assignment`, `assignment_type` have no md grounding and no md element hops to their E-R landing
 - cn.Refused — cn/definition-unreachable(md) (hygiene) at model/cn/events.ttrm:22: the definition cannot render on md: `event_type` has no md grounding and no md element hops to its E-R landing
-- cn.Regular — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:15: the definition cannot render on md: `LifecycleEpisode`, `lifecycle_code`, `lifecycle_from`, `lifecycle_to` have no md grounding and no md element hops to their E-R landing
-- cn.RejectedComplaint — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:54: the definition cannot render on md: `complaint_status` has no md grounding and no md element hops to its E-R landing
-- cn.ReleasedOrder — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:32: the definition cannot render on md: `order_status` has no md grounding and no md element hops to its E-R landing
-- cn.ResolvedComplaint — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:52: the definition cannot render on md: `complaint_status` has no md grounding and no md element hops to its E-R landing
-- cn.RetroBonus — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:65: the definition cannot render on md: `agreement_type` has no md grounding and no md element hops to its E-R landing
+- cn.Regular — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:12: the definition cannot render on md: `LifecycleEpisode`, `lifecycle_code` have no md grounding and no md element hops to their E-R landing
+- cn.RejectedComplaint — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:49: the definition cannot render on md: `complaint_status` has no md grounding and no md element hops to its E-R landing
+- cn.ReleasedOrder — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:27: the definition cannot render on md: `order_status` has no md grounding and no md element hops to its E-R landing
+- cn.ResolvedComplaint — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:47: the definition cannot render on md: `complaint_status` has no md grounding and no md element hops to its E-R landing
+- cn.RetroBonus — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:69: the definition cannot render on md: `agreement_type` has no md grounding and no md element hops to its E-R landing
+- cn.ReturnRequestDocument — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:57: the definition cannot render on md: `document_family` has no md grounding and no md element hops to its E-R landing
 - cn.RoadClosure — cn/definition-unreachable(md) (hygiene) at model/cn/events.ttrm:21: the definition cannot render on md: `event_type` has no md grounding and no md element hops to its E-R landing
-- cn.RunningPromotion — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:39: the definition cannot render on md: `promotion_status` has no md grounding and no md element hops to its E-R landing
-- cn.ShippedOrder — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:34: the definition cannot render on md: `order_status` has no md grounding and no md element hops to its E-R landing
+- cn.RunningPromotion — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:34: the definition cannot render on md: `promotion_status` has no md grounding and no md element hops to its E-R landing
+- cn.ShippedOrder — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:29: the definition cannot render on md: `order_status` has no md grounding and no md element hops to its E-R landing
 - cn.ShortPicked — cn/definition-unreachable(md) (hygiene) at model/cn/events.ttrm:23: the definition cannot render on md: `event_type` has no md grounding and no md element hops to its E-R landing
-- cn.StandardPriceList — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:61: the definition cannot render on md: `list_kind` has no md grounding and no md element hops to its E-R landing
+- cn.StandardPriceList — cn/definition-unreachable(md) (hygiene) at model/cn/kinds.ttrm:65: the definition cannot render on md: `list_kind` has no md grounding and no md element hops to its E-R landing
 - cn.StockBelowMin — cn/definition-unreachable(md) (hygiene) at model/cn/recipes.ttrm:11: the definition cannot render on md: `snapshot_day`, `snapshot_below_min` have no md grounding and no md element hops to their E-R landing
-- cn.VIP — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:17: the definition cannot render on md: `LifecycleEpisode`, `lifecycle_code`, `lifecycle_from`, `lifecycle_to` have no md grounding and no md element hops to their E-R landing
+- cn.UnreportedVisit — cn/definition-unreachable(md) (hygiene) at model/cn/recipes.ttrm:17: the definition cannot render on md: `visit_recorded` has no md grounding and no md element hops to its E-R landing
+- cn.VIP — cn/definition-unreachable(md) (hygiene) at model/cn/phases.ttrm:13: the definition cannot render on md: `LifecycleEpisode`, `lifecycle_code` have no md grounding and no md element hops to their E-R landing
 - cn.WeatherEvent — cn/definition-unreachable(md) (hygiene) at model/cn/events.ttrm:24: the definition cannot render on md: `event_type` has no md grounding and no md element hops to its E-R landing

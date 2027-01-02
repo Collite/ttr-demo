@@ -3,6 +3,20 @@ model binding
 
 // Každý pojem se váže jednou; neúplné intervaly zůstávají bez časové vazby.
 // Známé začátky: invoice.issued_on, sales_order.ordered_on, route.planned_departure, promotion_result.week.
+def cn2er_kind chain_cn { kind: cn.Chain, target: er.entity.chain }
+def cn2er_kind carrier_cn { kind: cn.Carrier, target: er.entity.carrier }
+def cn2er_kind prompt_rule_cn {
+    kind: cn.PromptRule, target: er.entity.prompt_rule,
+    period: { start: er.entity.prompt_rule.valid_from, end: er.entity.prompt_rule.valid_to }
+}
+def cn2er_kind lifecycle_rule_cn {
+    kind: cn.LifecycleRule, target: er.entity.lifecycle_rule,
+    period: { start: er.entity.lifecycle_rule.valid_from, end: er.entity.lifecycle_rule.valid_to }
+}
+def cn2er_kind stock_policy_cn {
+    kind: cn.StockPolicy, target: er.entity.stock_policy,
+    period: { start: er.entity.stock_policy.valid_from, end: er.entity.stock_policy.valid_to }
+}
 def cn2er_kind invoice_cn { kind: cn.Invoice, target: er.entity.invoice }
 def cn2er_kind order_cn {
     kind: cn.Order, target: er.entity.sales_order,
@@ -17,6 +31,11 @@ def cn2er_kind agreement_cn { kind: cn.PriceAgreement, target: er.entity.price_a
 def cn2er_kind promotion_cn { kind: cn.Promotion, target: er.entity.promotion, period: { start: er.entity.promotion.valid_from, end: er.entity.promotion.valid_to } }
 def cn2er_kind campaign_cn { kind: cn.Campaign, target: er.entity.campaign, period: { start: er.entity.campaign.valid_from, end: er.entity.campaign.valid_to } }
 def cn2er_kind route_cn { kind: cn.Route, target: er.entity.route }
+def cn2er_kind dispatch_case_cn {
+    kind: cn.DispatchCase, target: er.entity.dispatch_case,
+    period: { start: er.entity.dispatch_case.opened_at, end: er.entity.dispatch_case.closed_at, end_open: unknown },
+    participants: { deliveryevent: [er.relation.rel_dispatch_case_delivery_event], dispatcher: [er.relation.rel_dispatch_case_employee] }
+}
 def cn2er_kind loan_cn {
     kind: cn.PosLoan, target: er.entity.pos_loan,
     period: { start: er.entity.pos_loan.lent_on, end: er.entity.pos_loan.returned_on },
@@ -43,7 +62,10 @@ def cn2er_event order_placed_cn {
     participants: { order: [], customer: [er.relation.rel_sales_order_customer] }
 }
 def cn2er_event delivery_cn { event: cn.Delivery, target: er.entity.shipment, period: { at: er.entity.shipment.delivered_at } }
-def cn2er_event delivery_event_cn { event: cn.DeliveryEvent, target: er.entity.delivery_event, period: { at: er.entity.delivery_event.occurred_at } }
+def cn2er_event delivery_event_cn {
+    event: cn.DeliveryEvent, target: er.entity.delivery_event, period: { at: er.entity.delivery_event.occurred_at },
+    participants: { route: [er.relation.rel_delivery_event_route] }
+}
 def cn2er_event visit_cn {
     event: cn.Visit, target: er.entity.visit, period: { at: er.entity.visit.arrived_at },
     participants: { rep: [er.relation.rel_visit_employee], store: [er.relation.rel_visit_store] }
@@ -55,7 +77,14 @@ def cn2er_event withdrawal_cn { event: cn.Withdrawal, target: er.entity.pos_loan
 def cn2er_event complaint_received_cn { event: cn.ComplaintReceived, target: er.entity.complaint, period: { at: er.entity.complaint.received_on } }
 def cn2er_event prompt_generated_cn { event: cn.PromptGenerated, target: er.entity.rep_prompt, period: { at: er.entity.rep_prompt.generated_on } }
 def cn2er_event assignment_started_cn { event: cn.AssignmentStarted, target: er.entity.assignment, period: { at: er.entity.assignment.valid_from }, participants: { employee: [er.relation.rel_assignment_employee] } }
-def cn2er_event dispatch_opened_cn { event: cn.DispatchCaseOpened, target: er.entity.dispatch_case, period: { at: er.entity.dispatch_case.opened_at }, participants: { dispatcher: [er.relation.rel_dispatch_case_employee] } }
+def cn2er_event dispatch_opened_cn {
+    event: cn.DispatchCaseOpened, target: er.entity.dispatch_case, period: { at: er.entity.dispatch_case.opened_at },
+    participants: { dispatchcase: [], dispatcher: [er.relation.rel_dispatch_case_employee] }
+}
+def cn2er_event dispatch_closed_cn {
+    event: cn.DispatchCaseClosed, target: er.entity.dispatch_case, period: { at: er.entity.dispatch_case.closed_at },
+    participants: { dispatchcase: [] }
+}
 
 def cn2er_phase loan_episode_cn {
     phase: cn.OnLoan, episodes: er.entity.pos_loan,
